@@ -9,141 +9,224 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#3B2A22; --muted:#5E4A3C; --line:#E4D5BC; --paper:#FBF9F5; --soft:#F3EEE4; --card:#FFFCF6; --burdeo:#762F40; --burdeo-dark:#5A2030; --gold:#B8892B; --gold-soft:#E8C873; --gold-text:#F0D9A0; }
+  :root { --ink:#3B2A22; --muted:#5E4A3C; --line:#E4D5BC; --paper:#FBF9F5; --soft:#F3EEE4; --card:#FFFCF6; --burdeo:#762F40; --burdeo-dark:#5A2030; --gold:#B8892B; --gold-soft:#E8C873; --gold-text:#F0D9A0; --ok:#2F6B3F; --bad:#A3302F; }
   * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
+  html { scroll-behavior:smooth; scroll-padding-top:88px; }
   body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif; }
   a { color:inherit; text-decoration:none; }
+  button { font:inherit; cursor:pointer; }
+  :focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
   .wrap { width:min(1120px, calc(100% - 56px)); margin:auto; }
   h1,h2,h3 { font-family:'Newsreader',Georgia,serif; font-weight:500; margin:0; }
-  .plaid { height:14px; background:repeating-linear-gradient(90deg,#5A2030 0 28px,#F3EEE4 28px 34px,#B8892B 34px 40px,#F3EEE4 40px 46px); }
-  header { background:var(--burdeo); color:#FFFCF6; }
-  .nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding:14px 0; }
-  .brand { display:flex; align-items:center; gap:12px; font-family:'Newsreader',Georgia,serif; font-size:25px; }
-  .brand img { height:48px; width:auto; }
-  nav { display:flex; flex-wrap:wrap; gap:24px; font-size:15px; }
-  nav a:hover { color:var(--gold-text); }
-  .hero { padding:72px 0 56px; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:48px; align-items:center; }
-  .eyebrow { font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--burdeo); font-weight:600; }
-  .hero h1 { font-size:clamp(38px,5.4vw,60px); line-height:1.08; letter-spacing:-.02em; margin:14px 0 18px; }
-  .lead { font-size:18px; color:var(--muted); max-width:520px; margin:0 0 28px; }
+  h2 { font-size:34px; }
+  .skip { position:absolute; left:-999px; top:8px; background:var(--gold-soft); padding:8px 14px; border-radius:8px; z-index:99; }
+  .skip:focus { left:8px; }
+  .plaid { height:10px; background:repeating-linear-gradient(90deg,#5A2030 0 28px,#F3EEE4 28px 34px,#B8892B 34px 40px,#F3EEE4 40px 46px); }
+  /* Encabezado fijo */
+  header { background:var(--burdeo); color:#FFFCF6; position:sticky; top:0; z-index:50; box-shadow:0 4px 18px rgba(59,42,34,.2); }
+  .nav { display:flex; flex-wrap:wrap; align-items:center; gap:14px; padding:10px 0; }
+  .brand { display:flex; align-items:center; gap:12px; font-family:'Newsreader',Georgia,serif; font-size:24px; margin-right:auto; }
+  .brand img { height:42px; width:auto; }
+  #menu { display:flex; gap:22px; font-size:15px; }
+  #menu a { padding:6px 0; border-bottom:2px solid transparent; }
+  #menu a:hover { color:var(--gold-text); }
+  #menu a[aria-current] { border-color:var(--gold-soft); color:var(--gold-text); }
+  .searchbtn { display:inline-flex; align-items:center; min-height:40px; padding:0 14px; border-radius:10px; border:1px solid rgba(240,217,160,.45); background:rgba(255,252,246,.1); color:#FFFCF6; }
+  .searchbtn:hover { background:rgba(255,252,246,.2); }
+  kbd { font:inherit; font-size:12px; background:rgba(255,252,246,.15); border-radius:5px; padding:1px 6px; margin-left:10px; }
+  .burger { display:none; min-height:40px; min-width:44px; border-radius:10px; border:1px solid rgba(240,217,160,.45); background:transparent; color:#FFFCF6; font-size:20px; }
+  .progress { height:3px; background:var(--gold-soft); transform-origin:0 50%; transform:scaleX(0); }
+  /* Portada */
+  .hero { padding:64px 0 48px; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:48px; align-items:center; }
+  .eyebrow { font-size:15px; color:var(--burdeo); font-weight:600; }
+  .hero h1 { font-size:clamp(38px,5.4vw,60px); line-height:1.08; letter-spacing:-.02em; margin:12px 0 18px; }
+  .lead { font-size:18px; color:var(--muted); max-width:520px; margin:0 0 26px; }
   .actions { display:flex; flex-wrap:wrap; gap:12px; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 22px; border-radius:12px; font-weight:600; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 22px; border-radius:12px; font-weight:600; border:1px solid transparent; }
   .btn.primary { background:var(--burdeo); color:#FFFCF6; }
+  .btn.primary:hover { background:var(--burdeo-dark); }
   .btn.gold { background:var(--gold-soft); color:var(--ink); }
+  .btn.ghost { border-color:var(--line); background:var(--card); color:var(--burdeo); }
+  .btn.ghost:hover { border-color:var(--burdeo); }
+  .resume { margin-top:18px; color:var(--muted); font-size:15px; }
+  .resume a { color:var(--burdeo); font-weight:600; text-decoration:underline; }
   .photo { aspect-ratio:4/5; max-width:400px; margin-left:auto; border-radius:14px; background:#FFFCF6; border:1px solid #111111; box-shadow:0 18px 40px rgba(59,42,34,.18); display:flex; align-items:center; justify-content:center; text-align:center; color:#6B5645; padding:8px; overflow:hidden; }
   .photo img { width:100%; height:100%; object-fit:cover; }
-  section { padding:24px 0 56px; }
-  h2 { font-size:34px; }
+  .sec { padding:24px 0 56px; }
   .sub { color:var(--muted); margin:6px 0 26px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
-  .card { display:flex; flex-direction:column; gap:6px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px; box-shadow:0 2px 0 var(--line); }
-  .card:hover { border-color:var(--burdeo); }
-  .card small { font-size:13px; color:var(--burdeo); font-weight:600; letter-spacing:.04em; }
-  .card h3 { font-size:24px; }
-  .card span.go { margin-top:6px; color:var(--burdeo); font-weight:600; }
-  .card p { margin:0; color:var(--muted); font-size:15px; }
-  .card.wine { background:var(--burdeo); border-color:var(--burdeo); color:#FFFCF6; }
-  .card.wine small, .card.wine span.go { color:var(--gold-text); }
-  .card.wine p { color:#F3E4E8; }
+  /* Cursos en pestañas */
+  .levels { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+  .lv { display:flex; flex-direction:column; gap:6px; text-align:left; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px 28px; box-shadow:0 2px 0 var(--line); }
+  .lv:hover { border-color:var(--burdeo); }
+  .lv small { font-size:14px; color:var(--burdeo); font-weight:600; }
+  .lv h3 { font-size:30px; letter-spacing:.08em; }
+  .lv .go { color:var(--burdeo); font-weight:600; font-size:15px; }
+  .lv[aria-selected=true] { background:var(--burdeo); border-color:var(--burdeo); color:#FFFCF6; box-shadow:0 2px 0 var(--burdeo-dark); }
+  .lv[aria-selected=true] small, .lv[aria-selected=true] .go { color:var(--gold-text); }
+  .panel { margin-top:16px; background:var(--soft); border:1px solid var(--line); border-radius:18px; padding:22px; }
+  .panel[hidden] { display:none; }
+  .opts { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  .opt { display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; font-weight:600; color:var(--burdeo); }
+  .opt:hover { border-color:var(--burdeo); transform:translateY(-2px); }
+  .opt small { display:block; color:var(--muted); font-weight:400; font-size:13px; margin-top:2px; }
+  /* PAES */
   .paes { background:var(--burdeo); color:#FFFCF6; border-radius:22px; padding:40px; }
   .paes .eyebrow { color:var(--gold-text); }
   .paes h2 { margin:6px 0 22px; }
-  .paes .card { background:rgba(255,252,246,.08); border-color:rgba(240,217,160,.4); box-shadow:none; }
-  .paes .card:hover { border-color:var(--gold-text); }
-  .paes .card small, .paes .card span.go { color:var(--gold-text); }
-  .paes .card p { color:#F3E4E8; }
-  .recursos-band { background:var(--soft); padding:60px 0; }
-  .filters { display:grid; grid-template-columns:1fr 210px 210px; gap:10px; margin:0 0 20px; }
-  input, select { width:100%; min-height:46px; padding:10px 13px; border:1px solid #D9C6A5; border-radius:10px; background:#fff; color:var(--ink); font:inherit; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+  .card { display:flex; flex-direction:column; gap:6px; background:rgba(255,252,246,.08); border:1px solid rgba(240,217,160,.4); border-radius:18px; padding:24px; }
+  .card:hover { border-color:var(--gold-text); background:rgba(255,252,246,.14); }
+  .card small { font-size:14px; color:var(--gold-text); font-weight:600; }
+  .card h3 { font-size:24px; }
+  .card p { margin:0; color:#F3E4E8; font-size:15px; }
+  .card .go { margin-top:6px; color:var(--gold-text); font-weight:600; }
+  /* Práctica rápida */
+  .lab { display:grid; grid-template-columns:250px 1fr; gap:28px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:28px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { min-height:40px; padding:6px 16px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+  .chip:hover { border-color:var(--burdeo); }
+  .chip[aria-pressed=true] { background:var(--burdeo); border-color:var(--burdeo); color:#FFFCF6; font-weight:600; }
+  .stats { margin:18px 0 0; padding:0; list-style:none; color:var(--muted); font-size:15px; }
+  .stats b { color:var(--burdeo); font-family:'Newsreader',Georgia,serif; font-size:26px; font-weight:600; }
+  .qbox { background:var(--soft); border-radius:14px; padding:24px; }
+  .qbox p { margin:0; color:var(--muted); }
+  .q { font-family:'Newsreader',Georgia,serif; font-size:clamp(32px,5vw,46px); line-height:1.2; margin:6px 0 16px; }
+  .ans { display:flex; flex-wrap:wrap; gap:10px; }
+  input, select { min-height:46px; padding:10px 13px; border:1px solid #D9C6A5; border-radius:10px; background:#fff; color:var(--ink); font:inherit; }
+  .ans input { width:min(200px,100%); font-size:20px; }
   input:focus, select:focus { outline:2px solid var(--burdeo); outline-offset:1px; }
+  .fb { min-height:1.6em; margin:14px 0 0; font-weight:600; }
+  .fb.ok { color:var(--ok); } .fb.no { color:var(--bad); }
+  .sol { margin:8px 0 0; padding:10px 14px; border-left:4px solid var(--gold); background:var(--card); border-radius:0 10px 10px 0; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  /* Biblioteca */
+  .recursos-band { background:var(--soft); padding:60px 0; }
+  .filters { display:grid; grid-template-columns:1fr 220px; gap:10px; margin-bottom:14px; }
+  .filters input, .filters select { width:100%; }
+  .bar2 { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:18px; }
+  .count { margin-left:auto; color:var(--muted); font-size:14px; }
   .resources { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-  .resource { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; display:flex; gap:14px; align-items:flex-start; }
+  .resource { position:relative; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 52px 16px 16px; display:flex; gap:14px; align-items:flex-start; }
+  .resource:hover { border-color:var(--burdeo); }
   .file-icon { flex:none; border-radius:9px; padding:9px 12px; background:var(--soft); color:var(--burdeo); font-weight:700; }
   .resource h3 { font-family:'Instrument Sans',sans-serif; font-weight:600; font-size:1rem; margin:0 0 4px; }
   .resource p { color:var(--muted); margin:0; font-size:.9rem; }
-  .resource .meta { display:block; margin-top:8px; color:var(--muted); font-size:.8rem; }
-  .resource a { color:var(--burdeo); font-weight:600; }
-  .resource a:hover { text-decoration:underline; }
-  .notice { padding:15px 17px; border-radius:12px; background:var(--card); border:1px dashed #D9C6A5; color:var(--muted); margin-top:18px; font-size:.92rem; }
+  .meta { display:block; margin:8px 0; color:var(--muted); font-size:.8rem; }
+  .open { color:var(--burdeo); font-weight:600; }
+  .open:hover { text-decoration:underline; }
+  .fav { position:absolute; top:10px; right:10px; width:38px; height:38px; border-radius:10px; border:0; background:transparent; font-size:22px; color:var(--gold); }
+  .fav:hover { background:var(--soft); }
   .empty { grid-column:1/-1; padding:22px; border:1px dashed #D9C6A5; border-radius:12px; color:var(--muted); background:var(--card); }
+  .notice { padding:15px 17px; border-radius:12px; background:var(--card); border:1px dashed #D9C6A5; color:var(--muted); margin-top:18px; font-size:.92rem; }
+  /* Mi estudio */
+  .duo { display:grid; grid-template-columns:3fr 2fr; gap:16px; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:26px; }
+  .box h3 { font-size:24px; margin-bottom:4px; }
+  .box .sub { margin:0 0 14px; font-size:15px; }
+  .add { display:flex; gap:8px; margin-bottom:12px; }
+  .add input { flex:1; }
+  .todo { list-style:none; margin:0; padding:0; }
+  .todo li { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-top:1px solid var(--line); }
+  .todo label { display:flex; gap:10px; align-items:center; cursor:pointer; }
+  .todo input { min-height:0; width:20px; height:20px; accent-color:var(--burdeo); }
+  .todo .done { text-decoration:line-through; color:var(--muted); }
+  .todo .muted { color:var(--muted); font-size:15px; border:0; }
+  .todo button { border:0; background:transparent; color:var(--muted); width:36px; height:36px; border-radius:8px; }
+  .todo button:hover { background:var(--soft); color:var(--bad); }
+  #cd { margin:14px 0 0; color:var(--muted); }
+  #cd b { font-family:'Newsreader',Georgia,serif; font-size:48px; font-weight:600; color:var(--burdeo); line-height:1; }
   .about { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:32px; }
   .about p { color:var(--muted); max-width:640px; }
   footer { color:#F6EEE0; font-size:14px; }
   footer .bar { background:var(--ink); }
   footer .wrap { padding:26px 0; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
-  /* Tarjetas MIDDLE / HIGH / PAES con paneles desplegables */
-  .levels { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
-  .lv { display:flex; flex-direction:column; gap:6px; text-align:left; font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:18px; padding:28px; box-shadow:0 2px 0 var(--line); cursor:pointer; }
-  .lv:hover { border-color:var(--burdeo); }
-  .lv small { font-size:13px; color:var(--burdeo); font-weight:600; letter-spacing:.04em; }
-  .lv h3 { font-size:30px; letter-spacing:.08em; }
-  .lv .go { margin-top:6px; color:var(--burdeo); font-weight:600; }
-  .lv .go::after { content:" ▾"; }
-  .lv.on { background:var(--burdeo); border-color:var(--burdeo); color:#FFFCF6; }
-  .lv.on small, .lv.on .go { color:var(--gold-text); }
-  .lv.on .go::after { content:" ▴"; }
-  .panel { margin-top:16px; background:var(--soft); border:1px solid var(--line); border-radius:18px; padding:22px; }
-  .panel[hidden] { display:none; }
-  .opts { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
-  .opt { display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; font-weight:600; color:var(--burdeo); }
-  .opt:hover { border-color:var(--burdeo); }
-  .opt small { display:block; color:var(--muted); font-weight:400; font-size:13px; margin-top:2px; }
+  /* Buscador, aviso y volver arriba */
+  dialog { border:0; border-radius:16px; padding:0; width:min(560px,92vw); margin:12vh auto auto; background:var(--card); color:var(--ink); box-shadow:0 24px 60px rgba(59,42,34,.35); }
+  dialog::backdrop { background:rgba(59,42,34,.55); }
+  dialog input { width:100%; border:0; border-bottom:1px solid var(--line); border-radius:16px 16px 0 0; font-size:18px; padding:16px 20px; }
+  dialog input:focus { outline:none; }
+  #sr { list-style:none; margin:0; padding:8px; max-height:50vh; overflow:auto; }
+  #sr li { display:flex; justify-content:space-between; gap:12px; padding:10px 12px; border-radius:10px; cursor:pointer; }
+  #sr li[aria-selected=true] { background:var(--soft); color:var(--burdeo); font-weight:600; }
+  #sr small { color:var(--muted); font-weight:400; }
+  .hint { margin:0; padding:8px 20px 12px; font-size:13px; color:var(--muted); }
+  #toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); background:var(--ink); color:#FFFCF6; padding:10px 18px; border-radius:10px; opacity:0; pointer-events:none; transition:.25s; z-index:90; max-width:92vw; }
+  #toast.on { opacity:1; transform:translate(-50%,0); }
+  #totop { position:fixed; right:18px; bottom:18px; width:46px; height:46px; border-radius:50%; border:0; background:var(--burdeo); color:var(--gold-text); font-size:20px; box-shadow:0 6px 18px rgba(59,42,34,.3); display:none; z-index:40; }
+  #totop.on { display:block; }
+  @media (max-width:900px) {
+    .burger { display:inline-flex; align-items:center; justify-content:center; }
+    #menu { display:none; order:9; width:100%; flex-direction:column; gap:0; }
+    #menu.open { display:flex; }
+    #menu a { padding:12px 0; border-bottom:0; border-top:1px solid rgba(255,252,246,.15); }
+    kbd { display:none; }
+    .lab, .duo { grid-template-columns:1fr; }
+  }
   @media (max-width:760px) {
     .filters, .resources { grid-template-columns:1fr; }
-    .hero { padding:44px 0 32px; }
+    .hero { padding:40px 0 28px; }
     .paes { padding:28px 22px; }
     .photo { margin:0 auto; }
+    .count { margin-left:0; width:100%; }
   }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
 </style>
 </head>
 <body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#inicio"><img src="./alm.png" alt="Escudo del colegio"><span>Profe Boris</span></a>
-    <nav aria-label="Navegación principal">
+    <nav id="menu" aria-label="Navegación principal">
       <a href="#cursos">Cursos</a>
       <a href="#paes">PAES</a>
+      <a href="#practica">Practicar</a>
       <a href="#recursos">Materiales</a>
+      <a href="#mi-estudio">Mi estudio</a>
       <a href="#sobre-mi">Sobre el profe</a>
     </nav>
+    <button type="button" class="searchbtn" id="openSearch" aria-label="Buscar en el sitio">Buscar<kbd>Ctrl K</kbd></button>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">☰</button>
   </div>
   <div class="plaid"></div>
+  <div class="progress" id="progress"></div>
 </header>
 
 <main id="inicio">
-  <div class="wrap hero">
+  <div class="wrap hero" id="contenido">
     <div>
-      <div class="eyebrow">Matemática · un tema a la vez</div>
+      <div class="eyebrow">Matemática, un tema a la vez</div>
       <h1>Un rincón tranquilo para entender matemática.</h1>
       <p class="lead">Elige tu curso, revisa cada tema con calma y practica a tu ritmo. Con una taza de café, si quieres.</p>
       <div class="actions">
         <a class="btn primary" href="#cursos">Elegir mi curso</a>
         <a class="btn gold" href="#recursos">Explorar materiales</a>
+        <a class="btn ghost" href="#practica">Practicar ahora</a>
       </div>
+      <p class="resume" id="resume" hidden></p>
     </div>
     <!-- FOTO: para poner tu foto, reemplaza el texto de abajo por: <img src="./foto-profe.jpg" alt="Profe Boris"> -->
     <div class="photo"><img src="./yo.jpg" alt="Profe Boris"></div>
   </div>
 
-  <section id="cursos">
+  <section class="sec" id="cursos">
     <div class="wrap">
       <h2>Primero, tu curso</h2>
-      <p class="sub">Elige tu nivel y luego tu curso.</p>
-      <div class="levels">
-        <button type="button" class="lv" aria-expanded="false" aria-controls="p-middle"><small>7° Y 8° BÁSICO</small><h3>MIDDLE</h3><span class="go">Ver cursos</span></button>
-        <button type="button" class="lv" aria-expanded="false" aria-controls="p-high"><small>1° A 4° MEDIO</small><h3>HIGH</h3><span class="go">Ver cursos</span></button>
-        <button type="button" class="lv" aria-expanded="false" aria-controls="p-paes"><small>PREPARACIÓN</small><h3>PAES</h3><span class="go">Ver opciones</span></button>
+      <p class="sub">Elige tu nivel y luego tu curso. Puedes moverte entre niveles con las flechas del teclado.</p>
+      <div class="levels" role="tablist" aria-label="Nivel">
+        <button type="button" class="lv" role="tab" id="t-middle" aria-controls="p-middle" aria-selected="true"><small>7° y 8° básico</small><h3>MIDDLE</h3><span class="go">Ver cursos</span></button>
+        <button type="button" class="lv" role="tab" id="t-high" aria-controls="p-high" aria-selected="false" tabindex="-1"><small>1° a 4° medio</small><h3>HIGH</h3><span class="go">Ver cursos</span></button>
+        <button type="button" class="lv" role="tab" id="t-paes" aria-controls="p-paes" aria-selected="false" tabindex="-1"><small>Preparación</small><h3>PAES</h3><span class="go">Ver opciones</span></button>
       </div>
 
-      <div class="panel" id="p-middle" hidden>
+      <div class="panel" id="p-middle" role="tabpanel" aria-labelledby="t-middle">
         <div class="opts">
           <a class="opt" href="basico-7.html">7° básico<small>Ver los 4 ejes →</small></a>
           <a class="opt" href="basico-8.html">8° básico<small>Ver los 4 ejes →</small></a>
         </div>
       </div>
 
-      <div class="panel" id="p-high" hidden>
+      <div class="panel" id="p-high" role="tabpanel" aria-labelledby="t-high" hidden>
         <div class="opts">
           <a class="opt" href="medio-1.html">1° medio<small>Ver los 4 ejes →</small></a>
           <a class="opt" href="medio-2.html">2° medio<small>Ver los 4 ejes →</small></a>
@@ -152,7 +235,7 @@
         </div>
       </div>
 
-      <div class="panel" id="p-paes" hidden>
+      <div class="panel" id="p-paes" role="tabpanel" aria-labelledby="t-paes" hidden>
         <div class="opts">
           <a class="opt" href="./tm2026.pdf" target="_blank" rel="noopener noreferrer">Ver temario<small>Abrir el PDF →</small></a>
           <a class="opt" href="#recursos" data-filter-level="paes">Estudiar<small>Guías y ejercicios PAES →</small></a>
@@ -162,7 +245,7 @@
     </div>
   </section>
 
-<section id="paes">
+  <section class="sec" id="paes">
     <div class="wrap">
       <div class="paes">
         <div class="eyebrow">Sección PAES</div>
@@ -170,9 +253,40 @@
         <div class="grid">
           <a class="card" href="#recursos" data-filter-exam="M1"><small>M1</small><h3>Competencia Matemática 1</h3><p>Habilidades y contenidos fundamentales para la prueba M1.</p><span class="go">Ver materiales M1 →</span></a>
           <a class="card" href="#recursos" data-filter-exam="M2"><small>M2</small><h3>Competencia Matemática 2</h3><p>Contenidos y habilidades de la prueba M2.</p><span class="go">Ver materiales M2 →</span></a>
-          <a class="card" href="#recursos" data-filter-category="Ensayo"><small>ENSAYOS</small><h3>Ensayos y miniensayos</h3><p>Ensayos oficiales y miniensayos propios para diagnosticar y practicar.</p><span class="go">Ver ensayos →</span></a>
+          <a class="card" href="#recursos" data-filter-category="Ensayo"><small>Ensayos</small><h3>Ensayos y miniensayos</h3><p>Ensayos oficiales y miniensayos propios para diagnosticar y practicar.</p><span class="go">Ver ensayos →</span></a>
           <!-- NUEVA TARJETA PARA LA PRUEBA INTERACTIVA -->
-          <a class="card" href="paes00.html"><small>INTERACTIVO</small><h3>Miniensayo de 10 preguntas</h3><p>Pon a prueba tus conocimientos con corrección inmediata y puntaje estimado.</p><span class="go">Probar ahora →</span></a>
+          <a class="card" href="paes00.html"><small>Interactivo</small><h3>Miniensayo de 10 preguntas</h3><p>Pon a prueba tus conocimientos con corrección inmediata y puntaje estimado.</p><span class="go">Probar ahora →</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="practica">
+    <div class="wrap">
+      <h2>Práctica rápida</h2>
+      <p class="sub">Un ejercicio nuevo cada vez. Resuélvelo en tu cuaderno y escribe el resultado.</p>
+      <div class="lab">
+        <div>
+          <div class="chips" id="topics" role="group" aria-label="Tema del ejercicio"></div>
+          <ul class="stats" aria-live="polite">
+            <li><b id="sOk">0</b> correctas de <span id="sTot">0</span></li>
+            <li><b id="sStr">0</b> seguidas</li>
+          </ul>
+          <button type="button" class="chip" id="sReset" style="margin-top:14px">Reiniciar puntaje</button>
+        </div>
+        <div class="qbox">
+          <p id="qLabel">Calcula:</p>
+          <div class="q" id="q"></div>
+          <form class="ans" id="form" autocomplete="off">
+            <input id="inp" inputmode="decimal" placeholder="Tu respuesta" aria-label="Tu respuesta" aria-describedby="fb">
+            <button class="btn primary" type="submit">Comprobar</button>
+          </form>
+          <div class="row">
+            <button type="button" class="btn ghost" id="solB">Ver solución</button>
+            <button type="button" class="btn ghost" id="nextB">Otro ejercicio →</button>
+          </div>
+          <p class="fb" id="fb" role="status"></p>
+          <div class="sol" id="sol" hidden></div>
         </div>
       </div>
     </div>
@@ -181,7 +295,7 @@
   <div class="recursos-band" id="recursos">
     <div class="wrap">
       <h2>Biblioteca de recursos</h2>
-      <p class="sub">Busca por tema, nivel, prueba o tipo de material.</p>
+      <p class="sub">Busca por tema, nivel, prueba o tipo de material. Guarda con ☆ los que quieras tener a mano.</p>
       <div class="filters">
         <input id="search" type="search" placeholder="Buscar: porcentajes, funciones..." aria-label="Buscar recursos">
         <select id="level" aria-label="Filtrar por nivel">
@@ -190,21 +304,42 @@
           <option value="media">Enseñanza media</option>
           <option value="paes">PAES</option>
         </select>
-        <select id="category" aria-label="Filtrar por tipo de material">
-          <option value="">Todos los materiales</option>
-          <option value="Guía">Guías</option>
-          <option value="Ejercicio">Ejercicios</option>
-          <option value="Solucionario">Solucionarios</option>
-          <option value="Presentación">Presentaciones</option>
-          <option value="Ensayo">Ensayos</option>
-        </select>
+      </div>
+      <div class="bar2">
+        <div class="chips" id="cats" role="group" aria-label="Tipo de material"></div>
+        <button type="button" class="chip" id="favBtn" aria-pressed="false">★ Guardados</button>
+        <span class="count" id="count" aria-live="polite"></span>
       </div>
       <div class="resources" id="resource-list" aria-live="polite"></div>
-      <div class="notice">Los recursos con enlace "Añadir archivo" son ejemplos de estructura. Reemplaza su <code>file</code> por la ruta de tu archivo en la lista <code>resources</code> al final de este documento.</div>
+      <div class="notice" id="notice" hidden>Los recursos con enlace "Añadir archivo" son ejemplos de estructura. Reemplaza su <code>file</code> por la ruta de tu archivo en la lista <code>resources</code> al final de este documento.</div>
     </div>
   </div>
 
-  <section id="sobre-mi" style="padding-top:56px">
+  <section class="sec" id="mi-estudio" style="padding-top:56px">
+    <div class="wrap">
+      <h2>Mi estudio</h2>
+      <p class="sub">Tus pendientes y tu fecha de prueba quedan guardados en este navegador.</p>
+      <div class="duo">
+        <div class="box">
+          <h3>Pendientes</h3>
+          <p class="sub"><span id="pend">0 pendientes</span>. Anota guías, trabajos o ejercicios por hacer.</p>
+          <form class="add" id="todoForm" autocomplete="off">
+            <input id="todoIn" placeholder="Ej: Guía de potencias, trabajo de 2° medio" aria-label="Nuevo pendiente" maxlength="80">
+            <button class="btn primary" type="submit">Agregar</button>
+          </form>
+          <ul class="todo" id="todos"></ul>
+        </div>
+        <div class="box">
+          <h3>Cuenta regresiva</h3>
+          <p class="sub">Elige la fecha de tu prueba o PAES.</p>
+          <input type="date" id="exam" aria-label="Fecha de tu prueba">
+          <p id="cd"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sobre-mi" style="padding-top:0">
     <div class="wrap">
       <div class="about">
         <div class="eyebrow">Sobre este espacio</div>
@@ -221,6 +356,14 @@
   <div class="bar"><div class="wrap"><span>© <span id="year"></span> Profe Boris · Matemática y computación</span><span>[TU CONTACTO]</span></div></div>
 </footer>
 
+<dialog id="sd" aria-label="Buscar en el sitio">
+  <input id="si" type="search" placeholder="Buscar un curso, sección o recurso..." aria-label="Buscar en el sitio" autocomplete="off">
+  <ul id="sr" role="listbox"></ul>
+  <p class="hint">↑ ↓ para moverte · Enter para abrir · Esc para cerrar</p>
+</dialog>
+<div id="toast" role="status"></div>
+<button type="button" id="totop" aria-label="Volver arriba">↑</button>
+
 <script>
   // Agrega recursos aquí. Cambia "file" por una ruta dentro de la carpeta de tu repositorio
   // (por ejemplo "./mi-guia.pdf") o por un enlace público de Google Drive.
@@ -235,74 +378,167 @@
     {title:"Solucionario de ejercicios M2", topic:"Desarrollo paso a paso", level:"paes", category:"Solucionario", exam:"M2", course:"PAES M2", file:"#", description:"Añade aquí las soluciones desarrolladas."}
   ];
 
-  const list = document.getElementById("resource-list");
-  const search = document.getElementById("search");
-  const level = document.getElementById("level");
-  const category = document.getElementById("category");
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const ls = { get:(k,d) => { try { const v = JSON.parse(localStorage.getItem('pb-'+k)); return v === null ? d : v; } catch(e) { return d; } }, set:(k,v) => { try { localStorage.setItem('pb-'+k, JSON.stringify(v)); } catch(e) {} } };
+  let tt; function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2800); }
 
-  function render() {
-    const q = search.value.trim().toLowerCase();
-    const filtered = resources.filter(r => {
-      const text = [r.title,r.topic,r.course,r.description,r.exam,r.category].join(" ").toLowerCase();
-      return (!q || text.includes(q)) && (!level.value || r.level === level.value) && (!category.value || r.category === category.value);
-    });
-    list.innerHTML = "";
-    if (!filtered.length) {
-      list.innerHTML = '<div class="empty">No encontramos recursos con esos filtros. Prueba con otra palabra o cambia los filtros.</div>';
-      return;
-    }
-    filtered.forEach(r => {
-      const item = document.createElement("article");
-      item.className = "resource";
-      const icon = document.createElement("div");
-      icon.className = "file-icon";
-      icon.textContent = r.category === "Presentación" ? "▤" : r.category === "Ensayo" ? "✓" : "↗";
-      const body = document.createElement("div");
-      const title = document.createElement("h3");
-      title.textContent = r.title;
-      const desc = document.createElement("p");
-      desc.textContent = r.description;
-      const meta = document.createElement("span");
-      meta.className = "meta";
-      meta.textContent = [r.course, r.category, r.exam].filter(Boolean).join(" · ");
-      const link = document.createElement("a");
-      link.href = r.file;
-      link.textContent = r.file === "#" ? "Añadir archivo →" : "Abrir recurso →";
-      if (r.file === "#") {
-        link.addEventListener("click", e => { e.preventDefault(); alert("Este es un recurso de ejemplo. Edita la lista resources en index.html y agrega el enlace de tu archivo."); });
-      } else {
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-      }
-      body.append(title, desc, meta, document.createElement("br"), link);
-      item.append(icon, body);
-      list.append(item);
-    });
-  }
+  /* ---------- Navegación: menú, progreso, sección activa, volver arriba ---------- */
+  $('burger').onclick = () => { const o = $('menu').classList.toggle('open'); $('burger').setAttribute('aria-expanded', o); };
+  $('menu').onclick = e => { if (e.target.closest('a')) { $('menu').classList.remove('open'); $('burger').setAttribute('aria-expanded', false); } };
+  const links = [...document.querySelectorAll('#menu a')];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(l => l.removeAttribute('aria-current')); const l = links.find(x => x.getAttribute('href') === '#' + e.target.id); if (l) l.setAttribute('aria-current', 'true'); } }), { rootMargin:'-35% 0px -60% 0px' });
+  ['cursos','paes','practica','recursos','mi-estudio','sobre-mi'].forEach(id => io.observe($(id)));
+  addEventListener('scroll', () => {
+    const h = document.documentElement, max = h.scrollHeight - innerHeight;
+    $('progress').style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+    $('totop').classList.toggle('on', scrollY > 700);
+  }, { passive:true });
+  $('totop').onclick = () => scrollTo({ top:0 });
 
-  function resetFilters() { search.value = ""; level.value = ""; category.value = ""; }
-
-  [search,level,category].forEach(el => el.addEventListener("input", render));
-  document.querySelectorAll("[data-filter-level]").forEach(a => a.addEventListener("click", () => { resetFilters(); level.value = a.dataset.filterLevel; render(); }));
-  document.querySelectorAll("[data-filter-exam]").forEach(a => a.addEventListener("click", () => { resetFilters(); level.value = "paes"; search.value = a.dataset.filterExam; render(); }));
-  document.querySelectorAll("[data-filter-category]").forEach(a => a.addEventListener("click", () => { resetFilters(); level.value = "paes"; category.value = a.dataset.filterCategory; render(); }));
-
-  // Tarjetas MIDDLE / HIGH / PAES: despliegan su panel y cierran los demás
-  document.querySelectorAll(".lv").forEach(function(b){
-    b.addEventListener("click", function(){
-      var abierto = b.getAttribute("aria-expanded") === "true";
-      document.querySelectorAll(".lv").forEach(function(x){ x.setAttribute("aria-expanded","false"); x.classList.remove("on"); });
-      document.querySelectorAll(".panel").forEach(function(p){ p.hidden = true; });
-      if (!abierto) {
-        b.setAttribute("aria-expanded","true");
-        b.classList.add("on");
-        document.getElementById(b.getAttribute("aria-controls")).hidden = false;
-      }
-    });
+  /* ---------- Cursos en pestañas (flechas del teclado) ---------- */
+  const tabs = [...document.querySelectorAll('.lv')];
+  function pick(t) { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !on; }); }
+  tabs.forEach((t, i) => {
+    t.onclick = () => pick(t);
+    t.onkeydown = e => { const k = { ArrowRight:1, ArrowLeft:-1 }[e.key]; if (k) { const n = tabs[(i + k + tabs.length) % tabs.length]; pick(n); n.focus(); e.preventDefault(); } };
   });
 
-  document.getElementById("year").textContent = new Date().getFullYear();
-  render();
+  /* ---------- Biblioteca: filtros, chips y guardados ---------- */
+  const list = $('resource-list'), search = $('search'), level = $('level');
+  const LAB = { 'Guía':'Guías', 'Ejercicio':'Ejercicios', 'Solucionario':'Solucionarios', 'Presentación':'Presentaciones', 'Ensayo':'Ensayos' };
+  const cats = [...new Set(resources.map(r => r.category))];
+  let S = { q:'', lv:'', cat:'', fav:false };
+  const favs = new Set(ls.get('fav', []));
+
+  function render() {
+    $('cats').innerHTML = [''].concat(cats).map(c => '<button type="button" class="chip" data-c="' + esc(c) + '" aria-pressed="' + (S.cat === c) + '">' + (c ? esc(LAB[c] || c) : 'Todos') + '</button>').join('');
+    $('favBtn').setAttribute('aria-pressed', S.fav);
+    $('favBtn').textContent = '★ Guardados (' + favs.size + ')';
+    search.value = S.q; level.value = S.lv;
+    const q = S.q.trim().toLowerCase();
+    const f = resources.filter(r => {
+      const text = [r.title, r.topic, r.course, r.description, r.exam, r.category].join(' ').toLowerCase();
+      return (!q || text.includes(q)) && (!S.lv || r.level === S.lv) && (!S.cat || r.category === S.cat) && (!S.fav || favs.has(r.title));
+    });
+    $('count').textContent = f.length + ' de ' + resources.length + ' recursos';
+    if (!f.length) { list.innerHTML = '<div class="empty">' + (S.fav ? 'Todavía no guardas recursos. Toca ☆ en uno para verlo aquí.' : 'No encontramos recursos con esos filtros. Prueba con otra palabra o cambia los filtros.') + '</div>'; return; }
+    list.innerHTML = f.map(r => {
+      const on = favs.has(r.title), ex = r.file === '#';
+      return '<article class="resource"><div class="file-icon" aria-hidden="true">' + (r.category === 'Presentación' ? '▤' : r.category === 'Ensayo' ? '✓' : '↗') + '</div><div><h3>' + esc(r.title) + '</h3><p>' + esc(r.description) + '</p><span class="meta">' + esc([r.course, r.category, r.exam].filter(Boolean).join(' · ')) + '</span><a class="open" href="' + esc(r.file) + '" data-t="' + esc(r.title) + '"' + (ex ? '' : ' target="_blank" rel="noopener noreferrer"') + '>' + (ex ? 'Añadir archivo →' : 'Abrir recurso →') + '</a></div><button type="button" class="fav" data-t="' + esc(r.title) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de guardados: ' : 'Guardar: ') + esc(r.title) + '">' + (on ? '★' : '☆') + '</button></article>';
+    }).join('');
+  }
+  function setF(o) { S = Object.assign({ q:'', lv:'', cat:'', fav:false }, o); render(); }
+
+  search.addEventListener('input', () => { S.q = search.value; render(); search.focus(); });
+  level.addEventListener('input', () => { S.lv = level.value; render(); });
+  $('cats').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { S.cat = b.dataset.c; render(); } };
+  $('favBtn').onclick = () => { S.fav = !S.fav; render(); };
+  list.onclick = e => {
+    const fb = e.target.closest('.fav');
+    if (fb) { const t = fb.dataset.t; favs.has(t) ? favs.delete(t) : favs.add(t); ls.set('fav', [...favs]); render(); return; }
+    const a = e.target.closest('.open');
+    if (a && a.getAttribute('href') === '#') { e.preventDefault(); toast('Este es un recurso de ejemplo. Agrega el enlace de tu archivo en la lista resources de index.html.'); }
+  };
+  document.querySelectorAll('[data-filter-level]').forEach(a => a.addEventListener('click', () => setF({ lv:a.dataset.filterLevel })));
+  document.querySelectorAll('[data-filter-exam]').forEach(a => a.addEventListener('click', () => setF({ lv:'paes', q:a.dataset.filterExam })));
+  document.querySelectorAll('[data-filter-category]').forEach(a => a.addEventListener('click', () => setF({ lv:'paes', cat:a.dataset.filterCategory })));
+  if (/[?&]docente/.test(location.search)) $('notice').hidden = false;
+
+  /* ---------- Seguir donde quedé ---------- */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a.opt[href$=".html"], a.open:not([href="#"])');
+    if (a) ls.set('last', { t:a.classList.contains('opt') ? a.childNodes[0].textContent.trim() : a.dataset.t, h:a.getAttribute('href') });
+  });
+  const last = ls.get('last', null);
+  if (last) { $('resume').hidden = false; $('resume').innerHTML = 'Seguir donde quedaste: <a href="' + esc(last.h) + '">' + esc(last.t) + '</a>'; }
+
+  /* ---------- Práctica rápida ---------- */
+  const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const GEN = {
+    ops: { n:'Operaciones', f:() => { const a = R(12,60), b = R(3,9), c = R(2,9); return { q:a + ' + ' + b + ' × ' + c, r:a + b*c, s:'Primero se multiplica: ' + b + ' × ' + c + ' = ' + b*c + '. Luego ' + a + ' + ' + b*c + ' = ' + (a + b*c) + '.' }; } },
+    frac: { n:'Fracciones', f:() => { const d = R(3,9), n = R(1,d-1), k = R(2,9); return { q:n + '/' + d + ' de ' + d*k, r:n*k, s:'Divide ' + d*k + ' en ' + d + ' partes: ' + k + ' cada una. Toma ' + n + ': ' + n + ' × ' + k + ' = ' + n*k + '.' }; } },
+    ec: { n:'Ecuaciones', f:() => { const x = R(-6,12), a = R(2,9), b = R(1,20); return { q:a + 'x + ' + b + ' = ' + (a*x + b), p:'Resuelve. x =', r:x, s:'Resta ' + b + ' a ambos lados: ' + a + 'x = ' + a*x + '. Divide por ' + a + ': x = ' + x + '.' }; } },
+    por: { n:'Porcentajes', f:() => { const p = [10,20,25,40,50,75][R(0,5)], N = R(2,20) * 20; return { q:p + '% de ' + N, r:p*N/100, s:N + ' × ' + p + ' ÷ 100 = ' + p*N/100 + '.' }; } }
+  };
+  let P = Object.assign({ t:'ops', ok:0, tot:0, str:0 }, ls.get('prac', {})), cur, done, tried;
+  if (!GEN[P.t]) P.t = 'ops';
+  const stats = () => { $('sOk').textContent = P.ok; $('sTot').textContent = P.tot; $('sStr').textContent = P.str; ls.set('prac', P); };
+  function topics() { $('topics').innerHTML = Object.keys(GEN).map(k => '<button type="button" class="chip" data-t="' + k + '" aria-pressed="' + (P.t === k) + '">' + GEN[k].n + '</button>').join(''); }
+  function next() {
+    cur = GEN[P.t].f(); done = false; tried = false;
+    $('qLabel').textContent = cur.p || 'Calcula:';
+    $('q').textContent = cur.p ? cur.q : cur.q + ' = ?';
+    $('inp').value = ''; $('fb').textContent = ''; $('fb').className = 'fb'; $('sol').hidden = true;
+  }
+  function showSol() { $('sol').textContent = cur.s; $('sol').hidden = false; }
+  $('topics').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { P.t = b.dataset.t; ls.set('prac', P); topics(); next(); $('inp').focus(); } };
+  $('nextB').onclick = () => { next(); $('inp').focus(); };
+  $('solB').onclick = () => { showSol(); if (!done) { done = true; if (!tried) { P.tot++; tried = true; } P.str = 0; stats(); $('fb').textContent = 'Revisa los pasos y prueba con otro ejercicio.'; $('fb').className = 'fb'; } };
+  $('sReset').onclick = () => { P.ok = P.tot = P.str = 0; stats(); };
+  $('form').onsubmit = e => {
+    e.preventDefault(); if (done) { next(); return; }
+    const v = parseFloat($('inp').value.trim().replace(',', '.').replace('−', '-')), fb = $('fb');
+    if (isNaN(v)) { fb.textContent = 'Escribe un número, por ejemplo 7 o -3.'; fb.className = 'fb no'; return; }
+    if (!tried) { P.tot++; tried = true; }
+    if (Math.abs(v - cur.r) < 1e-9) { P.ok++; P.str++; done = true; fb.textContent = '¡Correcto! Presiona Enter para otro ejercicio.'; fb.className = 'fb ok'; showSol(); }
+    else { P.str = 0; fb.textContent = 'Todavía no. Revisa tus pasos e inténtalo otra vez.'; fb.className = 'fb no'; }
+    stats();
+  };
+
+  /* ---------- Mi estudio: pendientes y cuenta regresiva ---------- */
+  let todos = ls.get('todo', []);
+  function drawTodos() {
+    $('todos').innerHTML = todos.length ? todos.map((t, i) => '<li><label><input type="checkbox" data-i="' + i + '"' + (t.d ? ' checked' : '') + '><span class="' + (t.d ? 'done' : '') + '">' + esc(t.t) + '</span></label><button type="button" data-x="' + i + '" aria-label="Eliminar ' + esc(t.t) + '">✕</button></li>').join('') : '<li class="muted">Aún no tienes pendientes. Anota tu próxima guía o trabajo.</li>';
+    const n = todos.filter(t => !t.d).length;
+    $('pend').textContent = n + (n === 1 ? ' pendiente' : ' pendientes');
+    ls.set('todo', todos);
+  }
+  $('todoForm').onsubmit = e => { e.preventDefault(); const v = $('todoIn').value.trim(); if (v) { todos.push({ t:v, d:false }); $('todoIn').value = ''; drawTodos(); } };
+  $('todos').onchange = e => { const i = e.target.dataset.i; if (i !== undefined) { todos[i].d = e.target.checked; drawTodos(); } };
+  $('todos').onclick = e => { const b = e.target.closest('[data-x]'); if (b) { todos.splice(+b.dataset.x, 1); drawTodos(); } };
+  function drawCd() {
+    const v = ls.get('exam', ''); $('exam').value = v;
+    if (!v) { $('cd').textContent = 'Elige la fecha para ver cuánto falta.'; return; }
+    const d = Math.ceil((new Date(v + 'T00:00') - new Date().setHours(0,0,0,0)) / 864e5);
+    $('cd').innerHTML = d > 0 ? '<b>' + d + '</b> días para tu prueba' : d === 0 ? '<b>¡Es hoy!</b> Mucho éxito.' : 'Esa fecha ya pasó. Elige una nueva.';
+  }
+  $('exam').onchange = () => { ls.set('exam', $('exam').value); drawCd(); };
+
+  /* ---------- Buscador global (Ctrl K o /) ---------- */
+  const sd = $('sd'), si = $('si'), sr = $('sr');
+  let idx = [], hits = [], sel = 0;
+  function buildIdx() {
+    idx = [];
+    document.querySelectorAll('.opt').forEach(el => idx.push({ t:el.childNodes[0].textContent.trim(), k:'Curso', go:() => el.click() }));
+    links.forEach(el => idx.push({ t:el.textContent.trim(), k:'Sección', go:() => el.click() }));
+    idx.push({ t:'Miniensayo interactivo PAES', k:'Ensayo', go:() => { location.href = 'paes00.html'; } });
+    resources.forEach(r => idx.push({ t:r.title, k:[r.category, r.course].filter(Boolean).join(' · '), go:() => { if (r.file !== '#') window.open(r.file, '_blank', 'noopener'); else { setF({ q:r.title }); $('recursos').scrollIntoView(); } } }));
+  }
+  function drawHits() {
+    const q = si.value.trim().toLowerCase();
+    hits = idx.filter(x => !q || (x.t + ' ' + x.k).toLowerCase().includes(q)).slice(0, 8); sel = 0;
+    sr.innerHTML = hits.length ? hits.map((h, i) => '<li role="option" data-i="' + i + '" aria-selected="' + (i === 0) + '"><span>' + esc(h.t) + '</span><small>' + esc(h.k) + '</small></li>').join('') : '<li>Sin resultados. Prueba con otra palabra.</li>';
+  }
+  function mark() { [...sr.children].forEach((li, i) => li.setAttribute('aria-selected', i === sel)); const c = sr.children[sel]; if (c) c.scrollIntoView({ block:'nearest' }); }
+  function go(i) { const h = hits[i]; if (h) { sd.close(); h.go(); } }
+  function openSearch() { buildIdx(); si.value = ''; drawHits(); sd.showModal(); si.focus(); }
+  $('openSearch').onclick = openSearch;
+  si.oninput = drawHits;
+  si.onkeydown = e => {
+    if (e.key === 'ArrowDown') { sel = Math.min(sel + 1, hits.length - 1); mark(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); mark(); e.preventDefault(); }
+    else if (e.key === 'Enter') { go(sel); e.preventDefault(); }
+  };
+  sr.onclick = e => { const li = e.target.closest('[data-i]'); if (li) go(+li.dataset.i); };
+  sd.addEventListener('click', e => { if (e.target === sd) sd.close(); });
+  document.addEventListener('keydown', e => {
+    const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
+    if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing && !sd.open)) { e.preventDefault(); if (!sd.open) openSearch(); }
+  });
+
+  $('year').textContent = new Date().getFullYear();
+  render(); topics(); next(); stats(); drawTodos(); drawCd();
 </script>
 </body>
 </html>
