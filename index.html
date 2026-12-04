@@ -7,362 +7,287 @@
 <title>Profe Boris | Matemática paso a paso</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#3B2A22; --muted:#5E4A3C; --line:#E4D5BC; --paper:#FBF9F5; --soft:#F3EEE4; --card:#FFFCF6; --burdeo:#762F40; --burdeo-dark:#5A2030; --gold:#B8892B; --gold-soft:#E8C873; --gold-text:#F0D9A0; --ok:#2F6B3F; --bad:#A3302F; }
+  :root { --ink:#2B2023; --muted:#6F5F63; --line:#EEE4DD; --soft:#F7F2EF; --wine:#8B3F53; --wine-d:#762F40; --rose:#CF6580; --rose-t:#F8E8EC; --gold:#D9AE55; --gold-t:#FBF1D6; --gold-d:#8A6516; --ok:#2F6B3F; --bad:#A3302F; }
   * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; scroll-padding-top:88px; }
-  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif; }
+  html { scroll-behavior:smooth; scroll-padding-top:84px; }
+  body { margin:0; background:#fff; color:var(--ink); font:16px/1.55 'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif; }
   a { color:inherit; text-decoration:none; }
-  button { font:inherit; cursor:pointer; }
+  button { font:inherit; cursor:pointer; color:inherit; }
   :focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
-  .wrap { width:min(1120px, calc(100% - 56px)); margin:auto; }
-  h1,h2,h3 { font-family:'Newsreader',Georgia,serif; font-weight:500; margin:0; }
-  h2 { font-size:34px; }
-  .skip { position:absolute; left:-999px; top:8px; background:var(--gold-soft); padding:8px 14px; border-radius:8px; z-index:99; }
+  .wrap { width:min(1240px, calc(100% - 48px)); margin:auto; }
+  h1,h2,h3 { font-weight:700; margin:0; letter-spacing:-.025em; }
+  h2 { font-size:32px; }
+  .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .skip { position:absolute; left:-999px; top:8px; background:var(--gold-t); padding:8px 14px; border-radius:999px; z-index:99; }
   .skip:focus { left:8px; }
-  .plaid { height:10px; background:repeating-linear-gradient(90deg,#5A2030 0 28px,#F3EEE4 28px 34px,#B8892B 34px 40px,#F3EEE4 40px 46px); }
-  /* Encabezado fijo */
-  header { background:var(--burdeo); color:#FFFCF6; position:sticky; top:0; z-index:50; box-shadow:0 4px 18px rgba(59,42,34,.2); }
-  .nav { display:flex; flex-wrap:wrap; align-items:center; gap:14px; padding:10px 0; }
-  .brand { display:flex; align-items:center; gap:12px; font-family:'Newsreader',Georgia,serif; font-size:24px; margin-right:auto; }
-  .brand img { height:42px; width:auto; }
-  #menu { display:flex; gap:22px; font-size:15px; }
-  #menu a { padding:6px 0; border-bottom:2px solid transparent; }
-  #menu a:hover { color:var(--gold-text); }
-  #menu a[aria-current] { border-color:var(--gold-soft); color:var(--gold-text); }
-  .searchbtn { display:inline-flex; align-items:center; min-height:40px; padding:0 14px; border-radius:10px; border:1px solid rgba(240,217,160,.45); background:rgba(255,252,246,.1); color:#FFFCF6; }
-  .searchbtn:hover { background:rgba(255,252,246,.2); }
-  kbd { font:inherit; font-size:12px; background:rgba(255,252,246,.15); border-radius:5px; padding:1px 6px; margin-left:10px; }
-  .burger { display:none; min-height:40px; min-width:44px; border-radius:10px; border:1px solid rgba(240,217,160,.45); background:transparent; color:#FFFCF6; font-size:20px; }
-  .progress { height:3px; background:var(--gold-soft); transform-origin:0 50%; transform:scaleX(0); }
+  .sub { color:var(--muted); margin:6px 0 24px; }
+  /* Encabezado */
+  header { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.94); backdrop-filter:blur(10px); }
+  header.sc { box-shadow:0 1px 0 var(--line); }
+  .nav { display:flex; flex-wrap:wrap; align-items:center; gap:16px; padding:12px 0; }
+  .brand { display:flex; align-items:center; gap:10px; font-size:22px; font-weight:700; letter-spacing:-.03em; }
+  .brand img { height:40px; width:auto; }
+  .sbtn { display:flex; align-items:center; justify-content:space-between; gap:24px; min-width:250px; min-height:48px; padding:0 6px 0 20px; border-radius:999px; border:0; background:var(--soft); color:var(--muted); }
+  .sbtn i, .sgo { display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:var(--rose); color:#fff; flex:none; }
+  svg.ic { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; }
+  #menu { display:flex; gap:6px; font-weight:500; margin-left:auto; }
+  #menu a { padding:8px 14px; border-radius:999px; }
+  #menu a:hover, #menu a[aria-current] { background:var(--soft); }
+  .burger { display:none; min-height:44px; min-width:44px; border-radius:999px; border:0; background:var(--soft); font-size:20px; }
   /* Portada */
-  .hero { padding:64px 0 48px; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:48px; align-items:center; }
-  .eyebrow { font-size:15px; color:var(--burdeo); font-weight:600; }
-  .hero h1 { font-size:clamp(38px,5.4vw,60px); line-height:1.08; letter-spacing:-.02em; margin:12px 0 18px; }
-  .lead { font-size:18px; color:var(--muted); max-width:520px; margin:0 0 26px; }
+  .hero { display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:center; padding:48px 0 40px; }
+  .hero h1 { font-size:clamp(40px,5.4vw,68px); line-height:1.04; letter-spacing:-.035em; margin:0 0 26px; }
+  .ac { color:var(--rose); }
+  .checks { list-style:none; margin:0 0 30px; padding:0; display:grid; gap:14px; font-size:18px; }
+  .checks li { display:flex; align-items:center; gap:14px; }
+  .checks li::before { content:"✓"; display:grid; place-items:center; flex:none; width:32px; height:32px; border-radius:50%; background:var(--rose-t); color:var(--rose); font-weight:700; font-size:15px; }
   .actions { display:flex; flex-wrap:wrap; gap:12px; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 22px; border-radius:12px; font-weight:600; border:1px solid transparent; }
-  .btn.primary { background:var(--burdeo); color:#FFFCF6; }
-  .btn.primary:hover { background:var(--burdeo-dark); }
-  .btn.gold { background:var(--gold-soft); color:var(--ink); }
-  .btn.ghost { border-color:var(--line); background:var(--card); color:var(--burdeo); }
-  .btn.ghost:hover { border-color:var(--burdeo); }
-  .resume { margin-top:18px; color:var(--muted); font-size:15px; }
-  .resume a { color:var(--burdeo); font-weight:600; text-decoration:underline; }
-  .photo { aspect-ratio:4/5; max-width:400px; margin-left:auto; border-radius:14px; background:#FFFCF6; border:1px solid #111111; box-shadow:0 18px 40px rgba(59,42,34,.18); display:flex; align-items:center; justify-content:center; text-align:center; color:#6B5645; padding:8px; overflow:hidden; }
-  .photo img { width:100%; height:100%; object-fit:cover; }
-  .sec { padding:24px 0 56px; }
-  .sub { color:var(--muted); margin:6px 0 26px; }
-  /* Cursos en pestañas */
-  .levels { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
-  .lv { display:flex; flex-direction:column; gap:6px; text-align:left; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px 28px; box-shadow:0 2px 0 var(--line); }
-  .lv:hover { border-color:var(--burdeo); }
-  .lv small { font-size:14px; color:var(--burdeo); font-weight:600; }
-  .lv h3 { font-size:30px; letter-spacing:.08em; }
-  .lv .go { color:var(--burdeo); font-weight:600; font-size:15px; }
-  .lv[aria-selected=true] { background:var(--burdeo); border-color:var(--burdeo); color:#FFFCF6; box-shadow:0 2px 0 var(--burdeo-dark); }
-  .lv[aria-selected=true] small, .lv[aria-selected=true] .go { color:var(--gold-text); }
-  .panel { margin-top:16px; background:var(--soft); border:1px solid var(--line); border-radius:18px; padding:22px; }
-  .panel[hidden] { display:none; }
-  .opts { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
-  .opt { display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; font-weight:600; color:var(--burdeo); }
-  .opt:hover { border-color:var(--burdeo); transform:translateY(-2px); }
-  .opt small { display:block; color:var(--muted); font-weight:400; font-size:13px; margin-top:2px; }
-  /* PAES */
-  .paes { background:var(--burdeo); color:#FFFCF6; border-radius:22px; padding:40px; }
-  .paes .eyebrow { color:var(--gold-text); }
-  .paes h2 { margin:6px 0 22px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
-  .card { display:flex; flex-direction:column; gap:6px; background:rgba(255,252,246,.08); border:1px solid rgba(240,217,160,.4); border-radius:18px; padding:24px; }
-  .card:hover { border-color:var(--gold-text); background:rgba(255,252,246,.14); }
-  .card small { font-size:14px; color:var(--gold-text); font-weight:600; }
-  .card h3 { font-size:24px; }
-  .card p { margin:0; color:#F3E4E8; font-size:15px; }
-  .card .go { margin-top:6px; color:var(--gold-text); font-weight:600; }
-  /* Práctica rápida */
-  .lab { display:grid; grid-template-columns:250px 1fr; gap:28px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:28px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 28px; border-radius:999px; font-weight:600; border:1px solid transparent; background:none; }
+  .btn.dark { background:var(--wine); color:#fff; }
+  .btn.dark:hover { background:var(--wine-d); }
+  .btn.line { border-color:var(--line); }
+  .btn.line:hover { border-color:var(--wine); color:var(--wine); }
+  .btn.sm { min-height:44px; padding:0 20px; }
+  .resume { margin:18px 0 0; color:var(--muted); font-size:15px; }
+  .resume a { color:var(--wine); font-weight:600; text-decoration:underline; }
+  .frame { position:relative; max-width:440px; margin-left:auto; padding:26px; background:var(--rose-t); border-radius:36px; }
+  .photo { aspect-ratio:4/5; border-radius:22px; overflow:hidden; background:#fff; }
+  .photo img { width:100%; height:100%; object-fit:cover; display:block; }
+  .who { position:absolute; right:14px; bottom:14px; display:flex; align-items:center; gap:10px; padding:6px 18px 6px 6px; border-radius:999px; background:#fff; font-size:14px; font-weight:500; box-shadow:0 6px 20px rgba(139,63,83,.15); }
+  .who img { width:38px; height:38px; border-radius:50%; object-fit:contain; border:1px solid var(--line); }
+  /* Explorar */
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 18px; }
+  .tab { display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:0 22px; border-radius:999px; border:0; background:none; color:var(--muted); font-weight:600; }
+  .tab:hover { color:var(--ink); }
+  .tab[aria-pressed=true] { background:var(--soft); color:var(--ink); }
+  .tab small { font-weight:500; font-size:13px; color:var(--muted); }
+  .sbar { display:flex; align-items:center; gap:10px; padding:8px 8px 8px 24px; border-radius:999px; background:var(--soft); }
+  .sbar input { flex:1; min-width:0; border:0; background:none; font:inherit; font-size:17px; color:var(--ink); min-height:40px; }
+  .sbar input:focus { outline:none; }
+  .sbar:focus-within { box-shadow:0 0 0 3px var(--gold); }
+  .sgo { width:44px; height:44px; border:0; }
+  .filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:18px 0 28px; }
+  .filters b { font-weight:600; margin-right:4px; }
+  .chip { min-height:40px; padding:0 18px; border-radius:999px; border:1px solid var(--line); background:#fff; }
+  .chip:hover { border-color:var(--wine); }
+  .chip[aria-pressed=true] { background:var(--wine); border-color:var(--wine); color:#fff; font-weight:600; }
+  select { min-height:44px; padding:0 16px; border-radius:12px; border:1px solid var(--line); background:#fff; font:inherit; color:var(--ink); margin-left:auto; }
+  .count { width:100%; color:var(--muted); font-size:14px; margin:-12px 0 16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:30px 24px; }
+  .shot { position:relative; }
+  .th { position:relative; display:grid; place-items:center; aspect-ratio:4/3; border-radius:22px; overflow:hidden; transition:transform .2s, box-shadow .2s; }
+  .th svg { width:100%; height:100%; }
+  .lk:hover .th { transform:translateY(-3px); box-shadow:0 14px 30px rgba(139,63,83,.16); }
+  .v1 { background:#FBF1D6; color:#8A6516; } .v2 { background:#F5EDE0; color:#A07A25; }
+  .v3 { background:#F8E8EC; color:#8B3F53; } .v4 { background:#F0D5DC; color:#7A3447; }
+  .v5 { background:#B97486; color:#FFF6F8; } .v6 { background:#4A3A40; color:#E8C873; }
+  .soon { position:absolute; left:12px; bottom:12px; padding:3px 12px; border-radius:999px; background:#fff; color:var(--ink); font-size:13px; font-weight:500; }
+  .info { display:flex; align-items:center; gap:10px; margin-top:12px; }
+  .av { display:grid; place-items:center; flex:none; width:30px; height:30px; border-radius:50%; font-size:11px; font-weight:700; }
+  .tt { flex:1; min-width:0; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tag { flex:none; padding:1px 10px; border-radius:6px; background:var(--soft); color:var(--muted); font-size:12px; font-weight:600; }
+  .ds { margin:4px 0 0; color:var(--muted); font-size:14px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .heart { position:absolute; top:12px; right:12px; width:40px; height:40px; border-radius:50%; border:0; background:rgba(255,255,255,.92); color:var(--rose); font-size:20px; line-height:1; }
+  .heart:hover { background:#fff; transform:scale(1.06); }
+  .empty { grid-column:1/-1; padding:28px; border-radius:22px; background:var(--soft); color:var(--muted); text-align:center; }
+  /* Práctica y estudio */
+  .sec { padding:64px 0 0; }
+  .lab { display:grid; grid-template-columns:250px 1fr; gap:28px; padding:28px; border-radius:28px; background:var(--soft); }
   .chips { display:flex; flex-wrap:wrap; gap:8px; }
-  .chip { min-height:40px; padding:6px 16px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
-  .chip:hover { border-color:var(--burdeo); }
-  .chip[aria-pressed=true] { background:var(--burdeo); border-color:var(--burdeo); color:#FFFCF6; font-weight:600; }
   .stats { margin:18px 0 0; padding:0; list-style:none; color:var(--muted); font-size:15px; }
-  .stats b { color:var(--burdeo); font-family:'Newsreader',Georgia,serif; font-size:26px; font-weight:600; }
-  .qbox { background:var(--soft); border-radius:14px; padding:24px; }
+  .stats b { color:var(--wine); font-size:28px; font-weight:700; }
+  .qbox { background:#fff; border-radius:22px; padding:26px; }
   .qbox p { margin:0; color:var(--muted); }
-  .q { font-family:'Newsreader',Georgia,serif; font-size:clamp(32px,5vw,46px); line-height:1.2; margin:6px 0 16px; }
-  .ans { display:flex; flex-wrap:wrap; gap:10px; }
-  input, select { min-height:46px; padding:10px 13px; border:1px solid #D9C6A5; border-radius:10px; background:#fff; color:var(--ink); font:inherit; }
+  .q { font-size:clamp(32px,5vw,46px); font-weight:700; letter-spacing:-.02em; line-height:1.2; margin:6px 0 16px; }
+  .ans, .add { display:flex; flex-wrap:wrap; gap:10px; }
+  input.f, .add input { min-height:48px; padding:0 18px; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--ink); font:inherit; }
+  input.f:focus, .add input:focus { outline:2px solid var(--wine); outline-offset:1px; }
   .ans input { width:min(200px,100%); font-size:20px; }
-  input:focus, select:focus { outline:2px solid var(--burdeo); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
   .fb { min-height:1.6em; margin:14px 0 0; font-weight:600; }
   .fb.ok { color:var(--ok); } .fb.no { color:var(--bad); }
-  .sol { margin:8px 0 0; padding:10px 14px; border-left:4px solid var(--gold); background:var(--card); border-radius:0 10px 10px 0; }
-  .row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
-  /* Biblioteca */
-  .recursos-band { background:var(--soft); padding:60px 0; }
-  .filters { display:grid; grid-template-columns:1fr 220px; gap:10px; margin-bottom:14px; }
-  .filters input, .filters select { width:100%; }
-  .bar2 { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:18px; }
-  .count { margin-left:auto; color:var(--muted); font-size:14px; }
-  .resources { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-  .resource { position:relative; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 52px 16px 16px; display:flex; gap:14px; align-items:flex-start; }
-  .resource:hover { border-color:var(--burdeo); }
-  .file-icon { flex:none; border-radius:9px; padding:9px 12px; background:var(--soft); color:var(--burdeo); font-weight:700; }
-  .resource h3 { font-family:'Instrument Sans',sans-serif; font-weight:600; font-size:1rem; margin:0 0 4px; }
-  .resource p { color:var(--muted); margin:0; font-size:.9rem; }
-  .meta { display:block; margin:8px 0; color:var(--muted); font-size:.8rem; }
-  .open { color:var(--burdeo); font-weight:600; }
-  .open:hover { text-decoration:underline; }
-  .fav { position:absolute; top:10px; right:10px; width:38px; height:38px; border-radius:10px; border:0; background:transparent; font-size:22px; color:var(--gold); }
-  .fav:hover { background:var(--soft); }
-  .empty { grid-column:1/-1; padding:22px; border:1px dashed #D9C6A5; border-radius:12px; color:var(--muted); background:var(--card); }
-  .notice { padding:15px 17px; border-radius:12px; background:var(--card); border:1px dashed #D9C6A5; color:var(--muted); margin-top:18px; font-size:.92rem; }
-  /* Mi estudio */
-  .duo { display:grid; grid-template-columns:3fr 2fr; gap:16px; }
-  .box { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:26px; }
-  .box h3 { font-size:24px; margin-bottom:4px; }
-  .box .sub { margin:0 0 14px; font-size:15px; }
-  .add { display:flex; gap:8px; margin-bottom:12px; }
-  .add input { flex:1; }
+  .sol { margin:8px 0 0; padding:10px 16px; border-left:4px solid var(--gold); background:var(--gold-t); border-radius:0 12px 12px 0; }
+  .duo { display:grid; grid-template-columns:3fr 2fr; gap:20px; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:28px; padding:28px; }
+  .box h3 { font-size:24px; }
+  .box .sub { margin:4px 0 14px; font-size:15px; }
+  .add { margin-bottom:12px; flex-wrap:nowrap; }
+  .add input { flex:1; min-width:0; }
   .todo { list-style:none; margin:0; padding:0; }
   .todo li { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-top:1px solid var(--line); }
   .todo label { display:flex; gap:10px; align-items:center; cursor:pointer; }
-  .todo input { min-height:0; width:20px; height:20px; accent-color:var(--burdeo); }
+  .todo input { width:20px; height:20px; accent-color:var(--wine); }
   .todo .done { text-decoration:line-through; color:var(--muted); }
   .todo .muted { color:var(--muted); font-size:15px; border:0; }
-  .todo button { border:0; background:transparent; color:var(--muted); width:36px; height:36px; border-radius:8px; }
+  .todo button { border:0; background:none; color:var(--muted); width:36px; height:36px; border-radius:50%; }
   .todo button:hover { background:var(--soft); color:var(--bad); }
+  input[type=date] { width:100%; }
   #cd { margin:14px 0 0; color:var(--muted); }
-  #cd b { font-family:'Newsreader',Georgia,serif; font-size:48px; font-weight:600; color:var(--burdeo); line-height:1; }
-  .about { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:32px; }
+  #cd b { font-size:52px; font-weight:700; color:var(--wine); line-height:1; letter-spacing:-.03em; }
+  .about { padding:36px; border-radius:28px; background:var(--rose-t); }
   .about p { color:var(--muted); max-width:640px; }
-  footer { color:#F6EEE0; font-size:14px; }
-  footer .bar { background:var(--ink); }
+  footer { margin-top:72px; color:var(--muted); font-size:14px; }
+  .plaid { height:8px; background:repeating-linear-gradient(90deg,#B97486 0 28px,#F7F2EF 28px 34px,#D9AE55 34px 40px,#F7F2EF 40px 46px); }
   footer .wrap { padding:26px 0; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
-  /* Buscador, aviso y volver arriba */
-  dialog { border:0; border-radius:16px; padding:0; width:min(560px,92vw); margin:12vh auto auto; background:var(--card); color:var(--ink); box-shadow:0 24px 60px rgba(59,42,34,.35); }
-  dialog::backdrop { background:rgba(59,42,34,.55); }
-  dialog input { width:100%; border:0; border-bottom:1px solid var(--line); border-radius:16px 16px 0 0; font-size:18px; padding:16px 20px; }
+  /* Buscador y avisos */
+  dialog { border:0; border-radius:24px; padding:0; width:min(580px,92vw); margin:12vh auto auto; background:#fff; color:var(--ink); box-shadow:0 24px 70px rgba(43,32,35,.28); }
+  dialog::backdrop { background:rgba(43,32,35,.45); }
+  dialog input { width:100%; border:0; border-bottom:1px solid var(--line); font:inherit; font-size:18px; padding:18px 24px; background:none; color:var(--ink); }
   dialog input:focus { outline:none; }
   #sr { list-style:none; margin:0; padding:8px; max-height:50vh; overflow:auto; }
-  #sr li { display:flex; justify-content:space-between; gap:12px; padding:10px 12px; border-radius:10px; cursor:pointer; }
-  #sr li[aria-selected=true] { background:var(--soft); color:var(--burdeo); font-weight:600; }
+  #sr li { display:flex; justify-content:space-between; gap:12px; padding:10px 14px; border-radius:12px; cursor:pointer; }
+  #sr li[aria-selected=true] { background:var(--soft); color:var(--wine); font-weight:600; }
   #sr small { color:var(--muted); font-weight:400; }
-  .hint { margin:0; padding:8px 20px 12px; font-size:13px; color:var(--muted); }
-  #toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); background:var(--ink); color:#FFFCF6; padding:10px 18px; border-radius:10px; opacity:0; pointer-events:none; transition:.25s; z-index:90; max-width:92vw; }
+  .hint { margin:0; padding:6px 24px 14px; font-size:13px; color:var(--muted); }
+  #toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); background:var(--ink); color:#fff; padding:10px 20px; border-radius:999px; opacity:0; pointer-events:none; transition:.25s; z-index:90; max-width:92vw; }
   #toast.on { opacity:1; transform:translate(-50%,0); }
-  #totop { position:fixed; right:18px; bottom:18px; width:46px; height:46px; border-radius:50%; border:0; background:var(--burdeo); color:var(--gold-text); font-size:20px; box-shadow:0 6px 18px rgba(59,42,34,.3); display:none; z-index:40; }
-  #totop.on { display:block; }
   @media (max-width:900px) {
-    .burger { display:inline-flex; align-items:center; justify-content:center; }
-    #menu { display:none; order:9; width:100%; flex-direction:column; gap:0; }
+    .burger { display:inline-flex; align-items:center; justify-content:center; margin-left:auto; }
+    .sbtn { min-width:0; gap:12px; }
+    #menu { display:none; order:9; width:100%; flex-direction:column; margin:0; }
     #menu.open { display:flex; }
-    #menu a { padding:12px 0; border-bottom:0; border-top:1px solid rgba(255,252,246,.15); }
-    kbd { display:none; }
-    .lab, .duo { grid-template-columns:1fr; }
+    .hero, .lab, .duo { grid-template-columns:1fr; }
+    .frame { margin:0 auto; }
   }
-  @media (max-width:760px) {
-    .filters, .resources { grid-template-columns:1fr; }
-    .hero { padding:40px 0 28px; }
-    .paes { padding:28px 22px; }
-    .photo { margin:0 auto; }
-    .count { margin-left:0; width:100%; }
-  }
+  @media (max-width:560px) { .wrap { width:calc(100% - 32px); } .sbtn span { display:none; } .sbtn { padding:0 6px; } select { margin-left:0; width:100%; } }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<header>
+<header id="hd">
   <div class="wrap nav">
     <a class="brand" href="#inicio"><img src="./alm.png" alt="Escudo del colegio"><span>Profe Boris</span></a>
+    <button type="button" class="sbtn" id="openSearch" aria-label="Buscar en el sitio (Ctrl K)"><span>¿Qué quieres estudiar?</span><i><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></i></button>
     <nav id="menu" aria-label="Navegación principal">
-      <a href="#cursos">Cursos</a>
-      <a href="#paes">PAES</a>
+      <a href="#explorar" data-tab="middle">Middle</a>
+      <a href="#explorar" data-tab="high">High</a>
+      <a href="#explorar" data-tab="paes">PAES</a>
       <a href="#practica">Practicar</a>
-      <a href="#recursos">Materiales</a>
       <a href="#mi-estudio">Mi estudio</a>
       <a href="#sobre-mi">Sobre el profe</a>
     </nav>
-    <button type="button" class="searchbtn" id="openSearch" aria-label="Buscar en el sitio">Buscar<kbd>Ctrl K</kbd></button>
     <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">☰</button>
   </div>
-  <div class="plaid"></div>
-  <div class="progress" id="progress"></div>
 </header>
 
 <main id="inicio">
   <div class="wrap hero" id="contenido">
     <div>
-      <div class="eyebrow">Matemática, un tema a la vez</div>
-      <h1>Un rincón tranquilo para entender matemática.</h1>
-      <p class="lead">Elige tu curso, revisa cada tema con calma y practica a tu ritmo. Con una taza de café, si quieres.</p>
+      <h1>Un rincón tranquilo para <span class="ac">entender matemática</span>.</h1>
+      <ul class="checks">
+        <li>Elige tu curso y avanza un tema a la vez</li>
+        <li>Practica con ejercicios que se corrigen al instante</li>
+        <li>Prepara la PAES con ensayos y material real</li>
+      </ul>
       <div class="actions">
-        <a class="btn primary" href="#cursos">Elegir mi curso</a>
-        <a class="btn gold" href="#recursos">Explorar materiales</a>
-        <a class="btn ghost" href="#practica">Practicar ahora</a>
+        <a class="btn dark" href="#explorar" data-tab="all">Elegir mi curso</a>
+        <a class="btn line" href="#practica">Practicar ahora</a>
       </div>
       <p class="resume" id="resume" hidden></p>
     </div>
     <!-- FOTO: para poner tu foto, reemplaza el texto de abajo por: <img src="./foto-profe.jpg" alt="Profe Boris"> -->
-    <div class="photo"><img src="./yo.jpg" alt="Profe Boris"></div>
-  </div>
-
-  <section class="sec" id="cursos">
-    <div class="wrap">
-      <h2>Primero, tu curso</h2>
-      <p class="sub">Elige tu nivel y luego tu curso. Puedes moverte entre niveles con las flechas del teclado.</p>
-      <div class="levels" role="tablist" aria-label="Nivel">
-        <button type="button" class="lv" role="tab" id="t-middle" aria-controls="p-middle" aria-selected="true"><small>7° y 8° básico</small><h3>MIDDLE</h3><span class="go">Ver cursos</span></button>
-        <button type="button" class="lv" role="tab" id="t-high" aria-controls="p-high" aria-selected="false" tabindex="-1"><small>1° a 4° medio</small><h3>HIGH</h3><span class="go">Ver cursos</span></button>
-        <button type="button" class="lv" role="tab" id="t-paes" aria-controls="p-paes" aria-selected="false" tabindex="-1"><small>Preparación</small><h3>PAES</h3><span class="go">Ver opciones</span></button>
-      </div>
-
-      <div class="panel" id="p-middle" role="tabpanel" aria-labelledby="t-middle">
-        <div class="opts">
-          <a class="opt" href="basico-7.html">7° básico<small>Ver los 4 ejes →</small></a>
-          <a class="opt" href="basico-8.html">8° básico<small>Ver los 4 ejes →</small></a>
-        </div>
-      </div>
-
-      <div class="panel" id="p-high" role="tabpanel" aria-labelledby="t-high" hidden>
-        <div class="opts">
-          <a class="opt" href="medio-1.html">1° medio<small>Ver los 4 ejes →</small></a>
-          <a class="opt" href="medio-2.html">2° medio<small>Ver los 4 ejes →</small></a>
-          <a class="opt" href="#recursos" data-filter-level="media">3° medio<small>Ver recursos →</small></a>
-          <a class="opt" href="#recursos" data-filter-level="media">4° medio<small>Ver recursos →</small></a>
-        </div>
-      </div>
-
-      <div class="panel" id="p-paes" role="tabpanel" aria-labelledby="t-paes" hidden>
-        <div class="opts">
-          <a class="opt" href="./tm2026.pdf" target="_blank" rel="noopener noreferrer">Ver temario<small>Abrir el PDF →</small></a>
-          <a class="opt" href="#recursos" data-filter-level="paes">Estudiar<small>Guías y ejercicios PAES →</small></a>
-          <a class="opt" href="#paes">Practicar PAES (ensayos)<small>Ensayos y miniensayo →</small></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="paes">
-    <div class="wrap">
-      <div class="paes">
-        <div class="eyebrow">Sección PAES</div>
-        <h2>Practica con material real</h2>
-        <div class="grid">
-          <a class="card" href="#recursos" data-filter-exam="M1"><small>M1</small><h3>Competencia Matemática 1</h3><p>Habilidades y contenidos fundamentales para la prueba M1.</p><span class="go">Ver materiales M1 →</span></a>
-          <a class="card" href="#recursos" data-filter-exam="M2"><small>M2</small><h3>Competencia Matemática 2</h3><p>Contenidos y habilidades de la prueba M2.</p><span class="go">Ver materiales M2 →</span></a>
-          <a class="card" href="#recursos" data-filter-category="Ensayo"><small>Ensayos</small><h3>Ensayos y miniensayos</h3><p>Ensayos oficiales y miniensayos propios para diagnosticar y practicar.</p><span class="go">Ver ensayos →</span></a>
-          <!-- NUEVA TARJETA PARA LA PRUEBA INTERACTIVA -->
-          <a class="card" href="paes00.html"><small>Interactivo</small><h3>Miniensayo de 10 preguntas</h3><p>Pon a prueba tus conocimientos con corrección inmediata y puntaje estimado.</p><span class="go">Probar ahora →</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="practica">
-    <div class="wrap">
-      <h2>Práctica rápida</h2>
-      <p class="sub">Un ejercicio nuevo cada vez. Resuélvelo en tu cuaderno y escribe el resultado.</p>
-      <div class="lab">
-        <div>
-          <div class="chips" id="topics" role="group" aria-label="Tema del ejercicio"></div>
-          <ul class="stats" aria-live="polite">
-            <li><b id="sOk">0</b> correctas de <span id="sTot">0</span></li>
-            <li><b id="sStr">0</b> seguidas</li>
-          </ul>
-          <button type="button" class="chip" id="sReset" style="margin-top:14px">Reiniciar puntaje</button>
-        </div>
-        <div class="qbox">
-          <p id="qLabel">Calcula:</p>
-          <div class="q" id="q"></div>
-          <form class="ans" id="form" autocomplete="off">
-            <input id="inp" inputmode="decimal" placeholder="Tu respuesta" aria-label="Tu respuesta" aria-describedby="fb">
-            <button class="btn primary" type="submit">Comprobar</button>
-          </form>
-          <div class="row">
-            <button type="button" class="btn ghost" id="solB">Ver solución</button>
-            <button type="button" class="btn ghost" id="nextB">Otro ejercicio →</button>
-          </div>
-          <p class="fb" id="fb" role="status"></p>
-          <div class="sol" id="sol" hidden></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="recursos-band" id="recursos">
-    <div class="wrap">
-      <h2>Biblioteca de recursos</h2>
-      <p class="sub">Busca por tema, nivel, prueba o tipo de material. Guarda con ☆ los que quieras tener a mano.</p>
-      <div class="filters">
-        <input id="search" type="search" placeholder="Buscar: porcentajes, funciones..." aria-label="Buscar recursos">
-        <select id="level" aria-label="Filtrar por nivel">
-          <option value="">Todos los niveles</option>
-          <option value="basica">Enseñanza básica</option>
-          <option value="media">Enseñanza media</option>
-          <option value="paes">PAES</option>
-        </select>
-      </div>
-      <div class="bar2">
-        <div class="chips" id="cats" role="group" aria-label="Tipo de material"></div>
-        <button type="button" class="chip" id="favBtn" aria-pressed="false">★ Guardados</button>
-        <span class="count" id="count" aria-live="polite"></span>
-      </div>
-      <div class="resources" id="resource-list" aria-live="polite"></div>
-      <div class="notice" id="notice" hidden>Los recursos con enlace "Añadir archivo" son ejemplos de estructura. Reemplaza su <code>file</code> por la ruta de tu archivo en la lista <code>resources</code> al final de este documento.</div>
+    <div class="frame">
+      <div class="photo"><img src="./yo.jpg" alt="Profe Boris"></div>
+      <div class="who"><img src="./alm.png" alt=""><span>Profe Boris</span></div>
     </div>
   </div>
 
-  <section class="sec" id="mi-estudio" style="padding-top:56px">
-    <div class="wrap">
-      <h2>Mi estudio</h2>
-      <p class="sub">Tus pendientes y tu fecha de prueba quedan guardados en este navegador.</p>
-      <div class="duo">
-        <div class="box">
-          <h3>Pendientes</h3>
-          <p class="sub"><span id="pend">0 pendientes</span>. Anota guías, trabajos o ejercicios por hacer.</p>
-          <form class="add" id="todoForm" autocomplete="off">
-            <input id="todoIn" placeholder="Ej: Guía de potencias, trabajo de 2° medio" aria-label="Nuevo pendiente" maxlength="80">
-            <button class="btn primary" type="submit">Agregar</button>
-          </form>
-          <ul class="todo" id="todos"></ul>
+  <section class="wrap" id="explorar">
+    <span id="cursos"></span><span id="paes"></span><span id="recursos"></span>
+    <h2 class="vh">Explorar temas y materiales</h2>
+    <div class="tabs" role="group" aria-label="Nivel">
+      <button type="button" class="tab" data-tab="all">Todo <small></small></button>
+      <button type="button" class="tab" data-tab="middle">Middle <small></small></button>
+      <button type="button" class="tab" data-tab="high">High <small></small></button>
+      <button type="button" class="tab" data-tab="paes">PAES <small></small></button>
+    </div>
+    <form class="sbar" role="search" id="sform">
+      <input id="search" type="search" placeholder="¿Qué tema quieres estudiar?" aria-label="Buscar temas y materiales" autocomplete="off">
+      <button class="sgo" type="submit" aria-label="Buscar"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    </form>
+    <div class="filters">
+      <b>Populares:</b><span class="chips" id="pop"></span>
+      <button type="button" class="chip" id="favBtn" aria-pressed="false">♥ Guardados</button>
+      <select id="kind" aria-label="Filtrar por tipo de material"></select>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="wrap sec" id="practica">
+    <h2>Práctica rápida</h2>
+    <p class="sub">Un ejercicio nuevo cada vez. Resuélvelo en tu cuaderno y escribe el resultado.</p>
+    <div class="lab">
+      <div>
+        <div class="chips" id="topics" role="group" aria-label="Tema del ejercicio"></div>
+        <ul class="stats" aria-live="polite">
+          <li><b id="sOk">0</b> correctas de <span id="sTot">0</span></li>
+          <li><b id="sStr">0</b> seguidas</li>
+        </ul>
+        <button type="button" class="chip" id="sReset" style="margin-top:14px">Reiniciar puntaje</button>
+      </div>
+      <div class="qbox">
+        <p id="qLabel">Calcula:</p>
+        <div class="q" id="q"></div>
+        <form class="ans" id="form" autocomplete="off">
+          <input class="f" id="inp" inputmode="decimal" placeholder="Tu respuesta" aria-label="Tu respuesta">
+          <button class="btn dark" type="submit">Comprobar</button>
+        </form>
+        <div class="row">
+          <button type="button" class="btn line sm" id="solB">Ver solución</button>
+          <button type="button" class="btn line sm" id="nextB">Otro ejercicio →</button>
         </div>
-        <div class="box">
-          <h3>Cuenta regresiva</h3>
-          <p class="sub">Elige la fecha de tu prueba o PAES.</p>
-          <input type="date" id="exam" aria-label="Fecha de tu prueba">
-          <p id="cd"></p>
-        </div>
+        <p class="fb" id="fb" role="status"></p>
+        <div class="sol" id="sol" hidden></div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="sobre-mi" style="padding-top:0">
-    <div class="wrap">
-      <div class="about">
-        <div class="eyebrow">Sobre este espacio</div>
-        <h2 style="margin-top:8px">¡Hola! Soy el Profe Boris.</h2>
-        <p>Este sitio reúne explicaciones y materiales de apoyo para aprender matemática con confianza, practicar paso a paso y preparar evaluaciones.</p>
-        <p style="margin-bottom:0">Puedes personalizar esta presentación, añadir tus datos profesionales y agregar una forma de contacto cuando lo necesites.</p>
+  <section class="wrap sec" id="mi-estudio">
+    <h2>Mi estudio</h2>
+    <p class="sub">Tus pendientes y tu fecha de prueba quedan guardados en este navegador.</p>
+    <div class="duo">
+      <div class="box">
+        <h3>Pendientes</h3>
+        <p class="sub"><span id="pend">0 pendientes</span>. Anota guías, trabajos o ejercicios por hacer.</p>
+        <form class="add" id="todoForm" autocomplete="off">
+          <input id="todoIn" placeholder="Ej: Guía de potencias" aria-label="Nuevo pendiente" maxlength="80">
+          <button class="btn dark sm" type="submit">Agregar</button>
+        </form>
+        <ul class="todo" id="todos"></ul>
       </div>
+      <div class="box">
+        <h3>Cuenta regresiva</h3>
+        <p class="sub">Elige la fecha de tu prueba o PAES.</p>
+        <input class="f" type="date" id="exam" aria-label="Fecha de tu prueba">
+        <p id="cd"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="sobre-mi">
+    <div class="about">
+      <h2>¡Hola! Soy el Profe Boris.</h2>
+      <p>Este sitio reúne explicaciones y materiales de apoyo para aprender matemática con confianza, practicar paso a paso y preparar evaluaciones.</p>
+      <p style="margin-bottom:0">Puedes personalizar esta presentación, añadir tus datos profesionales y agregar una forma de contacto cuando lo necesites.</p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="plaid"></div>
-  <div class="bar"><div class="wrap"><span>© <span id="year"></span> Profe Boris · Matemática y computación</span><span>[TU CONTACTO]</span></div></div>
+  <div class="wrap"><span>© <span id="year"></span> Profe Boris · Matemática y computación</span><span>[TU CONTACTO]</span></div>
 </footer>
 
 <dialog id="sd" aria-label="Buscar en el sitio">
-  <input id="si" type="search" placeholder="Buscar un curso, sección o recurso..." aria-label="Buscar en el sitio" autocomplete="off">
+  <input id="si" type="search" placeholder="Buscar un curso, tema o recurso..." aria-label="Buscar en el sitio" autocomplete="off">
   <ul id="sr" role="listbox"></ul>
   <p class="hint">↑ ↓ para moverte · Enter para abrir · Esc para cerrar</p>
 </dialog>
 <div id="toast" role="status"></div>
-<button type="button" id="totop" aria-label="Volver arriba">↑</button>
 
 <script>
   // Agrega recursos aquí. Cambia "file" por una ruta dentro de la carpeta de tu repositorio
@@ -378,80 +303,97 @@
     {title:"Solucionario de ejercicios M2", topic:"Desarrollo paso a paso", level:"paes", category:"Solucionario", exam:"M2", course:"PAES M2", file:"#", description:"Añade aquí las soluciones desarrolladas."}
   ];
 
+  // Cursos y actividades: cada uno es una tarjeta (href = página; q = filtra la biblioteca).
+  const courses = [
+    {title:'7° básico', desc:'Los 4 ejes del programa, un tema a la vez.', tab:'middle', kind:'Curso', course:'7° básico', href:'basico-7.html', th:'c7'},
+    {title:'8° básico', desc:'Los 4 ejes del programa, un tema a la vez.', tab:'middle', kind:'Curso', course:'8° básico', href:'basico-8.html', th:'c8'},
+    {title:'1° medio', desc:'Los 4 ejes del programa, un tema a la vez.', tab:'high', kind:'Curso', course:'1° medio', href:'medio-1.html', th:'c1'},
+    {title:'2° medio', desc:'Los 4 ejes del programa, un tema a la vez.', tab:'high', kind:'Curso', course:'2° medio', href:'medio-2.html', th:'c2'},
+    {title:'3° medio', desc:'Ver los recursos de 3° y 4° medio.', tab:'high', kind:'Curso', course:'3° medio', q:'3° y 4°', th:'c3'},
+    {title:'4° medio', desc:'Ver los recursos de 3° y 4° medio.', tab:'high', kind:'Curso', course:'4° medio', q:'3° y 4°', th:'c4'},
+    {title:'Miniensayo de 10 preguntas', desc:'Corrección inmediata y puntaje estimado.', tab:'paes', kind:'Interactivo', course:'PAES', href:'paes00.html', th:'mini'}
+  ];
+
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const ls = { get:(k,d) => { try { const v = JSON.parse(localStorage.getItem('pb-'+k)); return v === null ? d : v; } catch(e) { return d; } }, set:(k,v) => { try { localStorage.setItem('pb-'+k, JSON.stringify(v)); } catch(e) {} } };
-  let tt; function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2800); }
+  const DOC = /[?&]docente/.test(location.search);
+  let tt; function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3000); }
 
-  /* ---------- Navegación: menú, progreso, sección activa, volver arriba ---------- */
-  $('burger').onclick = () => { const o = $('menu').classList.toggle('open'); $('burger').setAttribute('aria-expanded', o); };
-  $('menu').onclick = e => { if (e.target.closest('a')) { $('menu').classList.remove('open'); $('burger').setAttribute('aria-expanded', false); } };
-  const links = [...document.querySelectorAll('#menu a')];
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(l => l.removeAttribute('aria-current')); const l = links.find(x => x.getAttribute('href') === '#' + e.target.id); if (l) l.setAttribute('aria-current', 'true'); } }), { rootMargin:'-35% 0px -60% 0px' });
-  ['cursos','paes','practica','recursos','mi-estudio','sobre-mi'].forEach(id => io.observe($(id)));
-  addEventListener('scroll', () => {
-    const h = document.documentElement, max = h.scrollHeight - innerHeight;
-    $('progress').style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
-    $('totop').classList.toggle('on', scrollY > 700);
-  }, { passive:true });
-  $('totop').onclick = () => scrollTo({ top:0 });
+  /* ---------- Miniaturas (SVG) ---------- */
+  const tx = (x, y, s, t) => '<text x="' + x + '" y="' + y + '" font-size="' + s + '" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700" font-family="Instrument Sans,system-ui,sans-serif">' + t + '</text>';
+  const cn = (n, l) => tx(200, 175, 130, n + '°') + tx(200, 232, 28, l);
+  const TH = {
+    c7:cn(7,'básico'), c8:cn(8,'básico'), c1:cn(1,'medio'), c2:cn(2,'medio'), c3:cn(3,'medio'), c4:cn(4,'medio'),
+    pot:tx(140,190,120,'x²') + tx(290,190,100,'√'),
+    quad:'<path d="M200 40V260M60 215H340" opacity=".35"/><path d="M95 70Q200 330 305 70"/>',
+    pct:'<circle cx="150" cy="150" r="70"/><path d="M150 150V80A70 70 0 0 1 211 185Z" fill="currentColor" opacity=".8"/>' + tx(300,185,100,'%'),
+    ens:'<rect x="110" y="45" width="180" height="210" rx="16"/>' + [0,1,2].map(i => '<path d="M140 ' + (105 + i*55) + 'l12 12 22-26M195 ' + (105 + i*55) + 'h65"/>').join(''),
+    alg:tx(200,150,52,'2x + 3 = 11') + tx(200,235,70,'x = 4'),
+    sol:'<circle cx="200" cy="150" r="80"/><path d="M165 150l25 27 48-55"/>',
+    tem:'<path d="M70 75h120q10 0 10 10v155q0-10-10-10H70zM330 75H210q-10 0-10 10v155q0-10 10-10h120z"/>',
+    etp:Array.from({length:9}, (_, i) => '<circle cx="' + (130 + (i % 3)*70) + '" cy="' + (80 + Math.floor(i/3)*70) + '" r="18"' + (i === 4 ? ' fill="currentColor"' : '') + '/>').join(''),
+    mini:'<circle cx="200" cy="165" r="82"/><path d="M200 165V115M200 165l32 20M175 55h50"/>'
+  };
+  const svg = k => '<svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (TH[k] || TH.alg) + '</svg>';
+  const THK = { 'Temario PAES Regular M1':'tem', 'ETP':'etp', 'Potencias y raíces':'pot', 'Funciones cuadráticas':'quad', 'Porcentajes tipo PAES':'pct', 'Ensayo de práctica M1':'ens', 'Álgebra y funciones M2':'alg', 'Solucionario de ejercicios M2':'sol' };
+  const TABOF = { basica:'middle', media:'high', paes:'paes' };
+  const ITEMS = courses.concat(resources.map(r => ({ title:r.title, desc:r.description, tab:TABOF[r.level], kind:r.category, course:r.course, exam:r.exam, topic:r.topic, href:r.file, blank:true, th:THK[r.title] || 'alg' })));
+  const base = { middle:1, high:3, paes:5 }, seen = { middle:0, high:0, paes:0 };
+  ITEMS.forEach(it => { it.v = base[it.tab] + (seen[it.tab]++ % 2); });
+  const PL = { 'Curso':'Cursos', 'Guía':'Guías', 'Ejercicio':'Ejercicios', 'Solucionario':'Solucionarios', 'Presentación':'Presentaciones', 'Ensayo':'Ensayos', 'Interactivo':'Interactivos' };
+  const CH = { all:['PAES','potencias','funciones','ensayo','porcentajes'], middle:['7°','8°','ETP'], high:['potencias','funciones','1° medio','2° medio'], paes:['M1','M2','temario','porcentajes','ensayo'] };
 
-  /* ---------- Cursos en pestañas (flechas del teclado) ---------- */
-  const tabs = [...document.querySelectorAll('.lv')];
-  function pick(t) { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !on; }); }
-  tabs.forEach((t, i) => {
-    t.onclick = () => pick(t);
-    t.onkeydown = e => { const k = { ArrowRight:1, ArrowLeft:-1 }[e.key]; if (k) { const n = tabs[(i + k + tabs.length) % tabs.length]; pick(n); n.focus(); e.preventDefault(); } };
-  });
-
-  /* ---------- Biblioteca: filtros, chips y guardados ---------- */
-  const list = $('resource-list'), search = $('search'), level = $('level');
-  const LAB = { 'Guía':'Guías', 'Ejercicio':'Ejercicios', 'Solucionario':'Solucionarios', 'Presentación':'Presentaciones', 'Ensayo':'Ensayos' };
-  const cats = [...new Set(resources.map(r => r.category))];
-  let S = { q:'', lv:'', cat:'', fav:false };
+  /* ---------- Explorar: pestañas, búsqueda, filtros y guardados ---------- */
+  const grid = $('grid'), search = $('search'), kind = $('kind'), tabBtns = [...document.querySelectorAll('.tab')];
+  let S = { tab:'all', q:'', cat:'', fav:false };
   const favs = new Set(ls.get('fav', []));
+  kind.innerHTML = '<option value="">Todos los tipos</option>' + [...new Set(ITEMS.map(i => i.kind))].map(k => '<option value="' + esc(k) + '">' + esc(PL[k] || k) + '</option>').join('');
 
   function render() {
-    $('cats').innerHTML = [''].concat(cats).map(c => '<button type="button" class="chip" data-c="' + esc(c) + '" aria-pressed="' + (S.cat === c) + '">' + (c ? esc(LAB[c] || c) : 'Todos') + '</button>').join('');
-    $('favBtn').setAttribute('aria-pressed', S.fav);
-    $('favBtn').textContent = '★ Guardados (' + favs.size + ')';
-    search.value = S.q; level.value = S.lv;
+    tabBtns.forEach(b => { b.setAttribute('aria-pressed', b.dataset.tab === S.tab); b.lastElementChild.textContent = ITEMS.filter(i => b.dataset.tab === 'all' || i.tab === b.dataset.tab).length; });
+    $('pop').innerHTML = CH[S.tab].map(c => '<button type="button" class="chip" data-q="' + esc(c) + '" aria-pressed="' + (S.q.toLowerCase() === c.toLowerCase()) + '">' + esc(c) + '</button>').join('');
+    $('favBtn').setAttribute('aria-pressed', S.fav); $('favBtn').textContent = '♥ Guardados (' + favs.size + ')';
+    search.value = S.q; kind.value = S.cat;
     const q = S.q.trim().toLowerCase();
-    const f = resources.filter(r => {
-      const text = [r.title, r.topic, r.course, r.description, r.exam, r.category].join(' ').toLowerCase();
-      return (!q || text.includes(q)) && (!S.lv || r.level === S.lv) && (!S.cat || r.category === S.cat) && (!S.fav || favs.has(r.title));
-    });
-    $('count').textContent = f.length + ' de ' + resources.length + ' recursos';
-    if (!f.length) { list.innerHTML = '<div class="empty">' + (S.fav ? 'Todavía no guardas recursos. Toca ☆ en uno para verlo aquí.' : 'No encontramos recursos con esos filtros. Prueba con otra palabra o cambia los filtros.') + '</div>'; return; }
-    list.innerHTML = f.map(r => {
-      const on = favs.has(r.title), ex = r.file === '#';
-      return '<article class="resource"><div class="file-icon" aria-hidden="true">' + (r.category === 'Presentación' ? '▤' : r.category === 'Ensayo' ? '✓' : '↗') + '</div><div><h3>' + esc(r.title) + '</h3><p>' + esc(r.description) + '</p><span class="meta">' + esc([r.course, r.category, r.exam].filter(Boolean).join(' · ')) + '</span><a class="open" href="' + esc(r.file) + '" data-t="' + esc(r.title) + '"' + (ex ? '' : ' target="_blank" rel="noopener noreferrer"') + '>' + (ex ? 'Añadir archivo →' : 'Abrir recurso →') + '</a></div><button type="button" class="fav" data-t="' + esc(r.title) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de guardados: ' : 'Guardar: ') + esc(r.title) + '">' + (on ? '★' : '☆') + '</button></article>';
+    const f = ITEMS.filter(i => (S.tab === 'all' || i.tab === S.tab) && (!q || [i.title, i.desc, i.kind, i.course, i.exam, i.topic].join(' ').toLowerCase().includes(q)) && (!S.cat || i.kind === S.cat) && (!S.fav || favs.has(i.title)));
+    $('count').textContent = f.length + (f.length === 1 ? ' tema' : ' temas');
+    if (!f.length) { grid.innerHTML = '<div class="empty">' + (S.fav ? 'Todavía no guardas temas. Toca ♡ en una tarjeta para verla aquí.' : 'No encontramos temas con esos filtros. Prueba con otra palabra o cambia de nivel.') + '</div>'; return; }
+    grid.innerHTML = f.map(i => {
+      const on = favs.has(i.title), ex = i.href === '#', av = (i.course.match(/\d°/) || [i.course.split(' ')[0]])[0];
+      return '<article class="shot"><a class="lk" href="' + esc(i.href || '#explorar') + '"' + (i.blank && !ex ? ' target="_blank" rel="noopener noreferrer"' : '') + ' data-t="' + esc(i.title) + '"' + (i.q !== undefined ? ' data-q="' + esc(i.q) + '" data-tab="' + i.tab + '"' : '') + '><div class="th v' + i.v + '">' + svg(i.th) + (ex ? '<span class="soon">Pronto</span>' : '') + '</div><div class="info"><span class="av v' + i.v + '">' + esc(av) + '</span><span class="tt">' + esc(i.title) + '</span><span class="tag">' + esc(i.kind) + '</span></div><p class="ds">' + esc(i.desc) + '</p></a><button type="button" class="heart" data-t="' + esc(i.title) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Quitar de guardados: ' : 'Guardar: ') + esc(i.title) + '">' + (on ? '♥' : '♡') + '</button></article>';
     }).join('');
   }
-  function setF(o) { S = Object.assign({ q:'', lv:'', cat:'', fav:false }, o); render(); }
+  function setF(o) { S = Object.assign({ tab:'all', q:'', cat:'', fav:false }, o); render(); }
+  const go = () => $('explorar').scrollIntoView();
 
-  search.addEventListener('input', () => { S.q = search.value; render(); search.focus(); });
-  level.addEventListener('input', () => { S.lv = level.value; render(); });
-  $('cats').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { S.cat = b.dataset.c; render(); } };
+  tabBtns.forEach(b => b.onclick = () => setF({ tab:b.dataset.tab }));
+  document.querySelectorAll('a[data-tab]').forEach(a => a.addEventListener('click', () => setF({ tab:a.dataset.tab })));
+  search.addEventListener('input', () => { S.q = search.value; render(); });
+  $('sform').onsubmit = e => { e.preventDefault(); go(); };
+  kind.onchange = () => { S.cat = kind.value; render(); };
+  $('pop').onclick = e => { const b = e.target.closest('[data-q]'); if (b) { S.q = S.q.toLowerCase() === b.dataset.q.toLowerCase() ? '' : b.dataset.q; render(); } };
   $('favBtn').onclick = () => { S.fav = !S.fav; render(); };
-  list.onclick = e => {
-    const fb = e.target.closest('.fav');
-    if (fb) { const t = fb.dataset.t; favs.has(t) ? favs.delete(t) : favs.add(t); ls.set('fav', [...favs]); render(); return; }
-    const a = e.target.closest('.open');
-    if (a && a.getAttribute('href') === '#') { e.preventDefault(); toast('Este es un recurso de ejemplo. Agrega el enlace de tu archivo en la lista resources de index.html.'); }
+  grid.onclick = e => {
+    const h = e.target.closest('.heart');
+    if (h) { const t = h.dataset.t; favs.has(t) ? favs.delete(t) : favs.add(t); ls.set('fav', [...favs]); render(); return; }
+    const a = e.target.closest('.lk'); if (!a) return;
+    if (a.dataset.q !== undefined) { e.preventDefault(); setF({ tab:a.dataset.tab, q:a.dataset.q }); return; }
+    if (a.getAttribute('href') === '#') { e.preventDefault(); toast(DOC ? 'Recurso de ejemplo: agrega el enlace en la lista resources de index.html.' : 'Este material estará disponible pronto.'); return; }
+    ls.set('last', { t:a.dataset.t, h:a.getAttribute('href') });
   };
-  document.querySelectorAll('[data-filter-level]').forEach(a => a.addEventListener('click', () => setF({ lv:a.dataset.filterLevel })));
-  document.querySelectorAll('[data-filter-exam]').forEach(a => a.addEventListener('click', () => setF({ lv:'paes', q:a.dataset.filterExam })));
-  document.querySelectorAll('[data-filter-category]').forEach(a => a.addEventListener('click', () => setF({ lv:'paes', cat:a.dataset.filterCategory })));
-  if (/[?&]docente/.test(location.search)) $('notice').hidden = false;
+  // Compatibilidad con enlaces antiguos (#cursos, #paes, #recursos)
+  function hash() { const t = { '#cursos':'all', '#paes':'paes', '#recursos':'all' }[location.hash]; if (t) setF({ tab:t }); }
+  addEventListener('hashchange', hash);
 
   /* ---------- Seguir donde quedé ---------- */
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a.opt[href$=".html"], a.open:not([href="#"])');
-    if (a) ls.set('last', { t:a.classList.contains('opt') ? a.childNodes[0].textContent.trim() : a.dataset.t, h:a.getAttribute('href') });
-  });
   const last = ls.get('last', null);
   if (last) { $('resume').hidden = false; $('resume').innerHTML = 'Seguir donde quedaste: <a href="' + esc(last.h) + '">' + esc(last.t) + '</a>'; }
+
+  /* ---------- Menú y encabezado ---------- */
+  $('burger').onclick = () => { const o = $('menu').classList.toggle('open'); $('burger').setAttribute('aria-expanded', o); };
+  $('menu').onclick = e => { if (e.target.closest('a')) { $('menu').classList.remove('open'); $('burger').setAttribute('aria-expanded', false); } };
+  addEventListener('scroll', () => $('hd').classList.toggle('sc', scrollY > 8), { passive:true });
 
   /* ---------- Práctica rápida ---------- */
   const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -486,7 +428,7 @@
     stats();
   };
 
-  /* ---------- Mi estudio: pendientes y cuenta regresiva ---------- */
+  /* ---------- Mi estudio ---------- */
   let todos = ls.get('todo', []);
   function drawTodos() {
     $('todos').innerHTML = todos.length ? todos.map((t, i) => '<li><label><input type="checkbox" data-i="' + i + '"' + (t.d ? ' checked' : '') + '><span class="' + (t.d ? 'done' : '') + '">' + esc(t.t) + '</span></label><button type="button" data-x="' + i + '" aria-label="Eliminar ' + esc(t.t) + '">✕</button></li>').join('') : '<li class="muted">Aún no tienes pendientes. Anota tu próxima guía o trabajo.</li>';
@@ -508,12 +450,15 @@
   /* ---------- Buscador global (Ctrl K o /) ---------- */
   const sd = $('sd'), si = $('si'), sr = $('sr');
   let idx = [], hits = [], sel = 0;
+  function openItem(it) {
+    if (it.q !== undefined) { setF({ tab:it.tab, q:it.q }); go(); }
+    else if (it.href === '#') { setF({ q:it.title }); go(); }
+    else if (it.blank) window.open(it.href, '_blank', 'noopener');
+    else location.href = it.href;
+  }
   function buildIdx() {
-    idx = [];
-    document.querySelectorAll('.opt').forEach(el => idx.push({ t:el.childNodes[0].textContent.trim(), k:'Curso', go:() => el.click() }));
-    links.forEach(el => idx.push({ t:el.textContent.trim(), k:'Sección', go:() => el.click() }));
-    idx.push({ t:'Miniensayo interactivo PAES', k:'Ensayo', go:() => { location.href = 'paes00.html'; } });
-    resources.forEach(r => idx.push({ t:r.title, k:[r.category, r.course].filter(Boolean).join(' · '), go:() => { if (r.file !== '#') window.open(r.file, '_blank', 'noopener'); else { setF({ q:r.title }); $('recursos').scrollIntoView(); } } }));
+    idx = ITEMS.map(it => ({ t:it.title, k:[it.kind, it.course].filter(Boolean).join(' · '), go:() => openItem(it) }));
+    document.querySelectorAll('#menu a').forEach(el => idx.push({ t:el.textContent.trim(), k:'Sección', go:() => el.click() }));
   }
   function drawHits() {
     const q = si.value.trim().toLowerCase();
@@ -521,16 +466,16 @@
     sr.innerHTML = hits.length ? hits.map((h, i) => '<li role="option" data-i="' + i + '" aria-selected="' + (i === 0) + '"><span>' + esc(h.t) + '</span><small>' + esc(h.k) + '</small></li>').join('') : '<li>Sin resultados. Prueba con otra palabra.</li>';
   }
   function mark() { [...sr.children].forEach((li, i) => li.setAttribute('aria-selected', i === sel)); const c = sr.children[sel]; if (c) c.scrollIntoView({ block:'nearest' }); }
-  function go(i) { const h = hits[i]; if (h) { sd.close(); h.go(); } }
+  function pickHit(i) { const h = hits[i]; if (h) { sd.close(); h.go(); } }
   function openSearch() { buildIdx(); si.value = ''; drawHits(); sd.showModal(); si.focus(); }
   $('openSearch').onclick = openSearch;
   si.oninput = drawHits;
   si.onkeydown = e => {
     if (e.key === 'ArrowDown') { sel = Math.min(sel + 1, hits.length - 1); mark(); e.preventDefault(); }
     else if (e.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); mark(); e.preventDefault(); }
-    else if (e.key === 'Enter') { go(sel); e.preventDefault(); }
+    else if (e.key === 'Enter') { pickHit(sel); e.preventDefault(); }
   };
-  sr.onclick = e => { const li = e.target.closest('[data-i]'); if (li) go(+li.dataset.i); };
+  sr.onclick = e => { const li = e.target.closest('[data-i]'); if (li) pickHit(+li.dataset.i); };
   sd.addEventListener('click', e => { if (e.target === sd) sd.close(); });
   document.addEventListener('keydown', e => {
     const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
@@ -538,7 +483,7 @@
   });
 
   $('year').textContent = new Date().getFullYear();
-  render(); topics(); next(); stats(); drawTodos(); drawCd();
+  render(); hash(); topics(); next(); stats(); drawTodos(); drawCd();
 </script>
 </body>
 </html>
