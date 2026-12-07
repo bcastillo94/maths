@@ -1,438 +1,505 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Matemática 3° Medio — Contenidos por Ejes | Guía Didáctica</title>
-  <style>
-    /* ==========================================================================
-       VARIABLES DE ESTILO (Ajusta aquí para igualar exactamente tus páginas previas)
-       ========================================================================== */
-    :root {
-      --bg-page: #f4f6f9;
-      --bg-surface: #ffffff;
-      --bg-subtle: #eef2f7;
-      --text-primary: #1b2432;
-      --text-secondary: #4a5568;
-      --accent-primary: #1e40af;      /* Azul institucional ajustable */
-      --accent-secondary: #0f766e;    /* Verde secundario ajustable */
-      --accent-warm: #b45309;         /* Énfasis / orientaciones */
-      --border-color: #d8e0ea;
-      --radius-md: 10px;
-      --radius-lg: 14px;
-      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Contenidos, ejemplos y recursos de Matemática para 3° medio: medidas de dispersión, probabilidades condicionales, función exponencial, función logarítmica y ángulos y segmentos en circunferencias.">
+<title>Mr. Boris | Matemática 3° medio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{
+  --cielo:#1262B0;
+  --azul:#4B5BFF;
+  --violeta:#5519FF;
+  --tinta:#111014;
+  --gris:#66656D;
+  --fondo:#F7F6F2;
+  --borde:#E6E4DD;
+  --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.65 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button,summary{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--violeta);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;letter-spacing:-.025em;margin:0}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+.wrap{width:min(1140px,100% - 32px);margin:auto}
 
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      line-height: 1.6;
-    }
+/* Barra superior */
+header{position:fixed;inset:12px 0 auto;z-index:30}
+nav{
+  display:flex;align-items:center;gap:4px;
+  width:min(740px,100% - 24px);margin:auto;padding:7px 10px;
+  background:#fff;border-radius:99px;box-shadow:0 8px 28px #11101422
+}
+nav .marca{display:flex;align-items:center;gap:8px;margin-right:auto;font-weight:600;white-space:nowrap}
+nav img{width:36px;height:36px;object-fit:contain}
+nav div{display:flex;overflow-x:auto}
+nav div a{padding:7px 14px;border-radius:99px;color:var(--gris);font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+nav div a:hover{background:#EEEDEA;color:var(--tinta)}
 
-    /* Encabezado */
-    .site-header {
-      background: linear-gradient(135deg, var(--accent-primary), #172554);
-      color: #ffffff;
-      padding: 2.25rem 1.5rem;
-      border-bottom: 4px solid var(--accent-secondary);
-    }
+/* Cabecera del curso */
+.curso-hero{
+  position:relative;overflow:hidden;
+  padding:116px 0 64px;color:#fff;
+  background:linear-gradient(135deg,var(--cielo) 0%,var(--azul) 65%,var(--violeta) 100%);
+}
+.curso-hero::after{
+  content:"";position:absolute;inset:auto 0 0;height:44px;
+  background:linear-gradient(transparent,var(--fondo));
+}
+.migas{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:99px;
+  background:#ffffff24;border:1px solid #ffffff44;
+  font-size:13px;font-weight:500;margin-bottom:16px;
+}
+.migas a:hover{text-decoration:underline}
+.curso-hero h1{font-size:clamp(36px,6vw,64px);margin-bottom:10px}
+.curso-hero p{font-size:18px;max-width:60ch;margin:0;color:#ffffffeb}
 
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
+/* Estructura principal: Sidebar + Contenido */
+.layout{
+  display:grid;
+  grid-template-columns:305px minmax(0,1fr);
+  gap:28px;
+  align-items:start;
+  padding:24px 0 80px;
+}
+.side{
+  background:#fff;
+  border:1px solid var(--borde);
+  border-radius:26px;
+  padding:16px;
+  box-shadow:0 12px 32px #1110140d;
+  display:grid;
+  gap:10px;
+}
+@media(min-width:920px){
+  .side{position:sticky;top:88px;max-height:calc(100vh - 108px);overflow-y:auto}
+}
 
-    .header-meta {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      opacity: 0.9;
-      margin-bottom: 0.4rem;
-    }
+/* Unidades agrupadas y desplegables */
+.unidad-grupo{
+  border:1px solid var(--borde);
+  border-radius:18px;
+  background:var(--fondo);
+  overflow:hidden;
+}
+.unidad-summary{
+  list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;
+  font-size:12px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--cielo);font-weight:700;
+  user-select:none;
+}
+.unidad-summary::-webkit-details-marker{display:none}
+.unidad-izq{display:flex;align-items:center;gap:9px}
+.un{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--azul);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;flex:none;
+}
+.unidad-flecha{font-size:11px;color:var(--gris);transition:transform .2s}
+.unidad-grupo[open] .unidad-flecha{transform:rotate(180deg);color:var(--violeta)}
+.unidad-lista{
+  padding:4px 8px 10px;
+  display:grid;
+  gap:4px;
+}
 
-    .site-header h1 {
-      font-size: clamp(1.6rem, 3vw, 2.35rem);
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
+.sl{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:8px 11px;border-radius:12px;
+  font-size:14px;font-weight:500;color:var(--tinta);
+  background:#fff;border:1px solid transparent;
+  transition:.2s;
+}
+.sl:hover{background:#F0EFF8;color:var(--violeta);border-color:#DDD8FF}
+.sl i{
+  flex:none;width:8px;height:8px;margin-top:7px;
+  border-radius:50%;background:#CBD5E1;transition:.2s;
+}
+.sl.on{background:var(--violeta);color:#fff;box-shadow:0 6px 18px #5519FF33}
+.sl.on i{background:#FFCC00}
 
-    .site-header p {
-      max-width: 760px;
-      font-size: 1rem;
-      opacity: 0.95;
-    }
+/* Tarjeta de cada lección */
+.lesson{
+  background:#fff;
+  border:1px solid var(--borde);
+  border-radius:28px;
+  padding:clamp(24px,4vw,40px);
+  box-shadow:0 16px 40px #1110140f;
+  animation:subir .35s ease-out;
+}
+.lesson[hidden]{display:none}
+@keyframes subir{from{opacity:0;transform:translateY(14px)}}
 
-    /* Barra de filtros por eje */
-    .axis-nav {
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border-color);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      box-shadow: var(--shadow-sm);
-    }
+.meta-bar{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;
+  padding:10px 16px;border-radius:14px;
+  background:#EEF2FF;color:var(--azul);
+  font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+}
+.meta-bar span:last-child{color:var(--gris);font-weight:600}
 
-    .axis-nav-inner {
-      display: flex;
-      gap: 0.5rem;
-      overflow-x: auto;
-      padding: 0.75rem 0;
-    }
+.lesson h1{font-size:clamp(30px,4.2vw,44px);margin:20px 0 12px;color:var(--tinta)}
+.intro{font-size:17px;color:#383740;margin:0 0 22px}
 
-    .filter-btn {
-      background: var(--bg-subtle);
-      color: var(--text-primary);
-      border: 1px solid var(--border-color);
-      padding: 0.5rem 1rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s ease;
-    }
+/* Gráficas simbólicas estilo consola Matrix */
+.arte-simbolos{
+  margin:24px 0 28px;
+  padding:20px 22px;
+  border-radius:20px;
+  background:#070D0A;
+  border:1px solid #166534;
+  box-shadow:0 12px 28px #071A0E33,inset 0 0 24px #22C55E14;
+  color:#4ADE80;
+  text-shadow:0 0 8px #22C55E55;
+  overflow-x:auto;
+  animation:pulsoMatrix 3.6s ease-in-out infinite;
+}
+@keyframes pulsoMatrix{
+  0%,100%{border-color:#166534}
+  50%{border-color:#22C55E}
+}
+.arte-cabecera{
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#86EFAC;
+  margin-bottom:12px;
+}
+.arte-pre{
+  margin:0;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:14.5px;
+  line-height:1.34;
+  white-space:pre;
+}
 
-    .filter-btn:hover {
-      border-color: var(--accent-primary);
-      color: var(--accent-primary);
-    }
+.lesson h2{font-size:26px;margin:28px 0 14px;color:var(--tinta)}
 
-    .filter-btn.active {
-      background: var(--accent-primary);
-      color: #ffffff;
-      border-color: var(--accent-primary);
-    }
+.conceptos{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.conceptos li{
+  padding:14px 18px;border-radius:16px;
+  background:var(--fondo);border:1px solid var(--borde);
+  transition:.2s;
+}
+.conceptos li:hover{border-color:#CBD5E1}
+.conceptos li b{color:var(--cielo)}
 
-    /* Contenido principal */
-    main {
-      padding: 2rem 0 3.5rem;
-    }
+/* Cajas de ejemplos, vida diaria y dato curioso */
+.box{border-radius:18px;padding:18px 20px;margin-top:18px}
+.lab{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+.box-ejemplos{background:#F5F7FF;border:1px solid #DCE3FF}
+.box-ejemplos .lab{color:var(--azul)}
+.ej-grid{display:grid;gap:8px;font-size:15px}
+.ej-item{padding:9px 13px;background:#fff;border-radius:10px;border:1px solid #E5E9FF}
 
-    .axis-section {
-      margin-bottom: 2.75rem;
-    }
+.box-vida{background:#F0FDF4;border:1px solid #BBF7D0}
+.box-vida .lab{color:#15803D}
 
-    .axis-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.6rem;
-      border-bottom: 2px solid var(--border-color);
-    }
+.box-dato{background:#FFFBEB;border:1px solid #FDE68A}
+.box-dato .lab{color:#B45309}
 
-    .axis-title {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--accent-primary);
-    }
+/* Navegación anterior / siguiente */
+.nav-lecciones{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
+  margin-top:30px;padding-top:20px;border-top:1px solid var(--borde);
+}
+.nv{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--borde);background:#fff;
+  border-radius:99px;padding:11px 20px;
+  font-weight:600;font-size:14px;color:var(--tinta);
+  transition:.2s;
+}
+.nv:hover{background:var(--violeta);color:#fff;border-color:var(--violeta);transform:translateY(-1px)}
 
-    .axis-badge {
-      background: var(--bg-subtle);
-      color: var(--accent-secondary);
-      border: 1px solid var(--border-color);
-      padding: 0.25rem 0.75rem;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
+footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;border-top:1px solid var(--borde)}
 
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 1.4rem;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .card-unit {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent-secondary);
-      margin-bottom: 0.35rem;
-    }
-
-    .card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.65rem;
-      color: var(--text-primary);
-    }
-
-    .card p {
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-      margin-bottom: 0.85rem;
-    }
-
-    .topic-list {
-      list-style: none;
-      margin-bottom: 1rem;
-    }
-
-    .topic-list li {
-      position: relative;
-      padding-left: 1.15rem;
-      font-size: 0.92rem;
-      color: var(--text-primary);
-      margin-bottom: 0.4rem;
-    }
-
-    .topic-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0.25rem;
-      color: var(--accent-primary);
-      font-weight: bold;
-    }
-
-    .doc-box {
-      background: var(--bg-subtle);
-      border-left: 3px solid var(--accent-warm);
-      padding: 0.75rem 0.9rem;
-      border-radius: 0 var(--radius-md) var(--radius-md) 0;
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-    }
-
-    .doc-box strong {
-      color: var(--text-primary);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .site-footer {
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border-color);
-      padding: 1.5rem 0;
-      text-align: center;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-  </style>
+@media(max-width:920px){
+  .layout{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  nav .marca span{display:none}
+  nav div a{padding:7px 9px;font-size:13px}
+  .arte-pre{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="container">
-      <div class="header-meta">Matemática · 3° Medio · Formación General</div>
-      <h1>Contenidos por Ejes Temáticos y Guía Didáctica</h1>
-      <p>
-        Organización curricular y didáctica basada en la Guía Didáctica del Docente (Tomo 1 y Tomo 2)
-        y programa de estudios de 3° medio, articulada por ejes, Objetivos de Aprendizaje y orientaciones de aula.
-      </p>
-    </div>
-  </header>
-
-  <nav class="axis-nav" aria-label="Filtrar por eje temático">
-    <div class="container axis-nav-inner">
-      <button class="filter-btn active" data-axis="all">Todos los ejes</button>
-      <button class="filter-btn" data-axis="algebra-funciones">Álgebra y Funciones</button>
-      <button class="filter-btn" data-axis="geometria">Geometría</button>
-      <button class="filter-btn" data-axis="probabilidad-estadistica">Probabilidad y Estadística</button>
+<header>
+  <nav aria-label="Principal">
+    <a class="marca" href="index.html"><img src="./alm.png" alt="Escudo del colegio"><span>Mr. Boris</span></a>
+    <div>
+      <a href="index.html#niveles">Niveles</a>
+      <a href="index.html#juegos">Juegos</a>
+      <a href="index.html#profe">Mr. Boris</a>
     </div>
   </nav>
+</header>
 
-  <main class="container">
+<section class="curso-hero">
+  <div class="wrap">
+    <div class="migas">
+      <a href="index.html">Inicio</a>
+      <span>/</span>
+      <a href="index.html#niveles">Enseñanza media</a>
+      <span>/</span>
+      <span>3° medio</span>
+    </div>
+    <h1>Matemática 3° medio</h1>
+    <p>Explora las unidades del programa de 3° medio: toma de decisiones con dispersión y probabilidades condicionales, modelos exponenciales y logarítmicos, y problemas en circunferencias, con ejemplos resueltos, gráficas simbólicas y datos curiosos.</p>
+  </div>
+</section>
 
-    <!-- EJE 1: ÁLGEBRA Y FUNCIONES -->
-    <section class="axis-section" data-axis="algebra-funciones">
-      <div class="axis-header">
-        <h2 class="axis-title">Eje: Álgebra y Funciones</h2>
-        <span class="axis-badge">Unidad 2 · OA 3 (OA a, OA e, OA f)</span>
+<div class="wrap layout">
+  <aside class="side" aria-label="Contenidos de 3° medio">
+    <details class="unidad-grupo" data-unidad="1">
+      <summary class="unidad-summary">
+        <span class="unidad-izq"><span class="un">1</span><span>Unidad 1 · Deporte y salud</span></span>
+        <span class="unidad-flecha">▼</span>
+      </summary>
+      <div class="unidad-lista">
+        <a class="sl" href="#L1"><i></i><span>Toma de decisiones con medidas de dispersión</span></a>
+        <a class="sl" href="#L2"><i></i><span>Toma de decisiones con probabilidades condicionales</span></a>
       </div>
-      <div class="cards-grid">
-        <article class="card">
-          <div>
-            <div class="card-unit">Unidad 2 · Lección 3 (Págs. 30–43 TE / 94–105 GDD)</div>
-            <h3>Aplicación de modelos con la función exponencial</h3>
-            <p>
-              Modelamiento de fenómenos de crecimiento y decrecimiento exponencial de forma manuscrita
-              y mediante herramientas tecnológicas, contrastando información digital.
-            </p>
-            <ul class="topic-list">
-              <li>Caracterización de modelos exponenciales y análisis de su comportamiento.</li>
-              <li>Modificación de parámetros y lectura de crecimiento/decrecimiento.</li>
-              <li>Evaluación de supuestos y limitaciones del modelo en contextos reales.</li>
-            </ul>
-          </div>
-          <div class="doc-box">
-            <strong>Guía Docente:</strong> Fichas BDA 1 a 7, cápsulas de urgencia climática y pueblos originarios, y evaluación formativa (págs. 96–97).
-          </div>
-        </article>
+    </details>
 
-        <article class="card">
-          <div>
-            <div class="card-unit">Unidad 2 · Lección 4 (Págs. 44–55 TE / 106–117 GDD)</div>
-            <h3>Aplicación de modelos con la función logarítmica</h3>
-            <p>
-              Construcción y análisis de modelos logarítmicos para interpretar magnitudes y escalas de
-              crecimiento/decrecimiento, apoyados en representación gráfica y verificación de datos.
-            </p>
-            <ul class="topic-list">
-              <li>Caracterización de funciones logarítmicas y relación inversa con lo exponencial.</li>
-              <li>Variación de parámetros y predicción de escenarios.</li>
-              <li>Trabajo colaborativo en resolución de problemas no rutinarios (OA a).</li>
-            </ul>
-          </div>
-          <div class="doc-box">
-            <strong>Guía Docente:</strong> Fichas BDA 8 a 13, conexiones interdisciplinarias y evaluación formativa (págs. 98–99).
-          </div>
-        </article>
+    <details class="unidad-grupo" data-unidad="2">
+      <summary class="unidad-summary">
+        <span class="unidad-izq"><span class="un">2</span><span>Unidad 2 · Modelos matemáticos</span></span>
+        <span class="unidad-flecha">▼</span>
+      </summary>
+      <div class="unidad-lista">
+        <a class="sl" href="#L3"><i></i><span>Aplicación de modelos con la función exponencial</span></a>
+        <a class="sl" href="#L4"><i></i><span>Aplicación de modelos con la función logarítmica</span></a>
       </div>
-    </section>
+    </details>
 
-    <!-- EJE 2: GEOMETRÍA -->
-    <section class="axis-section" data-axis="geometria">
-      <div class="axis-header">
-        <h2 class="axis-title">Eje: Geometría</h2>
-        <span class="axis-badge">Unidad 3 · OA 4 (OA a, OA d)</span>
+    <details class="unidad-grupo" data-unidad="3">
+      <summary class="unidad-summary">
+        <span class="unidad-izq"><span class="un">3</span><span>Unidad 3 · Formas circulares</span></span>
+        <span class="unidad-flecha">▼</span>
+      </summary>
+      <div class="unidad-lista">
+        <a class="sl" href="#L5"><i></i><span>Resolución de problemas de ángulos en circunferencias</span></a>
+        <a class="sl" href="#L6"><i></i><span>Resolución de problemas de segmentos en circunferencias</span></a>
       </div>
-      <div class="cards-grid">
-        <article class="card">
-          <div>
-            <div class="card-unit">Unidad 3 · Lección 5 (Págs. 60–69 TE / 120–129 GDD)</div>
-            <h3>Resolución de problemas de ángulos en circunferencias</h3>
-            <p>
-              Resolución de problemas de geometría euclidiana vinculados a ángulos y arcos en la
-              circunferencia de forma manuscrita y con software geométrico.
-            </p>
-            <ul class="topic-list">
-              <li>Relaciones métricas entre ángulos centrales, inscritos y arcos asociados.</li>
-              <li>Ángulos interiores, exteriores, semiinscritos y exinscritos.</li>
-              <li>Argumentación con lenguaje simbólico y justificación de conjeturas (OA d).</li>
-            </ul>
-          </div>
-          <div class="doc-box">
-            <strong>Guía Docente:</strong> Fichas BDA 2 a 5, recursos de pueblos originarios y evaluación formativa (págs. 134–135).
-          </div>
-        </article>
+    </details>
+  </aside>
 
-        <article class="card">
-          <div>
-            <div class="card-unit">Unidad 3 · Lección 6 (Págs. 70–77 TE / 130–137 GDD)</div>
-            <h3>Resolución de problemas de segmentos en circunferencias</h3>
-            <p>
-              Aplicación de teoremas y relaciones proporcionales entre cuerdas, secantes y tangentes
-              en la circunferencia para resolver problemas geométricos y modelar entornos.
-            </p>
-            <ul class="topic-list">
-              <li>Relaciones de segmentos determinados por cuerdas que se intersecan.</li>
-              <li>Relaciones entre secantes y tangentes trazadas desde un punto exterior.</li>
-              <li>Construcción colaborativa de estrategias y validación de resultados (OA a).</li>
-            </ul>
-          </div>
-          <div class="doc-box">
-            <strong>Guía Docente:</strong> Fichas BDA 6 a 11, cápsulas de urgencia climática e interdisciplinariedad, y evaluación formativa (págs. 136–137).
-          </div>
-        </article>
-      </div>
-    </section>
+  <main id="contenido">
 
-    <!-- EJE 3: PROBABILIDAD Y ESTADÍSTICA -->
-    <section class="axis-section" data-axis="probabilidad-estadistica">
-      <div class="axis-header">
-        <h2 class="axis-title">Eje: Probabilidad y Estadística</h2>
-        <span class="axis-badge">Unidad 1 · OA 2 (OA c, OA d)</span>
-      </div>
-      <div class="cards-grid">
-        <article class="card">
-          <div>
-            <div class="card-unit">Unidad 1 · Lección 1 (Págs. 8–19 TE / 26–37 GDD)</div>
-            <h3>Toma de decisiones con medidas de dispersión</h3>
-            <p>
-              Análisis crítico de la variabilidad y homogeneidad de conjuntos de datos para tomar
-              decisiones fundamentadas en salud, deporte y vida cotidiana.
-            </p>
-            <ul class="topic-list">
-              <li>Datos no agrupados: desviación media, varianza, desviación estándar y coeficiente de variación.</li>
-              <li>Datos agrupados en intervalos: estimación mediante marca de clase y frecuencias.</li>
-              <li>Comparación de muestras y argumentación de decisiones (OA c, OA d).</li>
-            </ul>
-          </div>
-          <div class="doc-box">
-            <strong>Guía Docente:</strong> Audios y fichas BDA (incluye *Plogging*), orientaciones de errores frecuentes y evaluación formativa (págs. 52–53).
-          </div>
-        </article>
+    <article class="lesson" id="L1" data-unidad="1" hidden>
+      <div class="meta-bar"><span>Unidad 1 · Deporte y salud</span><span>Tema 1 de 6 · OA 2</span></div>
+      <h1>Toma de decisiones con medidas de dispersión</h1>
+      <p class="intro">Dos conjuntos de datos pueden tener el mismo promedio y comportarse de forma muy distinta. Las medidas de dispersión permiten evaluar qué tan agrupados o separados están los datos para tomar decisiones informadas.</p>
+      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // VARIABILIDAD Y DISPERSION</div><pre class="arte-pre">  Muestra A (estable):   |---[===*===]---|   s pequenya -&gt; regularidad
+  Muestra B (variable):  |-[====*====]---|   s grande   -&gt; mayor dispersion</pre></div>
+      <h2>Conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Desviación respecto a la media.</b> Indica cuánto se aparta cada dato $x_i$ del promedio $\bar{x}$: $d_i = x_i - \bar{x}$.</li>
+        <li><b>Desviación media ($D_{\bar{x}}$).</b> Es el promedio de los valores absolutos de las desviaciones respecto de la media.</li>
+        <li><b>Varianza ($\sigma^2$ o $s^2$) y desviación estándar ($\sigma$ o $s$).</b> La varianza promedia los cuadrados de las desviaciones; la desviación estándar es su raíz cuadrada positiva y se expresa en la misma unidad que los datos.</li>
+        <li><b>Coeficiente de variación ($CV$).</b> Relaciona la desviación estándar con la media ($CV = \frac{s}{\bar{x}}$ o en porcentaje), útil para comparar dispersiones entre grupos con distintas medias o unidades.</li>
+        <li><b>Datos agrupados en intervalos.</b> Se estima usando la marca de clase $c_i$ de cada intervalo ponderada por su frecuencia $f_i$.</li>
+      </ul>
+      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
+        <div class="ej-item">Tiempos en segundos: $\{10, 12, 14\}$ tienen media $\bar{x} = 12$ y desviaciones $-2, 0, 2$</div>
+        <div class="ej-item">Varianza poblacional de $\{10, 12, 14\}$: $\sigma^2 = \frac{(-2)^2 + 0^2 + 2^2}{3} = \frac{8}{3} \approx 2,67$, y $\sigma = \sqrt{\frac{8}{3}} \approx 1,63\text{ s}$</div>
+        <div class="ej-item">Si dos corredores promedian $12\text{ s}$, quien tiene menor desviación estándar es más constante</div>
+      </div></div>
+      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Al comparar dos rutinas de trote o sesiones de entrenamiento, mirar solo el promedio de minutos oculta días muy irregulares; la desviación estándar muestra si el rendimiento fue estable.</div>
+      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">En estadística deportiva y médica, un promedio alto puede ser engañoso si la dispersión es muy grande.</span><span class="fa" hidden>Elevar al cuadrado las desviaciones en la varianza evita que las diferencias positivas y negativas se anulen entre sí.</span></div>
+      <div class="nav-lecciones"><span></span><a class="nv" href="#L2">Toma de decisiones con probabilidades condicionales →</a></div>
+    </article>
 
-        <article class="card">
-          <div>
-            <div class="card-unit">Unidad 1 · Lección 2 (Págs. 20–27 TE / 38–45 GDD)</div>
-            <h3>Toma de decisiones con probabilidades condicionales</h3>
-            <p>
-              Modelamiento de situaciones de incerteza mediante diagramas de árbol y probabilidad
-              condicional para evaluar riesgos y fundamentar elecciones.
-            </p>
-            <ul class="topic-list">
-              <li>Construcción e interpretación de diagramas de árbol de frecuencias y probabilidades.</li>
-              <li>Probabilidad condicional $P(A \mid B)$ e intersección de eventos en contextos reales.</li>
-              <li>Evaluación del alcance y límites de los argumentos probabilísticos (OA d).</li>
-            </ul>
-          </div>
-          <div class="doc-box">
-            <strong>Guía Docente:</strong> Fichas BDA 12 a 14, conexión con Historia/Educación Física y evaluación formativa (págs. 54–55).
-          </div>
-        </article>
-      </div>
-    </section>
+    <article class="lesson" id="L2" data-unidad="1" hidden>
+      <div class="meta-bar"><span>Unidad 1 · Deporte y salud</span><span>Tema 2 de 6 · OA 2</span></div>
+      <h1>Toma de decisiones con probabilidades condicionales</h1>
+      <p class="intro">Cuando ya sabemos que ocurrió un suceso $B$, la probabilidad de que ocurra $A$ puede cambiar. La probabilidad condicional y los diagramas de árbol ayudan a analizar situaciones de incertidumbre.</p>
+      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // PROBABILIDAD CONDICIONAL P(A|B)</div><pre class="arte-pre">              P(A interseccion B)
+  P(A | B) = --------------------- ,   con P(B) &gt; 0
+                    P(B)
+
+  [Suceso B] --- P(A|B) ---&gt; [A y B]</pre></div>
+      <h2>Conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Probabilidad condicional.</b> Se denota $P(A \mid B)$ y corresponde a la probabilidad de que ocurra $A$ dado que $B$ ya ocurrió.</li>
+        <li><b>Regla del producto.</b> $P(A \cap B) = P(B) \cdot P(A \mid B) = P(A) \cdot P(B \mid A)$.</li>
+        <li><b>Diagramas de árbol.</b> Organizan etapas sucesivas del experimento; al avanzar por una rama se multiplican las probabilidades y al sumar ramas disjuntas se suman.</li>
+        <li><b>Sucesos dependientes e independientes.</b> Si $P(A \mid B) \neq P(A)$, los sucesos son dependientes; si $P(A \mid B) = P(A)$, son independientes.</li>
+      </ul>
+      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
+        <div class="ej-item">Si $P(A \cap B) = 0,12$ y $P(B) = 0,30$, entonces $P(A \mid B) = \frac{0,12}{0,30} = 0,4$ ($40\%$)</div>
+        <div class="ej-item">En un diagrama de árbol con dos extracciones sin reposición, la segunda etapa refleja cómo cambia el espacio muestral tras la primera</div>
+      </div></div>
+      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>En exámenes preventivos o controles deportivos, conocer $P(\text{enfermedad} \mid \text{resultado positivo})$ es clave para interpretar qué significa una prueba antes de tomar una decisión.</div>
+      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Cambiar la condición de referencia («de todos los casos» a «solo entre quienes cumplen B») es una de las claves para evitar errores en estadística.</span><span class="fa" hidden>Los diagramas de árbol permiten leer tanto $P(A \mid B)$ como la probabilidad conjunta $P(A \cap B)$ sin perder el contexto del problema.</span></div>
+      <div class="nav-lecciones"><a class="nv" href="#L1">← Toma de decisiones con medidas de dispersión</a><a class="nv" href="#L3">Aplicación de modelos con la función exponencial →</a></div>
+    </article>
+
+    <article class="lesson" id="L3" data-unidad="2" hidden>
+      <div class="meta-bar"><span>Unidad 2 · Modelos matemáticos</span><span>Tema 3 de 6 · OA 3</span></div>
+      <h1>Aplicación de modelos con la función exponencial</h1>
+      <p class="intro">Muchos procesos crecen o decrecen multiplicándose por un mismo factor en intervalos iguales de tiempo. La función exponencial permite modelar, graficar y analizar estos fenómenos.</p>
+      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // MODELO EXPONENCIAL f(x) = a * b^x</div><pre class="arte-pre">  Y ^              /          Si b &gt; 1: crecimiento
+    |             /           Si 0 &lt; b &lt; 1: decrecimiento
+    |            /            Corte eje Y en (0, a) con a &gt; 0
+  a +...........*
+    |        .-'
+  0 +-------+---------&gt; X</pre></div>
+      <h2>Conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Forma general.</b> $f(x) = a \cdot b^x$, con $a \neq 0$, $b &gt; 0$ y $b \neq 1$.</li>
+        <li><b>Crecimiento y decrecimiento.</b> Cuando $a &gt; 0$ y $b &gt; 1$, la función es creciente; cuando $a &gt; 0$ y $0 &lt; b &lt; 1$, es decreciente.</li>
+        <li><b>Parámetros.</b> $a$ representa el valor inicial cuando $x = 0$, y $b$ es el factor de cambio por cada unidad de $x$.</li>
+        <li><b>Uso de herramientas y contraste.</b> Graficar a mano y con software (como GeoGebra) ayuda a verificar tendencias, leer valores y revisar si el modelo se ajusta o tiene límites en la realidad.</li>
+      </ul>
+      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
+        <div class="ej-item">$f(x) = 100 \cdot 2^x$: parte en $100$ y se duplica cada unidad ($f(0) = 100$, $f(3) = 800$)</div>
+        <div class="ej-item">$g(x) = 80 \cdot (0,5)^x$: parte en $80$ y se reduce a la mitad en cada paso</div>
+      </div></div>
+      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>El crecimiento de una población o cultivo, la difusión de un mensaje o el enfriamiento/decaimiento de una magnitud pueden aproximarse con funciones exponenciales en ciertos tramos.</div>
+      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">En los modelos exponenciales, el cambio absoluto aumenta cada vez más rápido cuando se crece, aunque el factor multiplicativo sea constante.</span><span class="fa" hidden>Contrastar una tabla de datos reales con su gráfico exponencial permite detectar cuándo un modelo deja de ser válido a largo plazo.</span></div>
+      <div class="nav-lecciones"><a class="nv" href="#L2">← Toma de decisiones con probabilidades condicionales</a><a class="nv" href="#L4">Aplicación de modelos con la función logarítmica →</a></div>
+    </article>
+
+    <article class="lesson" id="L4" data-unidad="2" hidden>
+      <div class="meta-bar"><span>Unidad 2 · Modelos matemáticos</span><span>Tema 4 de 6 · OA 3</span></div>
+      <h1>Aplicación de modelos con la función logarítmica</h1>
+      <p class="intro">La función logarítmica permite modelar y analizar situaciones en que intervienen escalas amplias o donde se busca despejar el tiempo o el exponente en un proceso multiplicativo.</p>
+      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // MODELO LOGARITMICA f(x) = log_b(x)</div><pre class="arte-pre">  Y ^           .--- f(x) = log_b(x), b &gt; 1
+    |         .'
+    |       .'
+    |     .'
+    +----*----------&gt; X   dominio: x &gt; 0
+         | (1, 0)
+        asintota vertical x = 0</pre></div>
+      <h2>Conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Forma básica.</b> $f(x) = \log_b(x)$, con $b &gt; 0$, $b \neq 1$ y dominio $x &gt; 0$.</li>
+        <li><b>Relación con la exponencial.</b> $\log_b(y) = x \iff b^x = y$; permite encontrar valores de entrada o tiempos asociados a un resultado dado.</li>
+        <li><b>Comportamiento gráfico.</b> Para $b &gt; 1$, crece cada vez más lento a medida que $x$ aumenta y pasa por $(1, 0)$, con asíntota vertical en $x = 0$.</li>
+        <li><b>Modelamiento e interpretación.</b> Se usa para interpretar escalas, comparar órdenes de magnitud y evaluar el alcance del modelo en contextos concretos.</li>
+      </ul>
+      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
+        <div class="ej-item">$f(x) = \log_2(x)$: $f(1) = 0$, $f(2) = 1$, $f(8) = 3$</div>
+        <div class="ej-item">Si un modelo da $10^t = 1.000$, entonces $t = \log_{10}(1.000) = 3$</div>
+      </div></div>
+      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Las escalas que miden fenómenos con valores muy dispares —como intensidad sonora, acidez o sismos— se apoyan en relaciones logarítmicas para hacer manejables los números.</div>
+      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Aunque $\log_b(x)$ crece indefinidamente para $b &gt; 1$, lo hace a un ritmo mucho más lento que cualquier función lineal o exponencial.</span><span class="fa" hidden>El dominio restringido $x &gt; 0$ de la función logarítmica básica recuerda que en su definición el argumento debe ser positivo.</span></div>
+      <div class="nav-lecciones"><a class="nv" href="#L3">← Aplicación de modelos con la función exponencial</a><a class="nv" href="#L5">Resolución de problemas de ángulos en circunferencias →</a></div>
+    </article>
+
+    <article class="lesson" id="L5" data-unidad="3" hidden>
+      <div class="meta-bar"><span>Unidad 3 · Formas circulares</span><span>Tema 5 de 6 · OA 4</span></div>
+      <h1>Resolución de problemas de ángulos en circunferencias</h1>
+      <p class="intro">Las circunferencias aparecen en ruedas, estructuras, arquitectura y objetos cotidianos. Reconocer las relaciones entre ángulos del centro, inscritos, interiores y exteriores permite resolver problemas geométricos y justificar propiedades.</p>
+      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // ANGULO DEL CENTRO E INSCRITO</div><pre class="arte-pre">          .---.
+        .'  .  `.       Angulo del centro = arco AB
+       /   / \   \      Angulo inscrito  = (1/2) * arco AB
+      |   *---*   |
+       \   \ /   /      Mismo arco =&gt; centro = 2 * inscrito
+        `.  '  .'
+          `---'</pre></div>
+      <h2>Conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Ángulo del centro y ángulo inscrito.</b> Un ángulo inscrito que subtiende el mismo arco que un ángulo del centro mide la mitad de este.</li>
+        <li><b>Ángulo inscrito en una semicircunferencia.</b> Todo ángulo inscrito que abarca un diámetro mide $90^\circ$.</li>
+        <li><b>Ángulos que subtienden el mismo arco.</b> Dos o más ángulos inscritos sobre el mismo arco tienen igual medida.</li>
+        <li><b>Ángulos interiores y exteriores.</b> Se relacionan con las medidas angulares de los arcos que determinan en la circunferencia, usando lenguaje geométrico y argumentación deductiva.</li>
+      </ul>
+      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
+        <div class="ej-item">Si un ángulo del centro mide $80^\circ$, un ángulo inscrito que subtiende el mismo arco mide $40^\circ$</div>
+        <div class="ej-item">Si un triángulo está inscrito en una circunferencia y uno de sus lados es el diámetro, el ángulo opuesto a ese diámetro mide $90^\circ$</div>
+      </div></div>
+      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>El diseño de arcos, rotondas, piezas circulares o lentes ópticas depende de relaciones angulares precisas para asegurar simetría y encaje.</div>
+      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">El teorema de que un ángulo inscrito sobre un diámetro es recto se asocia tradicionalmente a Tales de Mileto.</span><span class="fa" hidden>Verificar construcciones con software geométrico dinámico ayuda a comprobar que la medida angular se conserva al mover puntos sobre el arco.</span></div>
+      <div class="nav-lecciones"><a class="nv" href="#L4">← Aplicación de modelos con la función logarítmica</a><a class="nv" href="#L6">Resolución de problemas de segmentos en circunferencias →</a></div>
+    </article>
+
+    <article class="lesson" id="L6" data-unidad="3" hidden>
+      <div class="meta-bar"><span>Unidad 3 · Formas circulares</span><span>Tema 6 de 6 · OA 4</span></div>
+      <h1>Resolución de problemas de segmentos en circunferencias</h1>
+      <p class="intro">Cuando cuerdas, secantes y tangentes se intersectan en una circunferencia o en su exterior, los segmentos que se forman cumplen relaciones proporcionales que permiten calcular longitudes desconocidas.</p>
+      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // RELACIONES DE SEGMENTOS</div><pre class="arte-pre">  Cuerdas:   PA * PB = PC * PD
+  Secantes:  PA * PB = PC * PD  (desde punto exterior P)
+  Tangente:  PT^2 = PA * PB</pre></div>
+      <h2>Conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Teorema de las cuerdas.</b> Si dos cuerdas $AB$ y $CD$ se intersectan en un punto $P$ interior a la circunferencia, el producto de los segmentos de una cuerda es igual al de la otra: $PA \cdot PB = PC \cdot PD$.</li>
+        <li><b>Teorema de las secantes.</b> Desde un punto exterior $P$, si dos secantes cortan a la circunferencia en $A, B$ y en $C, D$, se cumple $PA \cdot PB = PC \cdot PD$ (considerando los segmentos desde $P$ hasta cada punto de corte).</li>
+        <li><b>Teorema de la tangente y la secante.</b> Si desde un punto exterior $P$ se traza una tangente con punto de tangencia $T$ y una secante que corta en $A$ y $B$, se cumple $PT^2 = PA \cdot PB$.</li>
+        <li><b>Modelamiento y validación.</b> Identificar correctamente qué segmento corresponde a cada parte de la fórmula evita errores al resolver problemas geométricos.</li>
+      </ul>
+      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
+        <div class="ej-item">Dos cuerdas se cortan en $P$ con segmentos de $4$ y $6$ en una, y $3$ y $x$ en la otra: $4 \cdot 6 = 3 \cdot x \Rightarrow x = 8$</div>
+        <div class="ej-item">Desde $P$ exterior, una tangente mide $PT = 6$ y una secante corta en $A$ (con $PA = 4$) y $B$: $6^2 = 4 \cdot PB \Rightarrow PB = 9$</div>
+      </div></div>
+      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Al calcular distancias, radios o tramos en estructuras curvas, arcos o trayectorias circulares, estas relaciones permiten hallar medidas faltantes a partir de trazos conocidos.</div>
+      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Todas estas relaciones de segmentos en la circunferencia se conectan con la semejanza de triángulos.</span><span class="fa" hidden>En la relación de secantes, siempre se multiplica el segmento exterior completo por el segmento secante total desde el punto exterior.</span></div>
+      <div class="nav-lecciones"><a class="nv" href="#L5">← Resolución de problemas de ángulos en circunferencias</a><span></span></div>
+    </article>
 
   </main>
+</div>
 
-  <footer class="site-footer">
-    <div class="container">
-      3° Medio Matemática · Estructura alineada con Guía Didáctica del Docente (Santillana) y Programa de Estudios MINEDUC.
-    </div>
-  </footer>
+<footer>© <span id="year"></span> Mr. Boris · Matemática y computación</footer>
 
-  <script>
-    const buttons = document.querySelectorAll('.filter-btn');
-    const sections = document.querySelectorAll('.axis-section');
+<script>
+// Muestra solo la lección elegida (por ejemplo medio-3.html#L3), despliega su unidad y marca su viñeta
+function mostrar(scroll){
+  var id = location.hash.slice(1);
+  var arts = document.querySelectorAll(".lesson"), act = null;
+  arts.forEach(function(a){ if(a.id === id){ act = a; } });
+  if(!act){ id = "L1"; act = document.getElementById("L1"); }
+  arts.forEach(function(a){ a.hidden = (a.id !== id); });
 
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        buttons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
+  var unidadId = act ? act.dataset.unidad : "1";
+  document.querySelectorAll(".unidad-grupo").forEach(function(grp){
+    grp.open = (grp.dataset.unidad === unidadId);
+  });
 
-        const selected = btn.dataset.axis;
-        sections.forEach((sec) => {
-          if (selected === 'all' || sec.dataset.axis === selected) {
-            sec.classList.remove('hidden');
-          } else {
-            sec.classList.add('hidden');
-          }
-        });
-      });
-    });
-  </script>
+  var fs = act.querySelectorAll(".fa"), r = Math.floor(Math.random() * fs.length);
+  fs.forEach(function(f, j){ f.hidden = (j !== r); });
+
+  document.querySelectorAll(".side a.sl").forEach(function(l){
+    l.classList.toggle("on", l.getAttribute("href") === "#" + id);
+  });
+
+  if(window.MathJax && typeof window.MathJax.typesetPromise === "function"){
+    window.MathJax.typesetPromise();
+  }
+
+  if(scroll){ document.getElementById("contenido").scrollIntoView({ behavior: "smooth" }); }
+}
+window.addEventListener("hashchange", function(){ mostrar(true); });
+document.getElementById("year").textContent = new Date().getFullYear();
+mostrar(false);
+</script>
 </body>
 </html>
