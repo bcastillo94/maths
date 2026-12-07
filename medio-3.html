@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matemática 3° Medio — Contenidos por Ejes | Guía Didáctica</title>
+  <style>
+    /* ==========================================================================
+       VARIABLES DE ESTILO (Ajusta aquí para igualar exactamente tus páginas previas)
+       ========================================================================== */
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef2f7;
+      --text-primary: #1b2432;
+      --text-secondary: #4a5568;
+      --accent-primary: #1e40af;      /* Azul institucional ajustable */
+      --accent-secondary: #0f766e;    /* Verde secundario ajustable */
+      --accent-warm: #b45309;         /* Énfasis / orientaciones */
+      --border-color: #d8e0ea;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    /* Encabezado */
+    .site-header {
+      background: linear-gradient(135deg, var(--accent-primary), #172554);
+      color: #ffffff;
+      padding: 2.25rem 1.5rem;
+      border-bottom: 4px solid var(--accent-secondary);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .header-meta {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.9;
+      margin-bottom: 0.4rem;
+    }
+
+    .site-header h1 {
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .site-header p {
+      max-width: 760px;
+      font-size: 1rem;
+      opacity: 0.95;
+    }
+
+    /* Barra de filtros por eje */
+    .axis-nav {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .axis-nav-inner {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0.75rem 0;
+    }
+
+    .filter-btn {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-primary);
+      color: #ffffff;
+      border-color: var(--accent-primary);
+    }
+
+    /* Contenido principal */
+    main {
+      padding: 2rem 0 3.5rem;
+    }
+
+    .axis-section {
+      margin-bottom: 2.75rem;
+    }
+
+    .axis-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .axis-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    .axis-badge {
+      background: var(--bg-subtle);
+      color: var(--accent-secondary);
+      border: 1px solid var(--border-color);
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-unit {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.65rem;
+      color: var(--text-primary);
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.85rem;
+    }
+
+    .topic-list {
+      list-style: none;
+      margin-bottom: 1rem;
+    }
+
+    .topic-list li {
+      position: relative;
+      padding-left: 1.15rem;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .topic-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0.25rem;
+      color: var(--accent-primary);
+      font-weight: bold;
+    }
+
+    .doc-box {
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent-warm);
+      padding: 0.75rem 0.9rem;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .doc-box strong {
+      color: var(--text-primary);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .site-footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 1.5rem 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-meta">Matemática · 3° Medio · Formación General</div>
+      <h1>Contenidos por Ejes Temáticos y Guía Didáctica</h1>
+      <p>
+        Organización curricular y didáctica basada en la Guía Didáctica del Docente (Tomo 1 y Tomo 2)
+        y programa de estudios de 3° medio, articulada por ejes, Objetivos de Aprendizaje y orientaciones de aula.
+      </p>
+    </div>
+  </header>
+
+  <nav class="axis-nav" aria-label="Filtrar por eje temático">
+    <div class="container axis-nav-inner">
+      <button class="filter-btn active" data-axis="all">Todos los ejes</button>
+      <button class="filter-btn" data-axis="algebra-funciones">Álgebra y Funciones</button>
+      <button class="filter-btn" data-axis="geometria">Geometría</button>
+      <button class="filter-btn" data-axis="probabilidad-estadistica">Probabilidad y Estadística</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- EJE 1: ÁLGEBRA Y FUNCIONES -->
+    <section class="axis-section" data-axis="algebra-funciones">
+      <div class="axis-header">
+        <h2 class="axis-title">Eje: Álgebra y Funciones</h2>
+        <span class="axis-badge">Unidad 2 · OA 3 (OA a, OA e, OA f)</span>
+      </div>
+      <div class="cards-grid">
+        <article class="card">
+          <div>
+            <div class="card-unit">Unidad 2 · Lección 3 (Págs. 30–43 TE / 94–105 GDD)</div>
+            <h3>Aplicación de modelos con la función exponencial</h3>
+            <p>
+              Modelamiento de fenómenos de crecimiento y decrecimiento exponencial de forma manuscrita
+              y mediante herramientas tecnológicas, contrastando información digital.
+            </p>
+            <ul class="topic-list">
+              <li>Caracterización de modelos exponenciales y análisis de su comportamiento.</li>
+              <li>Modificación de parámetros y lectura de crecimiento/decrecimiento.</li>
+              <li>Evaluación de supuestos y limitaciones del modelo en contextos reales.</li>
+            </ul>
+          </div>
+          <div class="doc-box">
+            <strong>Guía Docente:</strong> Fichas BDA 1 a 7, cápsulas de urgencia climática y pueblos originarios, y evaluación formativa (págs. 96–97).
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-unit">Unidad 2 · Lección 4 (Págs. 44–55 TE / 106–117 GDD)</div>
+            <h3>Aplicación de modelos con la función logarítmica</h3>
+            <p>
+              Construcción y análisis de modelos logarítmicos para interpretar magnitudes y escalas de
+              crecimiento/decrecimiento, apoyados en representación gráfica y verificación de datos.
+            </p>
+            <ul class="topic-list">
+              <li>Caracterización de funciones logarítmicas y relación inversa con lo exponencial.</li>
+              <li>Variación de parámetros y predicción de escenarios.</li>
+              <li>Trabajo colaborativo en resolución de problemas no rutinarios (OA a).</li>
+            </ul>
+          </div>
+          <div class="doc-box">
+            <strong>Guía Docente:</strong> Fichas BDA 8 a 13, conexiones interdisciplinarias y evaluación formativa (págs. 98–99).
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EJE 2: GEOMETRÍA -->
+    <section class="axis-section" data-axis="geometria">
+      <div class="axis-header">
+        <h2 class="axis-title">Eje: Geometría</h2>
+        <span class="axis-badge">Unidad 3 · OA 4 (OA a, OA d)</span>
+      </div>
+      <div class="cards-grid">
+        <article class="card">
+          <div>
+            <div class="card-unit">Unidad 3 · Lección 5 (Págs. 60–69 TE / 120–129 GDD)</div>
+            <h3>Resolución de problemas de ángulos en circunferencias</h3>
+            <p>
+              Resolución de problemas de geometría euclidiana vinculados a ángulos y arcos en la
+              circunferencia de forma manuscrita y con software geométrico.
+            </p>
+            <ul class="topic-list">
+              <li>Relaciones métricas entre ángulos centrales, inscritos y arcos asociados.</li>
+              <li>Ángulos interiores, exteriores, semiinscritos y exinscritos.</li>
+              <li>Argumentación con lenguaje simbólico y justificación de conjeturas (OA d).</li>
+            </ul>
+          </div>
+          <div class="doc-box">
+            <strong>Guía Docente:</strong> Fichas BDA 2 a 5, recursos de pueblos originarios y evaluación formativa (págs. 134–135).
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-unit">Unidad 3 · Lección 6 (Págs. 70–77 TE / 130–137 GDD)</div>
+            <h3>Resolución de problemas de segmentos en circunferencias</h3>
+            <p>
+              Aplicación de teoremas y relaciones proporcionales entre cuerdas, secantes y tangentes
+              en la circunferencia para resolver problemas geométricos y modelar entornos.
+            </p>
+            <ul class="topic-list">
+              <li>Relaciones de segmentos determinados por cuerdas que se intersecan.</li>
+              <li>Relaciones entre secantes y tangentes trazadas desde un punto exterior.</li>
+              <li>Construcción colaborativa de estrategias y validación de resultados (OA a).</li>
+            </ul>
+          </div>
+          <div class="doc-box">
+            <strong>Guía Docente:</strong> Fichas BDA 6 a 11, cápsulas de urgencia climática e interdisciplinariedad, y evaluación formativa (págs. 136–137).
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EJE 3: PROBABILIDAD Y ESTADÍSTICA -->
+    <section class="axis-section" data-axis="probabilidad-estadistica">
+      <div class="axis-header">
+        <h2 class="axis-title">Eje: Probabilidad y Estadística</h2>
+        <span class="axis-badge">Unidad 1 · OA 2 (OA c, OA d)</span>
+      </div>
+      <div class="cards-grid">
+        <article class="card">
+          <div>
+            <div class="card-unit">Unidad 1 · Lección 1 (Págs. 8–19 TE / 26–37 GDD)</div>
+            <h3>Toma de decisiones con medidas de dispersión</h3>
+            <p>
+              Análisis crítico de la variabilidad y homogeneidad de conjuntos de datos para tomar
+              decisiones fundamentadas en salud, deporte y vida cotidiana.
+            </p>
+            <ul class="topic-list">
+              <li>Datos no agrupados: desviación media, varianza, desviación estándar y coeficiente de variación.</li>
+              <li>Datos agrupados en intervalos: estimación mediante marca de clase y frecuencias.</li>
+              <li>Comparación de muestras y argumentación de decisiones (OA c, OA d).</li>
+            </ul>
+          </div>
+          <div class="doc-box">
+            <strong>Guía Docente:</strong> Audios y fichas BDA (incluye *Plogging*), orientaciones de errores frecuentes y evaluación formativa (págs. 52–53).
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-unit">Unidad 1 · Lección 2 (Págs. 20–27 TE / 38–45 GDD)</div>
+            <h3>Toma de decisiones con probabilidades condicionales</h3>
+            <p>
+              Modelamiento de situaciones de incerteza mediante diagramas de árbol y probabilidad
+              condicional para evaluar riesgos y fundamentar elecciones.
+            </p>
+            <ul class="topic-list">
+              <li>Construcción e interpretación de diagramas de árbol de frecuencias y probabilidades.</li>
+              <li>Probabilidad condicional $P(A \mid B)$ e intersección de eventos en contextos reales.</li>
+              <li>Evaluación del alcance y límites de los argumentos probabilísticos (OA d).</li>
+            </ul>
+          </div>
+          <div class="doc-box">
+            <strong>Guía Docente:</strong> Fichas BDA 12 a 14, conexión con Historia/Educación Física y evaluación formativa (págs. 54–55).
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      3° Medio Matemática · Estructura alineada con Guía Didáctica del Docente (Santillana) y Programa de Estudios MINEDUC.
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const sections = document.querySelectorAll('.axis-section');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const selected = btn.dataset.axis;
+        sections.forEach((sec) => {
+          if (selected === 'all' || sec.dataset.axis === selected) {
+            sec.classList.remove('hidden');
+          } else {
+            sec.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
