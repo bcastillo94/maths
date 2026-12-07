@@ -3,22 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Contenidos, ejemplos y recursos de Matemática para 7° básico: Números, Álgebra, Geometría y Probabilidad.">
-<title>Mr. Boris | Matemática 7° básico</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>
-window.MathJax = {
-  tex: {
-    inlineMath: [['$', '$'], ['\\(', '\\)']],
-    displayMath: [['$$', '$$'], ['\\[', '\\]']],
-    processEscapes: true
-  },
-  options: {
-    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-  }
-};
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<meta name="description" content="Recursos de matemática para enseñanza básica, media y PAES.">
+<title>Profe Boris | Matemática paso a paso</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 :root{
   --cielo:#1262B0;
@@ -27,1237 +14,1254 @@ window.MathJax = {
   --tinta:#111014;
   --gris:#66656D;
   --fondo:#F7F6F2;
-  --borde:#E6E4DD;
   --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',system-ui,sans-serif;
+  --pac-amarillo:#FFCC00;
+  --pac-azul:#2121FF;
+  --pac-negro:#07070E;
+  --pac-fantasma:#FF3B5C;
+  --pac-cyan:#00F0FF;
+  --ok:#22C55E;
+  --err:#EF4444;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.65 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.6 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif}
+body.modal-abierto{overflow:hidden}
 a{color:inherit;text-decoration:none}
-button,summary{font:inherit;color:inherit;cursor:pointer}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
 :focus-visible{outline:3px solid var(--violeta);outline-offset:2px}
-h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;letter-spacing:-.025em;margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.06;letter-spacing:-.025em;margin:0}
+h2{font-size:clamp(32px,4.5vw,52px);text-align:center}
+.wrap{width:min(1080px,100% - 32px);margin:auto}
+section{padding:80px 0}
 
-.wrap{width:min(1140px,100% - 32px);margin:auto}
-
-/* Barra superior estilo index.html */
-header{position:fixed;inset:12px 0 auto;z-index:30}
-nav{
-  display:flex;align-items:center;gap:4px;
-  width:min(740px,100% - 24px);margin:auto;padding:7px 10px;
-  background:#fff;border-radius:99px;box-shadow:0 8px 28px #11101422
-}
+header{position:fixed;inset:12px 0 auto;z-index:20}
+nav{display:flex;align-items:center;gap:4px;width:min(740px,100% - 24px);margin:auto;padding:7px 10px;background:#fff;border-radius:99px;box-shadow:0 8px 28px #11101422}
 nav .marca{display:flex;align-items:center;gap:8px;margin-right:auto;font-weight:600;white-space:nowrap}
 nav img{width:36px;height:36px;object-fit:contain}
 nav div{display:flex;overflow-x:auto}
-nav div a{padding:7px 14px;border-radius:99px;color:var(--gris);font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
-nav div a:hover{background:#EEEDEA;color:var(--tinta)}
+nav div a, nav div button.nav-juego{
+  border:0;background:none;padding:7px 14px;border-radius:99px;
+  color:var(--gris);font-size:14px;font-weight:500;white-space:nowrap;transition:.2s
+}
+nav div a:hover, nav div button.nav-juego:hover{background:#EEEDEA;color:var(--tinta)}
+nav div button.nav-juego{color:var(--violeta);font-weight:600}
 
-/* Cabecera del curso */
-.curso-hero{
-  position:relative;overflow:hidden;
-  padding:116px 0 64px;color:#fff;
-  background:linear-gradient(135deg,var(--cielo) 0%,var(--azul) 65%,var(--violeta) 100%);
-}
-.curso-hero::after{
-  content:"";position:absolute;inset:auto 0 0;height:44px;
-  background:linear-gradient(transparent,var(--fondo));
-}
-.migas{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:6px 14px;border-radius:99px;
-  background:#ffffff24;border:1px solid #ffffff44;
-  font-size:13px;font-weight:500;margin-bottom:16px;
-}
-.migas a:hover{text-decoration:underline}
-.curso-hero h1{font-size:clamp(36px,6vw,64px);margin-bottom:10px}
-.curso-hero p{font-size:18px;max-width:56ch;margin:0;color:#ffffffeb}
+.hero{position:relative;overflow:hidden;min-height:90svh;display:flex;align-items:center;padding:120px 0 150px;color:#fff}
+.hero-bg{position:absolute;inset:-10% 0;background:linear-gradient(#1262B0cc,#4B5BFF88),url('./fondo.jpg') center/cover,var(--cielo)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:180px;background:linear-gradient(transparent,var(--fondo))}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center}
+h1{font-size:clamp(48px,8vw,104px)}
+h1 span{display:block;animation:subir .9s backwards cubic-bezier(.2,.8,.2,1)}
+h1 span+span{animation-delay:.15s}
+.hero p{font-size:19px;max-width:38ch}
+.foto{width:100%;max-width:320px;aspect-ratio:4/5;object-fit:cover;border-radius:28px;border:6px solid #ffffff55;justify-self:end;animation:flotar 7s ease-in-out infinite}
 
-/* Estructura principal: Sidebar + Contenido */
-.layout{
+.niveles{position:relative;z-index:2;margin-top:-110px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start;perspective:900px}
+.nivel{background:#ffffffc9;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid #fff;border-radius:26px;padding:0 22px;box-shadow:0 18px 40px #11101418;transition:transform .2s}
+summary{cursor:pointer;list-style:none;padding:22px 0;font:600 28px var(--display);letter-spacing:-.02em}
+summary small{display:block;font:400 14px var(--display);color:var(--gris);letter-spacing:0;margin-top:4px}
+.nivel a{
+  display:block;width:100%;text-align:left;border:0;padding:11px 14px;margin-bottom:8px;
+  border-radius:14px;background:#fff;font-weight:500;transition:.2s
+}
+.nivel a:hover{background:var(--violeta);color:#fff}
+.nivel[open]{padding-bottom:12px}
+
+/* Bloque Juegos Matemáticos con 4 pestañitas */
+.juegos-hub{background:#EFECE4;border-top:1px solid #e2dfd7;border-bottom:1px solid #e2dfd7}
+.juegos-sub{text-align:center;color:var(--gris);margin:10px auto 24px;max-width:52ch}
+.pestanas-juegos{
   display:grid;
-  grid-template-columns:305px minmax(0,1fr);
-  gap:28px;
-  align-items:start;
-  padding:24px 0 80px;
+  grid-template-columns:repeat(4, minmax(180px, 1fr));
+  gap:14px;
+  max-width:920px;
+  margin:0 auto;
 }
-.side{
+.pestana-juego{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+  text-align:left;
+  border:2px solid #e3dfd5;
+  border-radius:20px;
+  padding:18px;
   background:#fff;
-  border:1px solid var(--borde);
-  border-radius:26px;
-  padding:16px;
-  box-shadow:0 12px 32px #1110140d;
-  display:grid;
-  gap:10px;
+  box-shadow:0 8px 22px #1110140d;
+  transition:transform .22s, border-color .22s, box-shadow .22s;
 }
-@media(min-width:920px){
-  .side{position:sticky;top:88px;max-height:calc(100vh - 108px);overflow-y:auto}
+.pestana-juego:hover{
+  transform:translateY(-4px);
+  border-color:var(--violeta);
+  box-shadow:0 14px 28px #5519FF22;
+}
+.pestana-juego strong{
+  font-family:var(--display);
+  font-size:20px;
+  font-weight:600;
+  letter-spacing:-.02em;
+  color:var(--tinta);
+}
+.pestana-juego span{
+  font-size:13px;
+  color:var(--gris);
+  line-height:1.4;
+}
+.pestana-juego small{
+  margin-top:auto;
+  padding-top:8px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--violeta);
 }
 
-/* Ejes agrupados y desplegables */
-.eje-grupo{
-  border:1px solid var(--borde);
-  border-radius:18px;
-  background:var(--fondo);
+/* ==========================================
+   PANTALLA COMPLETA DE JUEGOS (ESC PARA SALIR)
+   ========================================== */
+.juegos-fullscreen{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  padding:68px 16px 36px;
+  overflow-y:auto;
+  background:radial-gradient(circle at top, #12122e 0%, var(--pac-negro) 78%);
+  color:#fff;
+  text-align:center;
+  animation:aparecerJuego .2s ease-out;
+}
+.juegos-fullscreen.abierto{display:flex}
+@keyframes aparecerJuego{
+  from{opacity:0;transform:scale(.98)}
+  to{opacity:1;transform:scale(1)}
+}
+.btn-cerrar-esc{
+  position:fixed;
+  top:16px;
+  right:18px;
+  z-index:110;
+  border:2px solid var(--pac-cyan);
+  border-radius:8px;
+  padding:10px 14px;
+  background:#0a0a1c;
+  color:var(--pac-cyan);
+  font-family:'Press Start 2P', monospace;
+  font-size:10px;
+  box-shadow:0 0 16px rgba(0, 240, 255, .25);
+  transition:.2s;
+}
+.btn-cerrar-esc:hover{background:var(--pac-cyan);color:#000}
+
+.selector-juegos{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:14px 0 22px;
+  max-width:860px;
+}
+.btn-modo{
+  border:2px solid #353575;
+  border-radius:10px;
+  padding:10px 14px;
+  background:#0c0c20;
+  color:#cfd3ff;
+  font-family:'Press Start 2P', monospace;
+  font-size:10px;
+  line-height:1.4;
+  transition:.2s;
+}
+.btn-modo:hover{border-color:var(--pac-amarillo);color:#fff}
+.btn-modo[aria-selected="true"]{
+  background:var(--pac-amarillo);
+  color:#000;
+  border-color:#fff;
+  box-shadow:0 0 18px rgba(255, 204, 0, .45);
+}
+
+.escena-juego{
+  display:none;
+  width:min(680px, 100%);
+  margin:0 auto;
+}
+.escena-juego.activa{display:block}
+
+.cabina{
+  width:100%;
+  padding:24px;
+  background:#04040a;
+  border:4px solid var(--pac-azul);
+  border-radius:16px;
+  box-shadow:0 0 0 4px #04040a, 0 0 0 8px var(--pac-azul), 0 0 35px rgba(33, 33, 255, 0.35);
+}
+.titulo-retro{
+  font-family:'Press Start 2P', monospace;
+  font-size:clamp(18px, 3vw, 28px);
+  color:var(--pac-amarillo);
+  text-shadow:3px 3px 0 #b83200;
+  line-height:1.35;
+  margin-bottom:8px;
+}
+.sub-retro{
+  font-family:'Press Start 2P', monospace;
+  font-size:10px;
+  color:var(--pac-cyan);
+  margin:0 0 18px;
+  line-height:1.6;
+}
+.hud{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  padding-bottom:14px;
+  margin-bottom:18px;
+  border-bottom:3px dashed #2121ff66;
+  font-family:'Press Start 2P', monospace;
+  font-size:11px;
+}
+.hud-item span{color:var(--pac-amarillo)}
+.vidas{display:flex;align-items:center;gap:6px}
+.vida-pac{
+  display:inline-block;
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:conic-gradient(from 40deg, transparent 0deg 80deg, var(--pac-amarillo) 80deg 360deg);
+  transition:.3s;
+}
+.vida-pac.perdida{opacity:.2;filter:grayscale(1)}
+
+/* 1. MATH-MAN CON AVANCE POR UNIDADES A LA DERECHA */
+.pista-unidades{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(8, 1fr);
+  align-items:center;
+  background:#09091a;
+  border:2px solid #2b2bff88;
+  border-radius:12px;
+  padding:14px 8px;
+  margin-bottom:20px;
+  min-height:64px;
+}
+.celda-unidad{
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:36px;
+}
+.punto-unidad{
+  width:10px;
+  height:10px;
+  border-radius:2px;
+  background:#FFB8AE;
+  transition:transform .25s, opacity .25s;
+}
+.punto-unidad.comido{
+  opacity:0;
+  transform:scale(0);
+}
+.pacman-movil{
+  position:absolute;
+  left:0;
+  top:50%;
+  width:calc(100% / 8);
+  height:36px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transform:translate(calc(var(--unidad, 0) * 100%), -50%);
+  transition:transform .32s cubic-bezier(.22, 1.25, .36, 1);
+  z-index:2;
+}
+.pacman-cuerpo{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:var(--pac-amarillo);
+  animation:masticar .45s infinite alternate;
+}
+@keyframes masticar{
+  0%{clip-path:polygon(100% 50%, 100% 15%, 50% 50%, 100% 85%, 100% 50%, 0% 50%, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 50%)}
+  100%{clip-path:polygon(100% 50%, 100% 48%, 50% 50%, 100% 52%, 100% 50%, 0% 50%, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 50%)}
+}
+.fantasma-meta{
+  width:26px;
+  height:28px;
+  background:var(--pac-fantasma);
+  border-radius:14px 14px 2px 2px;
+  position:relative;
+  transition:background .3s;
+}
+.fantasma-meta.asustado{background:#2121FF}
+.fantasma-meta::before, .fantasma-meta::after{
+  content:"";position:absolute;top:7px;width:6px;height:8px;background:#fff;border-radius:50%;
+}
+.fantasma-meta::before{left:5px}
+.fantasma-meta::after{right:5px}
+
+.pregunta-retro{
+  font-family:'Press Start 2P', monospace;
+  font-size:clamp(20px, 4vw, 32px);
+  color:#fff;
+  margin:14px 0 20px;
+  line-height:1.4;
+}
+.form-retro{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.input-retro{
+  width:180px;
+  max-width:100%;
+  border:3px solid var(--pac-cyan);
+  border-radius:8px;
+  padding:13px 14px;
+  background:#0f0f24;
+  color:var(--pac-amarillo);
+  font-family:'Press Start 2P', monospace;
+  font-size:16px;
+  text-align:center;
+}
+.input-retro:focus{outline:none;box-shadow:0 0 15px var(--pac-cyan)}
+.btn-retro{
+  border:3px solid #fff;
+  border-radius:8px;
+  padding:14px 20px;
+  background:var(--pac-amarillo);
+  color:#000;
+  font-family:'Press Start 2P', monospace;
+  font-size:12px;
+  box-shadow:0 5px 0 #b8860b;
+  transition:transform .1s, box-shadow .1s;
+}
+.btn-retro:active{transform:translateY(4px);box-shadow:0 1px 0 #b8860b}
+.fb-retro{
+  min-height:2.2em;
+  margin:16px 0 10px;
+  font-family:'Press Start 2P', monospace;
+  font-size:11px;
+  line-height:1.6;
+  color:var(--pac-cyan);
+}
+.fb-retro.ok{color:#39FF14}
+.fb-retro.err{color:var(--pac-fantasma)}
+.acciones-retro{
+  display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:8px;
+}
+.btn-sec-retro{
+  border:2px solid #ffffff44;border-radius:6px;background:#14142b;color:#fff;
+  padding:9px 13px;font-family:'Press Start 2P', monospace;font-size:10px;transition:.2s;
+}
+.btn-sec-retro:hover{border-color:var(--pac-amarillo);color:var(--pac-amarillo)}
+.sacudir{animation:sacudir .35s}
+@keyframes sacudir{
+  0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}
+}
+
+/* 2. JUEGO NÚMERO PI Y BARRA DE DECIMALES */
+.pi-display{
+  font-family:'Press Start 2P', monospace;
+  font-size:clamp(18px, 3vw, 26px);
+  color:var(--pac-amarillo);
+  margin:10px 0 14px;
+}
+.barra-pi{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:6px;
+  padding:14px;
+  margin:12px auto 18px;
+  background:#0a0a1c;
+  border:2px solid #2b2bff77;
+  border-radius:12px;
+  min-height:66px;
+}
+.celda-pi{
+  width:38px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:8px;
+  font-family:'Press Start 2P', monospace;
+  font-size:14px;
+  background:#151530;
+  color:#7c82b8;
+  border:2px solid #282854;
+}
+.celda-pi.correcto{
+  background:rgba(34, 197, 94, .2);
+  border-color:var(--ok);
+  color:#4ade80;
+  box-shadow:0 0 10px rgba(34, 197, 94, .3);
+}
+.celda-pi.incorrecto{
+  background:rgba(239, 68, 68, .22);
+  border-color:var(--err);
+  color:#f87171;
+  box-shadow:0 0 10px rgba(239, 68, 68, .35);
+}
+.celda-pi.actual{
+  border-color:var(--pac-amarillo);
+  color:#fff;
+}
+
+/* 3. PATO MULTIPLICADOR (SIN LÍMITE DE TIEMPO) */
+.pista-pato{
+  position:relative;
+  background:linear-gradient(180deg, #0b2342 0%, #091629 70%, #123a24 70%, #0d291a 100%);
+  border:2px solid #38bdf866;
+  border-radius:12px;
+  padding:16px 14px;
+  margin-bottom:18px;
   overflow:hidden;
 }
-.eje-summary{
-  list-style:none;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:12px 14px;
-  font-size:12px;letter-spacing:.07em;text-transform:uppercase;
-  color:var(--cielo);font-weight:700;
-  user-select:none;
-}
-.eje-summary::-webkit-details-marker{display:none}
-.eje-izq{display:flex;align-items:center;gap:9px}
-.eje-num{
-  width:22px;height:22px;border-radius:50%;
-  background:var(--azul);color:#fff;
-  display:inline-flex;align-items:center;justify-content:center;
-  font-size:11px;font-weight:700;flex:none;
-}
-.eje-flecha{font-size:11px;color:var(--gris);transition:transform .2s}
-.eje-grupo[open] .eje-flecha{transform:rotate(180deg);color:var(--violeta)}
-.eje-lista{
-  padding:4px 8px 10px;
+.pato-pasos{
   display:grid;
-  gap:4px;
+  grid-template-columns:repeat(7, 1fr);
+  align-items:end;
+  height:56px;
+  position:relative;
+}
+.pato-meta{
+  text-align:right;
+  font-family:'Press Start 2P', monospace;
+  font-size:10px;
+  color:#fde047;
+  margin-top:8px;
+}
+.pato-actor{
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:calc(100% / 7);
+  font-size:28px;
+  line-height:1;
+  transform:translateX(calc(var(--paso-pato, 0) * 100%));
+  transition:transform .35s cubic-bezier(.22, 1.25, .36, 1);
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));
+}
+.meta-bandera{
+  grid-column:7;
+  justify-self:center;
+  font-size:26px;
+}
+.selector-tabla{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-bottom:14px;
+}
+.chip-tabla{
+  border:2px solid #334155;
+  background:#0f172a;
+  color:#cbd5e1;
+  border-radius:8px;
+  padding:6px 10px;
+  font-family:'Press Start 2P', monospace;
+  font-size:10px;
+}
+.chip-tabla.activa{
+  background:var(--pac-amarillo);
+  color:#000;
+  border-color:#fff;
 }
 
-.tema-link{
-  display:flex;align-items:flex-start;gap:10px;
-  padding:8px 11px;border-radius:12px;
-  font-size:14px;font-weight:500;color:var(--tinta);
-  background:#fff;border:1px solid transparent;
-  transition:.2s;
-}
-.tema-link:hover{background:#F0EFF8;color:var(--violeta);border-color:#DDD8FF}
-.tema-link i{
-  flex:none;width:8px;height:8px;margin-top:7px;
-  border-radius:50%;background:#CBD5E1;transition:.2s;
-}
-.tema-link.on{background:var(--violeta);color:#fff;box-shadow:0 6px 18px #5519FF33}
-.tema-link.on i{background:#FFCC00}
-
-/* Tarjeta de cada lección */
-.lesson{
-  background:#fff;
-  border:1px solid var(--borde);
-  border-radius:28px;
-  padding:clamp(24px,4vw,40px);
-  box-shadow:0 16px 40px #1110140f;
-  animation:subir .35s ease-out;
-}
-.lesson[hidden]{display:none}
-@keyframes subir{from{opacity:0;transform:translateY(14px)}}
-
-.meta-bar{
-  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;
-  padding:10px 16px;border-radius:14px;
-  background:#EEF2FF;color:var(--azul);
-  font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-}
-.meta-bar span:last-child{color:var(--gris);font-weight:600}
-
-.lesson h1{font-size:clamp(30px,4.2vw,46px);margin:20px 0 12px;color:var(--tinta)}
-.intro{font-size:17px;color:#383740;margin:0 0 22px}
-
-/* Chips de subtemas */
-.subtemas-wrap{margin-bottom:26px}
-.subtemas-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gris);margin-bottom:8px}
-.subtemas-chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{
-  padding:6px 13px;border-radius:99px;
-  background:var(--fondo);border:1px solid var(--borde);
-  font-size:13px;font-weight:500;color:var(--tinta);
-}
-
-/* Imágenes hechas solo con números y símbolos */
-.arte-simbolos{
-  margin:22px 0 26px;
-  padding:16px 18px;
-  border-radius:18px;
-  background:#0D1021;
-  border:1px solid #27305C;
-  color:#A5F3FC;
-  overflow-x:auto;
-}
-.arte-cabecera{
+/* 4. JUEGO 2048 */
+.panel-2048{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:14px;
+  font-family:'Press Start 2P', monospace;
   font-size:11px;
-  font-weight:700;
-  letter-spacing:.09em;
-  text-transform:uppercase;
-  color:#FDE047;
+}
+.tablero-2048{
+  width:min(340px, 100%);
+  aspect-ratio:1 / 1;
+  margin:0 auto 14px;
+  padding:10px;
+  background:#181834;
+  border:3px solid var(--pac-azul);
+  border-radius:12px;
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  grid-template-rows:repeat(4, 1fr);
+  gap:8px;
+}
+.ficha-2048{
+  border-radius:8px;
+  background:#0c0c1e;
+  display:grid;
+  place-items:center;
+  font-family:'Press Start 2P', monospace;
+  font-size:clamp(14px, 3vw, 20px);
+  color:#fff;
+  transition:transform .12s ease, background .15s ease;
+}
+.ficha-2048[data-val="2"]{background:#25285c;color:#e0e7ff}
+.ficha-2048[data-val="4"]{background:#31357a;color:#e0e7ff}
+.ficha-2048[data-val="8"]{background:#4f46e5;color:#fff}
+.ficha-2048[data-val="16"]{background:#7c3aed;color:#fff}
+.ficha-2048[data-val="32"]{background:#9333ea;color:#fff}
+.ficha-2048[data-val="64"]{background:#db2777;color:#fff}
+.ficha-2048[data-val="128"]{background:#ea580c;color:#fff;font-size:16px}
+.ficha-2048[data-val="256"]{background:#d97706;color:#fff;font-size:16px}
+.ficha-2048[data-val="512"]{background:#ca8a04;color:#000;font-size:16px}
+.ficha-2048[data-val="1024"]{background:#eab308;color:#000;font-size:13px}
+.ficha-2048[data-val="2048"]{background:#39FF14;color:#000;font-size:13px;box-shadow:0 0 16px #39FF14}
+
+.controles-2048{
+  display:grid;
+  grid-template-columns:repeat(3, 52px);
+  justify-content:center;
+  gap:6px;
   margin-bottom:10px;
 }
-.arte-pre{
-  margin:0;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:13px;
-  line-height:1.25;
-  white-space:pre;
+.controles-2048 button{
+  height:42px;
+  border:2px solid var(--pac-cyan);
+  border-radius:8px;
+  background:#0f0f24;
+  color:var(--pac-cyan);
+  font-family:'Press Start 2P', monospace;
+  font-size:12px;
 }
+.controles-2048 button:hover{background:var(--pac-cyan);color:#000}
 
-.lesson h2{font-size:26px;margin:28px 0 14px;color:var(--tinta)}
+.profe{text-align:center}
+.profe p{max-width:52ch;margin:16px auto 0;color:var(--gris)}
+footer{text-align:center;padding:28px 16px;color:var(--gris);font-size:14px}
 
-.conceptos{margin:0;padding:0;list-style:none;display:grid;gap:12px}
-.conceptos li{
-  padding:14px 18px;border-radius:16px;
-  background:var(--fondo);border:1px solid var(--borde);
+.ver{opacity:0;transform:translateY(30px) scale(.98);transition:opacity .8s,transform .8s}
+.ver.visto{opacity:1;transform:none}
+@keyframes subir{from{opacity:0;transform:translateY(34px)}}
+@keyframes flotar{50%{transform:translateY(-12px)}}
+@media(max-width:900px){
+  .pestanas-juegos{grid-template-columns:repeat(2, 1fr)}
 }
-.conceptos li b{color:var(--cielo)}
-
-/* Cajas de ejemplos, vida diaria y dato curioso */
-.box{border-radius:18px;padding:18px 20px;margin-top:18px}
-.lab{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
-.box-ejemplos{background:#F5F7FF;border:1px solid #DCE3FF}
-.box-ejemplos .lab{color:var(--azul)}
-.ej-grid{display:grid;gap:8px;font-size:15px}
-.ej-item{padding:8px 12px;background:#fff;border-radius:10px;border:1px solid #E5E9FF}
-
-.box-vida{background:#F0FDF4;border:1px solid #BBF7D0}
-.box-vida .lab{color:#15803D}
-
-.box-dato{background:#FFFBEB;border:1px solid #FDE68A}
-.box-dato .lab{color:#B45309}
-
-/* Sección de recursos por tema (Guías, Presentaciones, Videos) */
-.recursos-tema{
-  margin-top:32px;padding-top:26px;
-  border-top:2px dashed var(--borde);
-}
-.recursos-tema h3{font-size:24px;margin-bottom:6px}
-.recursos-tema p.rec-desc{margin:0 0 16px;font-size:14px;color:var(--gris)}
-.rec-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:14px;
-}
-.rec-card{
-  display:flex;flex-direction:column;gap:6px;
-  padding:16px;border-radius:18px;
-  background:var(--fondo);border:1px solid var(--borde);
-  transition:.2s;
-}
-.rec-card.disponible{background:#fff;border-color:#C7D2FE}
-.rec-card.disponible:hover{transform:translateY(-3px);box-shadow:0 10px 24px #4B5BFF22;border-color:var(--violeta)}
-.rec-badge{
-  align-self:flex-start;
-  padding:3px 10px;border-radius:99px;
-  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
-  background:#E2E8F0;color:#475569;
-}
-.rec-card.disponible .rec-badge{background:#EEF2FF;color:var(--violeta)}
-.rec-card strong{font-size:16px;color:var(--tinta)}
-.rec-card span{font-size:13px;color:var(--gris);line-height:1.45}
-
-/* Navegación anterior / siguiente */
-.nav-lecciones{
-  display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
-  margin-top:30px;padding-top:20px;border-top:1px solid var(--borde);
-}
-.nv{
-  display:inline-flex;align-items:center;gap:8px;
-  border:1px solid var(--borde);background:#fff;
-  border-radius:99px;padding:11px 20px;
-  font-weight:600;font-size:14px;color:var(--tinta);
-  transition:.2s;
-}
-.nv:hover{background:var(--violeta);color:#fff;border-color:var(--violeta)}
-
-footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;border-top:1px solid var(--borde)}
-
-@media(max-width:920px){
-  .layout{grid-template-columns:1fr}
-}
-@media(max-width:680px){
-  .rec-grid{grid-template-columns:1fr}
+@media(max-width:760px){
+  .hero .wrap,.niveles{grid-template-columns:1fr}
+  .foto{justify-self:start;max-width:220px}
   nav .marca span{display:none}
-  nav div a{padding:7px 9px;font-size:13px}
+  nav div a, nav div button.nav-juego{padding:7px 9px;font-size:13px}
+  .hud{justify-content:center;font-size:10px}
+}
+@media(max-width:520px){
+  .pestanas-juegos{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
 <header>
   <nav aria-label="Principal">
-    <a class="marca" href="index.html"><img src="./alm.png" alt="Escudo del colegio"><span>Mr. Boris</span></a>
+    <a class="marca" href="#inicio"><img src="./alm.png" alt="Escudo del colegio"><span>Profe Boris</span></a>
     <div>
-      <a href="index.html#niveles">Niveles</a>
-      <a href="index.html#juegos">Juegos</a>
-      <a href="index.html#profe">El profe</a>
+      <a href="#niveles">Niveles</a>
+      <a href="#juegos">Juegos</a>
+      <a href="#profe">El profe</a>
     </div>
   </nav>
 </header>
 
-<section class="curso-hero">
-  <div class="wrap">
-    <div class="migas">
-      <a href="index.html">Inicio</a>
-      <span>/</span>
-      <a href="index.html#niveles">Middle</a>
-      <span>/</span>
-      <span>7° básico</span>
+<main id="inicio">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="wrap">
+      <div>
+        <h1><span>Matemática</span><span>paso a paso</span></h1>
+        <p>Entiende cada tema y practica a tu ritmo.</p>
+      </div>
+      <img class="foto" src="./yo.jpg" alt="Profe Boris">
     </div>
-    <h1>Matemática 7° básico</h1>
-    <p>Explora los 4 ejes temáticos del año escolar con explicaciones detalladas, subtemas clave, ejemplos resueltos paso a paso y material complementario.</p>
   </div>
-</section>
 
-<div class="wrap layout">
-  <!-- MENÚ LATERAL AGRUPADO POR EJE Y DESPLEGABLE -->
-  <aside class="side" aria-label="Ejes y temas de 7° básico">
-    <details class="eje-grupo" data-eje="1">
-      <summary class="eje-summary">
-        <span class="eje-izq"><span class="eje-num">1</span><span>Eje 1 · Números</span></span>
-        <span class="eje-flecha">▼</span>
-      </summary>
-      <div class="eje-lista">
-        <a class="tema-link" href="#L1"><i></i><span>Números enteros ($\mathbb{Z}$)</span></a>
-        <a class="tema-link" href="#L2"><i></i><span>Fracciones y decimales</span></a>
-        <a class="tema-link" href="#L3"><i></i><span>Porcentajes y aplicaciones</span></a>
-      </div>
+  <!-- 3 CATEGORÍAS PRINCIPALES: MIDDLE, HIGH Y PAES (TODAS CERRADAS AL INICIO) -->
+  <div class="wrap niveles" id="niveles">
+    <details class="nivel" name="nivel">
+      <summary>Middle<small>7° y 8° básico</small></summary>
+      <a href="basico-7.html">7° básico</a>
+      <a href="basico-8.html">8° básico</a>
+      <a href="./etp1.pdf" target="_blank" rel="noopener">Ejercicios ETP</a>
     </details>
-
-    <details class="eje-grupo" data-eje="2">
-      <summary class="eje-summary">
-        <span class="eje-izq"><span class="eje-num">2</span><span>Eje 2 · Álgebra y funciones</span></span>
-        <span class="eje-flecha">▼</span>
-      </summary>
-      <div class="eje-lista">
-        <a class="tema-link" href="#L4"><i></i><span>Lenguaje algebraico y ecuaciones</span></a>
-        <a class="tema-link" href="#L5"><i></i><span>Proporcionalidad directa e inversa</span></a>
-      </div>
+    <details class="nivel" name="nivel">
+      <summary>High<small>1° a 4° medio</small></summary>
+      <a href="medio-1.html">1° medio</a>
+      <a href="medio-2.html">2° medio</a>
+      <a href="medio-3-4.html">3° y 4° medio</a>
     </details>
-
-    <details class="eje-grupo" data-eje="3">
-      <summary class="eje-summary">
-        <span class="eje-izq"><span class="eje-num">3</span><span>Eje 3 · Geometría</span></span>
-        <span class="eje-flecha">▼</span>
-      </summary>
-      <div class="eje-lista">
-        <a class="tema-link" href="#L6"><i></i><span>Plano cartesiano y vectores</span></a>
-        <a class="tema-link" href="#L7"><i></i><span>Círculo y circunferencia</span></a>
-        <a class="tema-link" href="#L8"><i></i><span>Construcciones y elementos del triángulo</span></a>
-      </div>
+    <details class="nivel" name="nivel">
+      <summary>PAES<small>Temario, estudio y práctica</small></summary>
+      <a href="./tm2026.pdf" target="_blank" rel="noopener">Ver temario</a>
+      <a href="paes-estudio.html">Estudiar</a>
+      <a href="paes00.html">Practicar ensayo</a>
     </details>
+  </div>
 
-    <details class="eje-grupo" data-eje="4">
-      <summary class="eje-summary">
-        <span class="eje-izq"><span class="eje-num">4</span><span>Eje 4 · Probabilidad y estadística</span></span>
-        <span class="eje-flecha">▼</span>
-      </summary>
-      <div class="eje-lista">
-        <a class="tema-link" href="#L9"><i></i><span>Tablas de frecuencia y gráficos</span></a>
-        <a class="tema-link" href="#L10"><i></i><span>Probabilidad y frecuencia relativa</span></a>
+  <!-- SECCIÓN JUEGOS MATEMÁTICOS CON LAS 4 PESTAÑITAS -->
+  <section class="juegos-hub" id="juegos">
+    <div class="wrap">
+      <h2>Juegos matemáticos</h2>
+      <p class="juegos-sub">Elige un juego para abrirlo en pantalla completa. Presiona <strong>ESC</strong> en cualquier momento para volver.</p>
+      <div class="pestanas-juegos ver" role="group" aria-label="Juegos disponibles">
+        <button type="button" class="pestana-juego" data-abrir-juego="mathman">
+          <strong>1. Math-Man</strong>
+          <span>Avanza una unidad a la derecha resolviendo ejercicios.</span>
+          <small>Jugar en pantalla completa →</small>
+        </button>
+        <button type="button" class="pestana-juego" data-abrir-juego="pi">
+          <strong>2. Número π</strong>
+          <span>Pon a prueba los decimales de Pi con barra verde/roja.</span>
+          <small>Jugar en pantalla completa →</small>
+        </button>
+        <button type="button" class="pestana-juego" data-abrir-juego="pato">
+          <strong>3. Pato Multiplicador</strong>
+          <span>Resuelve multiplicaciones sin límite de tiempo.</span>
+          <small>Jugar en pantalla completa →</small>
+        </button>
+        <button type="button" class="pestana-juego" data-abrir-juego="juego2048">
+          <strong>4. 2048</strong>
+          <span>Combina potencias de 2 y alcanza la ficha 2048.</span>
+          <small>Jugar en pantalla completa →</small>
+        </button>
       </div>
-    </details>
-  </aside>
+    </div>
+  </section>
 
-  <!-- CONTENIDO DE CADA TEMA -->
-  <main id="contenido">
+  <section class="profe" id="profe">
+    <div class="wrap ver">
+      <h2>¡Hola! Soy el Profe Boris</h2>
+      <p>Aquí reúno explicaciones y materiales para que aprendas matemática con confianza y prepares tus evaluaciones.</p>
+    </div>
+  </section>
+</main>
 
-    <!-- LECCIÓN 1 -->
-    <article class="lesson" id="L1" data-eje="1" hidden>
-      <div class="meta-bar">
-        <span>Eje 1 · Números</span>
-        <span>Tema 1 de 10 · OA 1</span>
-      </div>
-      <h1>Números enteros ($\mathbb{Z}$)</h1>
-      <p class="intro">El conjunto de los números enteros ($\mathbb{Z}$) surge de la necesidad de representar situaciones cotidianas con sentidos opuestos que los números naturales no alcanzan a cubrir, como temperaturas bajo cero, deudas financieras, profundidades bajo el nivel del mar o años antes de nuestra era.</p>
+<!-- PANTALLA COMPLETA CON LOS 4 JUEGOS (SE CIERRA CON ESC) -->
+<div class="juegos-fullscreen" id="pantalla-juegos" role="dialog" aria-modal="true" aria-labelledby="titulo-arcade" aria-hidden="true">
+  <button type="button" class="btn-cerrar-esc" id="btn-cerrar-esc" aria-label="Cerrar juegos y volver">✕ ESC / SALIR</button>
 
-      <div class="subtemas-wrap">
-        <div class="subtemas-label">Subtemas del programa</div>
-        <div class="subtemas-chips">
-          <span class="chip">Conjunto $\mathbb{Z}$ y recta numérica</span>
-          <span class="chip">Inverso aditivo (opuesto)</span>
-          <span class="chip">Valor absoluto</span>
-          <span class="chip">Orden y comparación en $\mathbb{Z}$</span>
-          <span class="chip">Adición y sustracción en $\mathbb{Z}$</span>
-          <span class="chip">Operaciones combinadas con paréntesis</span>
+  <h2 class="titulo-retro" id="titulo-arcade">ARCADE MATEMÁTICO</h2>
+  <p class="sub-retro">ELIGE UN JUEGO • PRESIONA [ESC] PARA VOLVER A LA PÁGINA</p>
+
+  <div class="selector-juegos" role="tablist" aria-label="Seleccionar juego">
+    <button type="button" class="btn-modo" role="tab" data-modo="mathman" aria-selected="true">1. MATH-MAN</button>
+    <button type="button" class="btn-modo" role="tab" data-modo="pi" aria-selected="false">2. NÚMERO π</button>
+    <button type="button" class="btn-modo" role="tab" data-modo="pato" aria-selected="false">3. PATO MULTIPLICADOR</button>
+    <button type="button" class="btn-modo" role="tab" data-modo="juego2048" aria-selected="false">4. 2048</button>
+  </div>
+
+  <!-- JUEGO 1: MATH-MAN (AVANZA 1 UNIDAD A LA DERECHA POR ACIERTO) -->
+  <div class="escena-juego activa" id="escena-mathman">
+    <div class="cabina" id="cabina-mm">
+      <div class="hud">
+        <div class="hud-item">SCORE: <span id="mm-score">0000</span></div>
+        <div class="hud-item">POSICIÓN: <span id="mm-pos">0/7</span></div>
+        <div class="vidas" aria-label="Vidas restantes">
+          <span>VIDAS:</span>
+          <i class="vida-pac" id="v1"></i>
+          <i class="vida-pac" id="v2"></i>
+          <i class="vida-pac" id="v3"></i>
         </div>
       </div>
 
-      <div class="arte-simbolos" aria-label="Recta numérica de números enteros hecha con números y símbolos">
-        <div class="arte-cabecera">Representación simbólica · Recta en Z</div>
-        <pre class="arte-pre">&lt;===---===---===---===---===---===---===---===---===---===---===---===---===---===---===&gt;
-    -7  -6  -5  -4  -3  -2  -1   0  +1  +2  +3  +4  +5  +6  +7
- &lt;--- NEGATIVOS (-) ---&gt;      (0)      &lt;--- POSITIVOS (+) ---&gt;
- |&lt;------ |-5| = 5 ------&gt;|   |&lt;----- |+4| = 4 -----&gt;|</pre>
-      </div>
-
-      <h2>Desarrollo y conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Conjunto $\mathbb{Z}$ y recta numérica.</b> Está formado por los enteros negativos, el cero y los enteros positivos: $$\mathbb{Z} = \{\dots, -3, -2, -1, 0, 1, 2, 3, \dots\}$$ En la recta numérica horizontal, los negativos se ubican a la izquierda del $0$ y los positivos a la derecha.</li>
-        <li><b>Valor absoluto e inverso aditivo.</b> El valor absoluto $|a|$ representa la distancia entre el número $a$ y el $0$, por lo que siempre es mayor o igual a cero ($|-6| = 6$). El inverso aditivo u opuesto de $a$ es $-a$, y juntos suman cero: $a + (-a) = 0$.</li>
-        <li><b>Relación de orden.</b> Un número entero es mayor que otro si se encuentra más a la derecha en la recta numérica. Todo entero positivo es mayor que $0$, y $0$ es mayor que cualquier entero negativo. Entre dos negativos, es mayor el que está más cerca del $0$ (menor valor absoluto).</li>
-        <li><b>Adición en $\mathbb{Z}$.</b> Si los sumandos tienen igual signo, se suman sus valores absolutos y se mantiene el signo común. Si tienen signos distintos, se restan sus valores absolutos (el mayor menos el menor) y se conserva el signo del número con mayor valor absoluto.</li>
-        <li><b>Sustracción en $\mathbb{Z}$ y operaciones combinadas.</b> Restar un número entero equivale a sumar su inverso aditivo: $$a - b = a + (-b)$$ En operaciones combinadas, se resuelven primero los paréntesis desde adentro hacia afuera y luego las sumas y restas de izquierda a derecha.</li>
-      </ul>
-
-      <div class="box box-ejemplos">
-        <div class="lab">Ejemplos paso a paso</div>
-        <div class="ej-grid">
-          <div class="ej-item"><strong>Orden:</strong> $-9 &lt; -4 &lt; 0 &lt; 2$, porque $-9$ está más a la izquierda en la recta numérica.</div>
-          <div class="ej-item"><strong>Adición distinto signo:</strong> $-14 + 9 = -(14 - 9) = -5$ (predomina el signo de $-14$).</div>
-          <div class="ej-item"><strong>Sustracción:</strong> $6 - (-8) = 6 + 8 = 14$ (restar $-8$ es sumar su opuesto $+8$).</div>
-          <div class="ej-item"><strong>Combinado:</strong> $-3 - (5 - 9) + (-2) = -3 - (-4) - 2 = -3 + 4 - 2 = -1$.</div>
+      <div class="pista-unidades" aria-hidden="true">
+        <div class="pacman-movil" id="mm-actor" style="--unidad:0">
+          <div class="pacman-cuerpo"></div>
         </div>
+        <div class="celda-unidad"></div>
+        <div class="celda-unidad"><span class="punto-unidad" data-paso="1"></span></div>
+        <div class="celda-unidad"><span class="punto-unidad" data-paso="2"></span></div>
+        <div class="celda-unidad"><span class="punto-unidad" data-paso="3"></span></div>
+        <div class="celda-unidad"><span class="punto-unidad" data-paso="4"></span></div>
+        <div class="celda-unidad"><span class="punto-unidad" data-paso="5"></span></div>
+        <div class="celda-unidad"><span class="punto-unidad" data-paso="6"></span></div>
+        <div class="celda-unidad"><div class="fantasma-meta" id="mm-fantasma"></div></div>
       </div>
 
-      <div class="box box-vida">
-        <div class="lab">Aplicación en la vida diaria</div>
-        Un buzo desciende $18\text{ m}$ bajo el nivel del mar ($-18\text{ m}$). Luego sube $7\text{ m}$ para observar un arrecife y vuelve a bajar $4\text{ m}$. Su profundidad final es $-18 + 7 - 4 = -15\text{ m}$, es decir, $15\text{ metros}$ bajo el nivel del mar.
+      <div class="pregunta-retro" id="mm-q"></div>
+
+      <form class="form-retro" id="mm-form" autocomplete="off">
+        <input class="input-retro" id="mm-resp" inputmode="decimal" placeholder="RESPUESTA" aria-label="Respuesta de Math-Man">
+        <button type="submit" class="btn-retro" id="mm-btn">AVANZAR</button>
+      </form>
+
+      <p class="fb-retro" id="mm-fb" role="status"></p>
+
+      <div class="acciones-retro">
+        <button type="button" class="btn-sec-retro" id="mm-sol">💡 SOLUCIÓN</button>
+        <button type="button" class="btn-sec-retro" id="mm-otro">⏭️ OTRO EJERCICIO</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JUEGO 2: NÚMERO PI Y SUS DECIMALES CON BARRA INDICADORA -->
+  <div class="escena-juego" id="escena-pi">
+    <div class="cabina" id="cabina-pi">
+      <div class="hud">
+        <div class="hud-item">ACIERTOS: <span id="pi-ok">0</span></div>
+        <div class="hud-item">ERRORES: <span id="pi-err">0</span></div>
+        <div class="hud-item">DECIMAL #<span id="pi-idx">1</span></div>
       </div>
 
-      <div class="box box-dato">
-        <div class="lab">Dato histórico</div>
-        En la antigua China (siglo II a. C.) los matemáticos ya resolvían sistemas de cuentas usando varillas de bambú rojas para representar cantidades positivas (haberes) y negras para cantidades negativas (deudas).
+      <div class="pi-display">π = 3 , <span id="pi-preview">_</span></div>
+      <p class="sub-retro" style="margin-bottom:10px">BARRA DE DECIMALES (VERDE = CORRECTO • ROJO = ERROR)</p>
+      <div class="barra-pi" id="barra-pi" aria-label="Barra de verificación de decimales de Pi"></div>
+
+      <form class="form-retro" id="pi-form" autocomplete="off">
+        <input class="input-retro" id="pi-input" type="text" inputmode="numeric" maxlength="1" placeholder="0-9" aria-label="Ingresa el siguiente decimal de Pi">
+        <button type="submit" class="btn-retro">COMPROBAR</button>
+      </form>
+
+      <p class="fb-retro" id="pi-fb" role="status"></p>
+
+      <div class="acciones-retro">
+        <button type="button" class="btn-sec-retro" id="pi-pista">💡 PISTA</button>
+        <button type="button" class="btn-sec-retro" id="pi-reiniciar">🔄 REINICIAR π</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JUEGO 3: PATO MULTIPLICADOR (SIN LÍMITE DE TIEMPO) -->
+  <div class="escena-juego" id="escena-pato">
+    <div class="cabina" id="cabina-pato">
+      <div class="hud">
+        <div class="hud-item">PUNTOS: <span id="pato-pts">0</span></div>
+        <div class="hud-item">PASO: <span id="pato-paso">0/6</span></div>
+        <div class="hud-item">MODO: <span>SIN TIEMPO</span></div>
       </div>
 
-      <section class="recursos-tema" aria-label="Recursos del tema">
-        <h3>Recursos de estudio</h3>
-        <p class="rec-desc">Material complementario para reforzar Números enteros en clases y en casa.</p>
-        <div class="rec-grid">
-          <a class="rec-card disponible" href="./etp1.pdf" target="_blank" rel="noopener">
-            <span class="rec-badge">Disponible · PDF</span>
-            <strong>Guía de ejercicios ETP</strong>
-            <span>Ejercicios tipo prueba con operatoria y problemas en $\mathbb{Z}$.</span>
-          </a>
-          <div class="rec-card">
-            <span class="rec-badge">Próximamente</span>
-            <strong>Presentación de clase</strong>
-            <span>Diapositivas visuales sobre recta numérica, valor absoluto y reglas de signos.</span>
-          </div>
-          <div class="rec-card">
-            <span class="rec-badge">Próximamente</span>
-            <strong>Video explicativo</strong>
-            <span>Cápsula paso a paso resolviendo operaciones combinadas en $\mathbb{Z}$.</span>
-          </div>
+      <div class="selector-tabla" id="pato-tablas" aria-label="Elegir tabla de multiplicar"></div>
+
+      <div class="pista-pato" aria-hidden="true">
+        <div class="pato-pasos">
+          <div class="pato-actor" id="pato-actor" style="--paso-pato:0">🦆</div>
+          <div class="meta-bandera">🏁</div>
         </div>
-      </section>
-
-      <div class="nav-lecciones">
-        <span></span>
-        <a class="nv" href="#L2">Siguiente: Fracciones y decimales →</a>
-      </div>
-    </article>
-
-    <!-- LECCIÓN 2 -->
-    <article class="lesson" id="L2" data-eje="1" hidden>
-      <div class="meta-bar">
-        <span>Eje 1 · Números</span>
-        <span>Tema 2 de 10 · OA 2 · OA 3</span>
-      </div>
-      <h1>Fracciones y números decimales</h1>
-      <p class="intro">Las fracciones y los números decimales permiten representar partes de un entero y realizar mediciones exactas. En 7° básico se profundiza en la multiplicación y división entre fracciones positivas y decimales, además de la conversión fluida entre ambas representaciones.</p>
-
-      <div class="subtemas-wrap">
-        <div class="subtemas-label">Subtemas del programa</div>
-        <div class="subtemas-chips">
-          <span class="chip">Conversión fracción $\leftrightarrow$ decimal</span>
-          <span class="chip">Multiplicación de fracciones</span>
-          <span class="chip">Inverso multiplicativo y división</span>
-          <span class="chip">Multiplicación de decimales</span>
-          <span class="chip">División de decimales</span>
-          <span class="chip">Problemas y operatoria combinada</span>
-        </div>
-      </div>
-
-      <div class="arte-simbolos" aria-label="Modelo fraccionario hecho con números y símbolos">
-        <div class="arte-cabecera">Representación simbólica · 3/4 = 0,75 = 75%</div>
-        <pre class="arte-pre">+-------+-------+-------+-------+
-|  1/4  |  1/4  |  1/4  |  1/4  |  =  1 entero (1,00)
-+-------+-------+-------+-------+
-|///////// 3/4 = 0,75 /////////|       |
-+-------------------------------+-------+</pre>
-      </div>
-
-      <h2>Desarrollo y conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Relación entre fracción y decimal.</b> Toda fracción $\frac{a}{b}$ ($b \neq 0$) equivale al cociente $a \div b$. Por ejemplo, $\frac{3}{4} = 0,75$ y $0,6 = \frac{6}{10} = \frac{3}{5}$. Transformar todo a un mismo formato facilita los ejercicios combinados.</li>
-        <li><b>Multiplicación de fracciones.</b> Se multiplican numeradores entre sí y denominadores entre sí: $$\frac{a}{b} \cdot \frac{c}{d} = \frac{a \cdot c}{b \cdot d}$$ Siempre conviene simplificar cruzado antes de multiplicar para trabajar con números más pequeños.</li>
-        <li><b>División de fracciones.</b> Dividir por una fracción equivale a multiplicar por su inverso multiplicativo (recíproco): $$\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \cdot \frac{d}{c}$$</li>
-        <li><b>Multiplicación de decimales.</b> Se multiplican los números como si fueran naturales (ignorando las comas) y en el producto final se ubica la coma contando de derecha a izquierda tantas cifras decimales como sumen ambos factores.</li>
-        <li><b>División de decimales.</b> Se amplifican el dividendo y el divisor por la misma potencia de $10$ ($10, 100, 1000\dots$) hasta que el divisor quede como número natural, y luego se divide de forma habitual.</li>
-      </ul>
-
-      <div class="box box-ejemplos">
-        <div class="lab">Ejemplos paso a paso</div>
-        <div class="ej-grid">
-          <div class="ej-item"><strong>Multiplicación de fracciones:</strong> $\frac{4}{9} \cdot \frac{3}{8} = \frac{1}{3} \cdot \frac{1}{2} = \frac{1}{6}$ (simplificando $4$ con $8$ y $3$ con $9$).</div>
-          <div class="ej-item"><strong>División de fracciones:</strong> $\frac{5}{6} \div \frac{10}{3} = \frac{5}{6} \cdot \frac{3}{10} = \frac{15}{60} = \frac{1}{4}$.</div>
-          <div class="ej-item"><strong>Multiplicación decimal:</strong> $1,25 \cdot 0,4 \rightarrow 125 \cdot 4 = 500 \rightarrow 3\text{ decimales} \rightarrow 0,500 = 0,5$.</div>
-          <div class="ej-item"><strong>División decimal:</strong> $4,8 \div 0,16 = (4,8 \cdot 100) \div (0,16 \cdot 100) = 480 \div 16 = 30$.</div>
-        </div>
-      </div>
-
-      <div class="box box-vida">
-        <div class="lab">Aplicación en la vida diaria</div>
-        Tienes un bidón con $4,5\text{ litros}$ de jugo y quieres repartirlo en botellas de $\frac{3}{4}\text{ L}$ ($0,75\text{ L}$). La cantidad de botellas que llenas es $4,5 \div 0,75 = 450 \div 75 = 6\text{ botellas}$.
-      </div>
-
-      <div class="box box-dato">
-        <div class="lab">Dato histórico</div>
-        El matemático flamenco Simon Stevin publicó en 1585 el libro <em>De Thiende</em> («El décimo»), donde popularizó el uso sistemático de los números decimales en Europa para facilitar el comercio y la ingeniería.
-      </div>
-
-      <section class="recursos-tema" aria-label="Recursos del tema">
-        <h3>Recursos de estudio</h3>
-        <p class="rec-desc">Próximos materiales para practicar multiplicación y división racional.</p>
-        <div class="rec-grid">
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Guía de ejercicios</strong>
-            <span>Problemas de fracciones, decimales y conversiones paso a paso.</span>
-          </div>
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Presentación de clase</strong>
-            <span>Modelos gráficos de área para visualizar la multiplicación de fracciones.</span>
-          </div>
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Video explicativo</strong>
-            <span>Cómo dividir números decimales sin equivocarse con la coma.</span>
-          </div>
-        </div>
-      </section>
-
-      <div class="nav-lecciones">
-        <a class="nv" href="#L1">← Anterior: Números enteros</a>
-        <a class="nv" href="#L3">Siguiente: Porcentajes →</a>
-      </div>
-    </article>
-
-    <!-- LECCIÓN 3 -->
-    <article class="lesson" id="L3" data-eje="1" hidden>
-      <div class="meta-bar">
-        <span>Eje 1 · Números</span>
-        <span>Tema 3 de 10 · OA 4</span>
-      </div>
-      <h1>Porcentajes y aplicaciones</h1>
-      <p class="intro">Un porcentaje expresa una razón cuyo consecuente es $100$. Comprender los porcentajes permite interpretar información estadística en noticias, calcular descuentos en tiendas, estimar impuestos como el IVA y analizar variaciones en distintos contextos.</p>
-
-      <div class="subtemas-wrap">
-        <div class="subtemas-label">Subtemas del programa</div>
-        <div class="subtemas-chips">
-          <span class="chip">Representación gráfica, fraccionaria y decimal</span>
-          <span class="chip">Cálculo del $p\%$ de una cantidad</span>
-          <span class="chip">Cálculo del total dado un porcentaje</span>
-          <span class="chip">Qué porcentaje es una cantidad de otra</span>
-          <span class="chip">Aumentos, descuentos e IVA ($19\%$)</span>
-        </div>
-      </div>
-
-      <div class="arte-simbolos" aria-label="Cuadrícula porcentual hecha con números y símbolos">
-        <div class="arte-cabecera">Representación simbólica · 25% = 25/100 = 0,25</div>
-        <pre class="arte-pre">%%%% %%%% %%%% %%%% %%%%   &lt;-- 25 de 100 (25%)
-.... .... .... .... ....   &lt;-- 75 de 100 (75% restante)
-0%------25%------50%------75%------100%
-|========|                          (1/4 del total)</pre>
-      </div>
-
-      <h2>Desarrollo y conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Múltiples representaciones.</b> Decir $p\%$ significa $\frac{p}{100}$. Por ejemplo, $20\% = \frac{20}{100} = \frac{1}{5} = 0,2$. Conocer equivalencias rápidas ($50\% = \frac{1}{2}$, $25\% = \frac{1}{4}$, $10\% = \frac{1}{10}$) agiliza el cálculo mental.</li>
-        <li><b>Cálculo de porcentaje de un total.</b> Para hallar el $p\%$ de una cantidad $N$, se calcula: $$N \cdot \frac{p}{100}$$</li>
-        <li><b>Cálculo del total o del porcentaje.</b> Si sabes que una parte $a$ corresponde al $p\%$ del total $N$, entonces $N = \frac{a \cdot 100}{p}$. Si quieres saber qué porcentaje representa $a$ de $b$, calculas $\frac{a}{b} \cdot 100\%$.</li>
-        <li><b>Variaciones porcentuales.</b> Aumentar una cantidad en $p\%$ equivale a multiplicar por $\left(1 + \frac{p}{100}\right)$. Descontar un $p\%$ equivale a multiplicar por $\left(1 - \frac{p}{100}\right)$.</li>
-      </ul>
-
-      <div class="box box-ejemplos">
-        <div class="lab">Ejemplos paso a paso</div>
-        <div class="ej-grid">
-          <div class="ej-item"><strong>Porcentaje de un número:</strong> $35\%$ de $240 = 240 \cdot 0,35 = 84$.</div>
-          <div class="ej-item"><strong>Hallar el total:</strong> Si el $20\%$ de un número es $45$, el total es $\frac{45 \cdot 100}{20} = 225$.</div>
-          <div class="ej-item"><strong>Porcentaje entre dos cantidades:</strong> En un curso de $32$ alumnos, $24$ aprobaron: $\frac{24}{32} = \frac{3}{4} = 75\%$.</div>
-          <div class="ej-item"><strong>Descuento directo:</strong> Zapatillas de $\$40.000$ con $30\%$ de descuento $\rightarrow 40.000 \cdot 0,70 = \$28.000$.</div>
-        </div>
-      </div>
-
-      <div class="box box-vida">
-        <div class="lab">Aplicación en la vida diaria</div>
-        En Chile, el Impuesto al Valor Agregado (IVA) es del $19\%$. Si un producto tiene un valor neto de $\$15.000$, su precio final con IVA incluido se calcula multiplicando $15.000 \cdot 1,19 = \$17.850$.
-      </div>
-
-      <div class="box box-dato">
-        <div class="lab">Dato curioso</div>
-        El símbolo $\%$ evolucionó a partir de la abreviatura italiana <em>per cento</em> («p. cento»), que los escribanos del siglo XV fueron simplificando hasta convertir las letras en dos círculos separados por una barra diagonal.
-      </div>
-
-      <section class="recursos-tema" aria-label="Recursos del tema">
-        <h3>Recursos de estudio</h3>
-        <p class="rec-desc">Herramientas y guías futuras sobre porcentajes y educación financiera.</p>
-        <div class="rec-grid">
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Guía de ejercicios</strong>
-            <span>Problemas de descuentos sucesivos, boletas con IVA y gráficos.</span>
-          </div>
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Presentación de clase</strong>
-            <span>Estrategias de cálculo mental de porcentajes ($10\%$, $5\%$, $1\%$).</span>
-          </div>
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Video explicativo</strong>
-            <span>Resolución de problemas cotidianos de variación porcentual.</span>
-          </div>
-        </div>
-      </section>
-
-      <div class="nav-lecciones">
-        <a class="nv" href="#L2">← Anterior: Fracciones y decimales</a>
-        <a class="nv" href="#L4">Siguiente: Álgebra y ecuaciones →</a>
-      </div>
-    </article>
-
-    <!-- LECCIÓN 4 -->
-    <article class="lesson" id="L4" data-eje="2" hidden>
-      <div class="meta-bar">
-        <span>Eje 2 · Álgebra y funciones</span>
-        <span>Tema 4 de 10 · OA 6 · OA 7 · OA 9</span>
-      </div>
-      <h1>Lenguaje algebraico y ecuaciones</h1>
-      <p class="intro">El álgebra generaliza la aritmética utilizando letras (variables) para representar valores desconocidos o patrones numéricos. Aprender a traducir enunciados al lenguaje algebraico y reducir expresiones permite modelar problemas y resolver ecuaciones de primer grado.</p>
-
-      <div class="subtemas-wrap">
-        <div class="subtemas-label">Subtemas del programa</div>
-        <div class="subtemas-chips">
-          <span class="chip">Traducción lenguaje natural $\leftrightarrow$ algebraico</span>
-          <span class="chip">Término algebraico: coeficiente y factor literal</span>
-          <span class="chip">Valorización de expresiones</span>
-          <span class="chip">Reducción de términos semejantes</span>
-          <span class="chip">Ecuaciones e inecuaciones lineales</span>
-        </div>
-      </div>
-
-      <div class="arte-simbolos" aria-label="Balanza de ecuación lineal hecha con números y símbolos">
-        <div class="arte-cabecera">Representación simbólica · Equilibrio 2x + 4 = 12</div>
-        <pre class="arte-pre">      [x] [x] [1][1][1][1]   ===   [1][1][1][1][1][1][1][1][1][1][1][1]
-      =====================         =====================================
-                \                                   /
-                 \                                 /
-                  +---------------(0)-------------+
-                                  / \
-                                 /   \
-                         =====  /     \  =====</pre>
-      </div>
-
-      <h2>Desarrollo y conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Lenguaje algebraico.</b> Permite escribir relaciones generales: si $x$ es un número cualquiera, su doble es $2x$, su sucesor es $x + 1$, su mitad es $\frac{x}{2}$ y el triple de su antecesor es $3(x - 1)$.</li>
-        <li><b>Valorización algebraica.</b> Consiste en sustituir cada variable por un valor numérico dado y resolver las operaciones respetando la prioridad (paréntesis, potencias, multiplicación/división, suma/resta).</li>
-        <li><b>Términos semejantes.</b> Dos o más términos son semejantes cuando tienen exactamente el mismo factor literal (mismas letras con iguales exponentes), como $7a$ y $-3a$. Se reducen sumando o restando sus coeficientes numéricos.</li>
-        <li><b>Ecuaciones de primer grado.</b> Es una igualdad con una incógnita: $$ax + b = c$$ Se resuelve aplicando operaciones inversas a ambos lados de la igualdad (propiedad de la balanza) hasta despejar la incógnita.</li>
-      </ul>
-
-      <div class="box box-ejemplos">
-        <div class="lab">Ejemplos paso a paso</div>
-        <div class="ej-grid">
-          <div class="ej-item"><strong>Reducción:</strong> $4x + 7y - 2x + 3y = (4 - 2)x + (7 + 3)y = 2x + 10y$.</div>
-          <div class="ej-item"><strong>Valorización:</strong> Si $a = 3$ y $b = -2$, entonces $5a - 2b = 5(3) - 2(-2) = 15 + 4 = 19$.</div>
-          <div class="ej-item"><strong>Ecuación:</strong> $3x - 5 = 16 \rightarrow 3x = 16 + 5 \rightarrow 3x = 21 \rightarrow x = 7$.</div>
-        </div>
-      </div>
-
-      <div class="box box-vida">
-        <div class="lab">Aplicación en la vida diaria</div>
-        Un plan de telefonía cobra un cargo fijo de $\$5.990$ más $\$40$ por cada minuto adicional ($m$). El costo mensual se modela mediante la expresión $5.990 + 40m$. Si la cuenta fue de $\$7.190$, planteamos $5.990 + 40m = 7.190$, de donde $m = 30\text{ minutos}$.
-      </div>
-
-      <div class="box box-dato">
-        <div class="lab">Dato histórico</div>
-        El matemático francés François Viète (siglo XVI) fue pionero en usar vocales para representar incógnitas y consonantes para cantidades conocidas, sentando las bases de la notación algebraica moderna.
-      </div>
-
-      <section class="recursos-tema" aria-label="Recursos del tema">
-        <h3>Recursos de estudio</h3>
-        <p class="rec-desc">Recursos para practicar modelamiento algebraico y resolución de ecuaciones.</p>
-        <div class="rec-grid">
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Guía de ejercicios</strong>
-            <span>Traducción de enunciados, reducción y ecuaciones con balanzas.</span>
-          </div>
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Presentación de clase</strong>
-            <span>Del patrón numérico a la expresión algebraica paso a paso.</span>
-          </div>
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Video explicativo</strong>
-            <span>Cómo despejar ecuaciones de primer grado sin errores de signo.</span>
-          </div>
-        </div>
-      </section>
-
-      <div class="nav-lecciones">
-        <a class="nv" href="#L3">← Anterior: Porcentajes</a>
-        <a class="nv" href="#L5">Siguiente: Relaciones proporcionales →</a>
-      </div>
-    </article>
-
-    <!-- LECCIÓN 5 -->
-    <article class="lesson" id="L5" data-eje="2" hidden>
-      <div class="meta-bar">
-        <span>Eje 2 · Álgebra y funciones</span>
-        <span>Tema 5 de 10 · OA 8</span>
-      </div>
-      <h1>Proporcionalidad directa e inversa</h1>
-      <p class="intro">Muchos fenómenos científicos, económicos y cotidianos dependen de cómo cambia una magnitud respecto de otra. Distinguir si dos variables son directamente proporcionales, inversamente proporcionales o no proporcionales es clave para predecir valores y construir gráficos.</p>
-
-      <div class="subtemas-wrap">
-        <div class="subtemas-label">Subtemas del programa</div>
-        <div class="subtemas-chips">
-          <span class="chip">Razones y proporciones</span>
-          <span class="chip">Proporcionalidad directa ($y = k \cdot x$)</span>
-          <span class="chip">Constante de proporcionalidad</span>
-          <span class="chip">Proporcionalidad inversa ($x \cdot y = k$)</span>
-          <span class="chip">Representación tabular y gráfica</span>
-        </div>
-      </div>
-
-      <div class="arte-simbolos" aria-label="Gráficos de proporcionalidad directa e inversa con símbolos">
-        <div class="arte-cabecera">Representación simbólica · Directa (recta) vs. Inversa (curva)</div>
-        <pre class="arte-pre">DIRECTA (y / x = k)               INVERSA (x * y = k)
-  ^        /                          ^
-  |       /                           | ..
-  |      /                            |   ..
-  |     /                             |     ...
-  |    /                              |        ....
-  +--------&gt;                          +------------&gt;</pre>
-      </div>
-
-      <h2>Desarrollo y conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Razón y proporción.</b> Una razón $\frac{a}{b}$ compara dos cantidades mediante división. Una proporción es la igualdad de dos razones ($\frac{a}{b} = \frac{c}{d}$) y cumple el teorema fundamental: $a \cdot d = b \cdot c$.</li>
-        <li><b>Proporcionalidad directa.</b> Dos variables $x$ e $y$ son directamente proporcionales si al multiplicar (o dividir) una por un número, la otra queda multiplicada (o dividida) por el mismo número. Su cociente es constante: $$\frac{y}{x} = k \implies y = kx$$ Su gráfico es una línea recta que pasa por el origen $(0,0)$.</li>
-        <li><b>Proporcionalidad inversa.</b> Dos variables son inversamente proporcionales si al aumentar una al doble, triple, etc., la otra disminuye a la mitad, tercera parte, respectivamente. Su producto es constante: $$x \cdot y = k \implies y = \frac{k}{x}$$ Su gráfico es una curva llamada hipérbola.</li>
-      </ul>
-
-      <div class="box box-ejemplos">
-        <div class="lab">Ejemplos paso a paso</div>
-        <div class="ej-grid">
-          <div class="ej-item"><strong>Directa:</strong> Si $4\text{ cuadernos}$ cuestan $\$3.600$, la constante es $k = \frac{3.600}{4} = \$900/\text{cuaderno}$. Entonces $7\text{ cuadernos}$ cuestan $7 \cdot 900 = \$6.300$.</div>
-          <div class="ej-item"><strong>Inversa:</strong> Si $3\text{ llaves}$ llenan un estanque en $12\text{ horas}$, la constante es $k = 3 \cdot 12 = 36$. Con $6\text{ llaves}$ tardarán $\frac{36}{6} = 6\text{ horas}$.</div>
-        </div>
-      </div>
-
-      <div class="box box-vida">
-        <div class="lab">Aplicación en la vida diaria</div>
-        Al preparar una receta para más invitados, los gramos de harina y el número de porciones mantienen una <strong>proporcionalidad directa</strong>. En cambio, al repartir un premio fijo de $\$120.000$ entre los ganadores de una rifa, el monto que recibe cada persona y la cantidad de ganadores tienen una <strong>proporcionalidad inversa</strong>.
-      </div>
-
-      <div class="box box-dato">
-        <div class="lab">Dato curioso</div>
-        En cartografía y arquitectura, las escalas de los planos (como $1 : 100$) son aplicaciones directas de la proporcionalidad: cada $1\text{ cm}$ dibujado en el plano representa $100\text{ cm}$ ($1\text{ metro}$) en la realidad.
-      </div>
-
-      <section class="recursos-tema" aria-label="Recursos del tema">
-        <h3>Recursos de estudio</h3>
-        <p class="rec-desc">Guías y presentaciones futuras para analizar tablas y gráficos proporcionales.</p>
-        <div class="rec-grid">
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Guía de ejercicios</strong>
-            <span>Identificación de proporcionalidad en tablas, gráficos y problemas.</span>
-          </div>
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Presentación de clase</strong>
-            <span>Comparación visual entre recta por el origen e hipérbola.</span>
-          </div>
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Video explicativo</strong>
-            <span>Cómo plantear correctamente reglas de tres directas e inversas.</span>
-          </div>
-        </div>
-      </section>
-
-      <div class="nav-lecciones">
-        <a class="nv" href="#L4">← Anterior: Álgebra y ecuaciones</a>
-        <a class="nv" href="#L6">Siguiente: Plano cartesiano y vectores →</a>
-      </div>
-    </article>
-
-    <!-- LECCIÓN 6 -->
-    <article class="lesson" id="L6" data-eje="3" hidden>
-      <div class="meta-bar">
-        <span>Eje 3 · Geometría</span>
-        <span>Tema 6 de 10 · OA 14</span>
+        <div class="pato-meta">¡AYUDA AL PATO A LLEGAR A LA META SIN PRISA!</div>
       </div>
-      <h1>Plano cartesiano y vectores</h1>
-      <p class="intro">El plano cartesiano une el álgebra con la geometría al permitir describir la ubicación exacta de cualquier punto mediante coordenadas numéricas y modelar desplazamientos en el plano a través de vectores.</p>
 
-      <div class="subtemas-wrap">
-        <div class="subtemas-label">Subtemas del programa</div>
-        <div class="subtemas-chips">
-          <span class="chip">Ejes coordenados $X$ e $Y$</span>
-          <span class="chip">Ubicación de pares ordenados $(x, y)$</span>
-          <span class="chip">Los $4$ cuadrantes del plano</span>
-          <span class="chip">Concepto y componentes de un vector</span>
-          <span class="chip">Traslación de puntos y polígonos</span>
-        </div>
-      </div>
-
-      <div class="arte-simbolos" aria-label="Plano cartesiano y vector hechos con números y símbolos">
-        <div class="arte-cabecera">Representación simbólica · Plano (X, Y) y vector v = (+3, +2)</div>
-        <pre class="arte-pre">              ^  Y
-      II (-,+) |  I (+,+)
-               |        * P'(4, 3)
-               |       /  ^
-        -------+------/---+----&gt; X
-               |     /   (0,0)
-     III (-,-) |    * P(1, 1)
-               |  IV (+,-)</pre>
-      </div>
-
-      <h2>Desarrollo y conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Sistema de coordenadas.</b> Está formado por dos rectas numéricas perpendiculares: el eje horizontal $X$ (abscisas) y el eje vertical $Y$ (ordenadas), que se intersecan en el punto $(0, 0)$ llamado origen.</li>
-        <li><b>Par ordenado $(x, y)$.</b> Para ubicar un punto, la primera coordenada ($x$) indica desplazamiento horizontal (derecha si es positivo, izquierda si es negativo) y la segunda ($y$) indica desplazamiento vertical (arriba si es positivo, abajo si es negativo).</li>
-        <li><b>Cuadrantes.</b> Los ejes dividen el plano en cuatro regiones: Cuadrante I $(+, +)$, Cuadrante II $(-, +)$, Cuadrante III $(-, -)$ y Cuadrante IV $(+, -)$.</li>
-        <li><b>Vectores y traslación.</b> Un vector $\vec{v} = (a, b)$ representa un desplazamiento con magnitud, dirección y sentido. Al aplicar el vector $\vec{v}(a, b)$ sobre un punto $P(x, y)$, se obtiene su imagen trasladada: $$P'(x + a, y + b)$$</li>
-      </ul>
-
-      <div class="box box-ejemplos">
-        <div class="lab">Ejemplos paso a paso</div>
-        <div class="ej-grid">
-          <div class="ej-item"><strong>Ubicación:</strong> El punto $A(-4, 3)$ se ubica $4$ unidades a la izquierda del origen y $3$ hacia arriba (Cuadrante II).</div>
-          <div class="ej-item"><strong>Traslación:</strong> Si el punto $B(2, -1)$ se traslada según el vector $\vec{u} = (-5, 4)$, su nueva posición es $B'(2 - 5, -1 + 4) = (-3, 3)$.</div>
-          <div class="ej-item"><strong>Vector entre dos puntos:</strong> Para ir de $P(1, 2)$ a $Q(4, -1)$, el vector es $\vec{PQ} = (4 - 1, -1 - 2) = (3, -3)$.</div>
-        </div>
-      </div>
-
-      <div class="box box-vida">
-        <div class="lab">Aplicación en la vida diaria</div>
-        Los videojuegos 2D, los sistemas GPS y los programas de diseño gráfico utilizan coordenadas cartesianas y vectores constantemente para mover personajes, calcular rutas y desplazar objetos en la pantalla.
-      </div>
-
-      <div class="box box-dato">
-        <div class="lab">Dato histórico</div>
-        Cuenta la tradición que René Descartes ideó las coordenadas cartesianas mientras observaba el movimiento de una mosca en el techo cuadriculado de su habitación, notando que podía describir su posición con dos distancias respecto a las paredes.
-      </div>
-
-      <section class="recursos-tema" aria-label="Recursos del tema">
-        <h3>Recursos de estudio</h3>
-        <p class="rec-desc">Actividades con GeoGebra y guías para dominar el plano cartesiano.</p>
-        <div class="rec-grid">
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Guía de ejercicios</strong>
-            <span>Dibujo de figuras en los $4$ cuadrantes y traslaciones con vectores.</span>
-          </div>
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Presentación de clase</strong>
-            <span>Exploración interactiva de coordenadas y vectores en GeoGebra.</span>
-          </div>
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Video explicativo</strong>
-            <span>Cómo trasladar triángulos en el plano paso a paso.</span>
-          </div>
-        </div>
-      </section>
-
-      <div class="nav-lecciones">
-        <a class="nv" href="#L5">← Anterior: Relaciones proporcionales</a>
-        <a class="nv" href="#L7">Siguiente: Círculo y circunferencia →</a>
-      </div>
-    </article>
-
-    <!-- LECCIÓN 7 -->
-    <article class="lesson" id="L7" data-eje="3" hidden>
-      <div class="meta-bar">
-        <span>Eje 3 · Geometría</span>
-        <span>Tema 7 de 10 · OA 11</span>
-      </div>
-      <h1>Círculo y circunferencia</h1>
-      <p class="intro">Las formas circulares están presentes en la naturaleza, la ingeniería y la vida cotidiana. En este tema se diferencian los conceptos de circunferencia y círculo, se identifica la constante $\pi$ y se deducen las fórmulas de perímetro y área.</p>
-
-      <div class="subtemas-wrap">
-        <div class="subtemas-label">Subtemas del programa</div>
-        <div class="subtemas-chips">
-          <span class="chip">Elementos: centro, radio, diámetro, cuerda y arco</span>
-          <span class="chip">Diferencia entre círculo y circunferencia</span>
-          <span class="chip">El número irracional $\pi$</span>
-          <span class="chip">Perímetro de la circunferencia ($P = 2\pi r$)</span>
-          <span class="chip">Área del círculo ($A = \pi r^2$)</span>
-        </div>
-      </div>
-
-      <div class="arte-simbolos" aria-label="Símbolo Pi hecho con comillas y circunferencia con símbolos">
-        <div class="arte-cabecera">Representación simbólica · Pi con comillas ´´ y circunferencia</div>
-        <pre class="arte-pre">´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´
-   ´´        ´´                 ........
-   ´´        ´´              ...        ...
-   ´´        ´´            ..     r       ..
-   ´´        ´´           .      +------*   .
-   ´´        ´´           .        centro   .
-   ´´        ´´            ..               ..
-   ´´        ´´              ...        ...
-   ´´        ´´                 ........
-3 , 1415926535...          P = 2 * pi * r   |   A = pi * r^2</pre>
-      </div>
-
-      <h2>Desarrollo y conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Circunferencia vs. círculo.</b> La <em>circunferencia</em> es la línea curva cerrada cuyos puntos están todos a igual distancia (radio $r$) de un punto fijo llamado centro. El <em>círculo</em> es toda la superficie interior limitada por la circunferencia. El diámetro $d$ es la mayor cuerda y mide el doble del radio: $d = 2r$.</li>
-        <li><b>El número $\pi$ (Pi).</b> Al dividir el perímetro de cualquier circunferencia por su diámetro, siempre se obtiene el mismo valor constante: $\pi \approx 3,14159\dots$ (en 7° básico suele aproximarse a $3,14$ o dejarse expresado en función de $\pi$).</li>
-        <li><b>Perímetro de la circunferencia.</b> Corresponde a la longitud del contorno: $$P = d \cdot \pi = 2 \cdot \pi \cdot r$$</li>
-        <li><b>Área del círculo.</b> Corresponde a la medida de la superficie interior: $$A = \pi \cdot r^2$$ Es fundamental no confundir $r^2$ ($r \cdot r$) con $2r$.</li>
-      </ul>
-
-      <div class="box box-ejemplos">
-        <div class="lab">Ejemplos paso a paso</div>
-        <div class="ej-grid">
-          <div class="ej-item"><strong>Perímetro dado el radio ($r = 6\text{ cm}$, $\pi \approx 3,14$):</strong> $P = 2 \cdot 3,14 \cdot 6 = 37,68\text{ cm}$ (o $12\pi\text{ cm}$).</div>
-          <div class="ej-item"><strong>Área dado el diámetro ($d = 10\text{ cm}$):</strong> Primero hallamos el radio $r = \frac{10}{2} = 5\text{ cm}$. Luego $A = 3,14 \cdot 5^2 = 3,14 \cdot 25 = 78,5\text{ cm}^2$.</div>
-          <div class="ej-item"><strong>Semicírculo de radio $4\text{ cm}$:</strong> Su área es la mitad del círculo completo: $A = \frac{\pi \cdot 4^2}{2} = 8\pi \approx 25,12\text{ cm}^2$.</div>
-        </div>
-      </div>
-
-      <div class="box box-vida">
-        <div class="lab">Aplicación en la vida diaria</div>
-        Para saber si conviene comprar una pizza familiar de $40\text{ cm}$ de diámetro o dos pizzas individuales de $20\text{ cm}$ de diámetro, comparamos sus áreas: la familiar tiene $A = \pi \cdot 20^2 = 400\pi\text{ cm}^2$, mientras que dos individuales suman $2 \cdot (\pi \cdot 10^2) = 200\pi\text{ cm}^2$. ¡La pizza familiar tiene el doble de comida!
-      </div>
-
-      <div class="box box-dato">
-        <div class="lab">Dato curioso</div>
-        Arquímedes de Siracusa (siglo III a. C.) logró acotar el valor de $\pi$ entre $3\frac{10}{71}$ y $3\frac{1}{7}$ dibujando polígonos regulares de hasta $96$ lados inscritos y circunscritos en una circunferencia. ¡Puedes practicar sus decimales en nuestra sección de juegos!
-      </div>
-
-      <section class="recursos-tema" aria-label="Recursos del tema">
-        <h3>Recursos de estudio</h3>
-        <p class="rec-desc">Guías, presentaciones y videos para dominar perímetros y áreas circulares.</p>
-        <div class="rec-grid">
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Guía de ejercicios</strong>
-            <span>Cálculo de perímetros, áreas y regiones sombreadas con círculos.</span>
-          </div>
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Presentación de clase</strong>
-            <span>Demostración visual de por qué el área del círculo es $\pi r^2$.</span>
-          </div>
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Video explicativo</strong>
-            <span>Diferencia entre dejar el resultado en función de $\pi$ o aproximado.</span>
-          </div>
-        </div>
-      </section>
-
-      <div class="nav-lecciones">
-        <a class="nv" href="#L6">← Anterior: Plano cartesiano y vectores</a>
-        <a class="nv" href="#L8">Siguiente: Construcciones geométricas →</a>
-      </div>
-    </article>
-
-    <!-- LECCIÓN 8 -->
-    <article class="lesson" id="L8" data-eje="3" hidden>
-      <div class="meta-bar">
-        <span>Eje 3 · Geometría</span>
-        <span>Tema 8 de 10 · OA 12</span>
-      </div>
-      <h1>Construcciones y elementos del triángulo</h1>
-      <p class="intro">Las construcciones geométricas con regla y compás permiten trazar figuras exactas sin depender de mediciones aproximadas. En 7° básico se estudian rectas notables y los elementos secundarios del triángulo, junto con sus puntos de intersección.</p>
-
-      <div class="subtemas-wrap">
-        <div class="subtemas-label">Subtemas del programa</div>
-        <div class="subtemas-chips">
-          <span class="chip">Rectas paralelas y perpendiculares</span>
-          <span class="chip">Simetral (mediatriz) y circuncentro</span>
-          <span class="chip">Bisectriz e incentro</span>
-          <span class="chip">Alturas y ortocentro</span>
-          <span class="chip">Transversales de gravedad y baricentro</span>
-        </div>
-      </div>
-
-      <div class="arte-simbolos" aria-label="Triángulo con altura hecha con números y símbolos">
-        <div class="arte-cabecera">Representación simbólica · Triángulo y altura (90°)</div>
-        <pre class="arte-pre">              /\
-             /  \
-            / |  \
-           /  |h  \
-          /   |    \
-         +----+-----+  &lt;-- 90° en la base</pre>
-      </div>
-
-      <h2>Desarrollo y conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Simetral o mediatriz.</b> Es la recta perpendicular a un segmento que pasa por su punto medio. Todo punto de la simetral está a igual distancia de los dos extremos del segmento. Las tres simetrales de un triángulo se cortan en el <em>circuncentro</em>.</li>
-        <li><b>Bisectriz.</b> Es el rayo que divide un ángulo en dos ángulos de igual medida. Todo punto de la bisectriz equidista de los lados del ángulo. Las tres bisectrices de un triángulo se cortan en el <em>incentro</em>.</li>
-        <li><b>Altura ($h$).</b> Es el segmento perpendicular trazado desde un vértice hacia el lado opuesto (o hacia su prolongación). Las tres alturas se intersecan en el <em>ortocentro</em>.</li>
-        <li><b>Transversal de gravedad.</b> Es el segmento que une un vértice con el punto medio del lado opuesto. Las tres transversales se cortan en el <em>baricentro</em> (centro de gravedad del triángulo), que divide cada transversal en razón $2 : 1$.</li>
-      </ul>
-
-      <div class="box box-ejemplos">
-        <div class="lab">Ejemplos paso a paso</div>
-        <div class="ej-grid">
-          <div class="ej-item"><strong>Bisectriz:</strong> Si un ángulo mide $74^\circ$ y se traza su bisectriz, cada ángulo resultante mide $\frac{74^\circ}{2} = 37^\circ$.</div>
-          <div class="ej-item"><strong>Transversal de gravedad:</strong> En el $\triangle ABC$, si $M$ es el punto medio del lado $BC$ que mide $14\text{ cm}$, entonces $BM = MC = 7\text{ cm}$ y el segmento $AM$ es una transversal de gravedad.</div>
-          <div class="ej-item"><strong>Alturas en triángulo obtusángulo:</strong> Dos de sus tres alturas caen fuera del triángulo, sobre las prolongaciones de los lados que forman el ángulo obtuso.</div>
-        </div>
-      </div>
-
-      <div class="box box-vida">
-        <div class="lab">Aplicación en la vida diaria</div>
-        Si una municipalidad quiere instalar una antena de Wi-Fi que quede exactamente a la misma distancia de tres plazas ubicadas en los vértices de un triángulo, debe ubicarla en el <strong>circuncentro</strong> (intersección de las simetrales).
-      </div>
-
-      <div class="box box-dato">
-        <div class="lab">Dato curioso</div>
-        En cualquier triángulo que no sea equilátero, el ortocentro, el baricentro y el circuncentro siempre quedan perfectamente alineados sobre una misma línea recta, llamada la <em>Recta de Euler</em>.
-      </div>
-
-      <section class="recursos-tema" aria-label="Recursos del tema">
-        <h3>Recursos de estudio</h3>
-        <p class="rec-desc">Guías de trazado y animaciones en GeoGebra sobre elementos secundarios.</p>
-        <div class="rec-grid">
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Guía de ejercicios</strong>
-            <span>Construcciones paso a paso con regla y compás y cálculo de ángulos.</span>
-          </div>
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Presentación de clase</strong>
-            <span>Resumen visual de los $4$ elementos secundarios y puntos notables.</span>
-          </div>
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Video explicativo</strong>
-            <span>Cómo trazar la simetral de un segmento y la bisectriz de un ángulo.</span>
-          </div>
-        </div>
-      </section>
-
-      <div class="nav-lecciones">
-        <a class="nv" href="#L7">← Anterior: Círculo y circunferencia</a>
-        <a class="nv" href="#L9">Siguiente: Tablas de frecuencia y gráficos →</a>
-      </div>
-    </article>
-
-    <!-- LECCIÓN 9 -->
-    <article class="lesson" id="L9" data-eje="4" hidden>
-      <div class="meta-bar">
-        <span>Eje 4 · Probabilidad y estadística</span>
-        <span>Tema 9 de 10 · OA 15 · OA 16</span>
-      </div>
-      <h1>Tablas de frecuencia y gráficos</h1>
-      <p class="intro">La estadística descriptiva permite recolectar, organizar y comunicar información de manera clara. En este tema se analiza la relación entre población y muestra, se construyen tablas de frecuencia completa y se elige el gráfico más adecuado según el tipo de variable.</p>
-
-      <div class="subtemas-wrap">
-        <div class="subtemas-label">Subtemas del programa</div>
-        <div class="subtemas-chips">
-          <span class="chip">Población, muestra y representatividad</span>
-          <span class="chip">Variables cualitativas y cuantitativas</span>
-          <span class="chip">Frecuencia absoluta ($f$) y acumulada ($F$)</span>
-          <span class="chip">Frecuencia relativa ($f_r$) y porcentual ($f_r\%$)</span>
-          <span class="chip">Gráficos de barras, circulares y de líneas</span>
-        </div>
-      </div>
-
-      <div class="arte-simbolos" aria-label="Gráfico de barras hecho con números y símbolos">
-        <div class="arte-cabecera">Representación simbólica · Gráfico de frecuencias</div>
-        <pre class="arte-pre">f
-8 |        ####
-6 |  ####  ####        ####
-4 |  ####  ####  ####  ####
-2 |  ####  ####  ####  ####  ####
-0 +-----------------------------&gt;
-     A     B     C     D     E</pre>
-      </div>
+      <div class="pregunta-retro" id="pato-q"></div>
 
-      <h2>Desarrollo y conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Población y muestra.</b> La <em>población</em> es el conjunto total de individuos u objetos sobre los cuales se desea obtener información. Cuando es muy grande, se selecciona una <em>muestra</em> (subconjunto) que debe ser aleatoria y representativa para evitar sesgos.</li>
-        <li><b>Frecuencia absoluta ($f$) y acumulada ($F$).</b> La frecuencia absoluta es la cantidad de veces que se repite un dato; la suma de todas las frecuencias absolutas es igual al total de datos ($n$). La frecuencia acumulada suma las frecuencias absolutas hasta esa fila.</li>
-        <li><b>Frecuencia relativa ($f_r$) y porcentual ($f_r\%$).</b> La frecuencia relativa es la proporción respecto al total: $$f_r = \frac{f}{n}$$ (siempre entre $0$ y $1$, y su suma total es $1$). Al multiplicarla por $100$ se obtiene el porcentaje ($f_r\%$).</li>
-        <li><b>Elección de gráficos.</b> El <em>gráfico de barras</em> compara frecuencias entre categorías; el <em>gráfico circular</em> muestra la composición porcentual de un todo (donde cada categoría ocupa un ángulo de $f_r \cdot 360^\circ$); y el <em>gráfico de líneas</em> muestra la evolución de una variable en el tiempo.</li>
-      </ul>
+      <form class="form-retro" id="pato-form" autocomplete="off">
+        <input class="input-retro" id="pato-resp" inputmode="numeric" placeholder="RESULTADO" aria-label="Resultado de la multiplicación">
+        <button type="submit" class="btn-retro">RESPONDER</button>
+      </form>
 
-      <div class="box box-ejemplos">
-        <div class="lab">Ejemplos paso a paso</div>
-        <div class="ej-grid">
-          <div class="ej-item"><strong>Cálculo de frecuencias:</strong> En una encuesta a $n = 25$ estudiantes, $10$ prefieren lectura. Entonces $f = 10$, $f_r = \frac{10}{25} = 0,40$ y $f_r\% = 40\%$.</div>
-          <div class="ej-item"><strong>Ángulo en gráfico circular:</strong> Ese $40\%$ corresponde a un sector circular de $0,40 \cdot 360^\circ = 144^\circ$.</div>
-        </div>
-      </div>
-
-      <div class="box box-vida">
-        <div class="lab">Aplicación en la vida diaria</div>
-        Antes de organizar una convivencia escolar, encuestas a $30$ compañeros sobre su colación favorita. Con la tabla de frecuencia porcentual sabes exactamente qué porcentaje del presupuesto destinar a cada opción sin que sobre ni falte comida.
-      </div>
-
-      <div class="box box-dato">
-        <div class="lab">Dato histórico</div>
-        Florence Nightingale, enfermera y estadística británica del siglo XIX, revolucionó la salud pública al crear gráficos circulares de área polar (diagramas de la rosa) para demostrar que la higiene en los hospitales salvaba miles de vidas.
-      </div>
-
-      <section class="recursos-tema" aria-label="Recursos del tema">
-        <h3>Recursos de estudio</h3>
-        <p class="rec-desc">Guías de análisis de datos e interpretación crítica de gráficos.</p>
-        <div class="rec-grid">
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Guía de ejercicios</strong>
-            <span>Completar tablas de frecuencia e interpretar gráficos de prensa.</span>
-          </div>
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Presentación de clase</strong>
-            <span>Cómo detectar gráficos engañosos con ejes truncados.</span>
-          </div>
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Video explicativo</strong>
-            <span>Construcción de tablas de frecuencia desde cero en planillas.</span>
-          </div>
-        </div>
-      </section>
-
-      <div class="nav-lecciones">
-        <a class="nv" href="#L8">← Anterior: Construcciones geométricas</a>
-        <a class="nv" href="#L10">Siguiente: Probabilidad →</a>
-      </div>
-    </article>
-
-    <!-- LECCIÓN 10 -->
-    <article class="lesson" id="L10" data-eje="4" hidden>
-      <div class="meta-bar">
-        <span>Eje 4 · Probabilidad y estadística</span>
-        <span>Tema 10 de 10 · OA 18 · OA 19</span>
-      </div>
-      <h1>Probabilidad y frecuencia relativa</h1>
-      <p class="intro">En la vida diaria enfrentamos situaciones donde el resultado depende del azar. La probabilidad entrega herramientas matemáticas para medir la incertidumbre, comparar posibilidades y conectar los experimentos repetidos con el cálculo teórico.</p>
-
-      <div class="subtemas-wrap">
-        <div class="subtemas-label">Subtemas del programa</div>
-        <div class="subtemas-chips">
-          <span class="chip">Experimentos deterministas vs. aleatorios</span>
-          <span class="chip">Espacio muestral ($\Omega$) y eventos</span>
-          <span class="chip">Frecuencia relativa y Ley de los Grandes Números</span>
-          <span class="chip">Regla de Laplace ($P(A) = \frac{\text{favorables}}{\text{posibles}}$)</span>
-          <span class="chip">Escala de probabilidad ($0$ a $1$)</span>
-        </div>
-      </div>
-
-      <div class="arte-simbolos" aria-label="Dado y escala de probabilidad hechos con números y símbolos">
-        <div class="arte-cabecera">Representación simbólica · Espacio muestral {1,2,3,4,5,6}</div>
-        <pre class="arte-pre">+-------+   0.0 ======= 0.5 ======= 1.0
-| *   * |   imposible   50%        seguro
-|   *   |   (0/6)      (3/6)      (6/6)
-| *   * |
-+-------+</pre>
-      </div>
-
-      <h2>Desarrollo y conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Experimento aleatorio y espacio muestral.</b> Un experimento es <em>aleatorio</em> si, repitiéndolo bajo las mismas condiciones, no se puede anticipar su resultado exacto (lanzar una moneda o un dado). El conjunto de todos los resultados posibles se llama <em>espacio muestral</em> ($\Omega$).</li>
-        <li><b>Probabilidad experimental (frecuencia relativa).</b> Al repetir un experimento muchas veces, la frecuencia relativa de un suceso ($\frac{\text{veces que ocurre}}{\text{total de repeticiones}}$) se estabiliza y se aproxima cada vez más a su probabilidad teórica.</li>
-        <li><b>Regla de Laplace.</b> Cuando todos los resultados del espacio muestral son equiprobables (tienen la misma posibilidad de ocurrir), la probabilidad de un evento $A$ es: $$P(A) = \frac{\text{Número de casos favorables a } A}{\text{Número total de casos posibles}}$$</li>
-        <li><b>Propiedades de la probabilidad.</b> Para cualquier suceso $A$, se cumple $0 \le P(A) \le 1$. Si $P(A) = 0$, el suceso es <em>imposible</em>; si $P(A) = 1$, el suceso es <em>seguro</em>.</li>
-      </ul>
-
-      <div class="box box-ejemplos">
-        <div class="lab">Ejemplos paso a paso</div>
-        <div class="ej-grid">
-          <div class="ej-item"><strong>Dado común ($\Omega = \{1, 2, 3, 4, 5, 6\}$):</strong> La probabilidad de obtener un número primo ($\{2, 3, 5\}$) es $P(\text{primo}) = \frac{3}{6} = \frac{1}{2} = 0,5 = 50\%$.</div>
-          <div class="ej-item"><strong>Urna con fichas:</strong> En una caja con $4$ fichas verdes, $3$ amarillas y $5$ azules ($12$ en total), la probabilidad de sacar una amarilla es $P(\text{amarilla}) = \frac{3}{12} = \frac{1}{4} = 25\%$.</div>
-          <div class="ej-item"><strong>Suceso imposible:</strong> Al lanzar un dado de $6$ caras, $P(\text{obtener } 8) = \frac{0}{6} = 0$.</div>
-        </div>
-      </div>
+      <p class="fb-retro" id="pato-fb" role="status"></p>
 
-      <div class="box box-vida">
-        <div class="lab">Aplicación en la vida diaria</div>
-        Los pronósticos meteorológicos («$80\%$ de probabilidad de lluvia en Concepción»), los seguros médicos y los juegos de mesa utilizan modelos probabilísticos para estimar riesgos y tomar decisiones informadas.
+      <div class="acciones-retro">
+        <button type="button" class="btn-sec-retro" id="pato-pista">💡 VER AYUDA</button>
+        <button type="button" class="btn-sec-retro" id="pato-otro">⏭️ OTRA MULTIPLICACIÓN</button>
       </div>
+    </div>
+  </div>
 
-      <div class="box box-dato">
-        <div class="lab">Dato histórico</div>
-        En 1654, el escritor y jugador Antoine Gombaud (Caballero de Méré) le planteó a Blaise Pascal un problema sobre cómo repartir justamente las apuestas de un juego de dados interrumpido. El intercambio de cartas entre Pascal y Pierre de Fermat dio origen formal a la teoría de la probabilidad.
+  <!-- JUEGO 4: 2048 -->
+  <div class="escena-juego" id="escena-juego2048">
+    <div class="cabina">
+      <div class="panel-2048">
+        <div class="hud-item">PUNTOS: <span id="g2048-score">0</span></div>
+        <div class="hud-item">MEJOR: <span id="g2048-best">0</span></div>
+        <button type="button" class="btn-sec-retro" id="g2048-reiniciar">🔄 NUEVO</button>
       </div>
 
-      <section class="recursos-tema" aria-label="Recursos del tema">
-        <h3>Recursos de estudio</h3>
-        <p class="rec-desc">Guías de experimentos aleatorios y cálculo de probabilidades con Laplace.</p>
-        <div class="rec-grid">
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Guía de ejercicios</strong>
-            <span>Espacio muestral, regla de Laplace y experimentos con dados y monedas.</span>
-          </div>
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Presentación de clase</strong>
-            <span>Simulación de lanzamientos y convergencia de la frecuencia relativa.</span>
-          </div>
-          <div class="rec-card">
-            <span class="rec-badge">Por construir</span>
-            <strong>Video explicativo</strong>
-            <span>Cómo contar casos favorables y posibles sin repetir ni olvidar opciones.</span>
-          </div>
-        </div>
-      </section>
+      <div class="tablero-2048" id="tablero-2048" role="grid" aria-label="Tablero de 2048"></div>
 
-      <div class="nav-lecciones">
-        <a class="nv" href="#L9">← Anterior: Tablas de frecuencia y gráficos</a>
-        <a class="nv" href="index.html">Volver al inicio ⌂</a>
+      <div class="controles-2048" aria-label="Mover fichas">
+        <div></div>
+        <button type="button" data-dir="up" aria-label="Arriba">▲</button>
+        <div></div>
+        <button type="button" data-dir="left" aria-label="Izquierda">◀</button>
+        <button type="button" data-dir="down" aria-label="Abajo">▼</button>
+        <button type="button" data-dir="right" aria-label="Derecha">▶</button>
       </div>
-    </article>
 
-  </main>
+      <p class="fb-retro" id="g2048-fb" role="status">USA LAS FLECHAS DEL TECLADO O LOS BOTONES</p>
+    </div>
+  </div>
 </div>
 
-<footer>© <span id="year"></span> Mr. Boris · Matemática y computación</footer>
+<footer>© <span id="year"></span> Profe Boris · Matemática y computación</footer>
 
 <script>
-// Muestra la lección seleccionada por hash (ej: basico-7.html#L4), despliega su eje y marca el enlace activo
-function mostrar(scroll) {
-  let id = location.hash.slice(1);
-  const arts = document.querySelectorAll('.lesson');
-  let artActiva = null;
-  arts.forEach(a => { if (a.id === id) artActiva = a; });
-  if (!artActiva) {
-    id = 'L1';
-    artActiva = document.getElementById('L1');
-  }
+const $ = id => document.getElementById(id);
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R = (a,b) => a + Math.floor(Math.random() * (b - a + 1));
 
-  arts.forEach(a => { a.hidden = (a.id !== id); });
+/* ==========================================
+   MODAL FULLSCREEN CON ESC Y 4 JUEGOS
+   ========================================== */
+const pantallaJuegos = $('pantalla-juegos');
+let juegoActual = 'mathman';
+let focoAnterior = null;
 
-  // Despliega el eje de la lección activa
-  const ejeId = artActiva ? artActiva.dataset.eje : '1';
-  document.querySelectorAll('.eje-grupo').forEach(grp => {
-    grp.open = (grp.dataset.eje === ejeId);
+function cambiarJuego(modo) {
+  juegoActual = modo;
+  document.querySelectorAll('.btn-modo').forEach(b => {
+    b.setAttribute('aria-selected', b.dataset.modo === modo ? 'true' : 'false');
+  });
+  document.querySelectorAll('.escena-juego').forEach(esc => {
+    esc.classList.toggle('activa', esc.id === 'escena-' + modo);
   });
 
-  document.querySelectorAll('.side a.tema-link').forEach(l => {
-    l.classList.toggle('on', l.getAttribute('href') === '#' + id);
-  });
+  if (modo === 'mathman' && !$('mm-resp').disabled) $('mm-resp').focus();
+  if (modo === 'pi') $('pi-input').focus();
+  if (modo === 'pato') $('pato-resp').focus();
+}
 
-  if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
-    window.MathJax.typesetPromise();
-  }
+function abrirPantallaJuegos(modoInicial = 'mathman', origen = null) {
+  if (origen) focoAnterior = origen;
+  pantallaJuegos.classList.add('abierto');
+  pantallaJuegos.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-abierto');
+  cambiarJuego(modoInicial);
+}
 
-  if (scroll) {
-    document.getElementById('contenido').scrollIntoView({ behavior: 'smooth' });
+function cerrarPantallaJuegos() {
+  if (!pantallaJuegos.classList.contains('abierto')) return;
+  pantallaJuegos.classList.remove('abierto');
+  pantallaJuegos.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-abierto');
+  if (focoAnterior && typeof focoAnterior.focus === 'function') {
+    focoAnterior.focus();
   }
 }
 
-window.addEventListener('hashchange', () => mostrar(true));
-document.getElementById('year').textContent = new Date().getFullYear();
-mostrar(false);
+document.querySelectorAll('[data-abrir-juego]').forEach(btn => {
+  btn.addEventListener('click', e => {
+    abrirPantallaJuegos(e.currentTarget.dataset.abrirJuego || 'mathman', e.currentTarget);
+  });
+});
+$('btn-cerrar-esc').addEventListener('click', cerrarPantallaJuegos);
+document.querySelectorAll('.btn-modo').forEach(btn => {
+  btn.addEventListener('click', () => cambiarJuego(btn.dataset.modo));
+});
+
+/* ==========================================
+1. MATH-MAN (1 UNIDAD A LA DERECHA AL ACERTAR)
+   ========================================== */
+const ejerciciosMM = [
+  () => { const a = R(12,60), b = R(3,9), c = R(2,9); return [`${a} + ${b} × ${c}`, a + b*c, `Primero ${b} × ${c} = ${b*c}; luego suma ${a}.`]; },
+  () => { const d = R(3,9), n = R(1,d-1), k = R(2,9); return [`${n}/${d} de ${d*k}`, n*k, `${d*k} ÷ ${d} = ${k}; luego ${k} × ${n} = ${n*k}.`]; },
+  () => { const x = R(-6,12), a = R(2,9), b = R(1,20); return [`${a}x + ${b} = ${a*x+b}`, x, `${a}x = ${a*x}, entonces x = ${x}.`]; },
+  () => { const p = [10,20,25,50,75][R(0,4)], n = R(2,20)*20; return [`${p}% de ${n}`, p*n/100, `${n} × ${p} ÷ 100 = ${p*n/100}.`]; }
+];
+
+let mmActual, mmScore = 0, mmUnidad = 0, mmVidas = 3, mmResuelto = false;
+const TOTAL_UNIDADES = 7;
+
+function renderizarPistaMM() {
+  $('mm-actor').style.setProperty('--unidad', mmUnidad);
+  $('mm-pos').textContent = `${mmUnidad}/${TOTAL_UNIDADES}`;
+  $('mm-score').textContent = String(mmScore).padStart(4, '0');
+  [1, 2, 3].forEach(i => $('v' + i).classList.toggle('perdida', i > mmVidas));
+  document.querySelectorAll('.punto-unidad[data-paso]').forEach(p => {
+    const paso = Number(p.dataset.paso);
+    p.classList.toggle('comido', paso <= mmUnidad);
+  });
+  $('mm-fantasma').classList.toggle('asustado', mmUnidad >= 5);
+}
+
+function nuevoMM() {
+  if (mmVidas <= 0) {
+    mmScore = 0; mmUnidad = 0; mmVidas = 3;
+    $('mm-resp').disabled = false;
+    $('mm-btn').textContent = 'AVANZAR';
+    renderizarPistaMM();
+  }
+  mmResuelto = false;
+  mmActual = ejerciciosMM[R(0, ejerciciosMM.length - 1)]();
+  $('mm-q').textContent = mmActual[0];
+  $('mm-resp').value = '';
+  $('mm-fb').textContent = '';
+  $('mm-fb').className = 'fb-retro';
+}
+
+$('mm-otro').onclick = () => { nuevoMM(); if (!$('mm-resp').disabled) $('mm-resp').focus(); };
+$('mm-sol').onclick = () => { $('mm-fb').className = 'fb-retro'; $('mm-fb').textContent = mmActual[2]; };
+
+$('mm-form').onsubmit = e => {
+  e.preventDefault();
+  if (mmVidas <= 0) { nuevoMM(); $('mm-resp').focus(); return; }
+  if (mmResuelto) { nuevoMM(); $('mm-resp').focus(); return; }
+
+  const v = parseFloat($('mm-resp').value.replace(',', '.').replace('−', '-'));
+  if (isNaN(v)) {
+    $('mm-fb').className = 'fb-retro err';
+    $('mm-fb').textContent = '¡ESCRIBE UN NÚMERO!';
+    return;
+  }
+
+  if (v === mmActual[1]) {
+    mmResuelto = true;
+    mmUnidad = Math.min(TOTAL_UNIDADES, mmUnidad + 1);
+    mmScore += 100;
+    if (mmUnidad === TOTAL_UNIDADES) {
+      mmScore += 300;
+      $('mm-fb').className = 'fb-retro ok';
+      $('mm-fb').textContent = '¡META ALCANZADA! +400 PTS (ENTER PARA NUEVA PISTA)';
+      renderizarPistaMM();
+      setTimeout(() => { mmUnidad = 0; renderizarPistaMM(); }, 650);
+    } else {
+      renderizarPistaMM();
+      $('mm-fb').className = 'fb-retro ok';
+      $('mm-fb').textContent = `¡CORRECTO! +1 UNIDAD A LA DERECHA (${mmUnidad}/${TOTAL_UNIDADES})`;
+    }
+  } else {
+    mmVidas--;
+    renderizarPistaMM();
+    $('cabina-mm').classList.remove('sacudir');
+    void $('cabina-mm').offsetWidth;
+    $('cabina-mm').classList.add('sacudir');
+    $('mm-fb').className = 'fb-retro err';
+    if (mmVidas <= 0) {
+      $('mm-q').textContent = 'GAME OVER';
+      $('mm-resp').disabled = true;
+      $('mm-btn').textContent = 'REINTENTAR';
+      $('mm-fb').textContent = `PUNTAJE FINAL: ${mmScore} PTS.`;
+    } else {
+      $('mm-fb').textContent = `INCORRECTO. TE QUEDAN ${mmVidas} VIDA(S).`;
+    }
+  }
+};
+
+/* ==========================================
+2. JUEGO NÚMERO PI Y BARRA DE DECIMALES
+   ========================================== */
+const DECIMALES_PI = '14159265358979323846264338327950288419716939937510';
+const LONGITUD_BARRA_PI = 16;
+let estadoPi = [];
+let piOk = 0, piErr = 0;
+
+function renderizarBarraPi() {
+  const actualIdx = estadoPi.length;
+  $('pi-idx').textContent = actualIdx + 1;
+  $('pi-ok').textContent = piOk;
+  $('pi-err').textContent = piErr;
+
+  const confirmadosCorrectos = estadoPi.filter(x => x.ok).map(x => x.digit).join('');
+  $('pi-preview').textContent = (confirmadosCorrectos || '') + '_';
+
+  const inicioVentana = Math.max(0, actualIdx - LONGITUD_BARRA_PI + 1);
+  let html = '';
+  for (let i = inicioVentana; i < inicioVentana + LONGITUD_BARRA_PI; i++) {
+    if (i < DECIMALES_PI.length) {
+      const item = estadoPi[i];
+      if (item) {
+        const clase = item.ok ? 'correcto' : 'incorrecto';
+        const signo = item.ok ? '✓' : '✕';
+        html += `<div class="celda-pi ${clase}" title="Decimal ${i + 1}: ${item.digit} (${signo})">${item.digit}</div>`;
+      } else if (i === actualIdx) {
+        html += `<div class="celda-pi actual" aria-label="Decimal actual">?</div>`;
+      } else {
+        html += `<div class="celda-pi">·</div>`;
+      }
+    }
+  }
+  $('barra-pi').innerHTML = html;
+}
+
+function reiniciarPi() {
+  estadoPi = [];
+  piOk = 0;
+  piErr = 0;
+  $('pi-fb').className = 'fb-retro';
+  $('pi-fb').textContent = 'EMPIEZA CON EL PRIMER DECIMAL DE π (3,14...)';
+  $('pi-input').value = '';
+  renderizarBarraPi();
+}
+
+$('pi-reiniciar').onclick = () => { reiniciarPi(); $('pi-input').focus(); };
+$('pi-pista').onclick = () => {
+  const idx = estadoPi.length;
+  if (idx < DECIMALES_PI.length) {
+    $('pi-fb').className = 'fb-retro';
+    $('pi-fb').textContent = `PISTA: EL DECIMAL #${idx + 1} ES ${DECIMALES_PI[idx]}`;
+  }
+};
+
+$('pi-form').onsubmit = e => {
+  e.preventDefault();
+  const raw = $('pi-input').value.trim();
+  if (!/^[0-9]$/.test(raw)) {
+    $('pi-fb').className = 'fb-retro err';
+    $('pi-fb').textContent = 'INGRESA UN SOLO DÍGITO DEL 0 AL 9.';
+    return;
+  }
+  const idx = estadoPi.length;
+  if (idx >= DECIMALES_PI.length) {
+    $('pi-fb').className = 'fb-retro ok';
+    $('pi-fb').textContent = '¡COMPLETASTE TODOS LOS DECIMALES DE ESTA RONDA!';
+    return;
+  }
+  const esperado = DECIMALES_PI[idx];
+  const esCorrecto = raw === esperado;
+  estadoPi.push({ digit: raw, ok: esCorrecto });
+
+  if (esCorrecto) {
+    piOk++;
+    $('pi-fb').className = 'fb-retro ok';
+    $('pi-fb').textContent = `¡CORRECTO! EL DECIMAL #${idx + 1} ES ${esperado}.`;
+  } else {
+    piErr++;
+    $('cabina-pi').classList.remove('sacudir');
+    void $('cabina-pi').offsetWidth;
+    $('cabina-pi').classList.add('sacudir');
+    $('pi-fb').className = 'fb-retro err';
+    $('pi-fb').textContent = `INCORRECTO: PUSISTE ${raw}, PERO TOCABA ${esperado}.`;
+  }
+
+  $('pi-input').value = '';
+  renderizarBarraPi();
+  $('pi-input').focus();
+};
+
+/* ==========================================
+3. PATO MULTIPLICADOR (SIN LÍMITE DE TIEMPO)
+   ========================================== */
+let tablaElegida = 'mixta';
+let patoActual, patoPts = 0, patoPaso = 0;
+const META_PATO = 6;
+
+function renderizarTablasPato() {
+  const opciones = ['mixta', 2, 3, 4, 5, 6, 7, 8, 9, 10, 12];
+  $('pato-tablas').innerHTML = opciones.map(op => {
+    const label = op === 'mixta' ? 'MIX' : `×${op}`;
+    return `<button type="button" class="chip-tabla ${tablaElegida === op ? 'activa' : ''}" data-tabla="${op}">${label}</button>`;
+  }).join('');
+}
+
+function renderizarPato() {
+  $('pato-pts').textContent = patoPts;
+  $('pato-paso').textContent = `${patoPaso}/${META_PATO}`;
+  $('pato-actor').style.setProperty('--paso-pato', patoPaso);
+}
+
+function nuevaMultiplicacion() {
+  const a = tablaElegida === 'mixta' ? R(2, 12) : Number(tablaElegida);
+  const b = R(2, 12);
+  patoActual = { a, b, res: a * b };
+  $('pato-q').textContent = `${a} × ${b} = ?`;
+  $('pato-resp').value = '';
+  $('pato-fb').textContent = '';
+  $('pato-fb').className = 'fb-retro';
+}
+
+$('pato-tablas').onclick = e => {
+  const t = e.target.dataset.tabla;
+  if (t !== undefined) {
+    tablaElegida = t === 'mixta' ? 'mixta' : Number(t);
+    renderizarTablasPato();
+    nuevaMultiplicacion();
+    $('pato-resp').focus();
+  }
+};
+
+$('pato-otro').onclick = () => { nuevaMultiplicacion(); $('pato-resp').focus(); };
+$('pato-pista').onclick = () => {
+  $('pato-fb').className = 'fb-retro';
+  $('pato-fb').textContent = `AYUDA: SUMA ${patoActual.a} VECES EL NÚMERO ${patoActual.b} (O ${patoActual.b} VECES ${patoActual.a}).`;
+};
+
+$('pato-form').onsubmit = e => {
+  e.preventDefault();
+  const val = parseInt($('pato-resp').value.trim(), 10);
+  if (isNaN(val)) {
+    $('pato-fb').className = 'fb-retro err';
+    $('pato-fb').textContent = 'ESCRIBE EL RESULTADO DE LA MULTIPLICACIÓN.';
+    return;
+  }
+
+  if (val === patoActual.res) {
+    patoPts += 50;
+    patoPaso++;
+    if (patoPaso >= META_PATO) {
+      patoPts += 150;
+      $('pato-fb').className = 'fb-retro ok';
+      $('pato-fb').textContent = '¡CUAC-CUAC! ¡EL PATO LLEGÓ A LA META! +200 PTS';
+      renderizarPato();
+      setTimeout(() => { patoPaso = 0; renderizarPato(); nuevaMultiplicacion(); }, 800);
+    } else {
+      renderizarPato();
+      $('pato-fb').className = 'fb-retro ok';
+      $('pato-fb').textContent = `¡MUY BIEN! EL PATO AVANZA (${patoPaso}/${META_PATO}).`;
+      nuevaMultiplicacion();
+    }
+    $('pato-resp').focus();
+  } else {
+    $('cabina-pato').classList.remove('sacudir');
+    void $('cabina-pato').offsetWidth;
+    $('cabina-pato').classList.add('sacudir');
+    $('pato-fb').className = 'fb-retro err';
+    $('pato-fb').textContent = 'CASI, SIN APURO: REVISA BIEN LA TABLA E INTÉNTALO DE NUEVO.';
+  }
+};
+
+/* ==========================================
+4. JUEGO 2048
+   ========================================== */
+let grid2048 = [];
+let score2048 = 0;
+let best2048 = Number(localStorage.getItem('best2048_profe_boris') || 0);
+
+function vacias2048() {
+  const celdas = [];
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      if (grid2048[r][c] === 0) celdas.push([r, c]);
+    }
+  }
+  return celdas;
+}
+
+function agregarFicha2048() {
+  const libres = vacias2048();
+  if (!libres.length) return;
+  const [r, c] = libres[R(0, libres.length - 1)];
+  grid2048[r][c] = Math.random() < 0.9 ? 2 : 4;
+}
+
+function dibujar2048() {
+  $('g2048-score').textContent = score2048;
+  $('g2048-best').textContent = best2048;
+  $('tablero-2048').innerHTML = grid2048.flat().map(val =>
+    `<div class="ficha-2048" ${val ? `data-val="${val}"` : ''}>${val || ''}</div>`
+  ).join('');
+}
+
+function reiniciar2048() {
+  grid2048 = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+  score2048 = 0;
+  $('g2048-fb').className = 'fb-retro';
+  $('g2048-fb').textContent = 'COMBINA NÚMEROS IGUALES PARA LLEGAR A 2048';
+  agregarFicha2048();
+  agregarFicha2048();
+  dibujar2048();
+}
+
+function comprimirYCombinarFila(fila) {
+  let nums = fila.filter(n => n !== 0);
+  let puntosGanados = 0;
+  for (let i = 0; i < nums.length - 1; i++) {
+    if (nums[i] === nums[i + 1]) {
+      nums[i] *= 2;
+      puntosGanados += nums[i];
+      nums[i + 1] = 0;
+      i++;
+    }
+  }
+  nums = nums.filter(n => n !== 0);
+  while (nums.length < 4) nums.push(0);
+  return { fila: nums, puntosGanados };
+}
+
+function rotarTablero(matriz) {
+  return matriz[0].map((_, cIdx) => matriz.map(fila => fila[cIdx]).reverse());
+}
+
+function mover2048(dir) {
+  if (!pantallaJuegos.classList.contains('abierto') || juegoActual !== 'juego2048') return;
+  const antes = JSON.stringify(grid2048);
+  let trabajo = grid2048.map(r => [...r]);
+
+  const rotaciones = { left: 0, up: 3, right: 2, down: 1 }[dir];
+  for (let i = 0; i < rotaciones; i++) trabajo = rotarTablero(trabajo);
+
+  let sumados = 0;
+  trabajo = trabajo.map(fila => {
+    const res = comprimirYCombinarFila(fila);
+    sumados += res.puntosGanados;
+    return res.fila;
+  });
+
+  const volver = (4 - rotaciones) % 4;
+  for (let i = 0; i < volver; i++) trabajo = rotarTablero(trabajo);
+
+  if (JSON.stringify(trabajo) !== antes) {
+    grid2048 = trabajo;
+    score2048 += sumados;
+    if (score2048 > best2048) {
+      best2048 = score2048;
+      localStorage.setItem('best2048_profe_boris', String(best2048));
+    }
+    agregarFicha2048();
+    dibujar2048();
+    if (grid2048.flat().includes(2048)) {
+      $('g2048-fb').className = 'fb-retro ok';
+      $('g2048-fb').textContent = '¡LO LOGRASTE! LLEGAS A 2048 🎉';
+    }
+  }
+}
+
+document.querySelectorAll('.controles-2048 button[data-dir]').forEach(btn => {
+  btn.addEventListener('click', () => mover2048(btn.dataset.dir));
+});
+$('g2048-reiniciar').addEventListener('click', reiniciar2048);
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && pantallaJuegos.classList.contains('abierto')) {
+    e.preventDefault();
+    cerrarPantallaJuegos();
+    return;
+  }
+  if (pantallaJuegos.classList.contains('abierto') && juegoActual === 'juego2048') {
+    const mapaFlechas = {
+      ArrowLeft: 'left',
+      ArrowRight: 'right',
+      ArrowUp: 'up',
+      ArrowDown: 'down'
+    };
+    if (mapaFlechas[e.key]) {
+      e.preventDefault();
+      mover2048(mapaFlechas[e.key]);
+    }
+  }
+});
+
+/* ==========================================
+   ANIMACIONES GENERALES
+   ========================================== */
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('visto'); obs.unobserve(e.target); }
+}));
+document.querySelectorAll('h2,.ver').forEach(el => { el.classList.add('ver'); obs.observe(el); });
+
+if (!quieto) {
+  addEventListener('scroll', () => document.querySelector('.hero-bg').style.transform = `translateY(${Math.min(scrollY * .12, 60)}px)`, {passive:true});
+  document.querySelectorAll('.nivel').forEach(c => {
+    c.onpointermove = e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = c.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+    };
+    c.onpointerleave = () => c.style.transform = '';
+  });
+}
+
+$('year').textContent = new Date().getFullYear();
+renderizarPistaMM();
+nuevoMM();
+reiniciarPi();
+renderizarTablasPato();
+renderizarPato();
+nuevaMultiplicacion();
+reiniciar2048();
 </script>
 </body>
 </html>
