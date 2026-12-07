@@ -638,5 +638,127 @@
   $('year').textContent = new Date().getFullYear();
   render(); hash(); topics(); next(); stats(); drawTodos(); drawCd();
 </script>
+  <!-- ===== NUEVO ESTILO: pegar completo justo antes de </body> ===== -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap');
+:root { --pbf:'Fraunces',Georgia,serif; --glass:rgba(255,255,255,.12); }
+html { scroll-padding-top:88px; }
+.h2,.box h3,.two h3,.tt { font-family:var(--pbf); font-weight:600; }
+
+/* Barra flotante */
+header,header.sc { background:none; box-shadow:none; color:var(--ink); pointer-events:none; }
+header .nav { pointer-events:auto; margin-top:12px; padding:8px 14px 8px 18px; gap:14px; background:rgba(251,249,245,.96); border-radius:999px; box-shadow:0 8px 30px rgba(43,32,35,.18); }
+#menu { gap:2px; }
+#menu a { padding:6px 12px; border:0; border-radius:999px; transition:background .2s; }
+#menu a:hover,#menu a[aria-current] { background:var(--soft); }
+#menu .go { background:var(--wine); color:#fff; border:0; }
+#menu.open a:hover { background:rgba(255,255,255,.14); }
+header .sbtn:hover,header .burger:hover { background:var(--soft); }
+.burger[aria-expanded=true] { color:#fff; }
+.burger[aria-expanded=true]:hover { background:var(--glass); }
+
+/* Portada */
+.hero { position:relative; overflow:hidden; isolation:isolate; padding:120px 0 40px;
+  background:radial-gradient(60% 55% at 82% 18%,rgba(235,203,134,.38),transparent 70%),linear-gradient(160deg,rgba(75,28,42,.9),rgba(139,63,83,.78)),url('./fondo.jpg') center/cover,#6B2B3C; }
+.hero::before { content:""; position:absolute; inset:0; z-index:-1; background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px); background-size:36px 36px; -webkit-mask-image:linear-gradient(#000,transparent); mask-image:linear-gradient(#000,transparent); }
+.hero .wrap { row-gap:32px; }
+.hero h1 { font-family:var(--pbf); font-weight:600; font-stretch:normal; text-transform:none; font-size:clamp(52px,9vw,128px); line-height:1; letter-spacing:-.03em; margin:0 0 20px; }
+.photo { border-radius:26px; background:var(--glass); }
+.photo img { border-radius:18px; }
+.pb-curve { position:absolute; z-index:-1; left:0; bottom:12%; width:100%; height:70%; pointer-events:none; transform:translateY(var(--y,0px)); }
+.pb-curve path { fill:none; stroke:var(--gold-l); stroke-width:2; opacity:.5; stroke-dasharray:1; stroke-dashoffset:1; animation:pbDraw 2.4s .3s ease forwards; }
+.pb-find { display:flex; gap:8px; max-width:520px; margin:0 0 22px; padding:6px; border-radius:999px; background:var(--glass); border:1px solid rgba(255,255,255,.3); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+.pb-find input { flex:1; min-width:0; border:0; background:none; color:#fff; font:inherit; padding:0 16px; }
+.pb-find input::placeholder { color:#F3E4E8; }
+.pb-find button { border:0; border-radius:999px; padding:10px 22px; background:var(--gold); color:var(--ink); font-weight:600; }
+
+/* Tarjetas de vidrio desplegables */
+.pb-cards { grid-column:1/-1; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; align-items:start; }
+.pb-cards details,.pb-cards details:last-of-type { padding:0 22px; border:1px solid rgba(255,255,255,.28); border-radius:22px; background:var(--glass); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); transition:transform .3s,background .3s; }
+.pb-cards details:hover { transform:translateY(-4px); background:rgba(255,255,255,.18); }
+.pb-cards summary { font-family:var(--pbf); font-size:26px; padding:18px 0; align-items:center; }
+.pb-cards summary small { display:block; font:500 14px var(--d); color:#F3E4E8; }
+.pb-cards summary::after { color:var(--gold-l); }
+.pb-list { display:grid; gap:8px; padding-bottom:18px; }
+.pb-list a { padding:10px 14px; border-radius:12px; background:var(--glass); transition:.2s; }
+.pb-list a:hover { background:var(--gold); color:var(--ink); padding-left:20px; }
+.pb-cards details[open] .pb-list { animation:pbUp .35s backwards; }
+
+/* Resto de la página */
+.btn,.chip,select,input.f,.add input { border-radius:999px; }
+.box,.qbox,.cmp { border-radius:22px; overflow:hidden; }
+.box,.qbox { box-shadow:0 14px 40px rgba(107,43,60,.08); }
+.th { border-radius:22px; }
+.th svg { transition:transform .5s; }
+.lk:hover .th svg { transform:scale(1.08); }
+
+/* Animaciones */
+.hero .wrap>* { animation:pbUp .8s backwards; }
+.hero .wrap>:nth-child(2) { animation-delay:.15s; }
+.hero .wrap>:nth-child(3) { animation-delay:.3s; }
+.pb-rv { opacity:0; transform:translateY(28px); transition:opacity .7s,transform .7s; }
+.pb-rv.in { opacity:1; transform:none; }
+@keyframes pbUp { from { opacity:0; transform:translateY(24px); } }
+@keyframes pbDraw { to { stroke-dashoffset:0; } }
+@media (max-width:960px) { .pb-cards { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { .hero *,.pb-list { animation:none !important; } .pb-curve path { stroke-dashoffset:0; } .pb-rv { opacity:1; transform:none; } }
+</style>
+
+<script>
+(() => {
+  const hero = document.querySelector('.hero'), wrap = hero.querySelector('.wrap');
+  const filtrar = o => { setF(o); go(); };
+
+  hero.insertAdjacentHTML('afterbegin', '<svg class="pb-curve" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path pathLength="1" d="M40 40Q600 820 1160 40"/></svg>');
+
+  wrap.querySelector('.lead').insertAdjacentHTML('afterend', '<form class="pb-find" role="search"><input type="search" placeholder="¿Qué quieres estudiar hoy?" aria-label="Buscar temas"><button type="submit">Buscar</button></form>');
+  const find = wrap.querySelector('.pb-find');
+  find.onsubmit = e => { e.preventDefault(); filtrar({ q: find.querySelector('input').value }); };
+
+  const niveles = [
+    ['Middle', '7° y 8° básico', [['7° básico', 'basico-7.html'], ['8° básico', 'basico-8.html']]],
+    ['High', '1° a 4° medio', [['1° medio', 'medio-1.html'], ['2° medio', 'medio-2.html'], ['3° medio', { tab:'high', q:'3° y 4°' }], ['4° medio', { tab:'high', q:'3° y 4°' }]]],
+    ['PAES', 'Temario, estudio y práctica', [['Ver temario', './tm2026.pdf'], ['Estudiar', { tab:'paes' }], ['Practicar', 'paes00.html']]]
+  ];
+  const cards = document.createElement('div');
+  cards.className = 'pb-cards';
+  niveles.forEach(([titulo, sub, items]) => {
+    const d = document.createElement('details');
+    d.setAttribute('name', 'pb-nivel');
+    d.innerHTML = '<summary><span>' + titulo + '<small>' + sub + '</small></span></summary><div class="pb-list"></div>';
+    items.forEach(([texto, destino]) => {
+      const a = document.createElement('a');
+      a.textContent = texto;
+      if (typeof destino === 'string') {
+        a.href = destino;
+        if (destino.endsWith('.pdf')) { a.target = '_blank'; a.rel = 'noopener'; }
+      } else {
+        a.href = '#explorar';
+        a.onclick = e => { e.preventDefault(); filtrar(destino); };
+      }
+      d.lastChild.append(a);
+    });
+    cards.append(d);
+  });
+  wrap.append(cards);
+
+  // La sección "Elige tu nivel" queda reemplazada por las tarjetas de la portada
+  const antiguos = document.querySelector('.lvls');
+  if (antiguos) antiguos.closest('section').hidden = true;
+
+  // Aparición suave al bajar
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }));
+    document.querySelectorAll('.row2,.cmp,.lab,.duo,.two,.faq,.s>.wrap>.h2').forEach(el => { el.classList.add('pb-rv'); io.observe(el); });
+  }
+
+  // Parábola con movimiento al hacer scroll
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    addEventListener('scroll', () => hero.style.setProperty('--y', scrollY * .25 + 'px'), { passive:true });
+})();
+</script>
+<!-- ===== FIN NUEVO ESTILO ===== -->
 </body>
 </html>
