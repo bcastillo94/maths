@@ -5,9 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Recursos de matemática para enseñanza básica, media y PAES.">
 <title>Profe Boris | Matemática paso a paso</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
-:root{--cielo:#1262B0;--azul:#4B5BFF;--violeta:#5519FF;--tinta:#111014;--gris:#66656D;--fondo:#F7F6F2;--serif:'Fraunces',Georgia,serif}
+:root{
+  --cielo:#1262B0;
+  --azul:#4B5BFF;
+  --violeta:#5519FF;
+  --tinta:#111014;
+  --gris:#66656D;
+  --fondo:#F7F6F2;
+  --serif:'Fraunces',Georgia,serif;
+  /* Colores Arcade Pac-Man */
+  --pac-amarillo:#FFCC00;
+  --pac-azul:#2121FF;
+  --pac-negro:#07070E;
+  --pac-fantasma:#FF3B5C;
+  --pac-cyan:#00F0FF;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.6 Inter,system-ui,sans-serif}
@@ -52,7 +66,8 @@ summary small{display:block;font:400 14px Inter,sans-serif;color:var(--gris)}
 .nivel[open]{padding-bottom:12px}
 
 .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:28px 0}
-.tab{border:0;border-radius:99px;padding:9px 20px;background:#fff;font-weight:500}
+.tab{border:0;border-radius:99px;padding:10px 24px;background:#fff;font-weight:600;box-shadow:0 2px 8px #1110140a;transition:.2s}
+.tab:hover{transform:translateY(-2px)}
 .tab[aria-pressed=true]{background:var(--tinta);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
 .item{display:block;background:#fff;border-radius:22px;padding:22px;transition:transform .3s,box-shadow .3s}
@@ -61,15 +76,258 @@ a.item:hover{transform:translateY(-6px);box-shadow:0 16px 34px #4B5BFF2e}
 .item h3{font-size:22px;margin:10px 0 6px}
 .item p{margin:0;color:var(--gris);font-size:14px}
 .item b{font-size:13px;color:var(--violeta)}
+.filtro-aviso{text-align:center;margin-bottom:20px;font-size:14px;color:var(--gris)}
+.filtro-aviso button{background:none;border:0;color:var(--violeta);font-weight:600;text-decoration:underline;margin-left:6px}
 
-.azul{background:var(--azul);color:#fff;text-align:center}
-.azul .tab{background:#ffffff26;color:#fff}
-.azul .tab[aria-pressed=true]{background:#fff;color:var(--tinta)}
-.caja{max-width:560px;margin:auto;padding:30px;border-radius:28px;background:#ffffff22;border:1px solid #ffffff44}
-#q{font:500 clamp(34px,6vw,52px) var(--serif)}
-#resp{width:160px;max-width:100%;border:0;border-radius:99px;padding:11px 20px;background:#fff;color:var(--tinta);margin:6px}
-#fb{min-height:1.6em;font-weight:600}
-.link{border:0;background:none;color:#fff;text-decoration:underline}
+/* ==========================================
+   SECCIÓN ARCADE RETRO (PAC-MAN)
+   ========================================== */
+.arcade{
+  background:radial-gradient(circle at top, #101028 0%, var(--pac-negro) 75%);
+  color:#fff;
+  text-align:center;
+  border-top:6px solid var(--pac-azul);
+  border-bottom:6px solid var(--pac-azul);
+  position:relative;
+  overflow:hidden;
+}
+.arcade h2{
+  font-family:'Press Start 2P', monospace;
+  font-size:clamp(22px, 3.5vw, 34px);
+  color:var(--pac-amarillo);
+  text-shadow:4px 4px 0 #b83200;
+  letter-spacing:2px;
+  line-height:1.4;
+}
+.arcade .sub-retro{
+  font-family:'Press Start 2P', monospace;
+  font-size:11px;
+  color:var(--pac-cyan);
+  margin:12px 0 24px;
+  letter-spacing:1px;
+}
+.arcade .tabs{
+  gap:12px;
+}
+.arcade .tab{
+  font-family:'Press Start 2P', monospace;
+  font-size:11px;
+  border-radius:6px;
+  padding:12px 16px;
+  background:#0d0d1f;
+  color:#fff;
+  border:3px solid var(--pac-azul);
+  box-shadow:0 4px 0 #10107a;
+}
+.arcade .tab:hover{
+  border-color:var(--pac-amarillo);
+  color:var(--pac-amarillo);
+}
+.arcade .tab[aria-pressed=true]{
+  background:var(--pac-amarillo);
+  color:#000;
+  border-color:#fff;
+  box-shadow:0 4px 0 #b8860b;
+}
+
+/* Cabina / Pantalla de juego */
+.cabina{
+  max-width:640px;
+  margin:auto;
+  padding:24px;
+  background:#04040a;
+  border:4px solid var(--pac-azul);
+  border-radius:16px;
+  box-shadow:0 0 0 4px #04040a, 0 0 0 8px var(--pac-azul), 0 0 35px rgba(33, 33, 255, 0.45);
+  position:relative;
+}
+.hud{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  padding-bottom:16px;
+  margin-bottom:18px;
+  border-bottom:3px dashed #2121ff66;
+  font-family:'Press Start 2P', monospace;
+  font-size:12px;
+}
+.hud-item span{color:var(--pac-amarillo)}
+.vidas{display:flex;align-items:center;gap:6px}
+.vida-pac{
+  display:inline-block;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:conic-gradient(from 40deg, transparent 0deg 80deg, var(--pac-amarillo) 80deg 360deg);
+  transition:.3s;
+}
+.vida-pac.perdida{
+  opacity:.2;
+  filter:grayscale(1);
+}
+
+/* Pista con Pac-Man y puntos */
+.pista-pacman{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#0b0b1d;
+  border:2px solid #2121ff55;
+  border-radius:10px;
+  padding:12px 18px;
+  margin-bottom:24px;
+  overflow:hidden;
+}
+.pacman-actor{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:var(--pac-amarillo);
+  position:relative;
+  flex-shrink:0;
+  animation:masticar .45s infinite alternate;
+}
+@keyframes masticar{
+  0%{clip-path:polygon(100% 50%, 100% 15%, 50% 50%, 100% 85%, 100% 50%, 0% 50%, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 50%)}
+  100%{clip-path:polygon(100% 50%, 100% 48%, 50% 50%, 100% 52%, 100% 50%, 0% 50%, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 50%)}
+}
+.pellets{
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  flex:1;
+  padding:0 14px;
+}
+.pellet{
+  width:10px;
+  height:10px;
+  background:#FFB8AE;
+  border-radius:2px;
+  transition:transform .3s, opacity .3s;
+}
+.pellet.comido{
+  opacity:0;
+  transform:scale(0);
+}
+.pellet.power{
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:var(--pac-amarillo);
+  box-shadow:0 0 10px var(--pac-amarillo);
+  animation:parpadeo .6s infinite alternate;
+}
+@keyframes parpadeo{to{opacity:.35}}
+
+/* Fantasma decorativo CSS */
+.fantasma{
+  width:26px;
+  height:28px;
+  background:var(--pac-fantasma);
+  border-radius:14px 14px 2px 2px;
+  position:relative;
+  flex-shrink:0;
+  transition:background .3s;
+}
+.fantasma.asustado{background:#2121FF}
+.fantasma::before, .fantasma::after{
+  content:"";
+  position:absolute;
+  top:7px;
+  width:6px;
+  height:8px;
+  background:#fff;
+  border-radius:50%;
+}
+.fantasma::before{left:5px}
+.fantasma::after{right:5px}
+
+#q{
+  font-family:'Press Start 2P', monospace;
+  font-size:clamp(22px, 4.5vw, 34px);
+  color:#fff;
+  margin:18px 0 24px;
+  line-height:1.4;
+  text-shadow:0 0 12px rgba(255,255,255,.3);
+}
+.arcade-form{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+#resp{
+  width:190px;
+  max-width:100%;
+  border:3px solid var(--pac-cyan);
+  border-radius:8px;
+  padding:14px 16px;
+  background:#0f0f24;
+  color:var(--pac-amarillo);
+  font-family:'Press Start 2P', monospace;
+  font-size:16px;
+  text-align:center;
+}
+#resp::placeholder{color:#5e6894;font-size:11px}
+#resp:focus{outline:none;box-shadow:0 0 15px var(--pac-cyan)}
+
+.btn-arcade{
+  border:3px solid #fff;
+  border-radius:8px;
+  padding:15px 22px;
+  background:var(--pac-amarillo);
+  color:#000;
+  font-family:'Press Start 2P', monospace;
+  font-size:13px;
+  box-shadow:0 5px 0 #b8860b;
+  transition:transform .1s, box-shadow .1s;
+}
+.btn-arcade:active{
+  transform:translateY(4px);
+  box-shadow:0 1px 0 #b8860b;
+}
+
+#fb{
+  min-height:2.4em;
+  margin:20px 0 12px;
+  font-family:'Press Start 2P', monospace;
+  font-size:12px;
+  line-height:1.6;
+  color:var(--pac-cyan);
+}
+#fb.ok{color:#39FF14}
+#fb.err{color:var(--pac-fantasma)}
+
+.arcade-acciones{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.link-retro{
+  border:2px solid #ffffff44;
+  border-radius:6px;
+  background:#14142b;
+  color:#fff;
+  padding:9px 14px;
+  font-family:'Press Start 2P', monospace;
+  font-size:10px;
+  transition:.2s;
+}
+.link-retro:hover{
+  border-color:var(--pac-amarillo);
+  color:var(--pac-amarillo);
+}
+.sacudir{animation:sacudir .35s}
+@keyframes sacudir{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-8px)}
+  75%{transform:translateX(8px)}
+}
 
 .profe{text-align:center}
 .profe p{max-width:52ch;margin:16px auto 0;color:var(--gris)}
@@ -84,6 +342,7 @@ footer{text-align:center;padding:28px 16px;color:var(--gris);font-size:14px}
   .foto{justify-self:start;max-width:220px}
   nav .marca span{display:none}
   nav div a{padding:7px 9px}
+  .hud{justify-content:center;font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -120,7 +379,7 @@ footer{text-align:center;padding:28px 16px;color:var(--gris);font-size:14px}
     <details class="nivel" name="nivel">
       <summary>High<small>1° a 4° medio</small></summary>
       <a href="medio-1.html">1° medio</a><a href="medio-2.html">2° medio</a>
-      <a href="#materiales" data-q="3° y 4°">3° y 4° medio</a>
+      <a href="#materiales" data-tab="high" data-q="3° y 4°">3° y 4° medio</a>
     </details>
     <details class="nivel" name="nivel">
       <summary>PAES<small>Temario, estudio y práctica</small></summary>
@@ -134,23 +393,55 @@ footer{text-align:center;padding:28px 16px;color:var(--gris);font-size:14px}
     <div class="wrap">
       <h2>Materiales</h2>
       <div class="tabs" id="tabs"></div>
+      <div class="filtro-aviso" id="filtro-aviso" hidden></div>
       <div class="grid" id="grid" aria-live="polite"></div>
     </div>
   </section>
 
-  <section class="azul" id="practica">
+  <!-- SECCIÓN PRÁCTICA RÁPIDA ESTILO PAC-MAN ARCADE -->
+  <section class="arcade" id="practica">
     <div class="wrap">
-      <h2>Práctica rápida</h2>
+      <h2>MATH-MAN ARCADE</h2>
+      <p class="sub-retro">INSERT COIN • RESUELVE Y COME LOS PUNTOS</p>
       <div class="tabs" id="temas"></div>
-      <div class="caja ver">
+
+      <div class="cabina ver" id="cabina">
+        <div class="hud">
+          <div class="hud-item">SCORE: <span id="score">0000</span></div>
+          <div class="hud-item">RACHA: <span id="racha">0</span>🔥</div>
+          <div class="vidas" aria-label="Vidas restantes">
+            <span>VIDAS:</span>
+            <i class="vida-pac" id="v1"></i>
+            <i class="vida-pac" id="v2"></i>
+            <i class="vida-pac" id="v3"></i>
+          </div>
+        </div>
+
+        <div class="pista-pacman" aria-hidden="true">
+          <div class="pacman-actor"></div>
+          <div class="pellets" id="pellets">
+            <span class="pellet"></span>
+            <span class="pellet"></span>
+            <span class="pellet"></span>
+            <span class="pellet"></span>
+            <span class="pellet power"></span>
+          </div>
+          <div class="fantasma" id="fantasma"></div>
+        </div>
+
         <div id="q"></div>
-        <form id="form" autocomplete="off">
-          <input id="resp" inputmode="decimal" placeholder="Respuesta" aria-label="Tu respuesta">
-          <button class="boton">Comprobar</button>
+
+        <form class="arcade-form" id="form" autocomplete="off">
+          <input id="resp" inputmode="decimal" placeholder="RESPUESTA" aria-label="Tu respuesta">
+          <button class="btn-arcade" id="btn-ok">COMER</button>
         </form>
+
         <p id="fb" role="status"></p>
-        <button class="link" id="sol" type="button">Ver solución</button>
-        <button class="link" id="otro" type="button">Otro ejercicio</button>
+
+        <div class="arcade-acciones">
+          <button class="link-retro" id="sol" type="button">💡 PISTA / SOLUCIÓN</button>
+          <button class="link-retro" id="otro" type="button">⏭️ SIGUIENTE</button>
+        </div>
       </div>
     </div>
   </section>
@@ -186,30 +477,62 @@ const materiales = [
 const $ = id => document.getElementById(id);
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Materiales */
-let tab = 'all';
-const nombres = {all:'Todo', middle:'Middle', high:'High', paes:'PAES'};
+/* ==========================================
+   MATERIALES (SOLO 3 SECCIONES ORDENADAS)
+   ========================================== */
+let tab = 'middle'; // Arranca ordenado en la primera sección
+const nombres = {middle:'Middle', high:'High', paes:'PAES'};
+
 function pintar(animar) {
   const q = $('texto').value.trim().toLowerCase();
-  $('tabs').innerHTML = Object.entries(nombres).map(([k,n]) => `<button class="tab" data-k="${k}" aria-pressed="${k === tab}">${n}</button>`).join('');
-  const lista = materiales.filter(m => (tab === 'all' || m.tab === tab) && (m.title + ' ' + m.desc + ' ' + m.tipo).toLowerCase().includes(q));
+  $('tabs').innerHTML = Object.entries(nombres)
+    .map(([k,n]) => `<button class="tab" data-k="${k}" aria-pressed="${!q && k === tab}">${n}</button>`)
+    .join('');
+
+  // Si hay texto en el buscador, busca en las 3 categorías; si no, muestra solo la sección elegida
+  const lista = materiales.filter(m => {
+    const coincideTexto = (m.title + ' ' + m.desc + ' ' + m.tipo).toLowerCase().includes(q);
+    return q ? coincideTexto : (m.tab === tab);
+  });
+
+  if (q) {
+    $('filtro-aviso').hidden = false;
+    $('filtro-aviso').innerHTML = `Mostrando resultados para "<strong>${$('texto').value}</strong>" en todas las secciones <button type="button" id="limpiar-busqueda">Limpiar</button>`;
+    $('limpiar-busqueda').onclick = () => { $('texto').value = ''; pintar(true); };
+  } else {
+    $('filtro-aviso').hidden = true;
+  }
+
   $('grid').innerHTML = lista.map((m,i) => {
     const listo = m.file !== '#', et = listo ? 'a' : 'div';
     return `<${et} class="item ${animar ? 'entra' : ''}" style="animation-delay:${i * 40}ms" ${listo ? `href="${m.file}"` : ''}><b>${m.tipo}${listo ? '' : ' (pronto)'}</b><h3>${m.title}</h3><p>${m.desc}</p></${et}>`;
-  }).join('') || '<p>No hay resultados. Prueba con otra palabra.</p>';
+  }).join('') || '<p style="grid-column:1/-1;text-align:center">No hay resultados. Prueba con otra palabra.</p>';
 }
+
 const irMateriales = () => $('materiales').scrollIntoView();
-$('tabs').onclick = e => { if (e.target.dataset.k) { tab = e.target.dataset.k; pintar(true); } };
-$('texto').oninput = () => { tab = 'all'; pintar(false); };
+
+$('tabs').onclick = e => {
+  if (e.target.dataset.k) {
+    $('texto').value = ''; // Limpia búsqueda al elegir una de las 3 secciones
+    tab = e.target.dataset.k;
+    pintar(true);
+  }
+};
+
+$('texto').oninput = () => pintar(false);
 $('buscar').onsubmit = e => { e.preventDefault(); irMateriales(); };
+
 document.querySelectorAll('[data-q],[data-tab]').forEach(a => a.onclick = e => {
   e.preventDefault();
-  tab = a.dataset.tab || 'all';
+  if (a.dataset.tab) tab = a.dataset.tab;
   $('texto').value = a.dataset.q || '';
-  pintar(true); irMateriales();
+  pintar(true);
+  irMateriales();
 });
 
-/* Práctica */
+/* ==========================================
+   PRÁCTICA RÁPIDA JUGABLE (MATH-MAN ARCADE)
+   ========================================== */
 const R = (a,b) => a + Math.floor(Math.random() * (b - a + 1));
 const temas = {
   Operaciones: () => { const a = R(12,60), b = R(3,9), c = R(2,9); return [`${a} + ${b} × ${c}`, a + b*c, `Primero ${b} × ${c} = ${b*c}; luego suma ${a}.`]; },
@@ -217,20 +540,118 @@ const temas = {
   Ecuaciones: () => { const x = R(-6,12), a = R(2,9), b = R(1,20); return [`${a}x + ${b} = ${a*x+b}`, x, `${a}x = ${a*x}, entonces x = ${x}.`]; },
   Porcentajes: () => { const p = [10,20,25,50,75][R(0,4)], n = R(2,20)*20; return [`${p}% de ${n}`, p*n/100, `${n} × ${p} ÷ 100 = ${p*n/100}.`]; }
 };
-let tema = 'Operaciones', actual;
+
+let tema = 'Operaciones';
+let actual;
+let score = 0;
+let racha = 0;
+let vidas = 3;
+let resuelto = false;
+
+function actualizarHUD() {
+  $('score').textContent = String(score).padStart(4, '0');
+  $('racha').textContent = racha;
+  [1, 2, 3].forEach(i => {
+    $('v' + i).classList.toggle('perdida', i > vidas);
+  });
+
+  // Actualiza los puntos (pellets) que se va comiendo Pac-Man según la racha (ciclo de 5)
+  const pasos = racha % 5;
+  const pellets = document.querySelectorAll('#pellets .pellet');
+  pellets.forEach((p, idx) => {
+    p.classList.toggle('comido', idx < pasos && racha > 0);
+  });
+
+  // Cuando completas 5 seguidas (Power Pellet), el fantasma se pone azul asustado
+  $('fantasma').classList.toggle('asustado', racha > 0 && racha % 5 === 0);
+}
+
+function reiniciarJuego() {
+  score = 0;
+  racha = 0;
+  vidas = 3;
+  $('resp').disabled = false;
+  $('btn-ok').textContent = 'COMER';
+  actualizarHUD();
+  nuevo();
+}
+
 function nuevo() {
+  if (vidas <= 0) {
+    reiniciarJuego();
+    return;
+  }
+  resuelto = false;
   actual = temas[tema]();
   $('q').textContent = actual[0];
-  $('resp').value = ''; $('fb').textContent = '';
-  $('temas').innerHTML = Object.keys(temas).map(t => `<button class="tab" data-t="${t}" aria-pressed="${t === tema}">${t}</button>`).join('');
+  $('resp').value = '';
+  $('fb').textContent = '';
+  $('fb').className = '';
+  $('temas').innerHTML = Object.keys(temas)
+    .map(t => `<button class="tab" data-t="${t}" aria-pressed="${t === tema}">${t}</button>`)
+    .join('');
 }
-$('temas').onclick = e => { if (e.target.dataset.t) { tema = e.target.dataset.t; nuevo(); } };
+
+$('temas').onclick = e => {
+  if (e.target.dataset.t) {
+    tema = e.target.dataset.t;
+    nuevo();
+  }
+};
+
 $('otro').onclick = nuevo;
-$('sol').onclick = () => $('fb').textContent = actual[2];
+
+$('sol').onclick = () => {
+  $('fb').className = '';
+  $('fb').textContent = actual[2];
+};
+
 $('form').onsubmit = e => {
   e.preventDefault();
+  if (vidas <= 0) {
+    reiniciarJuego();
+    return;
+  }
+  if (resuelto) {
+    nuevo();
+    return;
+  }
+
   const v = parseFloat($('resp').value.replace(',', '.').replace('−', '-'));
-  $('fb').textContent = isNaN(v) ? 'Escribe un número.' : v === actual[1] ? '¡Correcto! 🎉' : 'Todavía no, inténtalo otra vez.';
+  if (isNaN(v)) {
+    $('fb').className = 'err';
+    $('fb').textContent = '¡INGRESA UN NÚMERO!';
+    return;
+  }
+
+  if (v === actual[1]) {
+    resuelto = true;
+    racha++;
+    const bonus = (racha % 5 === 0) ? 500 : 100;
+    score += bonus;
+    actualizarHUD();
+    $('fb').className = 'ok';
+    $('fb').textContent = (racha % 5 === 0)
+      ? `¡POWER PELLET! +${bonus} PTS 🍒 (ENTER PARA SEGUIR)`
+      : `¡WAKA-WAKA! +${bonus} PTS (ENTER PARA SEGUIR)`;
+  } else {
+    racha = 0;
+    vidas--;
+    actualizarHUD();
+    $('cabina').classList.remove('sacudir');
+    void $('cabina').offsetWidth; // Reinicia animación de golpe
+    $('cabina').classList.add('sacudir');
+    $('fb').className = 'err';
+
+    if (vidas <= 0) {
+      $('q').textContent = 'GAME OVER';
+      $('resp').disabled = true;
+      $('btn-ok').textContent = 'JUGAR DE NUEVO';
+      $('fb').textContent = `PUNTAJE FINAL: ${score} PTS. ¡INTÉNTALO OTRA VEZ!`;
+    } else {
+      $('fb').textContent = `¡TE ATRAPÓ UN FANTASMA! TE QUEDAN ${vidas} VIDA(S).`;
+    }
+  }
 };
 
 /* Animaciones */
@@ -241,7 +662,6 @@ document.querySelectorAll('h2,.ver').forEach(el => { el.classList.add('ver'); ob
 
 if (!quieto) {
   addEventListener('scroll', () => document.querySelector('.hero-bg').style.transform = `translateY(${Math.min(scrollY * .12, 60)}px)`, {passive:true});
-  // Las tarjetas de nivel se inclinan siguiendo el cursor
   document.querySelectorAll('.nivel').forEach(c => {
     c.onpointermove = e => {
       if (e.pointerType !== 'mouse') return;
@@ -254,7 +674,9 @@ if (!quieto) {
 }
 
 $('year').textContent = new Date().getFullYear();
-pintar(true); nuevo();
+pintar(true);
+actualizarHUD();
+nuevo();
 </script>
 </body>
 </html>
