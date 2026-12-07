@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alineación Curricular Matemática 4° Medio - MINEDUC vs Texto Escolar</title>
+  <style>
+    :root {
+      --primary: #1b365d;
+      --secondary: #2b6cb0;
+      --accent: #0d9488;
+      --warning-bg: #fef3c7;
+      --warning-text: #92400e;
+      --warning-border: #f59e0b;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #ffffff;
+      padding: 2rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 12px rgba(27, 54, 93, 0.15);
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      font-size: 0.98rem;
+      opacity: 0.92;
+    }
+
+    .summary-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .stat-card span {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-card strong {
+      font-size: 1.4rem;
+      color: var(--primary);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .unit-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .unit-header {
+      background: #f1f5f9;
+      padding: 1.1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .unit-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #1e40af;
+    }
+
+    .badge.weeks {
+      background: #ccfbf1;
+      color: #115e59;
+    }
+
+    .badge.gap {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+      border: 1px solid var(--warning-border);
+    }
+
+    .unit-body {
+      padding: 1.5rem;
+    }
+
+    .oa-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--secondary);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 1.25rem;
+    }
+
+    .oa-box strong {
+      color: var(--primary);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .col-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+    }
+
+    .col-box h3 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    ul {
+      padding-left: 1.2rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+      font-size: 0.93rem;
+    }
+
+    .note-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      padding: 0.9rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .note-box.alert {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--warning-text);
+    }
+
+    .comparison-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .comparison-section h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .filters {
+        display: none;
+      }
+      .unit-card {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Articulación Curricular — Matemática 4° Medio</h1>
+      <p>Cruce entre el Programa de Estudio (MINEDUC) y el Texto del Estudiante (Santillana — Tramo 4° Medio)</p>
+    </header>
+
+    <section class="summary-bar">
+      <div class="stat-card">
+        <span>Objetivos de Aprendizaje</span>
+        <strong>4 OA (OA 1 a OA 4)</strong>
+      </div>
+      <div class="stat-card">
+        <span>Tiempo Total Programa</span>
+        <strong>38 Semanas</strong>
+      </div>
+      <div class="stat-card">
+        <span>Cobertura Texto 4° Medio</span>
+        <strong>3 Unidades (6 Lecciones)</strong>
+      </div>
+      <div class="stat-card">
+        <span>Brecha Curricular</span>
+        <strong>OA 4 (Geometría Analítica)</strong>
+      </div>
+    </section>
+
+    <nav class="filters" aria-label="Filtrar unidades">
+      <button class="filter-btn active" onclick="filtrarUnidades('all', this)">Todas las Unidades</button>
+      <button class="filter-btn" onclick="filtrarUnidades('u1', this)">U1 Programa: Incerteza (OA 2)</button>
+      <button class="filter-btn" onclick="filtrarUnidades('u2', this)">U2 Programa: Finanzas (OA 1)</button>
+      <button class="filter-btn" onclick="filtrarUnidades('u3', this)">U3 Programa: Modelamiento (OA 3)</button>
+      <button class="filter-btn" onclick="filtrarUnidades('u4', this)">U4 Programa: Coordenadas (OA 4)</button>
+    </nav>
+
+    <!-- UNIDAD 1 PROGRAMA / UNIDAD 3 TEXTO -->
+    <article class="unit-card" data-unit="u1">
+      <div class="unit-header">
+        <div class="unit-title">Unidad 1 (Programa): La toma de decisiones en situaciones de incerteza</div>
+        <div class="badges">
+          <span class="badge">OA 2</span>
+          <span class="badge weeks">12 semanas</span>
+          <span class="badge">Equivale a Unidad 3 del Texto (4°M)</span>
+        </div>
+      </div>
+      <div class="unit-body">
+        <div class="oa-box">
+          <strong>OA 2:</strong> Fundamentar decisiones en situaciones de incerteza, a partir del análisis crítico de datos estadísticos y con base en los modelos binomial y normal.
+        </div>
+        <div class="meta-row">
+          <div><strong>Habilidades:</strong> OA c, OA f</div>
+          <div><strong>Actitudes:</strong> Perseverancia y proactividad; ética y respeto por la privacidad.</div>
+        </div>
+        <div class="grid-two">
+          <div class="col-box">
+            <h3>Programa de Estudio (MINEDUC)</h3>
+            <ul>
+              <li>Experimentos dicotómicos, aparato de Galton y distribución binomial.</li>
+              <li>Comparación entre probabilidad teórica, frecuencial y regla de Laplace.</li>
+              <li>Distribución normal empírica y teórica (histogramas y regla empírica).</li>
+              <li>Estandarización (puntaje Z) y uso de tabla de distribución normal estándar.</li>
+              <li>Aproximación de la distribución binomial a la normal al crecer <em>n</em>.</li>
+            </ul>
+          </div>
+          <div class="col-box">
+            <h3>Texto del Estudiante (Unidad 3 — 4° Medio)</h3>
+            <ul>
+              <li><strong>Lección 5 (Modelo binomial):</strong> Distribución de Bernoulli, binomial, función de distribución acumulada, esperanza, varianza y desviación estándar.</li>
+              <li><strong>Lección 6 (Modelo normal):</strong> Caracterización de la distribución normal y distribución normal estándar (puntaje Z).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note-box">
+          <strong>Observación de alineación:</strong> En el Programa es la primera unidad del año (12 semanas), mientras que en el Texto aparece al cierre de 4° medio. El Programa enfatiza la experimentación inicial (aparato de Galton) y el análisis crítico de datos empíricos.
+        </div>
+      </div>
+    </article>
+
+    <!-- UNIDAD 2 PROGRAMA / UNIDAD 1 TEXTO -->
+    <article class="unit-card" data-unit="u2">
+      <div class="unit-header">
+        <div class="unit-title">Unidad 2 (Programa): La toma de decisiones en situaciones financieras y económicas</div>
+        <div class="badges">
+          <span class="badge">OA 1</span>
+          <span class="badge weeks">10 semanas</span>
+          <span class="badge">Equivale a Unidad 1 del Texto (4°M)</span>
+        </div>
+      </div>
+      <div class="unit-body">
+        <div class="oa-box">
+          <strong>OA 1:</strong> Fundamentar decisiones en el ámbito financiero y económico personal o comunitario, a partir de modelos que consideren porcentajes, tasas de interés e índices económicos.
+        </div>
+        <div class="meta-row">
+          <div><strong>Habilidades:</strong> OA d, OA f</div>
+          <div><strong>Actitudes:</strong> Responsabilidad por las propias decisiones; pensamiento flexible colaborativo.</div>
+        </div>
+        <div class="grid-two">
+          <div class="col-box">
+            <h3>Programa de Estudio (MINEDUC)</h3>
+            <ul>
+              <li>Cotizaciones previsionales (AFP), ahorro y proyección de jubilación.</li>
+              <li>Créditos hipotecarios, cálculo de dividendos, amortización y refinanciamiento.</li>
+              <li>Créditos de consumo y comparación de costos financieros totales.</li>
+              <li>Índices económicos, variación porcentual e impacto en el poder adquisitivo.</li>
+            </ul>
+          </div>
+          <div class="col-box">
+            <h3>Texto del Estudiante (Unidad 1 — 4° Medio)</h3>
+            <ul>
+              <li><strong>Lección 1 (Economía personal):</strong> Sueldo base, imponible y líquido (AFP, cesantía, salud), créditos de consumo, cuota fija y ahorro a plazo fijo.</li>
+              <li><strong>Lección 2 (Indicadores económicos):</strong> IPC, tasa de variación, inflación, poder adquisitivo, tipo de cambio (Dólar Observado) y UF.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note-box">
+          <strong>Observación de alineación:</strong> El Texto inicia 4° medio con esta unidad. Ambos documentos coinciden en presupuestos, remuneraciones, créditos e indicadores (IPC, UF, dólar); el Programa incorpora además el análisis de refinanciamiento de créditos hipotecarios.
+        </div>
+      </div>
+    </article>
+
+    <!-- UNIDAD 3 PROGRAMA / UNIDAD 2 TEXTO -->
+    <article class="unit-card" data-unit="u3">
+      <div class="unit-header">
+        <div class="unit-title">Unidad 3 (Programa): Modelamiento matemático para describir y predecir</div>
+        <div class="badges">
+          <span class="badge">OA 3</span>
+          <span class="badge weeks">9 semanas</span>
+          <span class="badge">Equivale a Unidad 2 del Texto (4°M)</span>
+        </div>
+      </div>
+      <div class="unit-body">
+        <div class="oa-box">
+          <strong>OA 3:</strong> Construir modelos de situaciones o fenómenos de crecimiento, decrecimiento y periódicos que involucren funciones potencias de exponente entero y trigonométricas sen(x) y cos(x), de forma manuscrita, con uso de herramientas tecnológicas y promoviendo la búsqueda, selección, contrastación y verificación de información.
+        </div>
+        <div class="meta-row">
+          <div><strong>Habilidades:</strong> OA e, OA f</div>
+          <div><strong>Actitudes:</strong> Conciencia de los errores como oportunidad; gestión responsable del tiempo.</div>
+        </div>
+        <div class="grid-two">
+          <div class="col-box">
+            <h3>Programa de Estudio (MINEDUC)</h3>
+            <ul>
+              <li>Modelamiento con funciones potencia (ej. ley de gravitación universal y fenómenos físicos).</li>
+              <li>Funciones cúbicas y de exponente entero en fenómenos naturales.</li>
+              <li>Medición en radianes y modelamiento de movimientos cíclicos/periódicos.</li>
+              <li>Análisis de parámetros y contrastación crítica de información en fuentes digitales.</li>
+            </ul>
+          </div>
+          <div class="col-box">
+            <h3>Texto del Estudiante (Unidad 2 — 4° Medio)</h3>
+            <ul>
+              <li><strong>Lección 3 (Función potencia):</strong> Función f(x) = a·xⁿ, dominio y recorrido, exponente par/impar, variación de parámetros a y n, y traslaciones.</li>
+              <li><strong>Lección 4 (Seno y coseno):</strong> Radianes, funciones trigonométricas seno y coseno, periodicidad, amplitud (A), período (K) y traslaciones.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note-box">
+          <strong>Observación de alineación:</strong> Alta coincidencia conceptual y procedimental entre ambos documentos. El Programa refuerza explícitamente la búsqueda y verificación de datos en internet/redes sociales para construir los modelos.
+        </div>
+      </div>
+    </article>
+
+    <!-- UNIDAD 4 PROGRAMA / BRECHA TEXTO -->
+    <article class="unit-card" data-unit="u4">
+      <div class="unit-header">
+        <div class="unit-title">Unidad 4 (Programa): Geometría con coordenadas</div>
+        <div class="badges">
+          <span class="badge">OA 4</span>
+          <span class="badge weeks">7 semanas</span>
+          <span class="badge gap">Sin lección dedicada en 4°M del Texto</span>
+        </div>
+      </div>
+      <div class="unit-body">
+        <div class="oa-box">
+          <strong>OA 4:</strong> Resolver problemas acerca de rectas y circunferencias en el plano, mediante su representación analítica, de forma manuscrita y con uso de herramientas tecnológicas.
+        </div>
+        <div class="meta-row">
+          <div><strong>Habilidades:</strong> OA d, OA e</div>
+          <div><strong>Actitudes:</strong> Aprovechar herramientas disponibles; interesarse por posibilidades de la tecnología.</div>
+        </div>
+        <div class="grid-two">
+          <div class="col-box">
+            <h3>Programa de Estudio (MINEDUC)</h3>
+            <ul>
+              <li>Representación analítica de rectas en el plano (costos operacionales, ingresos e intersecciones).</li>
+              <li>Ecuación y representación analítica de circunferencias en el plano cartesiano.</li>
+              <li>Puntos de encuentro entre rectas y circunferencias, o entre dos circunferencias.</li>
+              <li>Resolución algebraica y visualización dinámica con software geométrico (GeoGebra).</li>
+            </ul>
+          </div>
+          <div class="col-box">
+            <h3>Texto del Estudiante (4° Medio)</h3>
+            <ul>
+              <li>No cuenta con una lección específica de geometría analítica en el tramo de 4° medio.</li>
+              <li>En el tramo de <strong>3° medio</strong> (Unidad 3, Lección 6) se aborda la circunferencia desde la geometría sintética (ángulos inscritos/centrales y relaciones métricas de cuerdas, secantes y tangentes).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note-box alert">
+          <strong>Alerta de cobertura:</strong> Para cumplir con el OA 4 del Programa de Estudio, es necesario complementar el Texto del Estudiante con guías propias y actividades en GeoGebra enfocadas en ecuaciones de la recta y de la circunferencia en el plano cartesiano.
+        </div>
+      </div>
+    </article>
+
+    <!-- TABLA COMPARATIVA -->
+    <section class="comparison-section">
+      <h2>Síntesis Comparativa de Secuenciación (4° Medio)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Eje / Temática</th>
+            <th>OA</th>
+            <th>Ubicación en Programa MINEDUC</th>
+            <th>Ubicación en Texto Escolar (4°M)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Probabilidad y Estadística</strong> (Binomial y Normal)</td>
+            <td>OA 2</td>
+            <td>Unidad 1 (12 semanas)</td>
+            <td>Unidad 3 — Lecciones 5 y 6</td>
+          </tr>
+          <tr>
+            <td><strong>Finanzas y Economía</strong> (Sueldos, Créditos, IPC, UF)</td>
+            <td>OA 1</td>
+            <td>Unidad 2 (10 semanas)</td>
+            <td>Unidad 1 — Lecciones 1 y 2</td>
+          </tr>
+          <tr>
+            <td><strong>Modelamiento con Funciones</strong> (Potencia, Seno y Coseno)</td>
+            <td>OA 3</td>
+            <td>Unidad 3 (9 semanas)</td>
+            <td>Unidad 2 — Lecciones 3 y 4</td>
+          </tr>
+          <tr>
+            <td><strong>Geometría Analítica</strong> (Rectas y Circunferencias en el plano)</td>
+            <td>OA 4</td>
+            <td>Unidad 4 (7 semanas)</td>
+            <td><em>No cubierta en 4° medio (requiere material complementario)</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    function filtrarUnidades(unidad, boton) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      boton.classList.add('active');
+
+      document.querySelectorAll('.unit-card').forEach(card => {
+        if (unidad === 'all' || card.dataset.unit === unidad) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
