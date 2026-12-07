@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Recursos de matemática para enseñanza básica, media y PAES.">
 <title>Profe Boris | Matemática paso a paso</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 :root{
   --cielo:#1262B0;
@@ -14,7 +14,7 @@
   --tinta:#111014;
   --gris:#66656D;
   --fondo:#F7F6F2;
-  --serif:'Fraunces',Georgia,serif;
+  --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',system-ui,sans-serif;
   --pac-amarillo:#FFCC00;
   --pac-azul:#2121FF;
   --pac-negro:#07070E;
@@ -25,13 +25,13 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.6 Inter,system-ui,sans-serif}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.6 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif}
 body.modal-abierto{overflow:hidden}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--violeta);outline-offset:2px}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.06;letter-spacing:-.025em;margin:0}
 h2{font-size:clamp(32px,4.5vw,52px);text-align:center}
 .wrap{width:min(1080px,100% - 32px);margin:auto}
 section{padding:80px 0}
@@ -60,8 +60,8 @@ h1 span+span{animation-delay:.15s}
 
 .niveles{position:relative;z-index:2;margin-top:-110px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start;perspective:900px}
 .nivel{background:#ffffffc9;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid #fff;border-radius:26px;padding:0 22px;box-shadow:0 18px 40px #11101418;transition:transform .2s}
-summary{cursor:pointer;list-style:none;padding:22px 0;font:500 28px var(--serif)}
-summary small{display:block;font:400 14px Inter,sans-serif;color:var(--gris)}
+summary{cursor:pointer;list-style:none;padding:22px 0;font:600 28px var(--display);letter-spacing:-.02em}
+summary small{display:block;font:400 14px var(--display);color:var(--gris);letter-spacing:0;margin-top:4px}
 .nivel a{
   display:block;width:100%;text-align:left;border:0;padding:11px 14px;margin-bottom:8px;
   border-radius:14px;background:#fff;font-weight:500;transition:.2s
@@ -98,9 +98,10 @@ summary small{display:block;font:400 14px Inter,sans-serif;color:var(--gris)}
   box-shadow:0 14px 28px #5519FF22;
 }
 .pestana-juego strong{
-  font-family:var(--serif);
+  font-family:var(--display);
   font-size:20px;
-  font-weight:500;
+  font-weight:600;
+  letter-spacing:-.02em;
   color:var(--tinta);
 }
 .pestana-juego span{
@@ -590,9 +591,9 @@ footer{text-align:center;padding:28px 16px;color:var(--gris);font-size:14px}
     </div>
   </div>
 
-  <!-- 3 CATEGORÍAS PRINCIPALES: MIDDLE, HIGH Y PAES -->
+  <!-- 3 CATEGORÍAS PRINCIPALES: MIDDLE, HIGH Y PAES (TODAS CERRADAS AL INICIO) -->
   <div class="wrap niveles" id="niveles">
-    <details class="nivel" name="nivel" open>
+    <details class="nivel" name="nivel">
       <summary>Middle<small>7° y 8° básico</small></summary>
       <a href="basico-7.html">7° básico</a>
       <a href="basico-8.html">8° básico</a>
@@ -852,7 +853,7 @@ document.querySelectorAll('.btn-modo').forEach(btn => {
 });
 
 /* ==========================================
-   1. MATH-MAN (1 UNIDAD A LA DERECHA AL ACERTAR)
+1. MATH-MAN (1 UNIDAD A LA DERECHA AL ACERTAR)
    ========================================== */
 const ejerciciosMM = [
   () => { const a = R(12,60), b = R(3,9), c = R(2,9); return [`${a} + ${b} × ${c}`, a + b*c, `Primero ${b} × ${c} = ${b*c}; luego suma ${a}.`]; },
@@ -940,7 +941,7 @@ $('mm-form').onsubmit = e => {
 };
 
 /* ==========================================
-   2. JUEGO NÚMERO PI Y BARRA DE DECIMALES
+2. JUEGO NÚMERO PI Y BARRA DE DECIMALES
    ========================================== */
 const DECIMALES_PI = '14159265358979323846264338327950288419716939937510';
 const LONGITUD_BARRA_PI = 16;
@@ -1031,7 +1032,7 @@ $('pi-form').onsubmit = e => {
 };
 
 /* ==========================================
-   3. PATO MULTIPLICADOR (SIN LÍMITE DE TIEMPO)
+3. PATO MULTIPLICADOR (SIN LÍMITE DE TIEMPO)
    ========================================== */
 let tablaElegida = 'mixta';
 let patoActual, patoPts = 0, patoPaso = 0;
@@ -1112,7 +1113,7 @@ $('pato-form').onsubmit = e => {
 };
 
 /* ==========================================
-   4. JUEGO 2048
+4. JUEGO 2048
    ========================================== */
 let grid2048 = [];
 let score2048 = 0;
