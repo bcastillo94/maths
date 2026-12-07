@@ -3,269 +3,1248 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Profe Boris | Matemática 8° básico</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Contenidos, ejemplos y recursos de Matemática para 8° básico: Números, Álgebra, Geometría y Probabilidad.">
+<title>Mr. Boris | Matemática 8° básico</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <style>
-body{margin:0}
-html{scroll-behavior:smooth}
+:root{
+  --cielo:#1262B0;
+  --azul:#4B5BFF;
+  --violeta:#5519FF;
+  --tinta:#111014;
+  --gris:#66656D;
+  --fondo:#F7F6F2;
+  --borde:#E6E4DD;
+  --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.65 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
-.h{font-family:'Newsreader',Georgia,serif;font-weight:500;margin:0}
-.plaid{height:14px;background:repeating-linear-gradient(90deg,#5A2030 0 28px,#F3EEE4 28px 34px,#B8892B 34px 40px,#F3EEE4 40px 46px)}
-.uh{display:flex;align-items:center;gap:10px;margin:22px 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#762F40;font-weight:600}
-.uh:first-child{margin-top:0}
-.un{width:24px;height:24px;border-radius:50%;background:#762F40;color:#FFFCF6;display:inline-flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:0}
-.sl{display:flex;align-items:flex-start;gap:10px;width:100%;box-sizing:border-box;padding:8px 12px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:15px;color:#5E4A3C;text-align:left;cursor:pointer}
-.sl:hover{background:#F3EEE4;color:#762F40}
-.sl i{flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:#D9C6A5}
-.sl.on{background:#762F40;color:#FFFCF6}
-.sl.on i{background:#E8C873}
-.box{border-radius:14px;padding:16px 18px;margin-top:16px}
-.lab{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:6px}
-.nv{border:1px solid #E4D5BC;background:#FFFCF6;border-radius:12px;padding:10px 16px;font:inherit;font-weight:600;color:#762F40;cursor:pointer}
-.nv:hover{border-color:#762F40}
+button,summary{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--violeta);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;letter-spacing:-.025em;margin:0}
+
+.wrap{width:min(1140px,100% - 32px);margin:auto}
+
+/* Barra superior estilo index.html */
+header{position:fixed;inset:12px 0 auto;z-index:30}
+nav{
+  display:flex;align-items:center;gap:4px;
+  width:min(740px,100% - 24px);margin:auto;padding:7px 10px;
+  background:#fff;border-radius:99px;box-shadow:0 8px 28px #11101422
+}
+nav .marca{display:flex;align-items:center;gap:8px;margin-right:auto;font-weight:600;white-space:nowrap}
+nav img{width:36px;height:36px;object-fit:contain}
+nav div{display:flex;overflow-x:auto}
+nav div a{padding:7px 14px;border-radius:99px;color:var(--gris);font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+nav div a:hover{background:#EEEDEA;color:var(--tinta)}
+
+/* Cabecera del curso */
+.curso-hero{
+  position:relative;overflow:hidden;
+  padding:116px 0 64px;color:#fff;
+  background:linear-gradient(135deg,var(--cielo) 0%,var(--azul) 65%,var(--violeta) 100%);
+}
+.curso-hero::after{
+  content:"";position:absolute;inset:auto 0 0;height:44px;
+  background:linear-gradient(transparent,var(--fondo));
+}
+.migas{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:99px;
+  background:#ffffff24;border:1px solid #ffffff44;
+  font-size:13px;font-weight:500;margin-bottom:16px;
+}
+.migas a:hover{text-decoration:underline}
+.curso-hero h1{font-size:clamp(36px,6vw,64px);margin-bottom:10px}
+.curso-hero p{font-size:18px;max-width:56ch;margin:0;color:#ffffffeb}
+
+/* Estructura principal: Sidebar + Contenido */
+.layout{
+  display:grid;
+  grid-template-columns:305px minmax(0,1fr);
+  gap:28px;
+  align-items:start;
+  padding:24px 0 80px;
+}
+.side{
+  background:#fff;
+  border:1px solid var(--borde);
+  border-radius:26px;
+  padding:16px;
+  box-shadow:0 12px 32px #1110140d;
+  display:grid;
+  gap:10px;
+}
+@media(min-width:920px){
+  .side{position:sticky;top:88px;max-height:calc(100vh - 108px);overflow-y:auto}
+}
+
+/* Ejes agrupados y desplegables */
+.eje-grupo{
+  border:1px solid var(--borde);
+  border-radius:18px;
+  background:var(--fondo);
+  overflow:hidden;
+}
+.eje-summary{
+  list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;
+  font-size:12px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--cielo);font-weight:700;
+  user-select:none;
+}
+.eje-summary::-webkit-details-marker{display:none}
+.eje-izq{display:flex;align-items:center;gap:9px}
+.eje-num{
+  width:22px;height:22px;border-radius:50%;
+  background:var(--azul);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;flex:none;
+}
+.eje-flecha{font-size:11px;color:var(--gris);transition:transform .2s}
+.eje-grupo[open] .eje-flecha{transform:rotate(180deg);color:var(--violeta)}
+.eje-lista{
+  padding:4px 8px 10px;
+  display:grid;
+  gap:4px;
+}
+
+.tema-link{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:8px 11px;border-radius:12px;
+  font-size:14px;font-weight:500;color:var(--tinta);
+  background:#fff;border:1px solid transparent;
+  transition:.2s;
+}
+.tema-link:hover{background:#F0EFF8;color:var(--violeta);border-color:#DDD8FF}
+.tema-link i{
+  flex:none;width:8px;height:8px;margin-top:7px;
+  border-radius:50%;background:#CBD5E1;transition:.2s;
+}
+.tema-link.on{background:var(--violeta);color:#fff;box-shadow:0 6px 18px #5519FF33}
+.tema-link.on i{background:#FFCC00}
+
+/* Tarjeta de cada lección */
+.lesson{
+  background:#fff;
+  border:1px solid var(--borde);
+  border-radius:28px;
+  padding:clamp(24px,4vw,40px);
+  box-shadow:0 16px 40px #1110140f;
+  animation:subir .35s ease-out;
+}
 .lesson[hidden]{display:none}
-@media (min-width:900px){.side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+@keyframes subir{from{opacity:0;transform:translateY(14px)}}
+
+.meta-bar{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;
+  padding:10px 16px;border-radius:14px;
+  background:#EEF2FF;color:var(--azul);
+  font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+}
+.meta-bar span:last-child{color:var(--gris);font-weight:600}
+
+.lesson h1{font-size:clamp(30px,4.2vw,46px);margin:20px 0 12px;color:var(--tinta)}
+.intro{font-size:17px;color:#383740;margin:0 0 22px}
+
+/* Chips de subtemas */
+.subtemas-wrap{margin-bottom:26px}
+.subtemas-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gris);margin-bottom:8px}
+.subtemas-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  padding:6px 13px;border-radius:99px;
+  background:var(--fondo);border:1px solid var(--borde);
+  font-size:13px;font-weight:500;color:var(--tinta);
+}
+
+/* Imágenes hechas solo con números y símbolos */
+.arte-simbolos{
+  margin:22px 0 26px;
+  padding:16px 18px;
+  border-radius:18px;
+  background:#0D1021;
+  border:1px solid #27305C;
+  color:#A5F3FC;
+  overflow-x:auto;
+}
+.arte-cabecera{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:#FDE047;
+  margin-bottom:10px;
+}
+.arte-pre{
+  margin:0;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:13px;
+  line-height:1.25;
+  white-space:pre;
+}
+
+.lesson h2{font-size:26px;margin:28px 0 14px;color:var(--tinta)}
+
+.conceptos{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.conceptos li{
+  padding:14px 18px;border-radius:16px;
+  background:var(--fondo);border:1px solid var(--borde);
+}
+.conceptos li b{color:var(--cielo)}
+
+/* Cajas de ejemplos, vida diaria y dato curioso */
+.box{border-radius:18px;padding:18px 20px;margin-top:18px}
+.lab{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+.box-ejemplos{background:#F5F7FF;border:1px solid #DCE3FF}
+.box-ejemplos .lab{color:var(--azul)}
+.ej-grid{display:grid;gap:8px;font-size:15px}
+.ej-item{padding:8px 12px;background:#fff;border-radius:10px;border:1px solid #E5E9FF}
+
+.box-vida{background:#F0FDF4;border:1px solid #BBF7D0}
+.box-vida .lab{color:#15803D}
+
+.box-dato{background:#FFFBEB;border:1px solid #FDE68A}
+.box-dato .lab{color:#B45309}
+
+/* Sección de recursos por tema (Guías, Presentaciones, Videos) */
+.recursos-tema{
+  margin-top:32px;padding-top:26px;
+  border-top:2px dashed var(--borde);
+}
+.recursos-tema h3{font-size:24px;margin-bottom:6px}
+.recursos-tema p.rec-desc{margin:0 0 16px;font-size:14px;color:var(--gris)}
+.rec-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.rec-card{
+  display:flex;flex-direction:column;gap:6px;
+  padding:16px;border-radius:18px;
+  background:var(--fondo);border:1px solid var(--borde);
+  transition:.2s;
+}
+.rec-card.disponible{background:#fff;border-color:#C7D2FE}
+.rec-card.disponible:hover{transform:translateY(-3px);box-shadow:0 10px 24px #4B5BFF22;border-color:var(--violeta)}
+.rec-badge{
+  align-self:flex-start;
+  padding:3px 10px;border-radius:99px;
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  background:#E2E8F0;color:#475569;
+}
+.rec-card.disponible .rec-badge{background:#EEF2FF;color:var(--violeta)}
+.rec-card strong{font-size:16px;color:var(--tinta)}
+.rec-card span{font-size:13px;color:var(--gris);line-height:1.45}
+
+/* Navegación anterior / siguiente */
+.nav-lecciones{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
+  margin-top:30px;padding-top:20px;border-top:1px solid var(--borde);
+}
+.nv{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--borde);background:#fff;
+  border-radius:99px;padding:11px 20px;
+  font-weight:600;font-size:14px;color:var(--tinta);
+  transition:.2s;
+}
+.nv:hover{background:var(--violeta);color:#fff;border-color:var(--violeta)}
+
+footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;border-top:1px solid var(--borde)}
+
+@media(max-width:920px){
+  .layout{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .rec-grid{grid-template-columns:1fr}
+  nav .marca span{display:none}
+  nav div a{padding:7px 9px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div style="font-family:'Instrument Sans',system-ui,sans-serif;color:#3B2A22;background:#FBF9F5;line-height:1.6">
-<header style="background:#762F40;color:#FFFCF6">
-<div style="max-width:1120px;margin:0 auto;padding:14px 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
-<a href="index.html" style="display:flex;align-items:center;gap:12px"><img src="./alm.png" alt="Escudo del colegio" style="height:48px;width:auto"><span class="h" style="font-size:25px">Profe Boris</span></a>
-<nav aria-label="Principal" style="display:flex;flex-wrap:wrap;gap:24px;font-size:15px"><a href="index.html">Cursos</a><a href="index.html#paes">PAES</a><a href="index.html#recursos">Materiales</a></nav>
-</div><div class="plaid"></div></header>
-<div style="max-width:1120px;margin:0 auto;padding:28px 28px 0;font-size:14px;color:#5E4A3C"><a href="index.html" style="color:#762F40;font-weight:600">Cursos</a> / Enseñanza básica / 8° básico</div>
-<div style="max-width:1120px;margin:0 auto;padding:20px 28px 56px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
-<aside class="side" aria-label="Contenidos de 8° básico" style="flex:1 1 250px;max-width:300px"><div class="uh"><span class="un">1</span>Números</div><a class="sl" href="#L1"><i></i><span>Números enteros: multiplicación y división</span></a><a class="sl" href="#L2"><i></i><span>Números racionales</span></a><a class="sl" href="#L3"><i></i><span>Potencias</span></a><a class="sl" href="#L4"><i></i><span>Raíz cuadrada</span></a><a class="sl" href="#L5"><i></i><span>Variaciones porcentuales</span></a><div class="uh"><span class="un">2</span>Álgebra y funciones</div><a class="sl" href="#L6"><i></i><span>Expresiones algebraicas</span></a><a class="sl" href="#L7"><i></i><span>Ecuaciones</span></a><a class="sl" href="#L8"><i></i><span>Inecuaciones</span></a><a class="sl" href="#L9"><i></i><span>Concepto y representación de una función</span></a><a class="sl" href="#L10"><i></i><span>Función lineal</span></a><a class="sl" href="#L11"><i></i><span>Función afín</span></a><div class="uh"><span class="un">3</span>Geometría</div><a class="sl" href="#L12"><i></i><span>Teorema de Pitágoras</span></a><a class="sl" href="#L13"><i></i><span>Transformaciones isométricas</span></a><a class="sl" href="#L14"><i></i><span>Composición de transformaciones y transformaciones en el espacio</span></a><a class="sl" href="#L15"><i></i><span>Área y volumen de prismas y cilindros</span></a><div class="uh"><span class="un">4</span>Probabilidad y estadística</div><a class="sl" href="#L16"><i></i><span>Representaciones gráficas</span></a><a class="sl" href="#L17"><i></i><span>Medidas de posición</span></a><a class="sl" href="#L18"><i></i><span>Principio multiplicativo</span></a><a class="sl" href="#L19"><i></i><span>Cálculo de probabilidades</span></a></aside>
-<main id="contenido" style="flex:3 1 480px;min-width:0">
-<article class="lesson" id="L1" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 1 · Números</span><span style="color:#5E4A3C;letter-spacing:.04em">Tema 1 de 19 · OA 1</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Números enteros: multiplicación y división</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">Multiplicar y dividir números enteros sigue los mismos procedimientos que con los naturales, más una regla para decidir el signo del resultado.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Multiplicación.</b> Se multiplican los valores absolutos y el signo se decide con la regla de los signos: (+)·(+) = +, (−)·(−) = +, (+)·(−) = − y (−)·(+) = −.</li><li style="margin:0 0 10px"><b>Multiplicar por −1.</b> Da el opuesto del número: (−1) · a = −a.</li><li style="margin:0 0 10px"><b>División.</b> Se divide como en los naturales y se usa la misma regla de los signos. La división por 0 no está definida.</li><li style="margin:0 0 10px"><b>Propiedades.</b> La multiplicación es conmutativa y asociativa, y cumple la distributiva: a(b + c) = ab + ac.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>(−4) · 5 = −20</div><div>(−6) · (−3) = 18</div><div>(−24) ÷ 6 = −4</div><div>(−15) ÷ (−5) = 3</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>El saldo de una cuenta baja $2.500 cada día durante 4 días: (−2.500) · 4 = −$10.000 en total.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div><span class="fa">El matemático indio Brahmagupta, en el siglo VII, fue de los primeros en escribir reglas para operar con números negativos y con el cero.</span><span class="fa" hidden>El 0 es el único número que no cambia de valor al multiplicarlo por −1.</span></div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><span></span><a class="nv" href="#L2">Números racionales →</a></div>
-</article>
-<article class="lesson" id="L2" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 1 · Números</span><span style="color:#5E4A3C;letter-spacing:.04em">Tema 2 de 19 · OA 2</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Números racionales</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">Los números racionales (ℚ) son los que se pueden escribir como fracción a/b, con a y b enteros y b ≠ 0. Incluyen a los enteros, a las fracciones y a los decimales finitos o periódicos.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Conjunto ℚ.</b> ℚ = {a/b : a, b ∈ ℤ, b ≠ 0}. Se ubican en la recta numérica y se comparan por su posición.</li><li style="margin:0 0 10px"><b>Adición y sustracción.</b> Con igual denominador se suman o restan los numeradores. Con distinto denominador se amplifica a un denominador común.</li><li style="margin:0 0 10px"><b>Multiplicación y división.</b> (a/b) · (c/d) = (a · c)/(b · d) y (a/b) ÷ (c/d) = (a/b) · (d/c). La regla de los signos es la misma que en ℤ.</li><li style="margin:0 0 10px"><b>Decimales.</b> Todo decimal finito o periódico es racional: 0,75 = 3/4 y 0,333… = 1/3.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>−1/2 + 3/4 = −2/4 + 3/4 = 1/4</div><div>(−2/3) · (9/4) = −18/12 = −3/2</div><div>(−3/5) ÷ (−1/10) = 6</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Una cinta de 3/4 m se corta en 3 trozos iguales. Cada trozo mide (3/4) ÷ 3 = 1/4 m.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div><span class="fa">La palabra «racional» viene de «razón», que en matemática significa cociente entre dos números.</span><span class="fa" hidden>Entre dos números racionales cualesquiera siempre hay otro racional, así que hay infinitos entre ellos.</span></div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L1">← Números enteros: multiplicación y división</a><a class="nv" href="#L3">Potencias →</a></div>
-</article>
-<article class="lesson" id="L3" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 1 · Números</span><span style="color:#5E4A3C;letter-spacing:.04em">Tema 3 de 19 · OA 3</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Potencias</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">Una potencia es una multiplicación repetida del mismo factor. Sus propiedades permiten multiplicar y dividir potencias de forma rápida.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Definición.</b> aⁿ = a · a · … · a (n factores). La base es a y el exponente es n. Además a¹ = a y, si a ≠ 0, a⁰ = 1.</li><li style="margin:0 0 10px"><b>Multiplicación de potencias.</b> Con igual base: aᵐ · aⁿ = aᵐ⁺ⁿ. Con igual exponente: aⁿ · bⁿ = (a · b)ⁿ.</li><li style="margin:0 0 10px"><b>División de potencias.</b> Con igual base: aᵐ ÷ aⁿ = aᵐ⁻ⁿ. Con igual exponente: aⁿ ÷ bⁿ = (a ÷ b)ⁿ.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>2² · 2³ = 2⁵ = 32</div><div>3³ ÷ 3² = 3¹ = 3</div><div>2³ · 5³ = 10³ = 1.000</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Un cubo de arista 4 cm tiene un volumen de 4³ = 64 cm³.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div><span class="fa">Según una leyenda, el inventor del ajedrez pidió granos de trigo duplicando la cantidad en cada casilla: 1, 2, 4, 8… El total resulta enorme.</span><span class="fa" hidden>Se dice «al cuadrado» y «al cubo» porque 3² es el área de un cuadrado de lado 3 y 3³ es el volumen de un cubo de arista 3.</span></div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L2">← Números racionales</a><a class="nv" href="#L4">Raíz cuadrada →</a></div>
-</article>
-<article class="lesson" id="L4" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 1 · Números</span><span style="color:#5E4A3C;letter-spacing:.04em">Tema 4 de 19 · OA 4</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Raíz cuadrada</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">La raíz cuadrada de un número es el valor que, multiplicado por sí mismo, da ese número. Está muy ligada al área de los cuadrados.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Definición.</b> √a = b si b² = a, con a y b mayores o iguales que 0. Por ejemplo, √49 = 7.</li><li style="margin:0 0 10px"><b>Cuadrados perfectos.</b> 1, 4, 9, 16, 25, 36… son los cuadrados de los naturales y su raíz es un número natural.</li><li style="margin:0 0 10px"><b>Estimación.</b> Si a no es un cuadrado perfecto, √a está entre dos naturales consecutivos. Por ejemplo, 4 < √20 < 5.</li><li style="margin:0 0 10px"><b>Geometría.</b> Si un cuadrado tiene área A, su lado mide √A.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>√81 = 9</div><div>√2 · √2 = 2</div><div>6² = 36 < 40 < 49 = 7², así que 6 < √40 < 7</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Un terreno cuadrado de 400 m² tiene un lado de √400 = 20 m.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div><span class="fa">Los pitagóricos descubrieron que √2 no se puede escribir como fracción.</span><span class="fa" hidden>Los cuadrados perfectos son sumas de impares consecutivos: 1 + 3 + 5 + 7 = 16 = 4².</span></div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L3">← Potencias</a><a class="nv" href="#L5">Variaciones porcentuales →</a></div>
-</article>
-<article class="lesson" id="L5" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 1 · Números</span><span style="color:#5E4A3C;letter-spacing:.04em">Tema 5 de 19 · OA 5</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Variaciones porcentuales</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">Una variación porcentual indica cuánto aumenta o disminuye una cantidad, expresado como porcentaje de la cantidad inicial.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Aumento.</b> Cantidad final = cantidad inicial · (1 + p/100).</li><li style="margin:0 0 10px"><b>Disminución.</b> Cantidad final = cantidad inicial · (1 − p/100).</li><li style="margin:0 0 10px"><b>Variación porcentual.</b> (final − inicial)/inicial · 100. Es positiva si hay aumento y negativa si hay disminución.</li><li style="margin:0 0 10px"><b>Interés anual.</b> Un ahorro con interés anual de p % crece, en un año, en el p % del capital.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>Aumentar 20 % a 250: 250 · 1,20 = 300</div><div>Bajar 15 % a 80: 80 · 0,85 = 68</div><div>De 40 a 50: (50 − 40)/40 · 100 = 25 % de aumento</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Ahorras $100.000 con un interés de 3 % anual. Al cabo de un año tienes 100.000 · 1,03 = $103.000.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div><span class="fa">Un aumento de 50 % seguido de una baja de 50 % no devuelve el valor original: 100 → 150 → 75.</span><span class="fa" hidden>Un aumento de 100 % duplica una cantidad, pero para volver al valor original basta bajarla 50 %.</span></div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L4">← Raíz cuadrada</a><a class="nv" href="#L6">Expresiones algebraicas →</a></div>
-</article>
-<article class="lesson" id="L6" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 2 · Álgebra y funciones</span><span style="color:#5E4A3C;letter-spacing:.04em">Tema 6 de 19 · OA 6</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Expresiones algebraicas</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">Las expresiones algebraicas se pueden sumar, restar y multiplicar. También se relacionan con áreas de cuadrados y rectángulos y con volúmenes.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Adición y sustracción.</b> Se reducen los términos semejantes: 3a + 2a = 5a.</li><li style="margin:0 0 10px"><b>Multiplicación.</b> Se usa la propiedad distributiva: a(b + c) = ab + ac y (a + b)(c + d) = ac + ad + bc + bd.</li><li style="margin:0 0 10px"><b>Factorización.</b> Consiste en escribir una expresión como producto. Por ejemplo, ab + ac = a(b + c).</li><li style="margin:0 0 10px"><b>Interpretación geométrica.</b> El área de un rectángulo de lados a y (b + c) es a(b + c) = ab + ac.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>(2x + 3) + (x − 5) = 3x − 2</div><div>3(x + 4) = 3x + 12</div><div>(x + 2)(x + 3) = x² + 5x + 6</div><div>6x + 9 = 3(2x + 3)</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Una pieza rectangular mide (x + 2) de ancho y 3 de largo. Su área es 3(x + 2) = 3x + 6.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div><span class="fa">Los griegos demostraban identidades como (a + b)² dibujando cuadrados y rectángulos, mucho antes de usar letras.</span><span class="fa" hidden>El uso de x, y y z para las incógnitas se popularizó con Descartes, en el siglo XVII.</span></div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L5">← Variaciones porcentuales</a><a class="nv" href="#L7">Ecuaciones →</a></div>
-</article>
-<article class="lesson" id="L7" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 2 · Álgebra y funciones</span><span style="color:#5E4A3C;letter-spacing:.04em">Tema 7 de 19 · OA 8</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Ecuaciones</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">Una ecuación es una igualdad con una incógnita. Resolverla es encontrar el valor que la hace verdadera.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Principio.</b> Lo que se hace a un lado de la igualdad se hace al otro: se suma, resta, multiplica o divide por lo mismo (con divisor distinto de 0).</li><li style="margin:0 0 10px"><b>Formas.</b> ax = b; ax + b = c; ax = b + cx; a(x + b) = c; ax + b = cx + d.</li><li style="margin:0 0 10px"><b>Solución.</b> Es el valor de x que verifica la ecuación. Se comprueba reemplazándolo.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>3x + 5 = 20 → 3x = 15 → x = 5</div><div>2(x − 1) = 10 → x − 1 = 5 → x = 6</div><div>5x = 2x + 9 → 3x = 9 → x = 3</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>El arriendo de una bicicleta cuesta $1.000 fijos más $500 por hora, y pagaste $3.500. Entonces 1.000 + 500h = 3.500, y h = 5 horas.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div><span class="fa">El signo = lo inventó el galés Robert Recorde en 1557, porque decía que no hay dos cosas más iguales que dos rectas paralelas.</span><span class="fa" hidden>Ya se resolvían ecuaciones lineales hace casi 4.000 años, en Babilonia y Egipto.</span></div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L6">← Expresiones algebraicas</a><a class="nv" href="#L8">Inecuaciones →</a></div>
-</article>
-<article class="lesson" id="L8" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 2 · Álgebra y funciones</span><span style="color:#5E4A3C;letter-spacing:.04em">Tema 8 de 19 · OA 9</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Inecuaciones</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">Una inecuación es una desigualdad con una incógnita. Su solución es un conjunto de valores que se puede mostrar en la recta numérica.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Símbolos.</b> <, >, ≤ y ≥. Con ≤ y ≥ el extremo sí está incluido en la solución.</li><li style="margin:0 0 10px"><b>Resolución.</b> Se resuelve como una ecuación, pero si se multiplica o divide por un número negativo, el sentido de la desigualdad se invierte.</li><li style="margin:0 0 10px"><b>Representación.</b> En la recta numérica se usa un círculo vacío si el extremo no está incluido y uno lleno si lo está.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>2x + 1 < 9 → 2x < 8 → x < 4</div><div>−3x ≥ 12 → x ≤ −4</div><div>x + 5 > 2 → x > −3</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Tienes $5.000 y cada cuaderno cuesta $800. Puedes comprar n cuadernos si 800n ≤ 5.000, es decir n ≤ 6,25, así que como máximo son 6.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div><span class="fa">Los símbolos < y > los introdujo Thomas Harriot en un libro publicado en 1631.</span><span class="fa" hidden>Al multiplicar por un número negativo se invierte la desigualdad: 2 < 3, pero −2 > −3.</span></div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L7">← Ecuaciones</a><a class="nv" href="#L9">Concepto y representación de una función →</a></div>
-</article>
-<article class="lesson" id="L9" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 2 · Álgebra y funciones</span><span style="color:#5E4A3C;letter-spacing:.04em">Tema 9 de 19 · OA 7</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Concepto y representación de una función</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">Una función es una regla que asigna a cada valor de entrada x un único valor de salida y. Se puede representar con una tabla, una fórmula o un gráfico.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Definición.</b> Una función relaciona entradas (dominio) con salidas, de modo que cada entrada tiene una sola salida. Se escribe y = f(x).</li><li style="margin:0 0 10px"><b>Representaciones.</b> Tabla de valores, regla o fórmula, diagrama de Venn con flechas y gráfico en el plano cartesiano.</li><li style="margin:0 0 10px"><b>Máquina.</b> La entrada x entra a la máquina, se aplica la regla y sale f(x).</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>f(x) = 2x + 1 → f(3) = 7</div><div>Tabla: x = 0, 1, 2 → y = 1, 3, 5</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>En una librería cada fotocopia cuesta $50. El costo es f(n) = 50n, así que f(12) = $600.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div><span class="fa">La palabra «función» fue usada por primera vez por Leibniz, en el siglo XVII.</span><span class="fa" hidden>La notación f(x) fue introducida por Euler, en el siglo XVIII.</span></div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L8">← Inecuaciones</a><a class="nv" href="#L10">Función lineal →</a></div>
-</article>
-<article class="lesson" id="L10" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 2 · Álgebra y funciones</span><span style="color:#5E4A3C;letter-spacing:.04em">Tema 10 de 19 · OA 7</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Función lineal</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">La función lineal f(x) = mx modela un cambio constante: cada vez que x aumenta en 1, el valor de y cambia en m.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Forma.</b> f(x) = mx. El número m es la constante de proporcionalidad o pendiente.</li><li style="margin:0 0 10px"><b>Gráfico.</b> Es una recta que pasa por el origen (0, 0).</li><li style="margin:0 0 10px"><b>Cambio constante.</b> Si x aumenta en 1, f(x) aumenta en m, o disminuye si m es negativo.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>f(x) = 3x → f(2) = 6 y f(−1) = −3</div><div>Por los puntos (1, 4) y (2, 8): m = 4</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Un auto que va a 60 km/h recorre d(t) = 60t km. En 2,5 h recorre 150 km.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div><span class="fa">En las señales de tránsito, una pendiente de 10 % significa que se sube 10 m por cada 100 m en horizontal.</span><span class="fa" hidden>La conversión de kilómetros a millas es lineal: 1 km ≈ 0,62 mi.</span></div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L9">← Concepto y representación de una función</a><a class="nv" href="#L11">Función afín →</a></div>
-</article>
-<article class="lesson" id="L11" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 2 · Álgebra y funciones</span><span style="color:#5E4A3C;letter-spacing:.04em">Tema 11 de 19 · OA 10</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Función afín</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">La función afín f(x) = mx + n es una función lineal más una constante n. Su gráfico es una recta que no necesariamente pasa por el origen.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Forma.</b> f(x) = mx + n. La pendiente m es el cambio constante y n es el valor de f cuando x = 0 (el punto donde la recta corta al eje Y).</li><li style="margin:0 0 10px"><b>Traslación.</b> El gráfico de mx + n es el de mx trasladado n unidades hacia arriba, o hacia abajo si n es negativo.</li><li style="margin:0 0 10px"><b>Interés simple.</b> Un capital C que gana una tasa r por período vale C + C · r · t después de t períodos: es una función afín de t.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>f(x) = 2x + 3 → f(0) = 3 y f(4) = 11</div><div>De (0, 1) a (2, 7): m = (7 − 1)/(2 − 0) = 3</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Un taxi cobra $800 de bajada más $300 por km. El costo es c(k) = 800 + 300k, y por 5 km se pagan $2.300.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div><span class="fa">La conversión de °C a °F es una función afín, F = 1,8 · C + 32. Por eso −40 °C y −40 °F son la misma temperatura.</span><span class="fa" hidden>El dinero con interés simple crece como una función afín del tiempo.</span></div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L10">← Función lineal</a><a class="nv" href="#L12">Teorema de Pitágoras →</a></div>
-</article>
-<article class="lesson" id="L12" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 3 · Geometría</span><span style="color:#5E4A3C;letter-spacing:.04em">Tema 12 de 19 · OA 12</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Teorema de Pitágoras</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">En un triángulo rectángulo, los lados que forman el ángulo recto son los catetos y el lado opuesto a ese ángulo es la hipotenusa. El teorema de Pitágoras relaciona sus longitudes.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Teorema.</b> En todo triángulo rectángulo con catetos a y b e hipotenusa c se cumple a² + b² = c². El área del cuadrado de la hipotenusa es la suma de las áreas de los cuadrados de los catetos.</li><li style="margin:0 0 10px"><b>Recíproco.</b> Si en un triángulo de lados a, b y c se cumple a² + b² = c², entonces el triángulo es rectángulo.</li><li style="margin:0 0 10px"><b>Ternas pitagóricas.</b> Son tres naturales que cumplen el teorema: (3, 4, 5), (5, 12, 13) y (8, 15, 17).</li><li style="margin:0 0 10px"><b>Aplicaciones.</b> Permite calcular distancias. La diagonal de un rectángulo de lados a y b mide √(a² + b²).</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>Catetos 6 y 8: c² = 36 + 64 = 100, así que c = 10</div><div>Hipotenusa 13 y cateto 5: b² = 169 − 25 = 144, así que b = 12</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Una escalera de 5 m se apoya en una pared con su base a 3 m de ella. Llega a una altura de √(25 − 9) = 4 m.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div><span class="fa">Existen más de 300 demostraciones del teorema. James Garfield, que luego fue presidente de Estados Unidos, propuso una en 1876.</span><span class="fa" hidden>Hace unos 3.700 años, los babilonios ya conocían ternas pitagóricas, como lo muestra la tablilla Plimpton 322.</span></div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L11">← Función afín</a><a class="nv" href="#L13">Transformaciones isométricas →</a></div>
-</article>
-<article class="lesson" id="L13" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 3 · Geometría</span><span style="color:#5E4A3C;letter-spacing:.04em">Tema 13 de 19 · OA 13</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Transformaciones isométricas</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">Una transformación isométrica mueve una figura sin cambiar su forma ni su tamaño. Las tres básicas son la traslación, la rotación y la reflexión.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Traslación.</b> Mueve cada punto según un vector (a, b): (x, y) pasa a (x + a, y + b).</li><li style="margin:0 0 10px"><b>Rotación.</b> Gira la figura un ángulo dado en torno a un punto, el centro de rotación. Una rotación de 180° en torno al origen lleva (x, y) a (−x, −y).</li><li style="margin:0 0 10px"><b>Reflexión.</b> Da la imagen «de espejo» respecto de un eje. Con el eje X, (x, y) pasa a (x, −y); con el eje Y, pasa a (−x, y).</li><li style="margin:0 0 10px"><b>Propiedad.</b> Se conservan las longitudes, los ángulos y el área.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>Trasladar A(1, 2) con el vector (3, −1): A′ = (4, 1)</div><div>Reflexión de P(2, 5) en el eje X: P′ = (2, −5)</div><div>Rotación de 180° de Q(3, −2) en torno al origen: Q′ = (−3, 2)</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Si mueves una pieza de ajedrez dos casillas a la derecha y una hacia arriba, aplicas la traslación (2, 1).</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div><span class="fa">«Isometría» viene del griego y significa «igual medida».</span><span class="fa" hidden>Muchas ambulancias llevan la palabra escrita al revés en el frente para que se lea bien en el espejo retrovisor: es una reflexión.</span></div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L12">← Teorema de Pitágoras</a><a class="nv" href="#L14">Composición de transformaciones y transformaciones en el espacio →</a></div>
-</article>
-<article class="lesson" id="L14" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 3 · Geometría</span><span style="color:#5E4A3C;letter-spacing:.04em">Tema 14 de 19 · OA 14</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Composición de transformaciones y transformaciones en el espacio</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">Se pueden aplicar varias transformaciones una después de otra. Esto permite describir simetrías de polígonos y poliedros, y crear diseños y teselaciones.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Composición.</b> Consiste en aplicar una transformación y luego otra a la imagen obtenida. El orden puede cambiar el resultado.</li><li style="margin:0 0 10px"><b>Simetrías.</b> Un polígono regular de n lados tiene n ejes de simetría y puede rotar en torno a su centro quedando igual.</li><li style="margin:0 0 10px"><b>En el espacio.</b> Los poliedros también se pueden trasladar, rotar y reflejar, esta vez respecto de un plano.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>La traslación (2, 0) seguida de la (1, 3) equivale a la traslación (3, 3)</div><div>El cuadrado tiene 4 ejes de simetría y el triángulo equilátero tiene 3</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Un diseñador de baldosas repite un motivo trasladándolo y reflejándolo hasta cubrir todo el piso.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div><span class="fa">Dos reflexiones seguidas en ejes paralelos equivalen a una traslación.</span><span class="fa" hidden>Los mosaicos de la Alhambra, en España, combinan traslaciones, rotaciones y reflexiones.</span></div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L13">← Transformaciones isométricas</a><a class="nv" href="#L15">Área y volumen de prismas y cilindros →</a></div>
-</article>
-<article class="lesson" id="L15" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 3 · Geometría</span><span style="color:#5E4A3C;letter-spacing:.04em">Tema 15 de 19 · OA 11</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Área y volumen de prismas y cilindros</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">El área de la superficie mide la «piel» de un cuerpo geométrico y el volumen mide el espacio que ocupa.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Prisma recto.</b> Área de la superficie = 2 · área de la base + área lateral. Volumen = área de la base · altura.</li><li style="margin:0 0 10px"><b>Cilindro.</b> Con radio r y altura h: Área = 2πr² + 2πrh y Volumen = πr²h.</li><li style="margin:0 0 10px"><b>Red.</b> Al desplegar un cuerpo se obtiene su red, que ayuda a calcular su área.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>Prisma con base de 4 × 3 y altura 5: V = 12 · 5 = 60 cm³</div><div>Cubo de arista 3: Área = 6 · 9 = 54 cm²</div><div>Cilindro con r = 2 y h = 5: V ≈ 3,14 · 4 · 5 = 62,8 cm³</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Una caja de 20 × 10 × 5 cm tiene un volumen de 20 · 10 · 5 = 1.000 cm³, es decir, 1 litro.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div><span class="fa">Arquímedes pidió que en su tumba se grabara una esfera dentro de un cilindro, por lo que descubrió sobre sus volúmenes.</span><span class="fa" hidden>Un litro equivale a 1 dm³, o sea, un cubo de 10 cm de arista.</span></div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L14">← Composición de transformaciones y transformaciones en el espacio</a><a class="nv" href="#L16">Representaciones gráficas →</a></div>
-</article>
-<article class="lesson" id="L16" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 4 · Probabilidad y estadística</span><span style="color:#5E4A3C;letter-spacing:.04em">Tema 16 de 19 · OA 16</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Representaciones gráficas</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">Los mismos datos se pueden mostrar con distintos gráficos. Elegir el adecuado ayuda a comunicar bien y a detectar gráficos engañosos.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Tipos de gráficos.</b> De barras para comparar categorías, circular para partes de un todo, de líneas para cambios en el tiempo e histograma para datos agrupados en intervalos.</li><li style="margin:0 0 10px"><b>Elección.</b> Se escoge según el tipo de dato y lo que se quiere mostrar.</li><li style="margin:0 0 10px"><b>Manipulaciones.</b> Un eje que no parte en 0, escalas distintas o datos recortados pueden exagerar u ocultar diferencias.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>La temperatura de cada día de una semana se muestra mejor con un gráfico de líneas</div><div>El porcentaje de estudiantes que practica cada deporte se muestra con un gráfico circular</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Si en un gráfico de barras el eje parte en 90 y no en 0, una diferencia entre 91 y 95 se ve enorme.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div><span class="fa">El gráfico circular fue popularizado por William Playfair, a comienzos del siglo XIX.</span><span class="fa" hidden>Un gráfico puede engañar sin tener datos falsos: basta cambiar dónde empieza el eje.</span></div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L15">← Área y volumen de prismas y cilindros</a><a class="nv" href="#L17">Medidas de posición →</a></div>
-</article>
-<article class="lesson" id="L17" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 4 · Probabilidad y estadística</span><span style="color:#5E4A3C;letter-spacing:.04em">Tema 17 de 19 · OA 15</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Medidas de posición</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">Las medidas de posición indican en qué lugar de un conjunto ordenado de datos se ubica un valor. Sirven para comparar poblaciones.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Cuartiles.</b> Dividen los datos ordenados en cuatro partes con igual cantidad de datos: Q1 (25 %), Q2 o mediana (50 %) y Q3 (75 %).</li><li style="margin:0 0 10px"><b>Percentiles.</b> El percentil k deja bajo él al k % de los datos.</li><li style="margin:0 0 10px"><b>Diagrama de cajón.</b> Muestra el mínimo, Q1, la mediana, Q3 y el máximo. Permite comparar dos poblaciones.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>Datos 2, 4, 5, 7, 8, 10, 12: la mediana es 7</div><div>Una nota en el percentil 80 supera al 80 % de los datos</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>La talla de un bebé en el percentil 50 de las tablas de crecimiento coincide con la mediana de su edad.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div><span class="fa">El diagrama de cajón fue creado por el estadístico John Tukey, en la década de 1970.</span><span class="fa" hidden>Las tablas de crecimiento infantil usan percentiles.</span></div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L16">← Representaciones gráficas</a><a class="nv" href="#L18">Principio multiplicativo →</a></div>
-</article>
-<article class="lesson" id="L18" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 4 · Probabilidad y estadística</span><span style="color:#5E4A3C;letter-spacing:.04em">Tema 18 de 19 · OA 17</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Principio multiplicativo</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">El principio multiplicativo permite contar de cuántas formas puede ocurrir una secuencia de decisiones, sin escribir todas las posibilidades.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Principio.</b> Si una decisión tiene m opciones y otra tiene n opciones, en conjunto hay m · n posibilidades.</li><li style="margin:0 0 10px"><b>Representaciones.</b> Se usan tablas y diagramas de árbol.</li><li style="margin:0 0 10px"><b>Más decisiones.</b> Con tres o más decisiones se multiplican las opciones de todas.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>3 poleras y 4 pantalones: 3 · 4 = 12 combinaciones</div><div>Un código con 1 letra (5 opciones) y 2 dígitos (10 opciones cada uno): 5 · 10 · 10 = 500 códigos</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Un menú tiene 3 entradas, 4 platos de fondo y 2 postres. Hay 3 · 4 · 2 = 24 menús posibles.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div><span class="fa">Un candado de 4 dígitos tiene 10 · 10 · 10 · 10 = 10.000 combinaciones posibles.</span><span class="fa" hidden>Una pizzería con 5 ingredientes disponibles, que se pueden poner o no, ofrece 2⁵ = 32 pizzas distintas.</span></div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L17">← Medidas de posición</a><a class="nv" href="#L19">Cálculo de probabilidades →</a></div>
-</article>
-<article class="lesson" id="L19" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 4 · Probabilidad y estadística</span><span style="color:#5E4A3C;letter-spacing:.04em">Tema 19 de 19 · OA 17</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Cálculo de probabilidades</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">Un evento compuesto combina dos o más eventos simples. Con el principio multiplicativo podemos calcular su probabilidad.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Probabilidad.</b> P(A) = casos favorables / casos posibles, con 0 ≤ P(A) ≤ 1.</li><li style="margin:0 0 10px"><b>Evento compuesto.</b> El número de resultados posibles se obtiene con el principio multiplicativo. Si los eventos son independientes, P(A y B) = P(A) · P(B).</li><li style="margin:0 0 10px"><b>Complemento.</b> P(no A) = 1 − P(A).</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>Dos monedas: P(cara y cara) = 1/2 · 1/2 = 1/4</div><div>Dado: P(no salga 6) = 1 − 1/6 = 5/6</div><div>Un dado y una moneda: 6 · 2 = 12 resultados posibles</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Sacas una bolita de una bolsa con 3 rojas y 2 azules y lanzas una moneda. P(roja y cara) = 3/5 · 1/2 = 3/10.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div><span class="fa">En un grupo de 23 personas, la probabilidad de que dos cumplan años el mismo día supera el 50 %. Es la paradoja del cumpleaños.</span><span class="fa" hidden>Obtener 10 caras seguidas al lanzar una moneda tiene probabilidad 1/1.024.</span></div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L18">← Principio multiplicativo</a><span></span></div>
-</article>
-</main>
+
+<header>
+  <nav aria-label="Principal">
+    <a class="marca" href="index.html"><img src="./alm.png" alt="Escudo del colegio"><span>Mr. Boris</span></a>
+    <div>
+      <a href="index.html#niveles">Niveles</a>
+      <a href="index.html#juegos">Juegos</a>
+      <a href="index.html#profe">Mr. Boris</a>
+    </div>
+  </nav>
+</header>
+
+<section class="curso-hero">
+  <div class="wrap">
+    <div class="migas">
+      <a href="index.html">Inicio</a>
+      <span>/</span>
+      <a href="index.html#niveles">Middle</a>
+      <span>/</span>
+      <span>8° básico</span>
+    </div>
+    <h1>Matemática 8° básico</h1>
+    <p>Explora los 4 ejes temáticos del año escolar con explicaciones detalladas, subtemas clave, ejemplos resueltos paso a paso y material complementario.</p>
+  </div>
+</section>
+
+<div class="wrap layout">
+  <!-- MENÚ LATERAL AGRUPADO POR EJE Y DESPLEGABLE -->
+  <aside class="side" aria-label="Ejes y temas de 8° básico">
+    <details class="eje-grupo" data-eje="1">
+      <summary class="eje-summary">
+        <span class="eje-izq"><span class="eje-num">1</span><span>Eje 1 · Números</span></span>
+        <span class="eje-flecha">▼</span>
+      </summary>
+      <div class="eje-lista">
+        <a class="tema-link" href="#L1"><i></i><span>Multiplicación y división en $\mathbb{Z}$</span></a>
+        <a class="tema-link" href="#L2"><i></i><span>Números racionales ($\mathbb{Q}$)</span></a>
+        <a class="tema-link" href="#L3"><i></i><span>Potencias y raíces cuadradas</span></a>
+      </div>
+    </details>
+
+    <details class="eje-grupo" data-eje="2">
+      <summary class="eje-summary">
+        <span class="eje-izq"><span class="eje-num">2</span><span>Eje 2 · Álgebra y funciones</span></span>
+        <span class="eje-flecha">▼</span>
+      </summary>
+      <div class="eje-lista">
+        <a class="tema-link" href="#L4"><i></i><span>Productos algebraicos y ecuaciones</span></a>
+        <a class="tema-link" href="#L5"><i></i><span>Función lineal y función afín</span></a>
+      </div>
+    </details>
+
+    <details class="eje-grupo" data-eje="3">
+      <summary class="eje-summary">
+        <span class="eje-izq"><span class="eje-num">3</span><span>Eje 3 · Geometría</span></span>
+        <span class="eje-flecha">▼</span>
+      </summary>
+      <div class="eje-lista">
+        <a class="tema-link" href="#L6"><i></i><span>Teorema de Pitágoras</span></a>
+        <a class="tema-link" href="#L7"><i></i><span>Área y volumen de prismas y cilindros</span></a>
+        <a class="tema-link" href="#L8"><i></i><span>Transformaciones isométricas</span></a>
+      </div>
+    </details>
+
+    <details class="eje-grupo" data-eje="4">
+      <summary class="eje-summary">
+        <span class="eje-izq"><span class="eje-num">4</span><span>Eje 4 · Probabilidad y estadística</span></span>
+        <span class="eje-flecha">▼</span>
+      </summary>
+      <div class="eje-lista">
+        <a class="tema-link" href="#L9"><i></i><span>Medidas de posición y diagramas</span></a>
+        <a class="tema-link" href="#L10"><i></i><span>Principio multiplicativo y probabilidades</span></a>
+      </div>
+    </details>
+  </aside>
+
+  <!-- CONTENIDO DE CADA TEMA -->
+  <main id="contenido">
+
+    <!-- LECCIÓN 1 -->
+    <article class="lesson" id="L1" data-eje="1" hidden>
+      <div class="meta-bar">
+        <span>Eje 1 · Números</span>
+        <span>Tema 1 de 10 · OA 1</span>
+      </div>
+      <h1>Multiplicación y división en $\mathbb{Z}$</h1>
+      <p class="intro">En 8° básico ampliamos la operatoria con números enteros ($\mathbb{Z}$) incorporando la multiplicación y la división. Comprender la regla de los signos y la jerarquía de las operaciones permite resolver problemas de variaciones constantes, temperaturas y balances.</p>
+
+      <div class="subtemas-wrap">
+        <div class="subtemas-label">Subtemas del programa</div>
+        <div class="subtemas-chips">
+          <span class="chip">Regla de los signos en multiplicación</span>
+          <span class="chip">Regla de los signos en división exacta</span>
+          <span class="chip">Propiedades: conmutativa, asociativa y distributiva</span>
+          <span class="chip">Elemento neutro ($1$) y absorbente ($0$)</span>
+          <span class="chip">Operatoria combinada (PAPOMUDAS)</span>
+        </div>
+      </div>
+
+      <div class="arte-simbolos" aria-label="Tabla de signos y saltos en la recta numérica">
+        <div class="arte-cabecera">Representación simbólica · Regla de signos y saltos (-3) × 3 = -9</div>
+        <pre class="arte-pre">(+) * (+) = (+)      (-) * (-) = (+)      |   &lt;---(-3)---&lt;---(-3)---&lt;---(-3)---
+(+) * (-) = (-)      (-) * (+) = (-)      |   -9         -6         -3          0</pre>
+      </div>
+
+      <h2>Desarrollo y conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Regla de los signos.</b> Al multiplicar o dividir dos números enteros con <em>igual signo</em>, el resultado es siempre <strong>positivo</strong>. Si tienen <em>distinto signo</em>, el resultado es siempre <strong>negativo</strong>.</li>
+        <li><b>Multiplicación de varios factores.</b> Se multiplican los valores absolutos y se cuentan los factores negativos: si hay una cantidad <em>par</em> de signos negativos, el producto es positivo; si es <em>impar</em>, el producto es negativo.</li>
+        <li><b>División exacta en $\mathbb{Z}$.</b> Para dividir $a \div b$ (con $b \neq 0$), se dividen sus valores absolutos $|a| \div |b|$ y se aplica la misma regla de signos que en la multiplicación.</li>
+        <li><b>Jerarquía de operaciones.</b> En expresiones combinadas se resuelve en orden estricto: paréntesis desde el interior, potencias, multiplicaciones y divisiones de izquierda a derecha, y finalmente adiciones y sustracciones.</li>
+      </ul>
+
+      <div class="box box-ejemplos">
+        <div class="lab">Ejemplos paso a paso</div>
+        <div class="ej-grid">
+          <div class="ej-item"><strong>Igual signo:</strong> $(-7) \cdot (-8) = +56$ y $(-45) \div (-9) = +5$.</div>
+          <div class="ej-item"><strong>Distinto signo:</strong> $(-12) \cdot 4 = -48$ y $63 \div (-7) = -9$.</div>
+          <div class="ej-item"><strong>Tres factores:</strong> $(-2) \cdot (-5) \cdot (-3) = (+10) \cdot (-3) = -30$ ($3$ signos negativos $\rightarrow$ negativo).</div>
+          <div class="ej-item"><strong>Operación combinada:</strong> $-18 \div (-3) + 4 \cdot (-2) = 6 + (-8) = -2$.</div>
+        </div>
+      </div>
+
+      <div class="box box-vida">
+        <div class="lab">Aplicación en la vida diaria</div>
+        Un congelador industrial reduce su temperatura a razón de $4^\circ\text{C}$ por hora ($-4^\circ\text{C/h}$). Al cabo de $6\text{ horas}$, la variación total de temperatura será $6 \cdot (-4^\circ\text{C}) = -24^\circ\text{C}$.
+      </div>
+
+      <div class="box box-dato">
+        <div class="lab">Dato histórico</div>
+        El matemático indio Brahmagupta (siglo VII d. C.) formuló en su obra <em>Brahmasphutasiddhanta</em> las primeras reglas explícitas para multiplicar y dividir cantidades positivas («fortunas») y negativas («deudas»).
+      </div>
+
+      <section class="recursos-tema" aria-label="Recursos del tema">
+        <h3>Recursos de estudio</h3>
+        <p class="rec-desc">Material complementario para reforzar multiplicación y división de enteros.</p>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Guía de ejercicios ETP</strong>
+            <span>Operatoria combinada, paréntesis y problemas con signos en $\mathbb{Z}$.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Presentación de clase</strong>
+            <span>Justificación visual de por qué $(-)\cdot(-) = (+)$ mediante patrones.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Video explicativo</strong>
+            <span>Errores frecuentes en operaciones combinadas y cómo evitarlos.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-lecciones">
+        <span></span>
+        <a class="nv" href="#L2">Siguiente: Números racionales ($\mathbb{Q}$) →</a>
+      </div>
+    </article>
+
+    <!-- LECCIÓN 2 -->
+    <article class="lesson" id="L2" data-eje="1" hidden>
+      <div class="meta-bar">
+        <span>Eje 1 · Números</span>
+        <span>Tema 2 de 10 · OA 2</span>
+      </div>
+      <h1>Números racionales ($\mathbb{Q}$)</h1>
+      <p class="intro">El conjunto de los números racionales ($\mathbb{Q}$) reúne todos los números que pueden escribirse como fracción de dos enteros con denominador distinto de cero. Incluye enteros, fracciones positivas y negativas, decimales finitos, infinitos periódicos e infinitos semiperiódicos.</p>
+
+      <div class="subtemas-wrap">
+        <div class="subtemas-label">Subtemas del programa</div>
+        <div class="subtemas-chips">
+          <span class="chip">Conjunto $\mathbb{Q} = \{\frac{a}{b} : a,b \in \mathbb{Z}, b \neq 0\}$</span>
+          <span class="chip">Decimales finitos, periódicos y semiperiódicos</span>
+          <span class="chip">Transformación de decimal a fracción</span>
+          <span class="chip">Adición y sustracción en $\mathbb{Q}$</span>
+          <span class="chip">Multiplicación, división y combinadas en $\mathbb{Q}$</span>
+        </div>
+      </div>
+
+      <div class="arte-simbolos" aria-label="Inclusión de conjuntos numéricos hecha con símbolos">
+        <div class="arte-cabecera">Representación simbólica · Inclusión N ⊂ Z ⊂ Q</div>
+        <pre class="arte-pre">+-----------------------------------------------+
+|  Q (Racionales):  -3/4   0,333...   2,5       |
+|   +---------------------------------------+   |
+|   |  Z (Enteros):   -5   -2   -1          |   |
+|   |   +-------------------------------+   |   |
+|   |   |  N (Naturales):  1, 2, 3...   |   |   |
+|   |   +-------------------------------+   |   |
+|   +---------------------------------------+   |
++-----------------------------------------------+</pre>
+      </div>
+
+      <h2>Desarrollo y conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Definición de $\mathbb{Q}$.</b> Todo número de la forma $\frac{a}{b}$ con $a, b \in \mathbb{Z}$ y $b \neq 0$ pertenece a $\mathbb{Q}$. Todo entero $n$ es racional porque $n = \frac{n}{1}$.</li>
+        <li><b>De decimal periódico a fracción.</b> Para un decimal periódico puro como $0,\overline{4}$, se escribe en el numerador el período ($4$) y en el denominador tantos nueves ($9$) como cifras tenga el período: $0,\overline{4} = \frac{4}{9}$.</li>
+        <li><b>De decimal semiperiódico a fracción.</b> En el numerador se resta el número completo sin coma menos la parte no periódica, y en el denominador se colocan tantos $9$ como cifras periódicas seguidos de tantos $0$ como cifras del anteperíodo: $$0,2\overline{6} = \frac{26 - 2}{90} = \frac{24}{90} = \frac{4}{15}$$</li>
+        <li><b>Las cuatro operaciones en $\mathbb{Q}$.</b> Se mantienen las reglas de fracciones y decimales de 7° básico, pero incorporando la regla de los signos de $\mathbb{Z}$ en cada paso.</li>
+      </ul>
+
+      <div class="box box-ejemplos">
+        <div class="lab">Ejemplos paso a paso</div>
+        <div class="ej-grid">
+          <div class="ej-item"><strong>Conversión periódica:</strong> $1,\overline{3} = \frac{13 - 1}{9} = \frac{12}{9} = \frac{4}{3}$.</div>
+          <div class="ej-item"><strong>Suma con signos:</strong> $-\frac{3}{4} + \frac{5}{6} = \frac{-9 + 10}{12} = \frac{1}{12}$.</div>
+          <div class="ej-item"><strong>Combinado decimal-fracción:</strong> $0,\overline{5} \cdot \left(-\frac{3}{10}\right) = \frac{5}{9} \cdot \left(-\frac{3}{10}\right) = -\frac{15}{90} = -\frac{1}{6}$.</div>
+        </div>
+      </div>
+
+      <div class="box box-vida">
+        <div class="lab">Aplicación en la vida diaria</div>
+        En carpintería, gasfitería y cocina se trabaja constantemente con medidas fraccionarias exactas (como tuberías de $\frac{3}{4}$ de pulgada o tornillos de $\frac{5}{16}$), donde redondear decimales periódicos provocaría errores de ajuste.
+      </div>
+
+      <div class="box box-dato">
+        <div class="lab">Dato curioso</div>
+        Entre dos números racionales distintos siempre existen infinitos otros números racionales (por ejemplo, su promedio $\frac{a+b}{2}$). Esta propiedad matemática se denomina <em>densidad</em> de $\mathbb{Q}$.
+      </div>
+
+      <section class="recursos-tema" aria-label="Recursos del tema">
+        <h3>Recursos de estudio</h3>
+        <p class="rec-desc">Guías y cápsulas para dominar conversiones y operatoria racional.</p>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Guía de ejercicios</strong>
+            <span>Transformación de decimales infinitos y ejercicios combinados en $\mathbb{Q}$.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Presentación de clase</strong>
+            <span>Esquema visual para pasar de decimal a fracción sin memorizar a ciegas.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Video explicativo</strong>
+            <span>Cómo resolver expresiones mixtas con fracciones y decimales periódicos.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-lecciones">
+        <a class="nv" href="#L1">← Anterior: Multiplicación y división en $\mathbb{Z}$</a>
+        <a class="nv" href="#L3">Siguiente: Potencias y raíces cuadradas →</a>
+      </div>
+    </article>
+
+    <!-- LECCIÓN 3 -->
+    <article class="lesson" id="L3" data-eje="1" hidden>
+      <div class="meta-bar">
+        <span>Eje 1 · Números</span>
+        <span>Tema 3 de 10 · OA 3 · OA 4</span>
+      </div>
+      <h1>Potencias y raíces cuadradas</h1>
+      <p class="intro">Las potencias permiten escribir multiplicaciones iteradas de manera abreviada y modelar fenómenos de crecimiento exponencial. Las raíces cuadradas representan la operación inversa de elevar al cuadrado y permiten calcular lados de figuras a partir de su área.</p>
+
+      <div class="subtemas-wrap">
+        <div class="subtemas-label">Subtemas del programa</div>
+        <div class="subtemas-chips">
+          <span class="chip">Base, exponente y valor de una potencia</span>
+          <span class="chip">Potencias de base negativa y paréntesis</span>
+          <span class="chip">Multiplicación y división de potencias</span>
+          <span class="chip">Potencia de una potencia y exponente $0$</span>
+          <span class="chip">Raíz cuadrada exacta y estimación</span>
+        </div>
+      </div>
+
+      <div class="arte-simbolos" aria-label="Cuadrado de área 16 y lado 4 hecho con símbolos">
+        <div class="arte-cabecera">Representación simbólica · 4^2 = 16  &lt;=&gt;  raiz(16) = 4</div>
+        <pre class="arte-pre">+---+---+---+---+
+| 1 | 2 | 3 | 4 |
++---+---+---+---+   Area = 4 * 4 = 4^2 = 16
+| 5 | 6 | 7 | 8 |
++---+---+---+---+   Lado = raiz(16) = 4
+| 9 |10 |11 |12 |
++---+---+---+---+
+|13 |14 |15 |16 |
++---+---+---+---+</pre>
+      </div>
+
+      <h2>Desarrollo y conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Signo de una potencia.</b> Es fundamental distinguir $(-3)^2 = (-3)\cdot(-3) = +9$ de $-3^2 = -(3 \cdot 3) = -9$. Si la base negativa está entre paréntesis, el resultado es positivo si el exponente es par y negativo si es impar.</li>
+        <li><b>Propiedades con igual base.</b> Al multiplicar potencias de igual base se suman exponentes ($a^m \cdot a^n = a^{m+n}$); al dividirlas se restan ($a^m \div a^n = a^{m-n}$); y potencia de potencia se multiplican exponentes ($(a^m)^n = a^{m \cdot n}$).</li>
+        <li><b>Propiedades con igual exponente y caso $a^0$.</b> $a^n \cdot b^n = (a \cdot b)^n$ y $a^n \div b^n = (a \div b)^n$. Toda base distinta de cero elevada a $0$ vale $1$: $a^0 = 1$.</li>
+        <li><b>Raíz cuadrada.</b> Para $a \ge 0$, $\sqrt{a} = b$ si y solo si $b^2 = a$ (con $b \ge 0$). Si un número no es cuadrado perfecto (como $\sqrt{20}$), se acota entre los dos cuadrados perfectos más cercanos: $4 &lt; \sqrt{20} &lt; 5$ porque $16 &lt; 20 &lt; 25$.</li>
+      </ul>
+
+      <div class="box box-ejemplos">
+        <div class="lab">Ejemplos paso a paso</div>
+        <div class="ej-grid">
+          <div class="ej-item"><strong>Igual base:</strong> $2^3 \cdot 2^4 \div 2^5 = 2^{3 + 4 - 5} = 2^2 = 4$.</div>
+          <div class="ej-item"><strong>Igual exponente:</strong> $12^3 \div 4^3 = (12 \div 4)^3 = 3^3 = 27$.</div>
+          <div class="ej-item"><strong>Estimación de raíz:</strong> $\sqrt{52}$ está entre $\sqrt{49} = 7$ y $\sqrt{64} = 8$, más cerca de $7$ ($\approx 7,2$).</div>
+        </div>
+      </div>
+
+      <div class="box box-vida">
+        <div class="lab">Aplicación en la vida diaria</div>
+        Si una bacteria se duplica cada $20\text{ minutos}$, al cabo de $3\text{ horas}$ ($9$ ciclos) habrá $2^9 = 512\text{ bacterias}$ a partir de una sola. Por otro lado, si una sala cuadrada mide $64\text{ m}^2$, cada pared mide $\sqrt{64} = 8\text{ metros}$.
+      </div>
+
+      <div class="box box-dato">
+        <div class="lab">Dato histórico</div>
+        El símbolo radical $\sqrt{\phantom{x}}$ fue introducido en 1525 por el matemático alemán Christoph Rudolff en su libro <em>Coss</em>, como una estilización de la letra «r» minúscula de la palabra latina <em>radix</em> (raíz).
+      </div>
+
+      <section class="recursos-tema" aria-label="Recursos del tema">
+        <h3>Recursos de estudio</h3>
+        <p class="rec-desc">Guías y tablas de referencia sobre propiedades de potencias y raíces.</p>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Guía de ejercicios</strong>
+            <span>Simplificación de potencias y ubicación de raíces en la recta.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Presentación de clase</strong>
+            <span>Crecimiento exponencial y modelamiento visual de áreas cuadradas.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Video explicativo</strong>
+            <span>Diferencia entre $(-a)^n$ y $-a^n$ y uso de propiedades.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-lecciones">
+        <a class="nv" href="#L2">← Anterior: Números racionales ($\mathbb{Q}$)</a>
+        <a class="nv" href="#L4">Siguiente: Productos algebraicos y ecuaciones →</a>
+      </div>
+    </article>
+
+    <!-- LECCIÓN 4 -->
+    <article class="lesson" id="L4" data-eje="2" hidden>
+      <div class="meta-bar">
+        <span>Eje 2 · Álgebra y funciones</span>
+        <span>Tema 4 de 10 · OA 6 · OA 8 · OA 9</span>
+      </div>
+      <h1>Productos algebraicos y ecuaciones</h1>
+      <p class="intro">En 8° básico se avanza desde la reducción de expresiones hacia la multiplicación de expresiones algebraicas, la factorización por factor común y la resolución de ecuaciones e inecuaciones con coeficientes racionales.</p>
+
+      <div class="subtemas-wrap">
+        <div class="subtemas-label">Subtemas del programa</div>
+        <div class="subtemas-chips">
+          <span class="chip">Multiplicación de monomios y polinomios</span>
+          <span class="chip">Propiedad distributiva y áreas algebraicas</span>
+          <span class="chip">Factorización por factor común</span>
+          <span class="chip">Ecuaciones con coeficientes racionales</span>
+          <span class="chip">Inecuaciones lineales e intervalos</span>
+        </div>
+      </div>
+
+      <div class="arte-simbolos" aria-label="Modelo de área distributiva hecha con símbolos">
+        <div class="arte-cabecera">Representación simbólica · Área x(x + 3) = x^2 + 3x</div>
+        <pre class="arte-pre">       x           3
+  +---------+-----------+
+x |   x^2   |    3x     |   Area total = x^2 + 3x
+  +---------+-----------+</pre>
+      </div>
+
+      <h2>Desarrollo y conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Multiplicación de monomios.</b> Se multiplican los coeficientes numéricos entre sí y se aplica la propiedad de potencias de igual base en el factor literal: $(3x^2)(-4x^3) = -12x^5$.</li>
+        <li><b>Propiedad distributiva.</b> Para multiplicar un monomio por un binomio o dos binomios entre sí, cada término del primer factor multiplica a cada término del segundo: $$(x + a)(x + b) = x^2 + (a + b)x + ab$$</li>
+        <li><b>Factorización por factor común.</b> Es el proceso inverso a distribuir: se extrae el máximo divisor común numérico y literal de todos los términos: $6x^2 + 9x = 3x(2x + 3)$.</li>
+        <li><b>Ecuaciones e inecuaciones racionales.</b> Cuando una ecuación o inecuación tiene fracciones, conviene multiplicar toda la expresión por el mínimo común múltiplo (m.c.m.) de los denominadores. En una inecuación, al multiplicar o dividir por un número <em>negativo</em>, el sentido de la desigualdad se invierte.</li>
+      </ul>
+
+      <div class="box box-ejemplos">
+        <div class="lab">Ejemplos paso a paso</div>
+        <div class="ej-grid">
+          <div class="ej-item"><strong>Producto de binomios:</strong> $(x + 5)(x - 2) = x^2 - 2x + 5x - 10 = x^2 + 3x - 10$.</div>
+          <div class="ej-item"><strong>Ecuación fraccionaria:</strong> $\frac{x}{2} + \frac{x}{3} = 10 \xrightarrow{\cdot 6} 3x + 2x = 60 \rightarrow 5x = 60 \rightarrow x = 12$.</div>
+          <div class="ej-item"><strong>Inecuación con cambio de signo:</strong> $-2x + 4 \le 10 \rightarrow -2x \le 6 \xrightarrow{\div (-2)} x \ge -3$.</div>
+        </div>
+      </div>
+
+      <div class="box box-vida">
+        <div class="lab">Aplicación en la vida diaria</div>
+        Si el largo de un terreno rectangular mide $(x + 6)\text{ m}$ y su ancho mide $(x + 2)\text{ m}$, su superficie total queda expresada por $(x + 6)(x + 2) = x^2 + 8x + 12\text{ m}^2$, permitiendo calcular rápidamente los materiales según el valor de $x$.
+      </div>
+
+      <div class="box box-dato">
+        <div class="lab">Dato histórico</div>
+        El término «álgebra» proviene del título del tratado <em>Al-Kitab al-mukhtasar fi hisab al-jabr wa-l-muqabala</em>, escrito en el siglo IX por el matemático persa Al-Juarismi, quien sistematizó la transposición y reducción de términos en ecuaciones.
+      </div>
+
+      <section class="recursos-tema" aria-label="Recursos del tema">
+        <h3>Recursos de estudio</h3>
+        <p class="rec-desc">Guías para practicar productos algebraicos, factorización y ecuaciones.</p>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Guía de ejercicios</strong>
+            <span>Propiedad distributiva, factor común y ecuaciones con fracciones.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Presentación de clase</strong>
+            <span>Representación geométrica con baldosas algebraicas.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Video explicativo</strong>
+            <span>Resolución de ecuaciones con denominadores mediante m.c.m.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-lecciones">
+        <a class="nv" href="#L3">← Anterior: Potencias y raíces cuadradas</a>
+        <a class="nv" href="#L5">Siguiente: Función lineal y función afín →</a>
+      </div>
+    </article>
+
+    <!-- LECCIÓN 5 -->
+    <article class="lesson" id="L5" data-eje="2" hidden>
+      <div class="meta-bar">
+        <span>Eje 2 · Álgebra y funciones</span>
+        <span>Tema 5 de 10 · OA 7 · OA 10</span>
+      </div>
+      <h1>Función lineal y función afín</h1>
+      <p class="intro">Una función es una relación entre dos variables donde a cada valor de entrada ($x$, variable independiente) le corresponde un único valor de salida ($y = f(x)$, variable dependiente). En 8° básico se estudian las funciones cuyo gráfico es una línea recta.</p>
+
+      <div class="subtemas-wrap">
+        <div class="subtemas-label">Subtemas del programa</div>
+        <div class="subtemas-chips">
+          <span class="chip">Concepto de función, dominio y recorrido</span>
+          <span class="chip">Función lineal ($f(x) = mx$)</span>
+          <span class="chip">Función afín ($f(x) = mx + n$)</span>
+          <span class="chip">Pendiente ($m$) y coeficiente de posición ($n$)</span>
+          <span class="chip">Representación tabular, algebraica y gráfica</span>
+        </div>
+      </div>
+
+      <div class="arte-simbolos" aria-label="Gráfico de función lineal y función afín con símbolos">
+        <div class="arte-cabecera">Representación simbólica · f(x) = mx + n</div>
+        <pre class="arte-pre">  Y ^          /  f(x) = 2x + 3 (afin, pasa por (0,3))
+    |         /  /
+  3 +--------*  /   g(x) = 2x (lineal, pasa por (0,0))
+    |       /  /
+    |      /  /
+  0 +-----*--+--------&gt; X
+         (0,0)</pre>
+      </div>
+
+      <h2>Desarrollo y conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Función lineal ($f(x) = mx$).</b> Modela situaciones de proporcionalidad directa. Su gráfico es una recta que siempre pasa por el origen $(0, 0)$.</li>
+        <li><b>Función afín ($f(x) = mx + n$, con $n \neq 0$).</b> Su gráfico es una recta que corta al eje $Y$ en el punto $(0, n)$, llamado <em>coeficiente de posición</em> (valor inicial cuando $x = 0$).</li>
+        <li><b>Significado de la pendiente ($m$).</b> Indica la inclinación de la recta y la tasa de cambio: si $m &gt; 0$ la función es <em>creciente</em>; si $m &lt; 0$ es <em>decreciente</em>; y si $m = 0$ es <em>constante</em>. Se calcula como: $$m = \frac{y_2 - y_1}{x_2 - x_1}$$</li>
+      </ul>
+
+      <div class="box box-ejemplos">
+        <div class="lab">Ejemplos paso a paso</div>
+        <div class="ej-grid">
+          <div class="ej-item"><strong>Evaluar función:</strong> Si $f(x) = -3x + 7$, entonces $f(4) = -3(4) + 7 = -12 + 7 = -5$.</div>
+          <div class="ej-item"><strong>Pendiente entre dos puntos:</strong> Para $A(1, 3)$ y $B(4, 9)$, $m = \frac{9 - 3}{4 - 1} = \frac{6}{3} = 2$.</div>
+          <div class="ej-item"><strong>Intercepto con eje $Y$:</strong> En $g(x) = 5x - 8$, la pendiente es $m = 5$ y corta al eje $Y$ en $(0, -8)$.</div>
+        </div>
+      </div>
+
+      <div class="box box-vida">
+        <div class="lab">Aplicación en la vida diaria</div>
+        Un servicio de transporte cobra $\$500$ de bajada de bandera ($n = 500$) más $\$150$ por cada kilómetro recorrido ($m = 150$). El costo del viaje es una <strong>función afín</strong>: $C(x) = 150x + 500$.
+      </div>
+
+      <div class="box box-dato">
+        <div class="lab">Dato histórico</div>
+        El matemático suizo Leonhard Euler introdujo en 1734 la notación $f(x)$ para designar el valor de una función aplicada a una variable $x$, convención que hoy se utiliza en todo el mundo.
+      </div>
+
+      <section class="recursos-tema" aria-label="Recursos del tema">
+        <h3>Recursos de estudio</h3>
+        <p class="rec-desc">Actividades con GeoGebra y guías sobre rectas, pendientes y modelos lineales.</p>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Guía de ejercicios</strong>
+            <span>Identificación de $m$ y $n$, tabulación y construcción de gráficos.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Presentación de clase</strong>
+            <span>Exploración interactiva en GeoGebra variando $m$ y $n$.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Video explicativo</strong>
+            <span>Cómo hallar la ecuación de una recta a partir de dos puntos.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-lecciones">
+        <a class="nv" href="#L4">← Anterior: Productos algebraicos y ecuaciones</a>
+        <a class="nv" href="#L6">Siguiente: Teorema de Pitágoras →</a>
+      </div>
+    </article>
+
+    <!-- LECCIÓN 6 -->
+    <article class="lesson" id="L6" data-eje="3" hidden>
+      <div class="meta-bar">
+        <span>Eje 3 · Geometría</span>
+        <span>Tema 6 de 10 · OA 12</span>
+      </div>
+      <h1>Teorema de Pitágoras</h1>
+      <p class="intro">El Teorema de Pitágoras establece una relación fundamental entre los lados de todo triángulo rectángulo. Permite calcular distancias inaccesibles, diagonales de figuras y verificar si un ángulo es exactamente recto ($90^\circ$).</p>
+
+      <div class="subtemas-wrap">
+        <div class="subtemas-label">Subtemas del programa</div>
+        <div class="subtemas-chips">
+          <span class="chip">Catetos e hipotenusa en triángulo rectángulo</span>
+          <span class="chip">Relación de áreas: $a^2 + b^2 = c^2$</span>
+          <span class="chip">Cálculo de la hipotenusa y de un cateto</span>
+          <span class="chip">Tríos pitagóricos ($3-4-5$, $5-12-13$, $8-15-17$)</span>
+          <span class="chip">Recíproco del Teorema de Pitágoras</span>
+        </div>
+      </div>
+
+      <div class="arte-simbolos" aria-label="Triángulo rectángulo 3-4-5 hecho con símbolos">
+        <div class="arte-cabecera">Representación simbólica · Triángulo rectángulo (a^2 + b^2 = c^2)</div>
+        <pre class="arte-pre">        |\
+        | \
+  a = 3 |  \  c = 5 (hipotenusa)
+        |   \
+        +----+
+         b = 4        3^2 + 4^2 = 9 + 16 = 25 = 5^2</pre>
+      </div>
+
+      <h2>Desarrollo y conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Elementos del triángulo rectángulo.</b> Los dos lados que forman el ángulo recto ($90^\circ$) se llaman <em>catetos</em> ($a$ y $b$). El lado opuesto al ángulo recto, que siempre es el de mayor longitud, se llama <em>hipotenusa</em> ($c$).</li>
+        <li><b>Enunciado del teorema.</b> En todo triángulo rectángulo, la suma de los cuadrados de las medidas de los catetos es igual al cuadrado de la medida de la hipotenusa: $$a^2 + b^2 = c^2$$</li>
+        <li><b>Despeje de lados.</b> Para hallar la hipotenusa: $c = \sqrt{a^2 + b^2}$. Para hallar un cateto conocido el otro cateto y la hipotenusa: $a = \sqrt{c^2 - b^2}$.</li>
+        <li><b>Teorema recíproco.</b> Si en un triángulo de lados $a, b, c$ se cumple $a^2 + b^2 = c^2$, entonces el triángulo es rectángulo.</li>
+      </ul>
+
+      <div class="box box-ejemplos">
+        <div class="lab">Ejemplos paso a paso</div>
+        <div class="ej-grid">
+          <div class="ej-item"><strong>Hallar hipotenusa ($a = 6$, $b = 8$):</strong> $c = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = \sqrt{100} = 10\text{ cm}$.</div>
+          <div class="ej-item"><strong>Hallar cateto ($c = 13$, $b = 5$):</strong> $a = \sqrt{13^2 - 5^2} = \sqrt{169 - 25} = \sqrt{144} = 12\text{ cm}$.</div>
+          <div class="ej-item"><strong>Verificar triángulo rectángulo ($7, 24, 25$):</strong> $7^2 + 24^2 = 49 + 576 = 625 = 25^2 \rightarrow$ Sí es rectángulo.</div>
+        </div>
+      </div>
+
+      <div class="box box-vida">
+        <div class="lab">Aplicación en la vida diaria</div>
+        En construcción, los maestros trazan un triángulo de lados $3\text{ m}$, $4\text{ m}$ y $5\text{ m}$ con una cuerda para asegurar que las esquinas de un muro formen exactamente un ángulo de $90^\circ$ (a escuadra).
+      </div>
+
+      <div class="box box-dato">
+        <div class="lab">Dato histórico</div>
+        Aunque lleva el nombre del filósofo griego Pitágoras de Samos (siglo VI a. C.), tablillas de arcilla babilónicas como la famosa <em>Plimpton 322</em> demuestran que en Mesopotamia ya conocían listas de tríos pitagóricos más de mil años antes.
+      </div>
+
+      <section class="recursos-tema" aria-label="Recursos del tema">
+        <h3>Recursos de estudio</h3>
+        <p class="rec-desc">Guías de problemas geométricos y demostraciones visuales en GeoGebra.</p>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Guía de ejercicios</strong>
+            <span>Cálculo de diagonales, alturas y aplicaciones del teorema.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Presentación de clase</strong>
+            <span>Demostración visual por descomposición de áreas cuadradas.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Video explicativo</strong>
+            <span>Cómo identificar cuándo sumar y cuándo restar cuadrados.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-lecciones">
+        <a class="nv" href="#L5">← Anterior: Función lineal y función afín</a>
+        <a class="nv" href="#L7">Siguiente: Prismas y cilindros →</a>
+      </div>
+    </article>
+
+    <!-- LECCIÓN 7 -->
+    <article class="lesson" id="L7" data-eje="3" hidden>
+      <div class="meta-bar">
+        <span>Eje 3 · Geometría</span>
+        <span>Tema 7 de 10 · OA 11</span>
+      </div>
+      <h1>Área y volumen de prismas y cilindros</h1>
+      <p class="intro">Los cuerpos geométricos tridimensionales ocupan un lugar en el espacio y están limitados por superficies planas o curvas. En 8° básico se calculan las áreas de sus redes de construcción y su volumen mediante la relación general entre área basal y altura.</p>
+
+      <div class="subtemas-wrap">
+        <div class="subtemas-label">Subtemas del programa</div>
+        <div class="subtemas-chips">
+          <span class="chip">Redes geométricas de prismas y cilindros</span>
+          <span class="chip">Área lateral ($A_L$) y área total ($A_T$)</span>
+          <span class="chip">Volumen del prisma recto ($V = A_b \cdot h$)</span>
+          <span class="chip">Área del cilindro ($A_T = 2\pi r^2 + 2\pi r h$)</span>
+          <span class="chip">Volumen del cilindro ($V = \pi r^2 h$)</span>
+        </div>
+      </div>
+
+      <div class="arte-simbolos" aria-label="Prisma rectangular y cilindro hechos con símbolos">
+        <div class="arte-cabecera">Representación simbólica · Cuerpos rectos: V = Area_basal * h</div>
+        <pre class="arte-pre">     +-------+             .-------.
+    /       /|            (   r     )
+   +-------+ |            |'-------'|
+   |       | +            |         | h
+   |       |/             |         |
+   +-------+              '---------'
+  Prisma recto             Cilindro</pre>
+      </div>
+
+      <h2>Desarrollo y conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Área total de un cuerpo recto.</b> Corresponde a la suma de las áreas de todas sus caras (su red desplegada). Para cualquier prisma recto o cilindro: $$A_T = 2 \cdot A_{\text{basal}} + A_{\text{lateral}}$$</li>
+        <li><b>Área del cilindro.</b> Su red está formada por dos círculos de radio $r$ y un rectángulo de ancho igual al perímetro basal ($2\pi r$) y largo igual a la altura ($h$): $A_T = 2\pi r^2 + 2\pi r h$.</li>
+        <li><b>Volumen de prismas y cilindros.</b> Representa la capacidad interior del cuerpo y se obtiene multiplicando el área de la base por la altura: $$V = A_{\text{basal}} \cdot h$$ En el caso del cilindro, $V = \pi r^2 h$.</li>
+      </ul>
+
+      <div class="box box-ejemplos">
+        <div class="lab">Ejemplos paso a paso</div>
+        <div class="ej-grid">
+          <div class="ej-item"><strong>Prisma rectangular ($4\text{ cm} \times 3\text{ cm}$, $h = 10\text{ cm}$):</strong> $A_b = 4 \cdot 3 = 12\text{ cm}^2 \rightarrow V = 12 \cdot 10 = 120\text{ cm}^3$.</div>
+          <div class="ej-item"><strong>Cilindro ($r = 3\text{ cm}$, $h = 5\text{ cm}$):</strong> $A_T = 2\pi(3)^2 + 2\pi(3)(5) = 18\pi + 30\pi = 48\pi\text{ cm}^2$.</div>
+          <div class="ej-item"><strong>Volumen del mismo cilindro:</strong> $V = \pi \cdot 3^2 \cdot 5 = 45\pi \approx 141,3\text{ cm}^3$.</div>
+        </div>
+      </div>
+
+      <div class="box box-vida">
+        <div class="lab">Aplicación en la vida diaria</div>
+        Para diseñar una lata de conserva cilíndrica, la fábrica calcula el <strong>área total</strong> para saber cuánto aluminio gastar y el <strong>volumen</strong> para garantizar que contenga exactamente $400\text{ mL}$ ($400\text{ cm}^3$) de producto.
+      </div>
+
+      <div class="box box-dato">
+        <div class="lab">Dato curioso</div>
+        Arquímedes descubrió que si inscribes una esfera dentro de un cilindro de igual diámetro y altura, el volumen de la esfera equivale exactamente a $\frac{2}{3}$ del volumen del cilindro. Pidió grabar esa figura en su lápida.
+      </div>
+
+      <section class="recursos-tema" aria-label="Recursos del tema">
+        <h3>Recursos de estudio</h3>
+        <p class="rec-desc">Guías de cálculo de superficies, redes geométricas y capacidades.</p>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Guía de ejercicios</strong>
+            <span>Problemas de prismas triangulares, paralelepípedos y cilindros.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Presentación de clase</strong>
+            <span>Despliegue animado de redes 3D a figuras planas 2D.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Video explicativo</strong>
+            <span>Relación entre centímetros cúbicos ($\text{cm}^3$) y litros ($\text{L}$).</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-lecciones">
+        <a class="nv" href="#L6">← Anterior: Teorema de Pitágoras</a>
+        <a class="nv" href="#L8">Siguiente: Transformaciones isométricas →</a>
+      </div>
+    </article>
+
+    <!-- LECCIÓN 8 -->
+    <article class="lesson" id="L8" data-eje="3" hidden>
+      <div class="meta-bar">
+        <span>Eje 3 · Geometría</span>
+        <span>Tema 8 de 10 · OA 13 · OA 14</span>
+      </div>
+      <h1>Transformaciones isométricas</h1>
+      <p class="intro">Las transformaciones isométricas son movimientos en el plano que cambian la posición u orientación de una figura sin alterar su forma ni sus dimensiones (la figura original y su imagen son congruentes). Son la base matemática de los teselados y el arte geométrico.</p>
+
+      <div class="subtemas-wrap">
+        <div class="subtemas-label">Subtemas del programa</div>
+        <div class="subtemas-chips">
+          <span class="chip">Traslación según un vector $\vec{v}(a, b)$</span>
+          <span class="chip">Reflexión axial (eje de simetría)</span>
+          <span class="chip">Reflexión central (simetría puntual)</span>
+          <span class="chip">Rotación según centro $O$ y ángulo $\alpha$</span>
+          <span class="chip">Composición de isometrías y teselaciones</span>
+        </div>
+      </div>
+
+      <div class="arte-simbolos" aria-label="Reflexión axial hecha con símbolos">
+        <div class="arte-cabecera">Representación simbólica · Reflexión axial respecto al eje Y</div>
+        <pre class="arte-pre">     P'(-3, 2)    |    P(3, 2)
+         *--------|--------*
+                  | Eje de simetria
+         *--------|--------*
+     Q'(-3,-1)    |    Q(3,-1)</pre>
+      </div>
+
+      <h2>Desarrollo y conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Traslación.</b> Desplaza cada punto $P(x, y)$ según un vector $\vec{v}(a, b)$ hasta $P'(x + a, y + b)$.</li>
+        <li><b>Reflexión axial.</b> Invierte la figura como un espejo respecto a una recta $L$ (eje de simetría). Si se refleja respecto al eje $Y$, $(x, y) \rightarrow (-x, y)$; si es respecto al eje $X$, $(x, y) \rightarrow (x, -y)$.</li>
+        <li><b>Rotación.</b> Gira cada punto alrededor de un centro $O$ en un ángulo $\alpha$ (antihorario si $\alpha &gt; 0$, horario si $\alpha &lt; 0$). Al rotar $P(x, y)$ en $90^\circ$ antihorario respecto al origen $(0,0)$, se obtiene $P'(-y, x)$; en $180^\circ$, $P'(-x, -y)$.</li>
+        <li><b>Teselaciones.</b> Consisten en cubrir completamente el plano sin dejar espacios ni superponer figuras. Solo tres polígonos regulares teselan por sí solos el plano: el triángulo equilátero, el cuadrado y el hexágono regular.</li>
+      </ul>
+
+      <div class="box box-ejemplos">
+        <div class="lab">Ejemplos paso a paso</div>
+        <div class="ej-grid">
+          <div class="ej-item"><strong>Reflexión en eje $X$:</strong> El punto $A(4, -5)$ reflejado respecto al eje $X$ queda en $A'(4, 5)$.</div>
+          <div class="ej-item"><strong>Rotación $90^\circ$ antihoraria:</strong> El punto $B(3, 1)$ rotado $90^\circ$ en torno a $(0,0)$ pasa a $B'(-1, 3)$.</div>
+          <div class="ej-item"><strong>Composición:</strong> Aplicar dos reflexiones sucesivas respecto a dos ejes paralelos equivale a una <em>traslación</em>.</div>
+        </div>
+      </div>
+
+      <div class="box box-vida">
+        <div class="lab">Aplicación en la vida diaria</div>
+        Los diseños de cerámicas, pisos, logotipos simétricos y animaciones digitales utilizan traslaciones, rotaciones y reflexiones para repetir patrones con precisión matemática.
+      </div>
+
+      <div class="box box-dato">
+        <div class="lab">Dato curioso</div>
+        El artista neerlandés M. C. Escher estudió las leyes matemáticas de las isometrías y los mosaicos de la Alhambra (Granada, España) para crear sus famosas teselaciones con aves, peces y reptiles encajados perfectamente.
+      </div>
+
+      <section class="recursos-tema" aria-label="Recursos del tema">
+        <h3>Recursos de estudio</h3>
+        <p class="rec-desc">Guías de coordenadas, simetrías y construcción de teselados.</p>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Guía de ejercicios</strong>
+            <span>Aplicación de traslaciones, rotaciones y reflexiones en el plano.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Presentación de clase</strong>
+            <span>Reglas rápidas de coordenadas para rotaciones de $90^\circ, 180^\circ$ y $270^\circ$.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Video explicativo</strong>
+            <span>Cómo rotar un polígono paso a paso con transportador y compás.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-lecciones">
+        <a class="nv" href="#L7">← Anterior: Prismas y cilindros</a>
+        <a class="nv" href="#L9">Siguiente: Medidas de posición y diagramas →</a>
+      </div>
+    </article>
+
+    <!-- LECCIÓN 9 -->
+    <article class="lesson" id="L9" data-eje="4" hidden>
+      <div class="meta-bar">
+        <span>Eje 4 · Probabilidad y estadística</span>
+        <span>Tema 9 de 10 · OA 15 · OA 16</span>
+      </div>
+      <h1>Medidas de posición y diagramas</h1>
+      <p class="intro">Además del promedio, en estadística necesitamos saber cómo se distribuyen los datos desde el menor hasta el mayor. Los percentiles y cuartiles dividen un conjunto ordenado en partes iguales y se visualizan mediante diagramas de cajón (boxplots).</p>
+
+      <div class="subtemas-wrap">
+        <div class="subtemas-label">Subtemas del programa</div>
+        <div class="subtemas-chips">
+          <span class="chip">Cuartiles ($Q_1, Q_2, Q_3$)</span>
+          <span class="chip">Percentiles ($P_k$)</span>
+          <span class="chip">Rango y rango intercuartílico ($RIC = Q_3 - Q_1$)</span>
+          <span class="chip">Diagrama de cajón y bigotes</span>
+          <span class="chip">Comparación de dos poblaciones</span>
+        </div>
+      </div>
+
+      <div class="arte-simbolos" aria-label="Diagrama de cajón y bigotes hecho con símbolos">
+        <div class="arte-cabecera">Representación simbólica · Diagrama de cajón (Min, Q1, Q2, Q3, Max)</div>
+        <pre class="arte-pre">             +-----------+-------+
+  Min -------|    25%    |  25%  |------- Max
+             +-----------+-------+
+            Q1          Q2      Q3
+            |&lt;------- RIC ------&gt;|</pre>
+      </div>
+
+      <h2>Desarrollo y conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Cuartiles ($Q_1, Q_2, Q_3$).</b> Son tres valores que dividen un conjunto de datos <em>ordenados de menor a mayor</em> en cuatro partes iguales ($25\%$ cada una): $Q_1$ deja bajo sí el $25\%$ de los datos, $Q_2$ coincide con la <em>mediana</em> ($50\%$), y $Q_3$ deja bajo sí el $75\%$.</li>
+        <li><b>Percentiles ($P_k$).</b> Dividen los datos ordenados en $100$ partes iguales. Por ejemplo, el percentil $80$ ($P_{80}$) es el valor que supera o iguala al $80\%$ de las observaciones.</li>
+        <li><b>Rango intercuartílico ($RIC$).</b> Mide la dispersión del $50\%$ central de los datos: $$RIC = Q_3 - Q_1$$ A diferencia del rango total ($\text{Máx} - \text{Mín}$), el $RIC$ no se ve afectado por valores extremos aislados.</li>
+      </ul>
+
+      <div class="box box-ejemplos">
+        <div class="lab">Ejemplos paso a paso</div>
+        <div class="ej-grid">
+          <div class="ej-item"><strong>Datos ordenados ($n = 7$):</strong> $12, 15, 18, 20, 24, 29, 35$. La mediana es $Q_2 = 20$; de la mitad inferior ($12, 15, 18$) sale $Q_1 = 15$; y de la superior ($24, 29, 35$) sale $Q_3 = 29$.</div>
+          <div class="ej-item"><strong>Dispersión central:</strong> $RIC = Q_3 - Q_1 = 29 - 15 = 14$.</div>
+        </div>
+      </div>
+
+      <div class="box box-vida">
+        <div class="lab">Aplicación en la vida diaria</div>
+        En pediatría, las curvas de crecimiento usan percentiles para evaluar la estatura y el peso de niños y adolescentes respecto a su grupo de edad, y en pruebas estandarizadas indican qué porcentaje de postulantes obtuvo un puntaje igual o inferior.
+      </div>
+
+      <div class="box box-dato">
+        <div class="lab">Dato histórico</div>
+        El diagrama de cajón y bigotes (<em>box plot</em>) fue creado en 1970 por el estadístico estadounidense John Tukey como una herramienta visual rápida para resumir distribuciones de datos con solo cinco números clave.
+      </div>
+
+      <section class="recursos-tema" aria-label="Recursos del tema">
+        <h3>Recursos de estudio</h3>
+        <p class="rec-desc">Guías de análisis estadístico y comparación de distribuciones con boxplots.</p>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Guía de ejercicios</strong>
+            <span>Cálculo de cuartiles, percentiles y construcción de diagramas de cajón.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Presentación de clase</strong>
+            <span>Cómo comparar dos cursos usando mediana y rango intercuartílico.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Video explicativo</strong>
+            <span>Interpretación correcta de los tramos de un diagrama de cajón.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-lecciones">
+        <a class="nv" href="#L8">← Anterior: Transformaciones isométricas</a>
+        <a class="nv" href="#L10">Siguiente: Principio multiplicativo y probabilidades →</a>
+      </div>
+    </article>
+
+    <!-- LECCIÓN 10 -->
+    <article class="lesson" id="L10" data-eje="4" hidden>
+      <div class="meta-bar">
+        <span>Eje 4 · Probabilidad y estadística</span>
+        <span>Tema 10 de 10 · OA 17</span>
+      </div>
+      <h1>Principio multiplicativo y probabilidades</h1>
+      <p class="intro">Cuando un experimento aleatorio consta de varias etapas sucesivas (como lanzar una moneda y luego un dado, o elegir combinaciones), el principio multiplicativo y los diagramas de árbol permiten contar todos los casos posibles sin omitir ninguno.</p>
+
+      <div class="subtemas-wrap">
+        <div class="subtemas-label">Subtemas del programa</div>
+        <div class="subtemas-chips">
+          <span class="chip">Diagrama de árbol</span>
+          <span class="chip">Principio multiplicativo ($n_1 \cdot n_2 \cdot \dots \cdot n_k$)</span>
+          <span class="chip">Cardinalidad del espacio muestral ($\#\Omega$)</span>
+          <span class="chip">Probabilidad en experimentos compuestos</span>
+          <span class="chip">Eventos independientes</span>
+        </div>
+      </div>
+
+      <div class="arte-simbolos" aria-label="Diagrama de árbol de moneda y dado hecho con símbolos">
+        <div class="arte-cabecera">Representación simbólica · Principio multiplicativo: 2 × 3 = 6 casos</div>
+        <pre class="arte-pre">              +-- [1] -&gt; (C, 1)
+       +-- C -+-- [2] -&gt; (C, 2)
+      /       +-- [3] -&gt; (C, 3)
+(Inicio)
+      \       +-- [1] -&gt; (S, 1)
+       +-- S -+-- [2] -&gt; (S, 2)
+              +-- [3] -&gt; (S, 3)</pre>
+      </div>
+
+      <h2>Desarrollo y conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Principio multiplicativo.</b> Si un procedimiento puede realizarse de $n_1$ maneras distintas y, tras efectuarse, un segundo procedimiento puede realizarse de $n_2$ maneras, entonces ambos procedimientos en conjunto pueden realizarse de: $$n_1 \cdot n_2 \text{ maneras distintas}$$</li>
+        <li><b>Diagrama de árbol.</b> Es una representación gráfica ramificada que muestra todas las trayectorias posibles de un experimento compuesto, permitiendo leer directamente cada elemento del espacio muestral $\Omega$.</li>
+        <li><b>Cálculo de probabilidad compuesta.</b> Una vez determinado el total de casos equiprobables mediante el principio multiplicativo ($\#\Omega$), se aplica la regla de Laplace: $P(A) = \frac{\#A}{\#\Omega}$.</li>
+      </ul>
+
+      <div class="box box-ejemplos">
+        <div class="lab">Ejemplos paso a paso</div>
+        <div class="ej-grid">
+          <div class="ej-item"><strong>Moneda y dado:</strong> La moneda tiene $2$ resultados y el dado $6$, luego $\#\Omega = 2 \cdot 6 = 12$ pares posibles. La probabilidad de obtener cara y un número par ($\{(C,2), (C,4), (C,6)\}$) es $P = \frac{3}{12} = \frac{1}{4} = 25\%$.</div>
+          <div class="ej-item"><strong>Claves numéricas:</strong> Con los dígitos $\{1, 2, 3, 4\}$ se pueden formar $4 \cdot 4 \cdot 4 = 4^3 = 64$ claves de $3$ cifras si se permite repetir dígitos.</div>
+        </div>
+      </div>
+
+      <div class="box box-vida">
+        <div class="lab">Aplicación en la vida diaria</div>
+        La seguridad de las contraseñas digitales y las patentes vehiculares se basa directamente en el principio multiplicativo: agregar más caracteres o símbolos multiplica exponencialmente las combinaciones posibles.
+      </div>
+
+      <div class="box box-dato">
+        <div class="lab">Dato curioso</div>
+        En Chile, las patentes actuales de automóviles tienen el formato de $4$ consonantes (de $18$ habilitadas) y $2$ dígitos ($0$ al $9$), lo que permite $18^4 \cdot 10^2 = 10.497.600$ combinaciones distintas.
+      </div>
+
+      <section class="recursos-tema" aria-label="Recursos del tema">
+        <h3>Recursos de estudio</h3>
+        <p class="rec-desc">Guías de técnicas de conteo y probabilidad de experimentos compuestos.</p>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Guía de ejercicios</strong>
+            <span>Diagramas de árbol, principio multiplicativo y problemas con dados y monedas.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Presentación de clase</strong>
+            <span>Cómo elegir entre sumar o multiplicar posibilidades en problemas de conteo.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Video explicativo</strong>
+            <span>Resolución paso a paso de experimentos en dos y tres etapas.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-lecciones">
+        <a class="nv" href="#L9">← Anterior: Medidas de posición y diagramas</a>
+        <a class="nv" href="index.html">Volver al inicio ⌂</a>
+      </div>
+    </article>
+
+  </main>
 </div>
-<footer><div class="plaid"></div><div style="background:#3B2A22;color:#F6EEE0;font-size:14px"><div style="max-width:1120px;margin:0 auto;padding:26px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px"><span>Profe Boris · Matemática y computación</span><span>[TU CONTACTO]</span></div></div></footer>
-</div>
+
+<footer>© <span id="year"></span> Mr. Boris · Matemática y computación</footer>
+
 <script>
-// Muestra solo la lección elegida (por ejemplo basico-8.html#L3) y marca su viñeta
-function mostrar(scroll){
-  var id=location.hash.slice(1);
-  var arts=document.querySelectorAll(".lesson"), hay=false;
-  arts.forEach(function(a){ if(a.id===id){hay=true;} });
-  if(!hay){ id="L1"; }
-  arts.forEach(function(a){ a.hidden=(a.id!==id); });
-  var act=document.getElementById(id), fs=act.querySelectorAll(".fa"), r=Math.floor(Math.random()*fs.length);
-  fs.forEach(function(f,j){ f.hidden=(j!==r); });
-  document.querySelectorAll(".side a").forEach(function(l){ l.classList.toggle("on", l.getAttribute("href")==="#"+id); });
-  if(scroll){ document.getElementById("contenido").scrollIntoView(); }
+// Muestra la lección seleccionada por hash (ej: basico-8.html#L4), despliega su eje y marca el enlace activo
+function mostrar(scroll) {
+  let id = location.hash.slice(1);
+  const arts = document.querySelectorAll('.lesson');
+  let artActiva = null;
+  arts.forEach(a => { if (a.id === id) artActiva = a; });
+  if (!artActiva) {
+    id = 'L1';
+    artActiva = document.getElementById('L1');
+  }
+
+  arts.forEach(a => { a.hidden = (a.id !== id); });
+
+  // Despliega el eje de la lección activa
+  const ejeId = artActiva ? artActiva.dataset.eje : '1';
+  document.querySelectorAll('.eje-grupo').forEach(grp => {
+    grp.open = (grp.dataset.eje === ejeId);
+  });
+
+  document.querySelectorAll('.side a.tema-link').forEach(l => {
+    l.classList.toggle('on', l.getAttribute('href') === '#' + id);
+  });
+
+  if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+    window.MathJax.typesetPromise();
+  }
+
+  if (scroll) {
+    document.getElementById('contenido').scrollIntoView({ behavior: 'smooth' });
+  }
 }
-window.addEventListener("hashchange",function(){ mostrar(true); });
+
+window.addEventListener('hashchange', () => mostrar(true));
+document.getElementById('year').textContent = new Date().getFullYear();
 mostrar(false);
 </script>
 </body>
