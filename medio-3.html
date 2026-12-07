@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Contenidos, ejemplos y recursos de Matemática para 3° medio: medidas de dispersión, probabilidades condicionales, función exponencial, función logarítmica y ángulos y segmentos en circunferencias.">
+<meta name="description" content="Contenidos, ejemplos y recursos de Matemática para 3° medio: números complejos, función cuadrática y sistemas de ecuaciones, función exponencial y logarítmica, circunferencia, probabilidad condicional y medidas de dispersión.">
 <title>Mr. Boris | Matemática 3° medio</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
@@ -271,7 +271,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
       <span>3° medio</span>
     </div>
     <h1>Matemática 3° medio</h1>
-    <p>Explora las unidades del programa de 3° medio: toma de decisiones con dispersión y probabilidades condicionales, modelos exponenciales y logarítmicos, y problemas en circunferencias, con ejemplos resueltos, gráficas simbólicas y datos curiosos.</p>
+    <p>Estudia las 4 unidades del curso: Números complejos, Álgebra y funciones, Geometría y Probabilidad y estadística, con definiciones completas, procedimientos paso a paso, gráficas simbólicas y aplicaciones reales.</p>
   </div>
 </section>
 
@@ -279,190 +279,289 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
   <aside class="side" aria-label="Contenidos de 3° medio">
     <details class="unidad-grupo" data-unidad="1">
       <summary class="unidad-summary">
-        <span class="unidad-izq"><span class="un">1</span><span>Unidad 1 · Deporte y salud</span></span>
+        <span class="unidad-izq"><span class="un">1</span><span>Unidad 1 · Números complejos</span></span>
         <span class="unidad-flecha">▼</span>
       </summary>
       <div class="unidad-lista">
-        <a class="sl" href="#L1"><i></i><span>Toma de decisiones con medidas de dispersión</span></a>
-        <a class="sl" href="#L2"><i></i><span>Toma de decisiones con probabilidades condicionales</span></a>
+        <a class="sl" href="#L1"><i></i><span>Unidad imaginaria y números complejos</span></a>
+        <a class="sl" href="#L2"><i></i><span>Operaciones, conjugado y módulo</span></a>
       </div>
     </details>
 
     <details class="unidad-grupo" data-unidad="2">
       <summary class="unidad-summary">
-        <span class="unidad-izq"><span class="un">2</span><span>Unidad 2 · Modelos matemáticos</span></span>
+        <span class="unidad-izq"><span class="un">2</span><span>Unidad 2 · Álgebra y funciones</span></span>
         <span class="unidad-flecha">▼</span>
       </summary>
       <div class="unidad-lista">
-        <a class="sl" href="#L3"><i></i><span>Aplicación de modelos con la función exponencial</span></a>
-        <a class="sl" href="#L4"><i></i><span>Aplicación de modelos con la función logarítmica</span></a>
+        <a class="sl" href="#L3"><i></i><span>Función cuadrática y raíces complejas</span></a>
+        <a class="sl" href="#L4"><i></i><span>Sistemas de ecuaciones lineales y no lineales</span></a>
+        <a class="sl" href="#L5"><i></i><span>Función exponencial y logarítmica</span></a>
       </div>
     </details>
 
     <details class="unidad-grupo" data-unidad="3">
       <summary class="unidad-summary">
-        <span class="unidad-izq"><span class="un">3</span><span>Unidad 3 · Formas circulares</span></span>
+        <span class="unidad-izq"><span class="un">3</span><span>Unidad 3 · Geometría</span></span>
         <span class="unidad-flecha">▼</span>
       </summary>
       <div class="unidad-lista">
-        <a class="sl" href="#L5"><i></i><span>Resolución de problemas de ángulos en circunferencias</span></a>
-        <a class="sl" href="#L6"><i></i><span>Resolución de problemas de segmentos en circunferencias</span></a>
+        <a class="sl" href="#L6"><i></i><span>Ángulos y arcos en la circunferencia</span></a>
+        <a class="sl" href="#L7"><i></i><span>Proporcionalidad de trazos en la circunferencia</span></a>
+      </div>
+    </details>
+
+    <details class="unidad-grupo" data-unidad="4">
+      <summary class="unidad-summary">
+        <span class="unidad-izq"><span class="un">4</span><span>Unidad 4 · Probabilidad y estadística</span></span>
+        <span class="unidad-flecha">▼</span>
+      </summary>
+      <div class="unidad-lista">
+        <a class="sl" href="#L8"><i></i><span>Probabilidad condicional y regla del producto</span></a>
+        <a class="sl" href="#L9"><i></i><span>Medidas de dispersión y toma de decisiones</span></a>
       </div>
     </details>
   </aside>
 
   <main id="contenido">
 
+    <!-- UNIDAD 1: NÚMEROS COMPLEJOS -->
     <article class="lesson" id="L1" data-unidad="1" hidden>
-      <div class="meta-bar"><span>Unidad 1 · Deporte y salud</span><span>Tema 1 de 6 · OA 2</span></div>
-      <h1>Toma de decisiones con medidas de dispersión</h1>
-      <p class="intro">Dos conjuntos de datos pueden tener el mismo promedio y comportarse de forma muy distinta. Las medidas de dispersión permiten evaluar qué tan agrupados o separados están los datos para tomar decisiones informadas.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // VARIABILIDAD Y DISPERSION</div><pre class="arte-pre">  Muestra A (estable):   |---[===*===]---|   s pequenya -&gt; regularidad
-  Muestra B (variable):  |-[====*====]---|   s grande   -&gt; mayor dispersion</pre></div>
+      <div class="meta-bar"><span>Unidad 1 · Números complejos</span><span>Tema 1 de 9 · OA 1</span></div>
+      <h1>Unidad imaginaria y números complejos</h1>
+      <p class="intro">En el conjunto de los números reales ($\mathbb{R}$) el cuadrado de cualquier número es mayor o igual que cero, por lo que ecuaciones como $x^2 + 1 = 0$ no tienen solución real. Ampliar los números a los complejos ($\mathbb{C}$) permite resolver estas ecuaciones y representar magnitudes bidimensionales en el plano complejo.</p>
+      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // UNIDAD IMAGINARIA Y PLANO COMPLEJO</div><pre class="arte-pre">  Im(z) ^
+        |        . z = a + bi
+      b +-------*  |z| = sqrt(a^2 + b^2)
+        |       |
+  ------+-------+-----------&gt; Re(z)
+        0       a
+  i^2 = -1 ;  i^1 = i , i^2 = -1 , i^3 = -i , i^4 = 1</pre></div>
       <h2>Conceptos clave</h2>
       <ul class="conceptos">
-        <li><b>Desviación respecto a la media.</b> Indica cuánto se aparta cada dato $x_i$ del promedio $\bar{x}$: $d_i = x_i - \bar{x}$.</li>
-        <li><b>Desviación media ($D_{\bar{x}}$).</b> Es el promedio de los valores absolutos de las desviaciones respecto de la media.</li>
-        <li><b>Varianza ($\sigma^2$ o $s^2$) y desviación estándar ($\sigma$ o $s$).</b> La varianza promedia los cuadrados de las desviaciones; la desviación estándar es su raíz cuadrada positiva y se expresa en la misma unidad que los datos.</li>
-        <li><b>Coeficiente de variación ($CV$).</b> Relaciona la desviación estándar con la media ($CV = \frac{s}{\bar{x}}$ o en porcentaje), útil para comparar dispersiones entre grupos con distintas medias o unidades.</li>
-        <li><b>Datos agrupados en intervalos.</b> Se estima usando la marca de clase $c_i$ de cada intervalo ponderada por su frecuencia $f_i$.</li>
+        <li><b>Unidad imaginaria ($i$).</b> Se define como un número cuyo cuadrado es $-1$, es decir, $i^2 = -1$, o bien $i = \sqrt{-1}$ en el sentido extendido. Permite expresar la raíz cuadrada de un número real negativo $c &lt; 0$ como $\sqrt{c} = \sqrt{|c|}\cdot i$.</li>
+        <li><b>Potencias cíclicas de $i$.</b> Los valores de $i^n$ se repiten cada $4$ potencias: $i^1 = i$, $i^2 = -1$, $i^3 = -i$ y $i^4 = 1$. Para calcular $i^n$ con $n \ge 1$, basta dividir $n$ por $4$ y evaluar $i^r$, donde $r$ es el resto de la división (si el resto es $0$, corresponde a $i^4 = 1$).</li>
+        <li><b>Número complejo ($z$).</b> Es todo número de la forma canónica o binómica $z = a + bi$, donde $a, b \in \mathbb{R}$. Se llama <b>parte real</b> a $\operatorname{Re}(z) = a$ y <b>parte imaginaria</b> a $\operatorname{Im}(z) = b$ (ojo: la parte imaginaria es el número real $b$, no $bi$).</li>
+        <li><b>Números reales e imaginarios puros.</b> Todo número real $a$ es un complejo con parte imaginaria nula ($a + 0i$), por lo que $\mathbb{R} \subset \mathbb{C}$. Si $a = 0$ y $b \neq 0$, $z = bi$ se denomina <b>imaginario puro</b>.</li>
+        <li><b>Igualdad de números complejos y plano de Argand.</b> Dos complejos son iguales si y solo si tienen igual parte real e igual parte imaginaria: $a + bi = c + di \iff a = c \text{ y } b = d$. En el plano complejo, $z = a + bi$ se asocia al punto $(a, b)$ o al vector posición desde el origen.</li>
       </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">Tiempos en segundos: $\{10, 12, 14\}$ tienen media $\bar{x} = 12$ y desviaciones $-2, 0, 2$</div>
-        <div class="ej-item">Varianza poblacional de $\{10, 12, 14\}$: $\sigma^2 = \frac{(-2)^2 + 0^2 + 2^2}{3} = \frac{8}{3} \approx 2,67$, y $\sigma = \sqrt{\frac{8}{3}} \approx 1,63\text{ s}$</div>
-        <div class="ej-item">Si dos corredores promedian $12\text{ s}$, quien tiene menor desviación estándar es más constante</div>
+      <div class="box box-ejemplos"><div class="lab">Ejemplos resueltos</div><div class="ej-grid">
+        <div class="ej-item"><b>Raíz negativa:</b> $\sqrt{-36} = \sqrt{36 \cdot (-1)} = \sqrt{36}\cdot i = 6i$. En cambio, $-\sqrt{36} = -6$ (es real, no imaginario).</div>
+        <div class="ej-item"><b>Potencia alta de $i$:</b> Para calcular $i^{27}$, dividimos $27 : 4 = 6$ con resto $3$, luego $i^{27} = i^3 = -i$.</div>
+        <div class="ej-item"><b>Igualdad de complejos:</b> Si $(2x - 1) + 3i = 5 + (y + 2)i$, igualamos partes reales ($2x - 1 = 5 \Rightarrow x = 3$) e imaginarias ($3 = y + 2 \Rightarrow y = 1$).</div>
+        <div class="ej-item"><b>Partes de un complejo:</b> En $z = -4 + 7i$, $\operatorname{Re}(z) = -4$ e $\operatorname{Im}(z) = 7$.</div>
       </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Al comparar dos rutinas de trote o sesiones de entrenamiento, mirar solo el promedio de minutos oculta días muy irregulares; la desviación estándar muestra si el rendimiento fue estable.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">En estadística deportiva y médica, un promedio alto puede ser engañoso si la dispersión es muy grande.</span><span class="fa" hidden>Elevar al cuadrado las desviaciones en la varianza evita que las diferencias positivas y negativas se anulen entre sí.</span></div>
-      <div class="nav-lecciones"><span></span><a class="nv" href="#L2">Toma de decisiones con probabilidades condicionales →</a></div>
+      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>En ingeniería eléctrica y telecomunicaciones, las señales de corriente alterna y las impedancias combinan dos componentes desfasadas en $90^\circ$ (resistencia y reactancia). Representarlas como números complejos $Z = R + jX$ facilita sumar y analizar circuitos sin recurrir a largas identidades trigonométricas cada vez.</div>
+      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Aunque el término «imaginario» fue acuñado por René Descartes en el siglo XVII con tono despectivo, los números complejos resultaron indispensables para demostrar el Teorema Fundamental del Álgebra y resolver problemas de física e ingeniería.</span><span class="fa" hidden>Rafael Bombelli, en 1572, ya operaba con expresiones que incluían $\sqrt{-1}$ para hallar soluciones reales de ecuaciones cúbicas cuando los métodos reales quedaban entrampados.</span></div>
+      <div class="nav-lecciones"><span></span><a class="nv" href="#L2">Operaciones, conjugado y módulo →</a></div>
     </article>
 
     <article class="lesson" id="L2" data-unidad="1" hidden>
-      <div class="meta-bar"><span>Unidad 1 · Deporte y salud</span><span>Tema 2 de 6 · OA 2</span></div>
-      <h1>Toma de decisiones con probabilidades condicionales</h1>
-      <p class="intro">Cuando ya sabemos que ocurrió un suceso $B$, la probabilidad de que ocurra $A$ puede cambiar. La probabilidad condicional y los diagramas de árbol ayudan a analizar situaciones de incertidumbre.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // PROBABILIDAD CONDICIONAL P(A|B)</div><pre class="arte-pre">              P(A interseccion B)
-  P(A | B) = --------------------- ,   con P(B) &gt; 0
-                    P(B)
-
-  [Suceso B] --- P(A|B) ---&gt; [A y B]</pre></div>
+      <div class="meta-bar"><span>Unidad 1 · Números complejos</span><span>Tema 2 de 9 · OA 1</span></div>
+      <h1>Operaciones, conjugado y módulo</h1>
+      <p class="intro">Los números complejos se suman, restan, multiplican y dividen extendiendo las reglas del álgebra y aplicando $i^2 = -1$. Además, el conjugado y el módulo entregan herramientas fundamentales para dividir complejos y medir su distancia al origen.</p>
+      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // CONJUGADO, MODULO Y DIVISION</div><pre class="arte-pre">  z = a + bi   ===&gt;   z_barra = a - bi   (conjugado)
+  |z| = sqrt(a^2 + b^2)                (modulo)
+  z * z_barra = a^2 + b^2 = |z|^2      (real no negativo)
+  z1 / z2 = (z1 * z2_barra) / |z2|^2</pre></div>
       <h2>Conceptos clave</h2>
       <ul class="conceptos">
-        <li><b>Probabilidad condicional.</b> Se denota $P(A \mid B)$ y corresponde a la probabilidad de que ocurra $A$ dado que $B$ ya ocurrió.</li>
-        <li><b>Regla del producto.</b> $P(A \cap B) = P(B) \cdot P(A \mid B) = P(A) \cdot P(B \mid A)$.</li>
-        <li><b>Diagramas de árbol.</b> Organizan etapas sucesivas del experimento; al avanzar por una rama se multiplican las probabilidades y al sumar ramas disjuntas se suman.</li>
-        <li><b>Sucesos dependientes e independientes.</b> Si $P(A \mid B) \neq P(A)$, los sucesos son dependientes; si $P(A \mid B) = P(A)$, son independientes.</li>
+        <li><b>Adición y sustracción.</b> Se operan por separado las partes reales entre sí y las partes imaginarias entre sí: $(a + bi) + (c + di) = (a + c) + (b + d)i$, y $(a + bi) - (c + di) = (a - c) + (b - d)i$.</li>
+        <li><b>Multiplicación de complejos.</b> Se aplica propiedad distributiva (como en binomios) y se reemplaza $i^2 = -1$: $(a + bi)(c + di) = (ac - bd) + (ad + bc)i$.</li>
+        <li><b>Conjugado ($\bar{z}$).</b> Dado $z = a + bi$, su conjugado es $\bar{z} = a - bi$, que corresponde a la reflexión del punto $(a, b)$ respecto del eje real. Cumple que $z \cdot \bar{z} = a^2 + b^2$, un número real mayor o igual que cero.</li>
+        <li><b>Módulo o norma ($|z|$).</b> Es la distancia desde el origen $(0, 0)$ al afijo $(a, b)$ en el plano complejo, calculada mediante el teorema de Pitágoras: $|z| = \sqrt{a^2 + b^2}$. Siempre es un número real no negativo ($|z| \ge 0$).</li>
+        <li><b>División de complejos.</b> Para calcular $\frac{z_1}{z_2}$ (con $z_2 \neq 0$), se amplifica el numerador y el denominador por el conjugado del denominador ($\bar{z}_2$), transformando el divisor en el número real $|z_2|^2$.</li>
       </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">Si $P(A \cap B) = 0,12$ y $P(B) = 0,30$, entonces $P(A \mid B) = \frac{0,12}{0,30} = 0,4$ ($40\%$)</div>
-        <div class="ej-item">En un diagrama de árbol con dos extracciones sin reposición, la segunda etapa refleja cómo cambia el espacio muestral tras la primera</div>
+      <div class="box box-ejemplos"><div class="lab">Ejemplos resueltos</div><div class="ej-grid">
+        <div class="ej-item"><b>Suma y resta:</b> Si $z_1 = 3 - 2i$ y $z_2 = -1 + 5i$, entonces $z_1 + z_2 = 2 + 3i$ y $z_1 - z_2 = 4 - 7i$.</div>
+        <div class="ej-item"><b>Producto:</b> $(2 + 3i)(4 - i) = 8 - 2i + 12i - 3i^2 = 8 + 10i - 3(-1) = 11 + 10i$.</div>
+        <div class="ej-item"><b>Módulo y conjugado:</b> Para $z = -3 + 4i$, su conjugado es $\bar{z} = -3 - 4i$ y su módulo es $|z| = \sqrt{(-3)^2 + 4^2} = \sqrt{25} = 5$.</div>
+        <div class="ej-item"><b>División:</b> $\frac{5 + 5i}{1 + 2i} = \frac{(5 + 5i)(1 - 2i)}{(1 + 2i)(1 - 2i)} = \frac{5 - 10i + 5i - 10i^2}{1 - 4i^2} = \frac{15 - 5i}{5} = 3 - i$.</div>
       </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>En exámenes preventivos o controles deportivos, conocer $P(\text{enfermedad} \mid \text{resultado positivo})$ es clave para interpretar qué significa una prueba antes de tomar una decisión.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Cambiar la condición de referencia («de todos los casos» a «solo entre quienes cumplen B») es una de las claves para evitar errores en estadística.</span><span class="fa" hidden>Los diagramas de árbol permiten leer tanto $P(A \mid B)$ como la probabilidad conjunta $P(A \cap B)$ sin perder el contexto del problema.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L1">← Toma de decisiones con medidas de dispersión</a><a class="nv" href="#L3">Aplicación de modelos con la función exponencial →</a></div>
+      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>En navegación y robótica, un desplazamiento en el plano puede pensarse como un número complejo $z = x + yi$: su módulo $|z|$ entrega la distancia en línea recta desde el punto de partida, mientras que multiplicar por $i$ gira el vector $90^\circ$ en sentido antihorario.</div>
+      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Multiplicar un número complejo por $i$ equivale geométricamente a rotarlo $90^\circ$ en sentido antihorario alrededor del origen en el plano complejo.</span><span class="fa" hidden>El conjugado de una suma es la suma de los conjugados ($\overline{z_1 + z_2} = \bar{z}_1 + \bar{z}_2$), y el módulo de un producto es el producto de los módulos ($|z_1 \cdot z_2| = |z_1| \cdot |z_2|$).</span></div>
+      <div class="nav-lecciones"><a class="nv" href="#L1">← Unidad imaginaria y números complejos</a><a class="nv" href="#L3">Función cuadrática y raíces complejas →</a></div>
     </article>
 
+    <!-- UNIDAD 2: ÁLGEBRA Y FUNCIONES -->
     <article class="lesson" id="L3" data-unidad="2" hidden>
-      <div class="meta-bar"><span>Unidad 2 · Modelos matemáticos</span><span>Tema 3 de 6 · OA 3</span></div>
-      <h1>Aplicación de modelos con la función exponencial</h1>
-      <p class="intro">Muchos procesos crecen o decrecen multiplicándose por un mismo factor en intervalos iguales de tiempo. La función exponencial permite modelar, graficar y analizar estos fenómenos.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // MODELO EXPONENCIAL f(x) = a * b^x</div><pre class="arte-pre">  Y ^              /          Si b &gt; 1: crecimiento
-    |             /           Si 0 &lt; b &lt; 1: decrecimiento
-    |            /            Corte eje Y en (0, a) con a &gt; 0
-  a +...........*
-    |        .-'
-  0 +-------+---------&gt; X</pre></div>
+      <div class="meta-bar"><span>Unidad 2 · Álgebra y funciones</span><span>Tema 3 de 9 · OA 2 / OA 3</span></div>
+      <h1>Función cuadrática y raíces complejas</h1>
+      <p class="intro">La función cuadrática $f(x) = ax^2 + bx + c$ ($a \neq 0$) modela comportamientos parabólicos y permite conectar el análisis gráfico con la resolución de ecuaciones cuadráticas, incluyendo el caso en que el discriminante es negativo y las soluciones pertenecen a $\mathbb{C}$.</p>
+      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // VERTICE, EJE Y DISCRIMINANTE</div><pre class="arte-pre">  f(x) = ax^2 + bx + c = a(x - h)^2 + k
+  x_v = -b / (2a) ,   y_v = f(x_v)
+  Delta = b^2 - 4ac:
+    Delta &gt; 0 : 2 cortes en eje X (soluciones reales distintas)
+    Delta = 0 : 1 corte en eje X (raiz real doble)
+    Delta &lt; 0 : 0 cortes en eje X (2 raices complejas conjugadas)</pre></div>
       <h2>Conceptos clave</h2>
       <ul class="conceptos">
-        <li><b>Forma general.</b> $f(x) = a \cdot b^x$, con $a \neq 0$, $b &gt; 0$ y $b \neq 1$.</li>
-        <li><b>Crecimiento y decrecimiento.</b> Cuando $a &gt; 0$ y $b &gt; 1$, la función es creciente; cuando $a &gt; 0$ y $0 &lt; b &lt; 1$, es decreciente.</li>
-        <li><b>Parámetros.</b> $a$ representa el valor inicial cuando $x = 0$, y $b$ es el factor de cambio por cada unidad de $x$.</li>
-        <li><b>Uso de herramientas y contraste.</b> Graficar a mano y con software (como GeoGebra) ayuda a verificar tendencias, leer valores y revisar si el modelo se ajusta o tiene límites en la realidad.</li>
+        <li><b>Elementos de la parábola.</b> El signo de $a$ determina la concavidad ($a &gt; 0$ abre hacia arriba con mínimo en el vértice; $a &lt; 0$ abre hacia abajo con máximo en el vértice). El eje de simetría es $x = -\frac{b}{2a}$ y el vértice es $V\left(-\frac{b}{2a}, f\left(-\frac{b}{2a}\right)\right)$.</li>
+        <li><b>Forma canónica y factorizada.</b> La forma canónica $f(x) = a(x - x_v)^2 + y_v$ evidencia traslaciones respecto de $y = ax^2$ y el vértice $(x_v, y_v)$. Si la ecuación $ax^2 + bx + c = 0$ tiene raíces $x_1, x_2$, se puede escribir como $a(x - x_1)(x - x_2)$.</li>
+        <li><b>Discriminante ($\Delta = b^2 - 4ac$).</b> Indica la naturaleza de las soluciones de $ax^2 + bx + c = 0$. Si $\Delta &lt; 0$, la parábola no intersecta al eje $X$ en $\mathbb{R}$, y la fórmula general entrega dos raíces complejas conjugadas: $x = \frac{-b \pm i\sqrt{|\Delta|}}{2a}$.</li>
+        <li><b>Dominio y recorrido.</b> En contextos puramente algebraicos, $\operatorname{Dom}(f) = \mathbb{R}$. Si $a &gt; 0$, $\operatorname{Rec}(f) = [y_v, +\infty[$; si $a &lt; 0$, $\operatorname{Rec}(f) = ]-\infty, y_v]$. En problemas aplicados, el dominio se restringe según el contexto (por ejemplo, tiempo $t \ge 0$).</li>
       </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">$f(x) = 100 \cdot 2^x$: parte en $100$ y se duplica cada unidad ($f(0) = 100$, $f(3) = 800$)</div>
-        <div class="ej-item">$g(x) = 80 \cdot (0,5)^x$: parte en $80$ y se reduce a la mitad en cada paso</div>
+      <div class="box box-ejemplos"><div class="lab">Ejemplos resueltos</div><div class="ej-grid">
+        <div class="ej-item"><b>Vértice y recorrido:</b> En $f(x) = -2x^2 + 8x - 3$, $x_v = \frac{-8}{2(-2)} = 2$ e $y_v = -2(4) + 16 - 3 = 5$. Como $a = -2 &lt; 0$, tiene máximo $5$ en $x = 2$ y recorrido $]-\infty, 5]$.</div>
+        <div class="ej-item"><b>Raíces complejas:</b> Resolvamos $x^2 - 4x + 13 = 0$. El discriminante es $\Delta = (-4)^2 - 4(1)(13) = 16 - 52 = -36 &lt; 0$. Luego $x = \frac{4 \pm \sqrt{-36}}{2} = \frac{4 \pm 6i}{2} = 2 \pm 3i$.</div>
+        <div class="ej-item"><b>Forma canónica:</b> $x^2 + 6x + 5 = (x + 3)^2 - 9 + 5 = (x + 3)^2 - 4$, cuyo vértice es $(-3, -4)$ y sus ceros reales son $x = -1$ y $x = -5$.</div>
       </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>El crecimiento de una población o cultivo, la difusión de un mensaje o el enfriamiento/decaimiento de una magnitud pueden aproximarse con funciones exponenciales en ciertos tramos.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">En los modelos exponenciales, el cambio absoluto aumenta cada vez más rápido cuando se crece, aunque el factor multiplicativo sea constante.</span><span class="fa" hidden>Contrastar una tabla de datos reales con su gráfico exponencial permite detectar cuándo un modelo deja de ser válido a largo plazo.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L2">← Toma de decisiones con probabilidades condicionales</a><a class="nv" href="#L4">Aplicación de modelos con la función logarítmica →</a></div>
+      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Si la altura en metros de un balón lanzado hacia arriba está dada por $h(t) = -5t^2 + 15t + 2$ ($t$ en segundos), el tiempo de altura máxima es $t = \frac{-15}{-10} = 1,5\text{ s}$ y la altura máxima es $h(1,5) = 13,25\text{ m}$.</div>
+      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Cuando una ecuación cuadrática con coeficientes reales tiene raíces complejas, estas siempre aparecen en pares conjugados ($p + qi$ y $p - qi$), reflejando la simetría de la parábola respecto de su eje vertical.</span><span class="fa" hidden>La trayectoria de un proyectil sin roce del aire es parabólica porque la aceleración de gravedad es constante hacia abajo mientras la velocidad horizontal se mantiene uniforme.</span></div>
+      <div class="nav-lecciones"><a class="nv" href="#L2">← Operaciones, conjugado y módulo</a><a class="nv" href="#L4">Sistemas de ecuaciones lineales y no lineales →</a></div>
     </article>
 
     <article class="lesson" id="L4" data-unidad="2" hidden>
-      <div class="meta-bar"><span>Unidad 2 · Modelos matemáticos</span><span>Tema 4 de 6 · OA 3</span></div>
-      <h1>Aplicación de modelos con la función logarítmica</h1>
-      <p class="intro">La función logarítmica permite modelar y analizar situaciones en que intervienen escalas amplias o donde se busca despejar el tiempo o el exponente en un proceso multiplicativo.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // MODELO LOGARITMICA f(x) = log_b(x)</div><pre class="arte-pre">  Y ^           .--- f(x) = log_b(x), b &gt; 1
-    |         .'
-    |       .'
-    |     .'
-    +----*----------&gt; X   dominio: x &gt; 0
-         | (1, 0)
-        asintota vertical x = 0</pre></div>
+      <div class="meta-bar"><span>Unidad 2 · Álgebra y funciones</span><span>Tema 4 de 9 · OA 3</span></div>
+      <h1>Sistemas de ecuaciones lineales y no lineales</h1>
+      <p class="intro">Resolver un sistema de ecuaciones consiste en encontrar los pares $(x, y)$ que satisfacen todas las ecuaciones simultáneamente. Geométricamente, corresponden a los puntos de intersección entre las curvas o rectas representadas en el plano cartesiano.</p>
+      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // INTERSECCION DE CURVAS Y RECTAS</div><pre class="arte-pre">  [1] Despejar una variable en una ecuacion (sustitucion)
+  [2] Reemplazar en la otra ecuacion -&gt; ecuacion en 1 incognita
+  [3] Resolver y hallar la otra coordenada -&gt; pares (x, y)</pre></div>
       <h2>Conceptos clave</h2>
       <ul class="conceptos">
-        <li><b>Forma básica.</b> $f(x) = \log_b(x)$, con $b &gt; 0$, $b \neq 1$ y dominio $x &gt; 0$.</li>
-        <li><b>Relación con la exponencial.</b> $\log_b(y) = x \iff b^x = y$; permite encontrar valores de entrada o tiempos asociados a un resultado dado.</li>
-        <li><b>Comportamiento gráfico.</b> Para $b &gt; 1$, crece cada vez más lento a medida que $x$ aumenta y pasa por $(1, 0)$, con asíntota vertical en $x = 0$.</li>
-        <li><b>Modelamiento e interpretación.</b> Se usa para interpretar escalas, comparar órdenes de magnitud y evaluar el alcance del modelo en contextos concretos.</li>
+        <li><b>Sistemas de ecuaciones lineales ($2 \times 2$).</b> Involucran dos rectas en el plano. Pueden tener <b>solución única</b> (rectas secantes, se intersectan en un punto), <b>infinitas soluciones</b> (rectas coincidentes, misma recta) o <b>ninguna solución</b> (rectas paralelas no coincidentes, sistema incompatible).</li>
+        <li><b>Sistemas con una ecuación lineal y una cuadrática.</b> Combinan una recta con una parábola. Al sustituir la variable lineal en la ecuación cuadrática se obtiene una ecuación de segundo grado cuyo discriminante indica si hay $2$, $1$ (recta tangente) o $0$ puntos de intersección reales.</li>
+        <li><b>Métodos algebraicos.</b> Los métodos de <b>sustitución</b>, <b>igualación</b> y <b>reducción</b> permiten resolver sistemas lineales; en sistemas no lineales, la <b>sustitución</b> suele ser la más directa para llevar el problema a una ecuación en una sola incógnita.</li>
+        <li><b>Interpretación en el contexto.</b> No toda solución algebraica sirve en un problema real: si una variable representa cantidad de unidades, tiempo o longitud, se deben descartar valores negativos o incompatibles con el enunciado.</li>
       </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">$f(x) = \log_2(x)$: $f(1) = 0$, $f(2) = 1$, $f(8) = 3$</div>
-        <div class="ej-item">Si un modelo da $10^t = 1.000$, entonces $t = \log_{10}(1.000) = 3$</div>
+      <div class="box box-ejemplos"><div class="lab">Ejemplos resueltos</div><div class="ej-grid">
+        <div class="ej-item"><b>Sistema lineal:</b> De $x + y = 7$ y $2x - y = 5$, sumamos ambas ecuaciones: $3x = 12 \Rightarrow x = 4$, y luego $y = 7 - 4 = 3$. Solución: $(4, 3)$.</div>
+        <div class="ej-item"><b>Recta y parábola:</b> Resolver $y = x + 1$ e $y = x^2 - 1$. Igualamos: $x^2 - 1 = x + 1 \Rightarrow x^2 - x - 2 = 0 \Rightarrow (x - 2)(x + 1) = 0$. Obtenemos $x_1 = 2 \Rightarrow y_1 = 3$ y $x_2 = -1 \Rightarrow y_2 = 0$. Puntos: $(2, 3)$ y $(-1, 0)$.</div>
+        <div class="ej-item"><b>Tangencia:</b> En $y = 2x + 1$ e $y = x^2 + 2$, igualamos: $x^2 - 2x + 1 = 0 \Rightarrow (x - 1)^2 = 0$, una única solución en $(1, 3)$.</div>
       </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Las escalas que miden fenómenos con valores muy dispares —como intensidad sonora, acidez o sismos— se apoyan en relaciones logarítmicas para hacer manejables los números.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Aunque $\log_b(x)$ crece indefinidamente para $b &gt; 1$, lo hace a un ritmo mucho más lento que cualquier función lineal o exponencial.</span><span class="fa" hidden>El dominio restringido $x &gt; 0$ de la función logarítmica básica recuerda que en su definición el argumento debe ser positivo.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L3">← Aplicación de modelos con la función exponencial</a><a class="nv" href="#L5">Resolución de problemas de ángulos en circunferencias →</a></div>
+      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>En economía y gestión de un emprendimiento, encontrar el punto donde la función de ingresos corta a la función de costos (o donde dos planes de cobro coinciden) equivale a resolver un sistema de ecuaciones para determinar en qué nivel de producción o consumo convienen.</div>
+      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Un sistema formado por dos parábolas o una recta y una parábola puede tener más de una intersección, lo que en problemas de trayectoria o diseño significa que dos magnitudes coinciden en más de un instante o posición.</span><span class="fa" hidden>Verificar gráficamente los puntos de intersección en un software como GeoGebra permite comprobar rápidamente si las soluciones algebraicas coinciden con el dibujo.</span></div>
+      <div class="nav-lecciones"><a class="nv" href="#L3">← Función cuadrática y raíces complejas</a><a class="nv" href="#L5">Función exponencial y logarítmica →</a></div>
     </article>
 
-    <article class="lesson" id="L5" data-unidad="3" hidden>
-      <div class="meta-bar"><span>Unidad 3 · Formas circulares</span><span>Tema 5 de 6 · OA 4</span></div>
-      <h1>Resolución de problemas de ángulos en circunferencias</h1>
-      <p class="intro">Las circunferencias aparecen en ruedas, estructuras, arquitectura y objetos cotidianos. Reconocer las relaciones entre ángulos del centro, inscritos, interiores y exteriores permite resolver problemas geométricos y justificar propiedades.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // ANGULO DEL CENTRO E INSCRITO</div><pre class="arte-pre">          .---.
-        .'  .  `.       Angulo del centro = arco AB
-       /   / \   \      Angulo inscrito  = (1/2) * arco AB
-      |   *---*   |
-       \   \ /   /      Mismo arco =&gt; centro = 2 * inscrito
-        `.  '  .'
-          `---'</pre></div>
+    <article class="lesson" id="L5" data-unidad="2" hidden>
+      <div class="meta-bar"><span>Unidad 2 · Álgebra y funciones</span><span>Tema 5 de 9 · OA 4</span></div>
+      <h1>Función exponencial y logarítmica</h1>
+      <p class="intro">Las funciones exponencial y logarítmica están estrechamente ligadas entre sí: una es la inversa de la otra. Son esenciales para modelar crecimientos o decrecimientos multiplicativos y para despejar incógnitas ubicadas en el exponente.</p>
+      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // RELACION EXPONENCIAL - LOGARITMICA</div><pre class="arte-pre">  f(x) = a^x   (a &gt; 0, a != 1)   &lt;===&gt;   f^-1(x) = log_a(x)
+  Dom(a^x) = R ,     Rec(a^x) = (0, +inf)
+  Dom(log_a) = (0, +inf) , Rec(log_a) = R
+  Simetricas respecto a la recta y = x</pre></div>
       <h2>Conceptos clave</h2>
       <ul class="conceptos">
-        <li><b>Ángulo del centro y ángulo inscrito.</b> Un ángulo inscrito que subtiende el mismo arco que un ángulo del centro mide la mitad de este.</li>
-        <li><b>Ángulo inscrito en una semicircunferencia.</b> Todo ángulo inscrito que abarca un diámetro mide $90^\circ$.</li>
-        <li><b>Ángulos que subtienden el mismo arco.</b> Dos o más ángulos inscritos sobre el mismo arco tienen igual medida.</li>
-        <li><b>Ángulos interiores y exteriores.</b> Se relacionan con las medidas angulares de los arcos que determinan en la circunferencia, usando lenguaje geométrico y argumentación deductiva.</li>
+        <li><b>Función exponencial.</b> De la forma $f(x) = k \cdot a^x$ (o $f(x) = a^x$ con $a &gt; 0$ y $a \neq 1$). Si $a &gt; 1$, es estrictamente creciente en $\mathbb{R}$; si $0 &lt; a &lt; 1$, es estrictamente decreciente en $\mathbb{R}$. Su gráfica corta al eje $Y$ en $(0, k)$ y tiene asíntota horizontal en $y = 0$.</li>
+        <li><b>Función logarítmica.</b> Definida como $g(x) = \log_a(x)$ para $x &gt; 0$, $a &gt; 0$ y $a \neq 1$. Cumple $\log_a(x) = y \iff a^y = x$. Para $a &gt; 1$ es creciente en $]0, +\infty[$, pasa por $(1, 0)$ y tiene asíntota vertical en $x = 0$.</li>
+        <li><b>Propiedades de los logaritmos.</b> Para $M, N &gt; 0$ y $r \in \mathbb{R}$: $\log_a(M \cdot N) = \log_a(M) + \log_a(N)$, $\log_a\left(\frac{M}{N}\right) = \log_a(M) - \log_a(N)$ y $\log_a(M^r) = r \cdot \log_a(M)$. Además, $\log_a(1) = 0$ y $\log_a(a) = 1$.</li>
+        <li><b>Simetría gráfica.</b> Los gráficos de $y = a^x$ y $y = \log_a(x)$ (con la misma base $a$) son simétricos respecto de la recta identidad $y = x$: si el punto $(u, v)$ pertenece a una, el punto $(v, u)$ pertenece a la otra.</li>
       </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">Si un ángulo del centro mide $80^\circ$, un ángulo inscrito que subtiende el mismo arco mide $40^\circ$</div>
-        <div class="ej-item">Si un triángulo está inscrito en una circunferencia y uno de sus lados es el diámetro, el ángulo opuesto a ese diámetro mide $90^\circ$</div>
+      <div class="box box-ejemplos"><div class="lab">Ejemplos resueltos</div><div class="ej-grid">
+        <div class="ej-item"><b>Evaluación y simetría:</b> En $f(x) = 2^x$, $f(3) = 8$, por lo que $(3, 8)$ está en $f$. En su inversa $g(x) = \log_2(x)$, $g(8) = 3$, es decir, $(8, 3)$ está en $g$.</div>
+        <div class="ej-item"><b>Propiedades:</b> $\log_3(27) + \log_3(3) - \log_3(9) = 3 + 1 - 2 = 2$ (o bien $\log_3\left(\frac{27 \cdot 3}{9}\right) = \log_3(9) = 2$).</div>
+        <div class="ej-item"><b>Despejar exponente:</b> Si un capital inicial de $\$10.000$ se modela por $C(t) = 10.000 \cdot 2^t$ y alcanza $\$80.000$, entonces $2^t = 8 \Rightarrow t = 3$.</div>
       </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>El diseño de arcos, rotondas, piezas circulares o lentes ópticas depende de relaciones angulares precisas para asegurar simetría y encaje.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">El teorema de que un ángulo inscrito sobre un diámetro es recto se asocia tradicionalmente a Tales de Mileto.</span><span class="fa" hidden>Verificar construcciones con software geométrico dinámico ayuda a comprobar que la medida angular se conserva al mover puntos sobre el arco.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L4">← Aplicación de modelos con la función logarítmica</a><a class="nv" href="#L6">Resolución de problemas de segmentos en circunferencias →</a></div>
+      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>El crecimiento de una colonia bacteriana que se duplica cada cierto período o el decaimiento de una sustancia se describen con modelos exponenciales; cuando queremos saber cuánto tiempo tardará en alcanzarse cierto nivel, los logaritmos permiten despejar el tiempo.</div>
+      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">El logaritmo en base $10$ se llama logaritmo decimal y se escribe habitualmente $\log(x)$, mientras que el logaritmo en base $e \approx 2,71828\dots$ se llama logaritmo natural y se anota $\ln(x)$.</span><span class="fa" hidden>Ningún número real positivo elevado a una potencia da cero o un número negativo, razón por la cual la función exponencial estándar siempre toma valores positivos y el logaritmo exige argumentos mayores que cero.</span></div>
+      <div class="nav-lecciones"><a class="nv" href="#L4">← Sistemas de ecuaciones lineales y no lineales</a><a class="nv" href="#L6">Ángulos y arcos en la circunferencia →</a></div>
     </article>
 
+    <!-- UNIDAD 3: GEOMETRÍA -->
     <article class="lesson" id="L6" data-unidad="3" hidden>
-      <div class="meta-bar"><span>Unidad 3 · Formas circulares</span><span>Tema 6 de 6 · OA 4</span></div>
-      <h1>Resolución de problemas de segmentos en circunferencias</h1>
-      <p class="intro">Cuando cuerdas, secantes y tangentes se intersectan en una circunferencia o en su exterior, los segmentos que se forman cumplen relaciones proporcionales que permiten calcular longitudes desconocidas.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // RELACIONES DE SEGMENTOS</div><pre class="arte-pre">  Cuerdas:   PA * PB = PC * PD
-  Secantes:  PA * PB = PC * PD  (desde punto exterior P)
-  Tangente:  PT^2 = PA * PB</pre></div>
+      <div class="meta-bar"><span>Unidad 3 · Geometría</span><span>Tema 6 de 9 · OA 5</span></div>
+      <h1>Ángulos y arcos en la circunferencia</h1>
+      <p class="intro">En una circunferencia, la medida angular de un arco se vincula directamente con distintos ángulos determinados por radios, cuerdas, secantes y tangentes. Dominar estas relaciones permite calcular ángulos desconocidos y justificar propiedades geométricas con rigor.</p>
+      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // ANGULOS EN LA CIRCUNFERENCIA</div><pre class="arte-pre">  Angulo del centro = arco AB
+  Angulo inscrito   = (1/2) * arco AB
+  Semiinscrito      = (1/2) * arco AB  (cuerda y tangente)
+  Interior          = (arco AB + arco CD) / 2
+  Exterior          = |arco AB - arco CD| / 2</pre></div>
       <h2>Conceptos clave</h2>
       <ul class="conceptos">
-        <li><b>Teorema de las cuerdas.</b> Si dos cuerdas $AB$ y $CD$ se intersectan en un punto $P$ interior a la circunferencia, el producto de los segmentos de una cuerda es igual al de la otra: $PA \cdot PB = PC \cdot PD$.</li>
-        <li><b>Teorema de las secantes.</b> Desde un punto exterior $P$, si dos secantes cortan a la circunferencia en $A, B$ y en $C, D$, se cumple $PA \cdot PB = PC \cdot PD$ (considerando los segmentos desde $P$ hasta cada punto de corte).</li>
-        <li><b>Teorema de la tangente y la secante.</b> Si desde un punto exterior $P$ se traza una tangente con punto de tangencia $T$ y una secante que corta en $A$ y $B$, se cumple $PT^2 = PA \cdot PB$.</li>
-        <li><b>Modelamiento y validación.</b> Identificar correctamente qué segmento corresponde a cada parte de la fórmula evita errores al resolver problemas geométricos.</li>
+        <li><b>Ángulo del centro y ángulo inscrito.</b> Un ángulo del centro tiene su vértice en el centro $O$ de la circunferencia y su medida angular es igual a la del arco que subtiende. Un ángulo inscrito tiene su vértice en la circunferencia y sus lados son cuerdas; mide la mitad del arco subtendido (y, por tanto, la mitad del ángulo del centro que subtiende el mismo arco).</li>
+        <li><b>Ángulos inscritos notables.</b> Todos los ángulos inscritos que subtienden un mismo arco son congruentes (tienen igual medida). Además, todo ángulo inscrito que subtiende una semicircunferencia (un diámetro) es un ángulo recto ($90^\circ$).</li>
+        <li><b>Ángulo semiinscrito.</b> Tiene su vértice en la circunferencia, un lado es una cuerda y el otro es una recta tangente a la circunferencia; su medida es igual a la mitad del arco comprendido entre sus lados.</li>
+        <li><b>Ángulos interiores y exteriores.</b> Un ángulo interior (formado por dos cuerdas que se cortan dentro de la circunferencia) mide el promedio de las medidas angulares de los arcos que subtienden él y su opuesto por el vértice. Un ángulo exterior (formado por secantes o tangentes que se cortan fuera) mide la semidiferencia positiva de los arcos interceptados.</li>
+        <li><b>Cuadriláteros inscritos.</b> En todo cuadrilátero inscrito en una circunferencia, los ángulos opuestos son suplementarios (suman $180^\circ$).</li>
       </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">Dos cuerdas se cortan en $P$ con segmentos de $4$ y $6$ en una, y $3$ y $x$ en la otra: $4 \cdot 6 = 3 \cdot x \Rightarrow x = 8$</div>
-        <div class="ej-item">Desde $P$ exterior, una tangente mide $PT = 6$ y una secante corta en $A$ (con $PA = 4$) y $B$: $6^2 = 4 \cdot PB \Rightarrow PB = 9$</div>
+      <div class="box box-ejemplos"><div class="lab">Ejemplos resueltos</div><div class="ej-grid">
+        <div class="ej-item"><b>Centro e inscrito:</b> Si el arco $\widehat{AB}$ mide $110^\circ$, el ángulo del centro $\angle AOB$ mide $110^\circ$ y cualquier ángulo inscrito $\angle ACB$ sobre ese arco mide $\frac{110^\circ}{2} = 55^\circ$.</div>
+        <div class="ej-item"><b>Ángulo en semicircunferencia:</b> Si $AB$ es diámetro y $C$ es un punto de la circunferencia distinto de $A$ y $B$, entonces $\angle ACB = 90^\circ$. Si $\angle CAB = 35^\circ$, entonces $\angle ABC = 55^\circ$.</div>
+        <div class="ej-item"><b>Ángulo exterior:</b> Dos secantes desde un punto exterior interceptan arcos de $94^\circ$ y $36^\circ$; el ángulo exterior mide $\frac{94^\circ - 36^\circ}{2} = \frac{58^\circ}{2} = 29^\circ$.</div>
       </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Al calcular distancias, radios o tramos en estructuras curvas, arcos o trayectorias circulares, estas relaciones permiten hallar medidas faltantes a partir de trazos conocidos.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Todas estas relaciones de segmentos en la circunferencia se conectan con la semejanza de triángulos.</span><span class="fa" hidden>En la relación de secantes, siempre se multiplica el segmento exterior completo por el segmento secante total desde el punto exterior.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L5">← Resolución de problemas de ángulos en circunferencias</a><span></span></div>
+      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>En arquitectura, ingeniería mecánica y diseño de estructuras curvas (como arcos, bóvedas o piezas giratorias), calcular con exactitud ángulos inscritos y centrales garantiza que los trazos encajen sin deformaciones ni errores angulares.</div>
+      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">El hecho de que un triángulo inscrito en una semicircunferencia siempre sea rectángulo se conoce como Teorema de Tales y es una de las propiedades clásicas más usadas para construir ángulos rectos con regla y compás.</span><span class="fa" hidden>La medida angular de un arco se expresa en grados (por ejemplo, $60^\circ$), lo cual no depende del radio de la circunferencia; su longitud en centímetros o metros, en cambio, sí depende del radio.</span></div>
+      <div class="nav-lecciones"><a class="nv" href="#L5">← Función exponencial y logarítmica</a><a class="nv" href="#L7">Proporcionalidad de trazos en la circunferencia →</a></div>
+    </article>
+
+    <article class="lesson" id="L7" data-unidad="3" hidden>
+      <div class="meta-bar"><span>Unidad 3 · Geometría</span><span>Tema 7 de 9 · OA 6</span></div>
+      <h1>Proporcionalidad de trazos en la circunferencia</h1>
+      <p class="intro">Cuando dos cuerdas se intersectan dentro de una circunferencia, o cuando secantes y tangentes se trazan desde un punto exterior, se generan relaciones multiplicativas entre las longitudes de los segmentos que permiten hallar medidas desconocidas.</p>
+      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // TEOREMAS DE CUERDAS, SECANTES Y TANGENTE</div><pre class="arte-pre">  [1] Cuerdas (corte en P interior):  PA * PB = PC * PD
+  [2] Secantes (desde P exterior):     PA * PB = PC * PD
+  [3] Tangente y secante (desde P):    PT^2    = PA * PB</pre></div>
+      <h2>Conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Teorema de las cuerdas.</b> Si las cuerdas $AB$ y $CD$ se intersectan en un punto $P$ interior a la circunferencia, el producto de las longitudes de los segmentos de una cuerda es igual al producto de las longitudes de los segmentos de la otra: $PA \cdot PB = PC \cdot PD$.</li>
+        <li><b>Teorema de las secantes.</b> Si desde un punto exterior $P$ se trazan dos rectas secantes que cortan a la circunferencia en $A, B$ (con $A$ entre $P$ y $B$) y en $C, D$ (con $C$ entre $P$ y $D$), se cumple que $PA \cdot PB = PC \cdot PD$. ¡Cuidado: $PB$ es el segmento completo desde $P$ hasta el punto más lejano $B$, no solo $AB$!</li>
+        <li><b>Teorema de la tangente y la secante.</b> Si desde un punto exterior $P$ se traza una recta tangente que toca a la circunferencia en $T$ y una secante que la corta en $A$ y $B$ ($A$ entre $P$ y $B$), el cuadrado del segmento tangente es igual al producto del segmento secante exterior por el segmento secante total: $PT^2 = PA \cdot PB$.</li>
+        <li><b>Fundamento en semejanza de triángulos.</b> Todas estas relaciones provienen de identificar triángulos semejantes formados al trazar cuerdas auxiliares y usar ángulos inscritos que subtienden el mismo arco.</li>
+      </ul>
+      <div class="box box-ejemplos"><div class="lab">Ejemplos resueltos</div><div class="ej-grid">
+        <div class="ej-item"><b>Teorema de las cuerdas:</b> Dos cuerdas se cortan en $P$. Una queda dividida en segmentos de $6\text{ cm}$ y $4\text{ cm}$, y la otra en $3\text{ cm}$ y $x$. Entonces $6 \cdot 4 = 3 \cdot x \Rightarrow 24 = 3x \Rightarrow x = 8\text{ cm}$.</div>
+        <div class="ej-item"><b>Teorema de las secantes:</b> Desde $P$ exterior, una secante tiene segmento exterior $PA = 4\text{ cm}$ y tramo interior $AB = 5\text{ cm}$ (por lo tanto $PB = 4 + 5 = 9\text{ cm}$). Otra secante tiene $PC = 3\text{ cm}$ y tramo interior $CD = x$. Planteamos $4 \cdot 9 = 3 \cdot (3 + x) \Rightarrow 36 = 9 + 3x \Rightarrow 3x = 27 \Rightarrow x = 9\text{ cm}$.</div>
+        <div class="ej-item"><b>Tangente y secante:</b> Desde $P$ exterior, la tangente mide $PT = 8\text{ cm}$ y una secante corta en $A$ y $B$ con $PA = 4\text{ cm}$. Entonces $8^2 = 4 \cdot PB \Rightarrow 64 = 4 \cdot PB \Rightarrow PB = 16\text{ cm}$ (y $AB = 12\text{ cm}$).</div>
+      </div></div>
+      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Cuando se conoce el alcance o distancia de un punto de observación exterior a un tramo circular o cuando se miden partes de una estructura circular, estas proporciones permiten determinar longitudes difíciles de medir directamente.</div>
+      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">El teorema de la tangente y la secante puede verse como un caso límite del teorema de las secantes cuando los dos puntos de corte $A$ y $B$ se aproximan hasta coincidir en el punto de tangencia $T$.</span><span class="fa" hidden>El error más habitual en ejercicios de secantes es multiplicar $PA \cdot AB$ en lugar de $PA \cdot PB$; siempre conviene sumar los tramos desde el punto exterior $P$.</span></div>
+      <div class="nav-lecciones"><a class="nv" href="#L6">← Ángulos y arcos en la circunferencia</a><a class="nv" href="#L8">Probabilidad condicional y regla del producto →</a></div>
+    </article>
+
+    <!-- UNIDAD 4: PROBABILIDAD Y ESTADÍSTICA -->
+    <article class="lesson" id="L8" data-unidad="4" hidden>
+      <div class="meta-bar"><span>Unidad 4 · Probabilidad y estadística</span><span>Tema 8 de 9 · OA 7 / OA 8</span></div>
+      <h1>Probabilidad condicional y regla del producto</h1>
+      <p class="intro">En muchas situaciones reales, la probabilidad de un suceso depende de si otro suceso ya ocurrió o de si las extracciones se realizan con o sin reposición. La probabilidad condicional y la regla multiplicativa permiten calcular y evaluar estos escenarios con precisión.</p>
+      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // CONDICIONAL, INTERSECCION E INDEPENDENCIA</div><pre class="arte-pre">  P(A | B) = P(A n B) / P(B) ,   con P(B) &gt; 0
+  Regla del producto:  P(A n B) = P(B) * P(A | B)
+  Independientes:      P(A | B) = P(A)  &lt;=&gt;  P(A n B) = P(A) * P(B)</pre></div>
+      <h2>Conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Probabilidad condicional $P(A \mid B)$.</b> Es la probabilidad de que ocurra el suceso $A$ sabiendo que el suceso $B$ ha ocurrido. Equivale a restringir el espacio muestral a los casos favorables a $B$: $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$, siempre que $P(B) &gt; 0$.</li>
+        <li><b>Regla del producto.</b> Permite calcular la probabilidad de que ocurran ambos sucesos ($A$ y $B$): $P(A \cap B) = P(B) \cdot P(A \mid B) = P(A) \cdot P(B \mid A)$. En diagramas de árbol, corresponde a multiplicar las probabilidades a lo largo de una misma rama.</li>
+        <li><b>Dependencia e independencia de sucesos.</b> Dos sucesos $A$ y $B$ son <b>independientes</b> si la ocurrencia de uno no altera la probabilidad del otro: $P(A \mid B) = P(A)$ y $P(B \mid A) = P(B)$, lo que equivale a $P(A \cap B) = P(A) \cdot P(B)$. Si no se cumple, son <b>dependientes</b>.</li>
+        <li><b>Extracciones con y sin reposición.</b> Extraer elementos <i>sin reposición</i> modifica la cantidad total y la composición del grupo en la siguiente etapa (sucesos dependientes); extraer <i>con reposición</i> mantiene las mismas condiciones en cada extracción (sucesos independientes).</li>
+      </ul>
+      <div class="box box-ejemplos"><div class="lab">Ejemplos resueltos</div><div class="ej-grid">
+        <div class="ej-item"><b>Cálculo directo:</b> En un grupo, el $40\%$ practica deporte ($P(D) = 0,40$) y el $25\%$ del total practica deporte y además asiste a taller de música ($P(D \cap M) = 0,25$). La probabilidad de que asista a música dado que practica deporte es $P(M \mid D) = \frac{0,25}{0,40} = 0,625$ ($62,5\%$).</div>
+        <div class="ej-item"><b>Sin reposición:</b> Una caja tiene $5$ fichas rojas y $3$ azules ($8$ en total). Se sacan $2$ fichas seguidas sin reponer. La probabilidad de que ambas sean rojas es $P(R_1 \cap R_2) = \frac{5}{8} \cdot \frac{4}{7} = \frac{20}{56} = \frac{5}{14}$.</div>
+        <div class="ej-item"><b>Verificación de independencia:</b> Si $P(A) = 0,5$, $P(B) = 0,4$ y $P(A \cap B) = 0,2$, como $0,5 \cdot 0,4 = 0,2$, $A$ y $B$ son independientes.</div>
+      </div></div>
+      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Al evaluar la confiabilidad de un test médico, un control de calidad industrial o la probabilidad de lluvia tras ciertas condiciones atmosféricas, distinguir entre $P(\text{condición} \mid \text{resultado})$ y $P(\text{resultado} \mid \text{condición})$ evita confundir causas con consecuencias.</div>
+      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Confundir $P(A \mid B)$ con $P(B \mid A)$ es una de las falacias probabilísticas más frecuentes en noticias y estadísticas cotidianas: por ejemplo, la mayoría de los accidentes ocurren a baja velocidad, pero eso no significa que ir despacio sea más peligroso que ir a exceso de velocidad.</span><span class="fa" hidden>No debe confundirse «sucesos mutuamente excluyentes» (que no pueden ocurrir juntos, $A \cap B = \emptyset$) con «sucesos independientes» (que no influyen en la probabilidad del otro).</span></div>
+      <div class="nav-lecciones"><a class="nv" href="#L7">← Proporcionalidad de trazos en la circunferencia</a><a class="nv" href="#L9">Medidas de dispersión y toma de decisiones →</a></div>
+    </article>
+
+    <article class="lesson" id="L9" data-unidad="4" hidden>
+      <div class="meta-bar"><span>Unidad 4 · Probabilidad y estadística</span><span>Tema 9 de 9 · OA 9 / OA 10</span></div>
+      <h1>Medidas de dispersión y toma de decisiones</h1>
+      <p class="intro">Las medidas de tendencia central (como la media o la mediana) resumen el centro de una distribución, pero no muestran qué tan dispersos están los datos. Las medidas de dispersión permiten cuantificar esa variabilidad y fundamentar decisiones críticas en distintos ámbitos.</p>
+      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // DISPERSION, VARIANZA Y COEFICIENTE DE VARIACION</div><pre class="arte-pre">  Rango = max - min
+  Desviacion media:   Dm = ( sum |x_i - x_barra| * f_i ) / n
+  Varianza (pobl.):   sigma^2 = ( sum (x_i - mu)^2 * f_i ) / N
+  Desviacion est.:    sigma = sqrt(sigma^2)
+  Coef. variacion:    CV = (s / x_barra)   [o en %: (s / x_barra)*100]</pre></div>
+      <h2>Conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Rango y desviación media.</b> El <i>rango</i> es la diferencia entre el dato mayor y el menor (sensible a valores extremos). La <i>desviación media</i> es el promedio ponderado de las distancias absolutas de cada dato respecto de la media aritmética.</li>
+        <li><b>Varianza y desviación estándar.</b> La <i>varianza</i> promedia los cuadrados de las diferencias respecto a la media (su unidad queda al cuadrado). La <i>desviación estándar</i> es la raíz cuadrada positiva de la varianza y se expresa en la misma unidad de medida que la variable, por lo que es más directa de interpretar.</li>
+        <li><b>Datos agrupados en intervalos.</b> Cuando los datos están agrupados en intervalos de clase, se utiliza la <b>marca de clase</b> $c_i$ (promedio entre el límite inferior y el límite superior del intervalo) como representante de los datos de ese intervalo, ponderando por su frecuencia $f_i$.</li>
+        <li><b>Coeficiente de variación ($CV$).</b> Es el cociente entre la desviación estándar y la media ($CV = \frac{s}{\bar{x}}$ para $\bar{x} &gt; 0$, a menudo expresado en porcentaje). Permite comparar la dispersión relativa entre dos conjuntos de datos con distintas medias o distintas unidades.</li>
+        <li><b>Toma de decisiones informada.</b> Una menor dispersión (menor desviación estándar o menor $CV$) indica mayor homogeneidad o regularidad; sin embargo, según el contexto (por ejemplo, inversión financiera, rendimiento deportivo o control de procesos), mayor dispersión puede implicar mayor riesgo o mayor variabilidad operativa.</li>
+      </ul>
+      <div class="box box-ejemplos"><div class="lab">Ejemplos resueltos</div><div class="ej-grid">
+        <div class="ej-item"><b>Media y desviación estándar:</b> Sean los puntajes $\{8, 10, 12, 14\}$. La media es $\bar{x} = \frac{8 + 10 + 12 + 14}{4} = 11$. Las desviaciones respecto de $11$ son $-3, -1, 1, 3$, cuyos cuadrados son $9, 1, 1, 9$. La varianza poblacional es $\sigma^2 = \frac{20}{4} = 5$, y la desviación estándar es $\sigma = \sqrt{5} \approx 2,24$.</div>
+        <div class="ej-item"><b>Datos iguales (dispersión nula):</b> Si todos los datos de una muestra son iguales, por ejemplo $\{6, 6, 6, 6\}$, la media es $6$ y tanto la varianza como la desviación estándar y el rango valen $0$.</div>
+        <div class="ej-item"><b>Coeficiente de variación:</b> Un grupo A tiene $\bar{x}_A = 50\text{ kg}$ y $s_A = 5\text{ kg}$ ($CV_A = \frac{5}{50} = 0,10$ o $10\%$). Un grupo B tiene $\bar{x}_B = 20\text{ kg}$ y $s_B = 4\text{ kg}$ ($CV_B = \frac{4}{20} = 0,20$ o $20\%$). Aunque $s_A &gt; s_B$, el grupo B tiene mayor dispersión relativa respecto de su promedio.</div>
+      </div></div>
+      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Al elegir entre dos proveedores de insumos o comparar el desempeño de dos equipos, no basta con revisar el tiempo o puntaje promedio: evaluar la desviación estándar y el coeficiente de variación permite saber si los resultados son confiables y estables o si presentan fluctuaciones extremas.</div>
+      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">La desviación estándar nunca puede ser negativa; vale cero únicamente cuando todos los datos del conjunto son idénticos entre sí.</span><span class="fa" hidden>Sumar una constante $k$ a todos los datos desplaza la media en $k$, pero deja intactas la varianza y la desviación estándar, porque las distancias entre los datos no cambian.</span></div>
+      <div class="nav-lecciones"><a class="nv" href="#L8">← Probabilidad condicional y regla del producto</a><span></span></div>
     </article>
 
   </main>
@@ -471,7 +570,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
 <footer>© <span id="year"></span> Mr. Boris · Matemática y computación</footer>
 
 <script>
-// Muestra solo la lección elegida (por ejemplo medio-3.html#L3), despliega su unidad y marca su viñeta
+// Muestra solo la lección elegida (por ejemplo medio-3.html#L1), despliega su unidad y marca su viñeta
 function mostrar(scroll){
   var id = location.hash.slice(1);
   var arts = document.querySelectorAll(".lesson"), act = null;
