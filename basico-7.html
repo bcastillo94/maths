@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Contenidos, ejemplos y recursos de Matemática para 7° básico: Números, Álgebra, Geometría y Probabilidad.">
-<title>Profe Boris | Matemática 7° básico</title>
+<title>Mr. Boris | Matemática 7° básico</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
 window.MathJax = {
@@ -34,7 +34,7 @@ window.MathJax = {
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.65 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer}
+button,summary{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--violeta);outline-offset:2px}
 h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;letter-spacing:-.025em;margin:0}
 
@@ -76,7 +76,7 @@ nav div a:hover{background:#EEEDEA;color:var(--tinta)}
 /* Estructura principal: Sidebar + Contenido */
 .layout{
   display:grid;
-  grid-template-columns:300px minmax(0,1fr);
+  grid-template-columns:305px minmax(0,1fr);
   gap:28px;
   align-items:start;
   padding:24px 0 80px;
@@ -85,32 +85,54 @@ nav div a:hover{background:#EEEDEA;color:var(--tinta)}
   background:#fff;
   border:1px solid var(--borde);
   border-radius:26px;
-  padding:20px;
+  padding:16px;
   box-shadow:0 12px 32px #1110140d;
+  display:grid;
+  gap:10px;
 }
 @media(min-width:920px){
   .side{position:sticky;top:88px;max-height:calc(100vh - 108px);overflow-y:auto}
 }
-.eje-titulo{
-  display:flex;align-items:center;gap:10px;
-  margin:20px 0 8px;
-  font-size:12px;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--cielo);font-weight:700;
+
+/* Ejes agrupados y desplegables */
+.eje-grupo{
+  border:1px solid var(--borde);
+  border-radius:18px;
+  background:var(--fondo);
+  overflow:hidden;
 }
-.eje-titulo:first-child{margin-top:0}
+.eje-summary{
+  list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;
+  font-size:12px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--cielo);font-weight:700;
+  user-select:none;
+}
+.eje-summary::-webkit-details-marker{display:none}
+.eje-izq{display:flex;align-items:center;gap:9px}
 .eje-num{
-  width:24px;height:24px;border-radius:50%;
+  width:22px;height:22px;border-radius:50%;
   background:var(--azul);color:#fff;
   display:inline-flex;align-items:center;justify-content:center;
-  font-size:12px;font-weight:700;flex:none;
+  font-size:11px;font-weight:700;flex:none;
 }
+.eje-flecha{font-size:11px;color:var(--gris);transition:transform .2s}
+.eje-grupo[open] .eje-flecha{transform:rotate(180deg);color:var(--violeta)}
+.eje-lista{
+  padding:4px 8px 10px;
+  display:grid;
+  gap:4px;
+}
+
 .tema-link{
   display:flex;align-items:flex-start;gap:10px;
-  padding:9px 12px;margin-bottom:4px;border-radius:14px;
+  padding:8px 11px;border-radius:12px;
   font-size:14px;font-weight:500;color:var(--tinta);
+  background:#fff;border:1px solid transparent;
   transition:.2s;
 }
-.tema-link:hover{background:#F0EFF8;color:var(--violeta)}
+.tema-link:hover{background:#F0EFF8;color:var(--violeta);border-color:#DDD8FF}
 .tema-link i{
   flex:none;width:8px;height:8px;margin-top:7px;
   border-radius:50%;background:#CBD5E1;transition:.2s;
@@ -149,6 +171,32 @@ nav div a:hover{background:#EEEDEA;color:var(--tinta)}
   padding:6px 13px;border-radius:99px;
   background:var(--fondo);border:1px solid var(--borde);
   font-size:13px;font-weight:500;color:var(--tinta);
+}
+
+/* Imágenes hechas solo con números y símbolos */
+.arte-simbolos{
+  margin:22px 0 26px;
+  padding:16px 18px;
+  border-radius:18px;
+  background:#0D1021;
+  border:1px solid #27305C;
+  color:#A5F3FC;
+  overflow-x:auto;
+}
+.arte-cabecera{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:#FDE047;
+  margin-bottom:10px;
+}
+.arte-pre{
+  margin:0;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:13px;
+  line-height:1.25;
+  white-space:pre;
 }
 
 .lesson h2{font-size:26px;margin:28px 0 14px;color:var(--tinta)}
@@ -235,7 +283,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
 
 <header>
   <nav aria-label="Principal">
-    <a class="marca" href="index.html"><img src="./alm.png" alt="Escudo del colegio"><span>Profe Boris</span></a>
+    <a class="marca" href="index.html"><img src="./alm.png" alt="Escudo del colegio"><span>Mr. Boris</span></a>
     <div>
       <a href="index.html#niveles">Niveles</a>
       <a href="index.html#juegos">Juegos</a>
@@ -259,32 +307,60 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
 </section>
 
 <div class="wrap layout">
-  <!-- MENÚ LATERAL POR EJES Y TEMAS -->
+  <!-- MENÚ LATERAL AGRUPADO POR EJE Y DESPLEGABLE -->
   <aside class="side" aria-label="Ejes y temas de 7° básico">
-    <div class="eje-titulo"><span class="eje-num">1</span>Eje 1 · Números</div>
-    <a class="tema-link" href="#L1"><i></i><span>Números enteros ($\mathbb{Z}$)</span></a>
-    <a class="tema-link" href="#L2"><i></i><span>Fracciones y decimales</span></a>
-    <a class="tema-link" href="#L3"><i></i><span>Porcentajes y aplicaciones</span></a>
+    <details class="eje-grupo" data-eje="1">
+      <summary class="eje-summary">
+        <span class="eje-izq"><span class="eje-num">1</span><span>Eje 1 · Números</span></span>
+        <span class="eje-flecha">▼</span>
+      </summary>
+      <div class="eje-lista">
+        <a class="tema-link" href="#L1"><i></i><span>Números enteros ($\mathbb{Z}$)</span></a>
+        <a class="tema-link" href="#L2"><i></i><span>Fracciones y decimales</span></a>
+        <a class="tema-link" href="#L3"><i></i><span>Porcentajes y aplicaciones</span></a>
+      </div>
+    </details>
 
-    <div class="eje-titulo"><span class="eje-num">2</span>Eje 2 · Álgebra y funciones</div>
-    <a class="tema-link" href="#L4"><i></i><span>Lenguaje algebraico y ecuaciones</span></a>
-    <a class="tema-link" href="#L5"><i></i><span>Proporcionalidad directa e inversa</span></a>
+    <details class="eje-grupo" data-eje="2">
+      <summary class="eje-summary">
+        <span class="eje-izq"><span class="eje-num">2</span><span>Eje 2 · Álgebra y funciones</span></span>
+        <span class="eje-flecha">▼</span>
+      </summary>
+      <div class="eje-lista">
+        <a class="tema-link" href="#L4"><i></i><span>Lenguaje algebraico y ecuaciones</span></a>
+        <a class="tema-link" href="#L5"><i></i><span>Proporcionalidad directa e inversa</span></a>
+      </div>
+    </details>
 
-    <div class="eje-titulo"><span class="eje-num">3</span>Eje 3 · Geometría</div>
-    <a class="tema-link" href="#L6"><i></i><span>Plano cartesiano y vectores</span></a>
-    <a class="tema-link" href="#L7"><i></i><span>Círculo y circunferencia</span></a>
-    <a class="tema-link" href="#L8"><i></i><span>Construcciones y elementos del triángulo</span></a>
+    <details class="eje-grupo" data-eje="3">
+      <summary class="eje-summary">
+        <span class="eje-izq"><span class="eje-num">3</span><span>Eje 3 · Geometría</span></span>
+        <span class="eje-flecha">▼</span>
+      </summary>
+      <div class="eje-lista">
+        <a class="tema-link" href="#L6"><i></i><span>Plano cartesiano y vectores</span></a>
+        <a class="tema-link" href="#L7"><i></i><span>Círculo y circunferencia</span></a>
+        <a class="tema-link" href="#L8"><i></i><span>Construcciones y elementos del triángulo</span></a>
+      </div>
+    </details>
 
-    <div class="eje-titulo"><span class="eje-num">4</span>Eje 4 · Probabilidad y estadística</div>
-    <a class="tema-link" href="#L9"><i></i><span>Tablas de frecuencia y gráficos</span></a>
-    <a class="tema-link" href="#L10"><i></i><span>Probabilidad y frecuencia relativa</span></a>
+    <details class="eje-grupo" data-eje="4">
+      <summary class="eje-summary">
+        <span class="eje-izq"><span class="eje-num">4</span><span>Eje 4 · Probabilidad y estadística</span></span>
+        <span class="eje-flecha">▼</span>
+      </summary>
+      <div class="eje-lista">
+        <a class="tema-link" href="#L9"><i></i><span>Tablas de frecuencia y gráficos</span></a>
+        <a class="tema-link" href="#L10"><i></i><span>Probabilidad y frecuencia relativa</span></a>
+      </div>
+    </details>
   </aside>
 
   <!-- CONTENIDO DE CADA TEMA -->
   <main id="contenido">
 
     <!-- LECCIÓN 1 -->
-    <article class="lesson" id="L1" hidden>
+    <article class="lesson" id="L1" data-eje="1" hidden>
       <div class="meta-bar">
         <span>Eje 1 · Números</span>
         <span>Tema 1 de 10 · OA 1</span>
@@ -302,6 +378,14 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
           <span class="chip">Adición y sustracción en $\mathbb{Z}$</span>
           <span class="chip">Operaciones combinadas con paréntesis</span>
         </div>
+      </div>
+
+      <div class="arte-simbolos" aria-label="Recta numérica de números enteros hecha con números y símbolos">
+        <div class="arte-cabecera">Representación simbólica · Recta en Z</div>
+        <pre class="arte-pre">&lt;===---===---===---===---===---===---===---===---===---===---===---===---===---===---===&gt;
+    -7  -6  -5  -4  -3  -2  -1   0  +1  +2  +3  +4  +5  +6  +7
+ &lt;--- NEGATIVOS (-) ---&gt;      (0)      &lt;--- POSITIVOS (+) ---&gt;
+ |&lt;------ |-5| = 5 ------&gt;|   |&lt;----- |+4| = 4 -----&gt;|</pre>
       </div>
 
       <h2>Desarrollo y conceptos clave</h2>
@@ -362,7 +446,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
     </article>
 
     <!-- LECCIÓN 2 -->
-    <article class="lesson" id="L2" hidden>
+    <article class="lesson" id="L2" data-eje="1" hidden>
       <div class="meta-bar">
         <span>Eje 1 · Números</span>
         <span>Tema 2 de 10 · OA 2 · OA 3</span>
@@ -380,6 +464,15 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
           <span class="chip">División de decimales</span>
           <span class="chip">Problemas y operatoria combinada</span>
         </div>
+      </div>
+
+      <div class="arte-simbolos" aria-label="Modelo fraccionario hecho con números y símbolos">
+        <div class="arte-cabecera">Representación simbólica · 3/4 = 0,75 = 75%</div>
+        <pre class="arte-pre">+-------+-------+-------+-------+
+|  1/4  |  1/4  |  1/4  |  1/4  |  =  1 entero (1,00)
++-------+-------+-------+-------+
+|///////// 3/4 = 0,75 /////////|       |
++-------------------------------+-------+</pre>
       </div>
 
       <h2>Desarrollo y conceptos clave</h2>
@@ -440,7 +533,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
     </article>
 
     <!-- LECCIÓN 3 -->
-    <article class="lesson" id="L3" hidden>
+    <article class="lesson" id="L3" data-eje="1" hidden>
       <div class="meta-bar">
         <span>Eje 1 · Números</span>
         <span>Tema 3 de 10 · OA 4</span>
@@ -457,6 +550,14 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
           <span class="chip">Qué porcentaje es una cantidad de otra</span>
           <span class="chip">Aumentos, descuentos e IVA ($19\%$)</span>
         </div>
+      </div>
+
+      <div class="arte-simbolos" aria-label="Cuadrícula porcentual hecha con números y símbolos">
+        <div class="arte-cabecera">Representación simbólica · 25% = 25/100 = 0,25</div>
+        <pre class="arte-pre">%%%% %%%% %%%% %%%% %%%%   &lt;-- 25 de 100 (25%)
+.... .... .... .... ....   &lt;-- 75 de 100 (75% restante)
+0%------25%------50%------75%------100%
+|========|                          (1/4 del total)</pre>
       </div>
 
       <h2>Desarrollo y conceptos clave</h2>
@@ -516,7 +617,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
     </article>
 
     <!-- LECCIÓN 4 -->
-    <article class="lesson" id="L4" hidden>
+    <article class="lesson" id="L4" data-eje="2" hidden>
       <div class="meta-bar">
         <span>Eje 2 · Álgebra y funciones</span>
         <span>Tema 4 de 10 · OA 6 · OA 7 · OA 9</span>
@@ -533,6 +634,18 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
           <span class="chip">Reducción de términos semejantes</span>
           <span class="chip">Ecuaciones e inecuaciones lineales</span>
         </div>
+      </div>
+
+      <div class="arte-simbolos" aria-label="Balanza de ecuación lineal hecha con números y símbolos">
+        <div class="arte-cabecera">Representación simbólica · Equilibrio 2x + 4 = 12</div>
+        <pre class="arte-pre">      [x] [x] [1][1][1][1]   ===   [1][1][1][1][1][1][1][1][1][1][1][1]
+      =====================         =====================================
+                \                                   /
+                 \                                 /
+                  +---------------(0)-------------+
+                                  / \
+                                 /   \
+                         =====  /     \  =====</pre>
       </div>
 
       <h2>Desarrollo y conceptos clave</h2>
@@ -591,7 +704,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
     </article>
 
     <!-- LECCIÓN 5 -->
-    <article class="lesson" id="L5" hidden>
+    <article class="lesson" id="L5" data-eje="2" hidden>
       <div class="meta-bar">
         <span>Eje 2 · Álgebra y funciones</span>
         <span>Tema 5 de 10 · OA 8</span>
@@ -608,6 +721,17 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
           <span class="chip">Proporcionalidad inversa ($x \cdot y = k$)</span>
           <span class="chip">Representación tabular y gráfica</span>
         </div>
+      </div>
+
+      <div class="arte-simbolos" aria-label="Gráficos de proporcionalidad directa e inversa con símbolos">
+        <div class="arte-cabecera">Representación simbólica · Directa (recta) vs. Inversa (curva)</div>
+        <pre class="arte-pre">DIRECTA (y / x = k)               INVERSA (x * y = k)
+  ^        /                          ^
+  |       /                           | ..
+  |      /                            |   ..
+  |     /                             |     ...
+  |    /                              |        ....
+  +--------&gt;                          +------------&gt;</pre>
       </div>
 
       <h2>Desarrollo y conceptos clave</h2>
@@ -664,7 +788,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
     </article>
 
     <!-- LECCIÓN 6 -->
-    <article class="lesson" id="L6" hidden>
+    <article class="lesson" id="L6" data-eje="3" hidden>
       <div class="meta-bar">
         <span>Eje 3 · Geometría</span>
         <span>Tema 6 de 10 · OA 14</span>
@@ -681,6 +805,18 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
           <span class="chip">Concepto y componentes de un vector</span>
           <span class="chip">Traslación de puntos y polígonos</span>
         </div>
+      </div>
+
+      <div class="arte-simbolos" aria-label="Plano cartesiano y vector hechos con números y símbolos">
+        <div class="arte-cabecera">Representación simbólica · Plano (X, Y) y vector v = (+3, +2)</div>
+        <pre class="arte-pre">              ^  Y
+      II (-,+) |  I (+,+)
+               |        * P'(4, 3)
+               |       /  ^
+        -------+------/---+----&gt; X
+               |     /   (0,0)
+     III (-,-) |    * P(1, 1)
+               |  IV (+,-)</pre>
       </div>
 
       <h2>Desarrollo y conceptos clave</h2>
@@ -739,7 +875,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
     </article>
 
     <!-- LECCIÓN 7 -->
-    <article class="lesson" id="L7" hidden>
+    <article class="lesson" id="L7" data-eje="3" hidden>
       <div class="meta-bar">
         <span>Eje 3 · Geometría</span>
         <span>Tema 7 de 10 · OA 11</span>
@@ -756,6 +892,20 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
           <span class="chip">Perímetro de la circunferencia ($P = 2\pi r$)</span>
           <span class="chip">Área del círculo ($A = \pi r^2$)</span>
         </div>
+      </div>
+
+      <div class="arte-simbolos" aria-label="Símbolo Pi hecho con comillas y circunferencia con símbolos">
+        <div class="arte-cabecera">Representación simbólica · Pi con comillas ´´ y circunferencia</div>
+        <pre class="arte-pre">´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´´
+   ´´        ´´                 ........
+   ´´        ´´              ...        ...
+   ´´        ´´            ..     r       ..
+   ´´        ´´           .      +------*   .
+   ´´        ´´           .        centro   .
+   ´´        ´´            ..               ..
+   ´´        ´´              ...        ...
+   ´´        ´´                 ........
+3 , 1415926535...          P = 2 * pi * r   |   A = pi * r^2</pre>
       </div>
 
       <h2>Desarrollo y conceptos clave</h2>
@@ -814,7 +964,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
     </article>
 
     <!-- LECCIÓN 8 -->
-    <article class="lesson" id="L8" hidden>
+    <article class="lesson" id="L8" data-eje="3" hidden>
       <div class="meta-bar">
         <span>Eje 3 · Geometría</span>
         <span>Tema 8 de 10 · OA 12</span>
@@ -831,6 +981,16 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
           <span class="chip">Alturas y ortocentro</span>
           <span class="chip">Transversales de gravedad y baricentro</span>
         </div>
+      </div>
+
+      <div class="arte-simbolos" aria-label="Triángulo con altura hecha con números y símbolos">
+        <div class="arte-cabecera">Representación simbólica · Triángulo y altura (90°)</div>
+        <pre class="arte-pre">              /\
+             /  \
+            / |  \
+           /  |h  \
+          /   |    \
+         +----+-----+  &lt;-- 90° en la base</pre>
       </div>
 
       <h2>Desarrollo y conceptos clave</h2>
@@ -889,7 +1049,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
     </article>
 
     <!-- LECCIÓN 9 -->
-    <article class="lesson" id="L9" hidden>
+    <article class="lesson" id="L9" data-eje="4" hidden>
       <div class="meta-bar">
         <span>Eje 4 · Probabilidad y estadística</span>
         <span>Tema 9 de 10 · OA 15 · OA 16</span>
@@ -906,6 +1066,17 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
           <span class="chip">Frecuencia relativa ($f_r$) y porcentual ($f_r\%$)</span>
           <span class="chip">Gráficos de barras, circulares y de líneas</span>
         </div>
+      </div>
+
+      <div class="arte-simbolos" aria-label="Gráfico de barras hecho con números y símbolos">
+        <div class="arte-cabecera">Representación simbólica · Gráfico de frecuencias</div>
+        <pre class="arte-pre">f
+8 |        ####
+6 |  ####  ####        ####
+4 |  ####  ####  ####  ####
+2 |  ####  ####  ####  ####  ####
+0 +-----------------------------&gt;
+     A     B     C     D     E</pre>
       </div>
 
       <h2>Desarrollo y conceptos clave</h2>
@@ -963,7 +1134,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
     </article>
 
     <!-- LECCIÓN 10 -->
-    <article class="lesson" id="L10" hidden>
+    <article class="lesson" id="L10" data-eje="4" hidden>
       <div class="meta-bar">
         <span>Eje 4 · Probabilidad y estadística</span>
         <span>Tema 10 de 10 · OA 18 · OA 19</span>
@@ -980,6 +1151,15 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
           <span class="chip">Regla de Laplace ($P(A) = \frac{\text{favorables}}{\text{posibles}}$)</span>
           <span class="chip">Escala de probabilidad ($0$ a $1$)</span>
         </div>
+      </div>
+
+      <div class="arte-simbolos" aria-label="Dado y escala de probabilidad hechos con números y símbolos">
+        <div class="arte-cabecera">Representación simbólica · Espacio muestral {1,2,3,4,5,6}</div>
+        <pre class="arte-pre">+-------+   0.0 ======= 0.5 ======= 1.0
+| *   * |   imposible   50%        seguro
+|   *   |   (0/6)      (3/6)      (6/6)
+| *   * |
++-------+</pre>
       </div>
 
       <h2>Desarrollo y conceptos clave</h2>
@@ -1040,18 +1220,28 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
   </main>
 </div>
 
-<footer>© <span id="year"></span> Profe Boris · Matemática y computación</footer>
+<footer>© <span id="year"></span> Mr. Boris · Matemática y computación</footer>
 
 <script>
-// Muestra la lección seleccionada por hash (ej: basico-7.html#L4) y marca su enlace activo
+// Muestra la lección seleccionada por hash (ej: basico-7.html#L4), despliega su eje y marca el enlace activo
 function mostrar(scroll) {
   let id = location.hash.slice(1);
   const arts = document.querySelectorAll('.lesson');
-  let hay = false;
-  arts.forEach(a => { if (a.id === id) hay = true; });
-  if (!hay) id = 'L1';
+  let artActiva = null;
+  arts.forEach(a => { if (a.id === id) artActiva = a; });
+  if (!artActiva) {
+    id = 'L1';
+    artActiva = document.getElementById('L1');
+  }
 
   arts.forEach(a => { a.hidden = (a.id !== id); });
+
+  // Despliega el eje de la lección activa
+  const ejeId = artActiva ? artActiva.dataset.eje : '1';
+  document.querySelectorAll('.eje-grupo').forEach(grp => {
+    grp.open = (grp.dataset.eje === ejeId);
+  });
+
   document.querySelectorAll('.side a.tema-link').forEach(l => {
     l.classList.toggle('on', l.getAttribute('href') === '#' + id);
   });
