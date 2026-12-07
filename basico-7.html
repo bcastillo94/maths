@@ -3,168 +3,1053 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Contenidos, ejemplos y recursos de Matemática para 7° básico: Números, Álgebra, Geometría y Probabilidad.">
 <title>Profe Boris | Matemática 7° básico</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0}
-html{scroll-behavior:smooth}
+:root{
+  --cielo:#1262B0;
+  --azul:#4B5BFF;
+  --violeta:#5519FF;
+  --tinta:#111014;
+  --gris:#66656D;
+  --fondo:#F7F6F2;
+  --borde:#E6E4DD;
+  --serif:'Fraunces',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.65 Inter,system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
-.h{font-family:'Newsreader',Georgia,serif;font-weight:500;margin:0}
-.plaid{height:14px;background:repeating-linear-gradient(90deg,#5A2030 0 28px,#F3EEE4 28px 34px,#B8892B 34px 40px,#F3EEE4 40px 46px)}
-.uh{display:flex;align-items:center;gap:10px;margin:22px 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#762F40;font-weight:600}
-.uh:first-child{margin-top:0}
-.un{width:24px;height:24px;border-radius:50%;background:#762F40;color:#FFFCF6;display:inline-flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:0}
-.sl{display:flex;align-items:flex-start;gap:10px;width:100%;box-sizing:border-box;padding:8px 12px;border:0;border-radius:10px;background:transparent;font:inherit;font-size:15px;color:#5E4A3C;text-align:left;cursor:pointer}
-.sl:hover{background:#F3EEE4;color:#762F40}
-.sl i{flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:#D9C6A5}
-.sl.on{background:#762F40;color:#FFFCF6}
-.sl.on i{background:#E8C873}
-.box{border-radius:14px;padding:16px 18px;margin-top:16px}
-.lab{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:6px}
-.nv{border:1px solid #E4D5BC;background:#FFFCF6;border-radius:12px;padding:10px 16px;font:inherit;font-weight:600;color:#762F40;cursor:pointer}
-.nv:hover{border-color:#762F40}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--violeta);outline-offset:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.02em;margin:0}
+
+.wrap{width:min(1140px,100% - 32px);margin:auto}
+
+/* Barra superior estilo index.html */
+header{position:fixed;inset:12px 0 auto;z-index:30}
+nav{
+  display:flex;align-items:center;gap:4px;
+  width:min(740px,100% - 24px);margin:auto;padding:7px 10px;
+  background:#fff;border-radius:99px;box-shadow:0 8px 28px #11101422
+}
+nav .marca{display:flex;align-items:center;gap:8px;margin-right:auto;font-weight:600;white-space:nowrap}
+nav img{width:36px;height:36px;object-fit:contain}
+nav div{display:flex;overflow-x:auto}
+nav div a{padding:7px 14px;border-radius:99px;color:var(--gris);font-size:14px;font-weight:500;white-space:nowrap;transition:.2s}
+nav div a:hover{background:#EEEDEA;color:var(--tinta)}
+
+/* Cabecera del curso */
+.curso-hero{
+  position:relative;overflow:hidden;
+  padding:116px 0 64px;color:#fff;
+  background:linear-gradient(135deg,var(--cielo) 0%,var(--azul) 65%,var(--violeta) 100%);
+}
+.curso-hero::after{
+  content:"";position:absolute;inset:auto 0 0;height:44px;
+  background:linear-gradient(transparent,var(--fondo));
+}
+.migas{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:99px;
+  background:#ffffff24;border:1px solid #ffffff44;
+  font-size:13px;font-weight:500;margin-bottom:16px;
+}
+.migas a:hover{text-decoration:underline}
+.curso-hero h1{font-size:clamp(36px,6vw,64px);margin-bottom:10px}
+.curso-hero p{font-size:18px;max-width:56ch;margin:0;color:#ffffffeb}
+
+/* Estructura principal: Sidebar + Contenido */
+.layout{
+  display:grid;
+  grid-template-columns:300px minmax(0,1fr);
+  gap:28px;
+  align-items:start;
+  padding:24px 0 80px;
+}
+.side{
+  background:#fff;
+  border:1px solid var(--borde);
+  border-radius:26px;
+  padding:20px;
+  box-shadow:0 12px 32px #1110140d;
+}
+@media(min-width:920px){
+  .side{position:sticky;top:88px;max-height:calc(100vh - 108px);overflow-y:auto}
+}
+.eje-titulo{
+  display:flex;align-items:center;gap:10px;
+  margin:20px 0 8px;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--cielo);font-weight:700;
+}
+.eje-titulo:first-child{margin-top:0}
+.eje-num{
+  width:24px;height:24px;border-radius:50%;
+  background:var(--azul);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;flex:none;
+}
+.tema-link{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:9px 12px;margin-bottom:4px;border-radius:14px;
+  font-size:14px;font-weight:500;color:var(--tinta);
+  transition:.2s;
+}
+.tema-link:hover{background:#F0EFF8;color:var(--violeta)}
+.tema-link i{
+  flex:none;width:8px;height:8px;margin-top:7px;
+  border-radius:50%;background:#CBD5E1;transition:.2s;
+}
+.tema-link.on{background:var(--violeta);color:#fff;box-shadow:0 6px 18px #5519FF33}
+.tema-link.on i{background:#FFCC00}
+
+/* Tarjeta de cada lección */
+.lesson{
+  background:#fff;
+  border:1px solid var(--borde);
+  border-radius:28px;
+  padding:clamp(24px,4vw,40px);
+  box-shadow:0 16px 40px #1110140f;
+  animation:subir .35s ease-out;
+}
 .lesson[hidden]{display:none}
-@media (min-width:900px){.side{position:sticky;top:16px}}
+@keyframes subir{from{opacity:0;transform:translateY(14px)}}
+
+.meta-bar{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;
+  padding:10px 16px;border-radius:14px;
+  background:#EEF2FF;color:var(--azul);
+  font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+}
+.meta-bar span:last-child{color:var(--gris);font-weight:600}
+
+.lesson h1{font-size:clamp(30px,4.2vw,46px);margin:20px 0 12px;color:var(--tinta)}
+.intro{font-size:17px;color:#383740;margin:0 0 22px}
+
+/* Chips de subtemas */
+.subtemas-wrap{margin-bottom:26px}
+.subtemas-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gris);margin-bottom:8px}
+.subtemas-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  padding:6px 13px;border-radius:99px;
+  background:var(--fondo);border:1px solid var(--borde);
+  font-size:13px;font-weight:500;color:var(--tinta);
+}
+
+.lesson h2{font-size:26px;margin:28px 0 14px;color:var(--tinta)}
+
+.conceptos{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.conceptos li{
+  padding:14px 18px;border-radius:16px;
+  background:var(--fondo);border:1px solid var(--borde);
+}
+.conceptos li b{color:var(--cielo)}
+
+/* Cajas de ejemplos, vida diaria y dato curioso */
+.box{border-radius:18px;padding:18px 20px;margin-top:18px}
+.lab{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+.box-ejemplos{background:#F5F7FF;border:1px solid #DCE3FF}
+.box-ejemplos .lab{color:var(--azul)}
+.ej-grid{display:grid;gap:8px;font-size:15px}
+.ej-item{padding:8px 12px;background:#fff;border-radius:10px;border:1px solid #E5E9FF}
+
+.box-vida{background:#F0FDF4;border:1px solid #BBF7D0}
+.box-vida .lab{color:#15803D}
+
+.box-dato{background:#FFFBEB;border:1px solid #FDE68A}
+.box-dato .lab{color:#B45309}
+
+/* Sección de recursos por tema (Guías, Presentaciones, Videos) */
+.recursos-tema{
+  margin-top:32px;padding-top:26px;
+  border-top:2px dashed var(--borde);
+}
+.recursos-tema h3{font-size:24px;margin-bottom:6px}
+.recursos-tema p.rec-desc{margin:0 0 16px;font-size:14px;color:var(--gris)}
+.rec-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.rec-card{
+  display:flex;flex-direction:column;gap:6px;
+  padding:16px;border-radius:18px;
+  background:var(--fondo);border:1px solid var(--borde);
+  transition:.2s;
+}
+.rec-card.disponible{background:#fff;border-color:#C7D2FE}
+.rec-card.disponible:hover{transform:translateY(-3px);box-shadow:0 10px 24px #4B5BFF22;border-color:var(--violeta)}
+.rec-badge{
+  align-self:flex-start;
+  padding:3px 10px;border-radius:99px;
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  background:#E2E8F0;color:#475569;
+}
+.rec-card.disponible .rec-badge{background:#EEF2FF;color:var(--violeta)}
+.rec-card strong{font-size:16px;color:var(--tinta)}
+.rec-card span{font-size:13px;color:var(--gris);line-height:1.45}
+
+/* Navegación anterior / siguiente */
+.nav-lecciones{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
+  margin-top:30px;padding-top:20px;border-top:1px solid var(--borde);
+}
+.nv{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--borde);background:#fff;
+  border-radius:99px;padding:11px 20px;
+  font-weight:600;font-size:14px;color:var(--tinta);
+  transition:.2s;
+}
+.nv:hover{background:var(--violeta);color:#fff;border-color:var(--violeta)}
+
+footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;border-top:1px solid var(--borde)}
+
+@media(max-width:920px){
+  .layout{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .rec-grid{grid-template-columns:1fr}
+  nav .marca span{display:none}
+  nav div a{padding:7px 9px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div style="font-family:'Instrument Sans',system-ui,sans-serif;color:#3B2A22;background:#FBF9F5;line-height:1.6">
-<header style="background:#762F40;color:#FFFCF6">
-<div style="max-width:1120px;margin:0 auto;padding:14px 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
-<a href="index.html" style="display:flex;align-items:center;gap:12px"><img src="./alm.png" alt="Escudo del colegio" style="height:48px;width:auto"><span class="h" style="font-size:25px">Profe Boris</span></a>
-<nav aria-label="Principal" style="display:flex;flex-wrap:wrap;gap:24px;font-size:15px"><a href="index.html">Cursos</a><a href="index.html#paes">PAES</a><a href="index.html#recursos">Materiales</a></nav>
-</div><div class="plaid"></div></header>
-<div style="max-width:1120px;margin:0 auto;padding:28px 28px 0;font-size:14px;color:#5E4A3C"><a href="index.html" style="color:#762F40;font-weight:600">Cursos</a> / Enseñanza básica / 7° básico</div>
-<div style="max-width:1120px;margin:0 auto;padding:20px 28px 56px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
-<aside class="side" aria-label="Contenidos de 7° básico" style="flex:1 1 250px;max-width:300px"><div class="uh"><span class="un">1</span>Números</div><a class="sl" href="#L1"><i></i><span>Números enteros</span></a><a class="sl" href="#L2"><i></i><span>Fracciones y números decimales</span></a><a class="sl" href="#L3"><i></i><span>Porcentajes</span></a><div class="uh"><span class="un">2</span>Álgebra y funciones</div><a class="sl" href="#L4"><i></i><span>Álgebra</span></a><a class="sl" href="#L5"><i></i><span>Relaciones proporcionales</span></a><div class="uh"><span class="un">3</span>Geometría</div><a class="sl" href="#L6"><i></i><span>Posición y desplazamiento</span></a><a class="sl" href="#L7"><i></i><span>Círculo y circunferencia</span></a><a class="sl" href="#L8"><i></i><span>Construcciones geométricas</span></a><div class="uh"><span class="un">4</span>Probabilidad y estadística</div><a class="sl" href="#L9"><i></i><span>Organización y representación de datos</span></a><a class="sl" href="#L10"><i></i><span>Probabilidad</span></a></aside>
-<main id="contenido" style="flex:3 1 480px;min-width:0">
-<article class="lesson" id="L1" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 1 · Números</span><span style="color:#5E4A3C;letter-spacing:.04em">Lección 1 de 10 · OA 1</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Números enteros</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">Los números enteros (ℤ) amplían a los naturales con los números negativos. Sirven para representar cantidades que van en dos sentidos opuestos: ganar o perder, subir o bajar, sobre o bajo cero.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Conjunto ℤ.</b> ℤ = {…, −2, −1, 0, 1, 2, …}. El opuesto de a es −a, y el valor absoluto |a| es su distancia al 0 en la recta numérica.</li><li style="margin:0 0 10px"><b>Orden.</b> Es mayor el número que está más a la derecha en la recta. Todo negativo es menor que 0 y que cualquier positivo. Entre dos negativos, es menor el de mayor valor absoluto.</li><li style="margin:0 0 10px"><b>Adición.</b> Con signos iguales se suman los valores absolutos y se conserva el signo. Con signos distintos se restan y se conserva el signo del que tiene mayor valor absoluto.</li><li style="margin:0 0 10px"><b>Sustracción.</b> Restar es sumar el opuesto: a − b = a + (−b).</li><li style="margin:0 0 10px"><b>Ejercicios combinados.</b> Se resuelven primero los paréntesis y luego de izquierda a derecha.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>−5 + 8 = 3</div><div>4 − (−3) = 4 + 3 = 7</div><div>−2 − 6 = −8</div><div>−7 < −3, porque −7 está más a la izquierda</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>En una ciudad del sur la mínima fue −3 °C y durante el día la temperatura subió 9 °C. La temperatura máxima fue −3 + 9 = 6 °C.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div>En la antigua China se usaban varillas de distinto color para representar cantidades positivas y negativas al hacer cálculos.</div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><span></span><a class="nv" href="#L2">Fracciones y números decimales →</a></div>
-</article>
-<article class="lesson" id="L2" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 1 · Números</span><span style="color:#5E4A3C;letter-spacing:.04em">Lección 2 de 10 · OA 2 · OA 3</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Fracciones y números decimales</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">Para multiplicar y dividir cantidades que no son enteras usamos fracciones y números decimales. Son dos formas de escribir un mismo número, y conviene saber pasar de una a otra.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Multiplicación de fracciones.</b> (a/b) · (c/d) = (a · c)/(b · d). Conviene simplificar antes de multiplicar.</li><li style="margin:0 0 10px"><b>División de fracciones.</b> (a/b) ÷ (c/d) = (a/b) · (d/c). Se multiplica por el inverso de la segunda fracción.</li><li style="margin:0 0 10px"><b>Multiplicación de decimales.</b> Se multiplica como si fueran enteros y la coma se ubica sumando los decimales de ambos factores.</li><li style="margin:0 0 10px"><b>División de decimales.</b> Se multiplica dividendo y divisor por 10, 100, … hasta que el divisor sea entero.</li><li style="margin:0 0 10px"><b>Operaciones combinadas.</b> Se respeta la prioridad de las operaciones y se trabaja con todos los números en la misma forma, fracción o decimal.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>2/3 · 3/4 = 6/12 = 1/2</div><div>1/2 ÷ 1/4 = 1/2 · 4/1 = 2</div><div>0,5 · 0,4 = 0,20</div><div>3,6 ÷ 0,4 = 36 ÷ 4 = 9</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Una receta de pan usa 3/4 kg de harina. Si solo preparas 2/3 de la receta, necesitas 3/4 · 2/3 = 1/2 kg de harina.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div>Los antiguos egipcios escribían casi todas las fracciones como sumas de fracciones con numerador 1. Lo muestra el papiro Rhind, de hace unos 3.600 años.</div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L1">← Números enteros</a><a class="nv" href="#L3">Porcentajes →</a></div>
-</article>
-<article class="lesson" id="L3" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 1 · Números</span><span style="color:#5E4A3C;letter-spacing:.04em">Lección 3 de 10 · OA 4</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Porcentajes</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">Un porcentaje compara una cantidad con 100. Lo usamos para hablar de descuentos, intereses, resultados de encuestas y mucho más.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Definición.</b> p % = p/100. Por ejemplo, 25 % = 25/100 = 0,25 = 1/4. Se puede representar en una cuadrícula de 100 cuadritos.</li><li style="margin:0 0 10px"><b>Porcentaje de una cantidad.</b> p % de N = N · p/100.</li><li style="margin:0 0 10px"><b>¿Qué porcentaje es a de b?</b> (a/b) · 100.</li><li style="margin:0 0 10px"><b>Aumentos y descuentos.</b> Aumentar un p % es multiplicar por (1 + p/100). Descontar un p % es multiplicar por (1 − p/100).</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>20 % de 150 = 150 · 0,20 = 30</div><div>12 de 48 → 12/48 = 0,25 → 25 %</div><div>Aumentar 15 % a 80: 80 · 1,15 = 92</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Una polera cuesta $12.000 y tiene 25 % de descuento. Pagas el 75 %: 12.000 · 0,75 = $9.000.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div>La palabra viene del latín per centum, que significa «por cada cien».</div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L2">← Fracciones y números decimales</a><a class="nv" href="#L4">Álgebra →</a></div>
-</article>
-<article class="lesson" id="L4" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 2 · Álgebra y funciones</span><span style="color:#5E4A3C;letter-spacing:.04em">Lección 4 de 10 · OA 6 · OA 7</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Álgebra</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">El álgebra usa letras para representar números desconocidos o que cambian. Así podemos escribir reglas generales que sirven para muchos casos a la vez.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Lenguaje algebraico.</b> Una variable es una letra que representa un número. «El doble de n, aumentado en 3» se escribe 2n + 3.</li><li style="margin:0 0 10px"><b>Términos semejantes.</b> Tienen la misma parte literal, como 3x y 5x. Se reducen sumando o restando sus coeficientes: ax + bx = (a + b)x.</li><li style="margin:0 0 10px"><b>Valorización.</b> Consiste en reemplazar las letras por números y calcular el resultado.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>3x + 5x − 2x = 6x</div><div>2x + 3y − x + 4y = x + 7y</div><div>Valorizar 2x + 3 con x = 5: 2 · 5 + 3 = 13</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Un servicio de arriendo de bicicletas cobra $1.000 fijos más $200 por hora. El costo se escribe 1.000 + 200h. Por 3 horas pagas 1.000 + 200 · 3 = $1.600.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div>La palabra «álgebra» viene del árabe al-jabr, que aparece en el título de un libro del matemático Al-Juarismi, del siglo IX.</div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L3">← Porcentajes</a><a class="nv" href="#L5">Relaciones proporcionales →</a></div>
-</article>
-<article class="lesson" id="L5" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 2 · Álgebra y funciones</span><span style="color:#5E4A3C;letter-spacing:.04em">Lección 5 de 10 · OA 8</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Relaciones proporcionales</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">Dos cantidades están relacionadas proporcionalmente cuando, al cambiar una, la otra cambia de manera regular. Hay proporcionalidad directa e inversa.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Razón y proporción.</b> Una razón compara dos cantidades: a : b = a/b. Una proporción es la igualdad de dos razones, a/b = c/d, y se cumple a · d = b · c.</li><li style="margin:0 0 10px"><b>Proporcionalidad directa.</b> El cociente y/x = k es constante, es decir, y = kx. Si una cantidad se duplica, la otra también. Su gráfico es una recta que pasa por el origen.</li><li style="margin:0 0 10px"><b>Proporcionalidad inversa.</b> El producto x · y = k es constante. Si una cantidad se duplica, la otra se reduce a la mitad. Su gráfico es una curva.</li><li style="margin:0 0 10px"><b>Aplicaciones.</b> Se resuelven con tablas de valores, regla de tres, escalas y porcentajes.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>Directa: 3 kg cuestan $2.400, así que 1 kg cuesta $800 y 5 kg cuestan $4.000</div><div>Inversa: 4 obreros hacen una obra en 6 días. Como 4 · 6 = 24, 8 obreros la hacen en 3 días</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Un bus avanza a rapidez constante y recorre 90 km en 1,5 h. En 4 h recorre 240 km (directa). Para hacer el mismo viaje de 120 km, a mayor rapidez se necesita menos tiempo (inversa).</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div>Dos cantidades están en proporción áurea cuando su razón es cercana a 1,618. El texto del estudiante invita a investigar dónde aparece en la naturaleza.</div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L4">← Álgebra</a><a class="nv" href="#L6">Posición y desplazamiento →</a></div>
-</article>
-<article class="lesson" id="L6" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 3 · Geometría</span><span style="color:#5E4A3C;letter-spacing:.04em">Lección 6 de 10 · OA 14</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Posición y desplazamiento</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">Para indicar dónde está un punto y cómo se mueve necesitamos un sistema de referencia. El plano cartesiano y los vectores nos permiten describir posiciones y desplazamientos con números.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Plano cartesiano.</b> Está formado por dos rectas numéricas perpendiculares, el eje X (horizontal) y el eje Y (vertical), que se cruzan en el origen (0, 0).</li><li style="margin:0 0 10px"><b>Par ordenado.</b> Cada punto se ubica con (x, y): primero se avanza x en horizontal y luego y en vertical.</li><li style="margin:0 0 10px"><b>Cuadrantes.</b> I (+, +), II (−, +), III (−, −) y IV (+, −).</li><li style="margin:0 0 10px"><b>Vector.</b> Representa un desplazamiento con dirección, sentido y longitud. El vector (a, b) mueve un punto a unidades en horizontal y b en vertical, así que P(x, y) pasa a P′(x + a, y + b).</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>(3, −2) está en el cuadrante IV</div><div>Trasladar A(2, 1) con el vector (3, −4): A′ = (2 + 3, 1 − 4) = (5, −3)</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>En un mapa cuadriculado del colegio, la biblioteca está en (4, 2) y el patio en (1, 5). Para ir de la biblioteca al patio te mueves con el vector (−3, 3): 3 a la izquierda y 3 hacia arriba.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div>El plano cartesiano se llama así por René Descartes, cuyo nombre en latín era Cartesius.</div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L5">← Relaciones proporcionales</a><a class="nv" href="#L7">Círculo y circunferencia →</a></div>
-</article>
-<article class="lesson" id="L7" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 3 · Geometría</span><span style="color:#5E4A3C;letter-spacing:.04em">Lección 7 de 10 · OA 11</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Círculo y circunferencia</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">La circunferencia y el círculo aparecen en ruedas, relojes y monedas. Aunque se parecen, no son lo mismo: una es la curva y el otro es la superficie.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Definiciones.</b> La circunferencia es el conjunto de puntos que están a una misma distancia, el radio r, de un punto fijo llamado centro. El círculo es la región que ella encierra, con la circunferencia incluida. El diámetro es d = 2r.</li><li style="margin:0 0 10px"><b>Perímetro.</b> En toda circunferencia, P/d es el mismo número, π ≈ 3,14. Por eso P = 2πr = πd.</li><li style="margin:0 0 10px"><b>Área del círculo.</b> A = πr².</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>Con r = 5 cm: P ≈ 2 · 3,14 · 5 = 31,4 cm</div><div>Con r = 5 cm: A ≈ 3,14 · 25 = 78,5 cm²</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Una rueda de bicicleta de 60 cm de diámetro avanza, en cada vuelta completa, π · 60 ≈ 188,4 cm.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div>El número π tiene infinitos decimales sin un patrón que se repita. El 14 de marzo se celebra el Día de π, porque se escribe 3/14.</div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L6">← Posición y desplazamiento</a><a class="nv" href="#L8">Construcciones geométricas →</a></div>
-</article>
-<article class="lesson" id="L8" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 3 · Geometría</span><span style="color:#5E4A3C;letter-spacing:.04em">Lección 8 de 10 · OA 12</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Construcciones geométricas</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">Con regla y compás, o con un software de geometría, se pueden construir rectas, puntos y figuras con propiedades especiales. Son la base para estudiar los triángulos.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Rectas paralelas y perpendiculares.</b> Las paralelas nunca se cortan. Las perpendiculares se cortan formando ángulos de 90°.</li><li style="margin:0 0 10px"><b>Congruencia.</b> Dos figuras son congruentes si tienen la misma forma y el mismo tamaño. Dos triángulos lo son si cumplen LLL, LAL o ALA.</li><li style="margin:0 0 10px"><b>Simetral o mediatriz.</b> Es la recta perpendicular a un segmento en su punto medio. Sus puntos están a igual distancia de los extremos.</li><li style="margin:0 0 10px"><b>Bisectriz.</b> Divide un ángulo en dos ángulos iguales. Sus puntos están a igual distancia de los lados del ángulo.</li><li style="margin:0 0 10px"><b>Altura.</b> Es el segmento perpendicular desde un vértice al lado opuesto o a su prolongación.</li><li style="margin:0 0 10px"><b>Transversal de gravedad.</b> Une un vértice con el punto medio del lado opuesto. Las tres se cortan en el centro de gravedad del triángulo.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>Dos triángulos con lados de 3, 4 y 5 cm son congruentes por LLL</div><div>La simetral de un segmento de 8 cm pasa a 4 cm de cada extremo</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Quieres instalar un banderín a igual distancia de dos casas A y B. Debes ubicarlo sobre la simetral del segmento AB.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div>Si recortas un triángulo de cartón y lo apoyas en su centro de gravedad, se mantiene en equilibrio sobre la punta de un lápiz.</div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L7">← Círculo y circunferencia</a><a class="nv" href="#L9">Organización y representación de datos →</a></div>
-</article>
-<article class="lesson" id="L9" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 4 · Probabilidad y estadística</span><span style="color:#5E4A3C;letter-spacing:.04em">Lección 9 de 10 · OA 15 · OA 16</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Organización y representación de datos</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">Para conocer a un grupo grande de personas o cosas, muchas veces se estudia solo una parte. Luego los datos se ordenan en tablas y se muestran en gráficos.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Población y muestra.</b> La población es el conjunto completo que se quiere estudiar. La muestra es una parte de ella y debe ser representativa.</li><li style="margin:0 0 10px"><b>Tablas de frecuencia.</b> La frecuencia absoluta f cuenta cuántas veces aparece un dato. La frecuencia relativa es fr = f/n, con n el total de datos, y multiplicada por 100 da el porcentaje.</li><li style="margin:0 0 10px"><b>Gráficos.</b> Los de barras sirven para categorías, los circulares para partes de un todo y los de líneas para ver cambios en el tiempo.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>6 de 24 estudiantes eligen fútbol: fr = 6/24 = 0,25 = 25 %</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>En una encuesta a 40 estudiantes, 12 llegan en bus. Como 12/40 = 30 %, se estima que cerca del 30 % de todo el curso llega en bus.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div>La palabra «estadística» se relaciona con «estado»: los primeros censos se hacían para saber cuántos habitantes tenía un estado.</div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L8">← Construcciones geométricas</a><a class="nv" href="#L10">Probabilidad →</a></div>
-</article>
-<article class="lesson" id="L10" hidden>
-<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;background:#F3EEE4;border-radius:12px;padding:10px 16px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#762F40"><span>Unidad 4 · Probabilidad y estadística</span><span style="color:#5E4A3C;letter-spacing:.04em">Lección 10 de 10 · OA 18 · OA 19</span></div>
-<h1 class="h" style="font-size:clamp(32px,4.4vw,46px);line-height:1.1;margin:22px 0 12px">Probabilidad</h1>
-<p style="font-size:18px;color:#5E4A3C;margin:0">La probabilidad mide qué tan posible es que ocurra un suceso cuando no podemos predecir el resultado con certeza, como al lanzar un dado.</p>
-<h2 class="h" style="font-size:26px;margin:28px 0 10px">Conceptos clave</h2>
-<ul style="margin:0;padding-left:20px"><li style="margin:0 0 10px"><b>Experimento aleatorio.</b> Es aquel cuyo resultado no se puede predecir con certeza, aunque se conozcan todos los resultados posibles.</li><li style="margin:0 0 10px"><b>Frecuencia relativa.</b> Es el cociente entre las veces que ocurre un suceso y las veces que se repite el experimento. Al repetirlo muchas veces, se acerca a la probabilidad teórica.</li><li style="margin:0 0 10px"><b>Probabilidad.</b> P(A) = casos favorables / casos posibles, y 0 ≤ P(A) ≤ 1. Vale 0 si es imposible y 1 si es seguro, y se puede escribir como fracción, decimal o porcentaje.</li><li style="margin:0 0 10px"><b>Comparar probabilidades.</b> El suceso con mayor probabilidad es el más probable.</li></ul>
-<div class="box" style="background:#FFFCF6;border:1px solid #E4D5BC"><div class="lab" style="color:#762F40">Ejemplos</div><div>Dado de 6 caras: P(par) = 3/6 = 1/2 = 50 %</div><div>P(mayor que 4) = 2/6 = 1/3</div></div>
-<div class="box" style="background:#F3EEE4"><div class="lab" style="color:#762F40">Un ejemplo de la vida diaria</div>Una bolsa tiene 5 bolitas rojas y 3 azules. P(azul) = 3/8 = 37,5 %, así que es más probable sacar una bolita roja.</div>
-<div class="box" style="background:#FFF7E0;border:1px solid #E2C36B"><div class="lab" style="color:#7A5A12">Dato curioso</div>La teoría de la probabilidad nació en el siglo XVII, cuando Pascal y Fermat estudiaron juegos de azar.</div>
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:28px"><a class="nv" href="#L9">← Organización y representación de datos</a><span></span></div>
-</article>
-</main>
+
+<header>
+  <nav aria-label="Principal">
+    <a class="marca" href="index.html"><img src="./alm.png" alt="Escudo del colegio"><span>Profe Boris</span></a>
+    <div>
+      <a href="index.html#niveles">Niveles</a>
+      <a href="index.html#juegos">Juegos</a>
+      <a href="index.html#profe">El profe</a>
+    </div>
+  </nav>
+</header>
+
+<section class="curso-hero">
+  <div class="wrap">
+    <div class="migas">
+      <a href="index.html">Inicio</a>
+      <span>/</span>
+      <a href="index.html#niveles">Middle</a>
+      <span>/</span>
+      <span>7° básico</span>
+    </div>
+    <h1>Matemática 7° básico</h1>
+    <p>Explora los 4 ejes temáticos del año escolar con explicaciones detalladas, subtemas clave, ejemplos resueltos paso a paso y material complementario.</p>
+  </div>
+</section>
+
+<div class="wrap layout">
+  <!-- MENÚ LATERAL POR EJES Y TEMAS -->
+  <aside class="side" aria-label="Ejes y temas de 7° básico">
+    <div class="eje-titulo"><span class="eje-num">1</span>Eje 1 · Números</div>
+    <a class="tema-link" href="#L1"><i></i><span>Números enteros (ℤ)</span></a>
+    <a class="tema-link" href="#L2"><i></i><span>Fracciones y decimales</span></a>
+    <a class="tema-link" href="#L3"><i></i><span>Porcentajes y aplicaciones</span></a>
+
+    <div class="eje-titulo"><span class="eje-num">2</span>Eje 2 · Álgebra y funciones</div>
+    <a class="tema-link" href="#L4"><i></i><span>Lenguaje algebraico y ecuaciones</span></a>
+    <a class="tema-link" href="#L5"><i></i><span>Proporcionalidad directa e inversa</span></a>
+
+    <div class="eje-titulo"><span class="eje-num">3</span>Eje 3 · Geometría</div>
+    <a class="tema-link" href="#L6"><i></i><span>Plano cartesiano y vectores</span></a>
+    <a class="tema-link" href="#L7"><i></i><span>Círculo y circunferencia</span></a>
+    <a class="tema-link" href="#L8"><i></i><span>Construcciones y elementos del triángulo</span></a>
+
+    <div class="eje-titulo"><span class="eje-num">4</span>Eje 4 · Probabilidad y estadística</div>
+    <a class="tema-link" href="#L9"><i></i><span>Tablas de frecuencia y gráficos</span></a>
+    <a class="tema-link" href="#L10"><i></i><span>Probabilidad y frecuencia relativa</span></a>
+  </aside>
+
+  <!-- CONTENIDO DE CADA TEMA -->
+  <main id="contenido">
+
+    <!-- LECCIÓN 1 -->
+    <article class="lesson" id="L1" hidden>
+      <div class="meta-bar">
+        <span>Eje 1 · Números</span>
+        <span>Tema 1 de 10 · OA 1</span>
+      </div>
+      <h1>Números enteros (ℤ)</h1>
+      <p class="intro">El conjunto de los números enteros ($\mathbb{Z}$) surge de la necesidad de representar situaciones cotidianas con sentidos opuestos que los números naturales no alcanzan a cubrir, como temperaturas bajo cero, deudas financieras, profundidades bajo el nivel del mar o años antes de nuestra era.</p>
+
+      <div class="subtemas-wrap">
+        <div class="subtemas-label">Subtemas del programa</div>
+        <div class="subtemas-chips">
+          <span class="chip">Conjunto $\mathbb{Z}$ y recta numérica</span>
+          <span class="chip">Inverso aditivo (opuesto)</span>
+          <span class="chip">Valor absoluto</span>
+          <span class="chip">Orden y comparación en $\mathbb{Z}$</span>
+          <span class="chip">Adición y sustracción en $\mathbb{Z}$</span>
+          <span class="chip">Operaciones combinadas con paréntesis</span>
+        </div>
+      </div>
+
+      <h2>Desarrollo y conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Conjunto $\mathbb{Z}$ y recta numérica.</b> Está formado por los enteros negativos, el cero y los enteros positivos: $\mathbb{Z} = \{\dots, -3, -2, -1, 0, 1, 2, 3, \dots\}$. En la recta numérica horizontal, los negativos se ubican a la izquierda del $0$ y los positivos a la derecha.</li>
+        <li><b>Valor absoluto e inverso aditivo.</b> El valor absoluto $|a|$ representa la distancia entre el número $a$ y el $0$, por lo que siempre es mayor o igual a cero ($|-6| = 6$). El inverso aditivo u opuesto de $a$ es $-a$, y juntos suman cero: $a + (-a) = 0$.</li>
+        <li><b>Relación de orden.</b> Un número entero es mayor que otro si se encuentra más a la derecha en la recta numérica. Todo entero positivo es mayor que $0$, y $0$ es mayor que cualquier entero negativo. Entre dos negativos, es mayor el que está más cerca del $0$ (menor valor absoluto).</li>
+        <li><b>Adición en $\mathbb{Z}$.</b> Si los sumandos tienen igual signo, se suman sus valores absolutos y se mantiene el signo común. Si tienen signos distintos, se restan sus valores absolutos (el mayor menos el menor) y se conserva el signo del número con mayor valor absoluto.</li>
+        <li><b>Sustracción en $\mathbb{Z}$ y operaciones combinadas.</b> Restar un número entero equivale a sumar su inverso aditivo: $a - b = a + (-b)$. En operaciones combinadas, se resuelven primero los paréntesis desde adentro hacia afuera y luego las sumas y restas de izquierda a derecha.</li>
+      </ul>
+
+      <div class="box box-ejemplos">
+        <div class="lab">Ejemplos paso a paso</div>
+        <div class="ej-grid">
+          <div class="ej-item"><strong>Orden:</strong> $-9 &lt; -4 &lt; 0 &lt; 2$, porque $-9$ está más a la izquierda en la recta numérica.</div>
+          <div class="ej-item"><strong>Adición distinto signo:</strong> $-14 + 9 = -(14 - 9) = -5$ (predomina el signo de $-14$).</div>
+          <div class="ej-item"><strong>Sustracción:</strong> $6 - (-8) = 6 + 8 = 14$ (restar $-8$ es sumar su opuesto $+8$).</div>
+          <div class="ej-item"><strong>Combinado:</strong> $-3 - (5 - 9) + (-2) = -3 - (-4) - 2 = -3 + 4 - 2 = -1$.</div>
+        </div>
+      </div>
+
+      <div class="box box-vida">
+        <div class="lab">Aplicación en la vida diaria</div>
+        Un buzo desciende $18\text{ m}$ bajo el nivel del mar ($-18\text{ m}$). Luego sube $7\text{ m}$ para observar un arrecife y vuelve a bajar $4\text{ m}$. Su profundidad final es $-18 + 7 - 4 = -15\text{ m}$, es decir, $15\text{ metros}$ bajo el nivel del mar.
+      </div>
+
+      <div class="box box-dato">
+        <div class="lab">Dato histórico</div>
+        En la antigua China (siglo II a. C.) los matemáticos ya resolvían sistemas de cuentas usando varillas de bambú rojas para representar cantidades positivas (haberes) y negras para cantidades negativas (deudas).
+      </div>
+
+      <section class="recursos-tema" aria-label="Recursos del tema">
+        <h3>Recursos de estudio</h3>
+        <p class="rec-desc">Material complementario para reforzar Números enteros en clases y en casa.</p>
+        <div class="rec-grid">
+          <a class="rec-card disponible" href="./etp1.pdf" target="_blank" rel="noopener">
+            <span class="rec-badge">Disponible · PDF</span>
+            <strong>Guía de ejercicios ETP</strong>
+            <span>Ejercicios tipo prueba con operatoria y problemas en $\mathbb{Z}$.</span>
+          </a>
+          <div class="rec-card">
+            <span class="rec-badge">Próximamente</span>
+            <strong>Presentación de clase</strong>
+            <span>Diapositivas visuales sobre recta numérica, valor absoluto y reglas de signos.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Próximamente</span>
+            <strong>Video explicativo</strong>
+            <span>Cápsula paso a paso resolviendo operaciones combinadas en $\mathbb{Z}$.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-lecciones">
+        <span></span>
+        <a class="nv" href="#L2">Siguiente: Fracciones y decimales →</a>
+      </div>
+    </article>
+
+    <!-- LECCIÓN 2 -->
+    <article class="lesson" id="L2" hidden>
+      <div class="meta-bar">
+        <span>Eje 1 · Números</span>
+        <span>Tema 2 de 10 · OA 2 · OA 3</span>
+      </div>
+      <h1>Fracciones y números decimales</h1>
+      <p class="intro">Las fracciones y los números decimales permiten representar partes de un entero y realizar mediciones exactas. En 7° básico se profundiza en la multiplicación y división entre fracciones positivas y decimales, además de la conversión fluida entre ambas representaciones.</p>
+
+      <div class="subtemas-wrap">
+        <div class="subtemas-label">Subtemas del programa</div>
+        <div class="subtemas-chips">
+          <span class="chip">Conversión fracción ↔ decimal</span>
+          <span class="chip">Multiplicación de fracciones</span>
+          <span class="chip">Inverso multiplicativo y división</span>
+          <span class="chip">Multiplicación de decimales</span>
+          <span class="chip">División de decimales</span>
+          <span class="chip">Problemas y operatoria combinada</span>
+        </div>
+      </div>
+
+      <h2>Desarrollo y conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Relación entre fracción y decimal.</b> Toda fracción $\frac{a}{b}$ ($b \neq 0$) equivale al cociente $a \div b$. Por ejemplo, $\frac{3}{4} = 0,75$ y $0,6 = \frac{6}{10} = \frac{3}{5}$. Transformar todo a un mismo formato facilita los ejercicios combinados.</li>
+        <li><b>Multiplicación de fracciones.</b> Se multiplican numeradores entre sí y denominadores entre sí: $\frac{a}{b} \cdot \frac{c}{d} = \frac{a \cdot c}{b \cdot d}$. Siempre conviene simplificar cruzado antes de multiplicar para trabajar con números más pequeños.</li>
+        <li><b>División de fracciones.</b> Dividir por una fracción equivale a multiplicar por su inverso multiplicativo (recíproco): $\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \cdot \frac{d}{c}$.</li>
+        <li><b>Multiplicación de decimales.</b> Se multiplican los números como si fueran naturales (ignorando las comas) y en el producto final se ubica la coma contando de derecha a izquierda tantas cifras decimales como sumen ambos factores.</li>
+        <li><b>División de decimales.</b> Se amplifican el dividendo y el divisor por la misma potencia de $10$ ($10, 100, 1000\dots$) hasta que el divisor quede como número natural, y luego se divide de forma habitual.</li>
+      </ul>
+
+      <div class="box box-ejemplos">
+        <div class="lab">Ejemplos paso a paso</div>
+        <div class="ej-grid">
+          <div class="ej-item"><strong>Multiplicación de fracciones:</strong> $\frac{4}{9} \cdot \frac{3}{8} = \frac{1}{3} \cdot \frac{1}{2} = \frac{1}{6}$ (simplificando $4$ con $8$ y $3$ con $9$).</div>
+          <div class="ej-item"><strong>División de fracciones:</strong> $\frac{5}{6} \div \frac{10}{3} = \frac{5}{6} \cdot \frac{3}{10} = \frac{15}{60} = \frac{1}{4}$.</div>
+          <div class="ej-item"><strong>Multiplicación decimal:</strong> $1,25 \cdot 0,4 \rightarrow 125 \cdot 4 = 500 \rightarrow 3\text{ decimales} \rightarrow 0,500 = 0,5$.</div>
+          <div class="ej-item"><strong>División decimal:</strong> $4,8 \div 0,16 = (4,8 \cdot 100) \div (0,16 \cdot 100) = 480 \div 16 = 30$.</div>
+        </div>
+      </div>
+
+      <div class="box box-vida">
+        <div class="lab">Aplicación en la vida diaria</div>
+        Tienes un bidón con $4,5\text{ litros}$ de jugo y quieres repartirlo en botellas de $\frac{3}{4}\text{ L}$ ($0,75\text{ L}$). La cantidad de botellas que llenas es $4,5 \div 0,75 = 450 \div 75 = 6\text{ botellas}$.
+      </div>
+
+      <div class="box box-dato">
+        <div class="lab">Dato histórico</div>
+        El matemático flamenco Simon Stevin publicó en 1585 el libro <em>De Thiende</em> («El décimo»), donde popularizó el uso sistemático de los números decimales en Europa para facilitar el comercio y la ingeniería.
+      </div>
+
+      <section class="recursos-tema" aria-label="Recursos del tema">
+        <h3>Recursos de estudio</h3>
+        <p class="rec-desc">Próximos materiales para practicar multiplicación y división racional.</p>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Guía de ejercicios</strong>
+            <span>Problemas de fracciones, decimales y conversiones paso a paso.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Presentación de clase</strong>
+            <span>Modelos gráficos de área para visualizar la multiplicación de fracciones.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Video explicativo</strong>
+            <span>Cómo dividir números decimales sin equivocarse con la coma.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-lecciones">
+        <a class="nv" href="#L1">← Anterior: Números enteros</a>
+        <a class="nv" href="#L3">Siguiente: Porcentajes →</a>
+      </div>
+    </article>
+
+    <!-- LECCIÓN 3 -->
+    <article class="lesson" id="L3" hidden>
+      <div class="meta-bar">
+        <span>Eje 1 · Números</span>
+        <span>Tema 3 de 10 · OA 4</span>
+      </div>
+      <h1>Porcentajes y aplicaciones</h1>
+      <p class="intro">Un porcentaje expresa una razón cuyo consecuente es $100$. Comprender los porcentajes permite interpretar información estadística en noticias, calcular descuentos en tiendas, estimar impuestos como el IVA y analizar variaciones en distintos contextos.</p>
+
+      <div class="subtemas-wrap">
+        <div class="subtemas-label">Subtemas del programa</div>
+        <div class="subtemas-chips">
+          <span class="chip">Representación gráfica, fraccionaria y decimal</span>
+          <span class="chip">Cálculo del $p\%$ de una cantidad</span>
+          <span class="chip">Cálculo del total dado un porcentaje</span>
+          <span class="chip">Qué porcentaje es una cantidad de otra</span>
+          <span class="chip">Aumentos, descuentos e IVA (19%)</span>
+        </div>
+      </div>
+
+      <h2>Desarrollo y conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Múltiples representaciones.</b> Decir $p\%$ significa $\frac{p}{100}$. Por ejemplo, $20\% = \frac{20}{100} = \frac{1}{5} = 0,2$. Conocer equivalencias rápidas ($50\% = \frac{1}{2}$, $25\% = \frac{1}{4}$, $10\% = \frac{1}{10}$) agiliza el cálculo mental.</li>
+        <li><b>Cálculo de porcentaje de un total.</b> Para hallar el $p\%$ de una cantidad $N$, se multiplica $N \cdot \frac{p}{100}$ (o $N$ por su decimal equivalente).</li>
+        <li><b>Cálculo del total o del porcentaje.</b> Si sabes que una parte $a$ corresponde al $p\%$ del total $N$, entonces $N = \frac{a \cdot 100}{p}$. Si quieres saber qué porcentaje representa $a$ de $b$, calculas $\frac{a}{b} \cdot 100\%$.</li>
+        <li><b>Variaciones porcentuales.</b> Aumentar una cantidad en $p\%$ equivale a multiplicar por $(1 + \frac{p}{100})$. Descontar un $p\%$ equivale a multiplicar por $(1 - \frac{p}{100})$.</li>
+      </ul>
+
+      <div class="box box-ejemplos">
+        <div class="lab">Ejemplos paso a paso</div>
+        <div class="ej-grid">
+          <div class="ej-item"><strong>Porcentaje de un número:</strong> $35\%$ de $240 = 240 \cdot 0,35 = 84$.</div>
+          <div class="ej-item"><strong>Hallar el total:</strong> Si el $20\%$ de un número es $45$, el total es $\frac{45 \cdot 100}{20} = 225$.</div>
+          <div class="ej-item"><strong>Porcentaje entre dos cantidades:</strong> En un curso de $32$ alumnos, $24$ aprobaron: $\frac{24}{32} = \frac{3}{4} = 75\%$.</div>
+          <div class="ej-item"><strong>Descuento directo:</strong> Zapatillas de $\$40.000$ con $30\%$ de descuento $\rightarrow 40.000 \cdot 0,70 = \$28.000$.</div>
+        </div>
+      </div>
+
+      <div class="box box-vida">
+        <div class="lab">Aplicación en la vida diaria</div>
+        En Chile, el Impuesto al Valor Agregado (IVA) es del $19\%$. Si un producto tiene un valor neto de $\$15.000$, su precio final con IVA incluido se calcula multiplicando $15.000 \cdot 1,19 = \$17.850$.
+      </div>
+
+      <div class="box box-dato">
+        <div class="lab">Dato curioso</div>
+        El símbolo <code>%</code> evolucionó a partir de la abreviatura italiana <em>per cento</em> («p. cento»), que los escribanos del siglo XV fueron simplificando hasta convertir las letras en dos círculos separados por una barra diagonal.
+      </div>
+
+      <section class="recursos-tema" aria-label="Recursos del tema">
+        <h3>Recursos de estudio</h3>
+        <p class="rec-desc">Herramientas y guías futuras sobre porcentajes y educación financiera.</p>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Guía de ejercicios</strong>
+            <span>Problemas de descuentos sucesivos, boletas con IVA y gráficos.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Presentación de clase</strong>
+            <span>Estrategias de cálculo mental de porcentajes (10%, 5%, 1%).</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Video explicativo</strong>
+            <span>Resolución de problemas cotidianos de variación porcentual.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-lecciones">
+        <a class="nv" href="#L2">← Anterior: Fracciones y decimales</a>
+        <a class="nv" href="#L4">Siguiente: Álgebra y ecuaciones →</a>
+      </div>
+    </article>
+
+    <!-- LECCIÓN 4 -->
+    <article class="lesson" id="L4" hidden>
+      <div class="meta-bar">
+        <span>Eje 2 · Álgebra y funciones</span>
+        <span>Tema 4 de 10 · OA 6 · OA 7 · OA 9</span>
+      </div>
+      <h1>Lenguaje algebraico y ecuaciones</h1>
+      <p class="intro">El álgebra generaliza la aritmética utilizando letras (variables) para representar valores desconocidos o patrones numéricos. Aprender a traducir enunciados al lenguaje algebraico y reducir expresiones permite modelar problemas y resolver ecuaciones de primer grado.</p>
+
+      <div class="subtemas-wrap">
+        <div class="subtemas-label">Subtemas del programa</div>
+        <div class="subtemas-chips">
+          <span class="chip">Traducción lenguaje natural ↔ algebraico</span>
+          <span class="chip">Término algebraico: coeficiente y factor literal</span>
+          <span class="chip">Valorización de expresiones</span>
+          <span class="chip">Reducción de términos semejantes</span>
+          <span class="chip">Ecuaciones e inecuaciones lineales</span>
+        </div>
+      </div>
+
+      <h2>Desarrollo y conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Lenguaje algebraico.</b> Permite escribir relaciones generales: si $x$ es un número cualquiera, su doble es $2x$, su sucesor es $x + 1$, su mitad es $\frac{x}{2}$ y el triple de su antecesor es $3(x - 1)$.</li>
+        <li><b>Valorización algebraica.</b> Consiste en sustituir cada variable por un valor numérico dado y resolver las operaciones respetando la prioridad (paréntesis, potencias, multiplicación/división, suma/resta).</li>
+        <li><b>Términos semejantes.</b> Dos o más términos son semejantes cuando tienen exactamente el mismo factor literal (mismas letras con iguales exponentes), como $7a$ y $-3a$. Se reducen sumando o restando sus coeficientes numéricos.</li>
+        <li><b>Ecuaciones de primer grado.</b> Es una igualdad con una incógnita ($ax + b = c$). Se resuelve aplicando operaciones inversas a ambos lados de la igualdad (propiedad de la balanza) hasta despejar la incógnita.</li>
+      </ul>
+
+      <div class="box box-ejemplos">
+        <div class="lab">Ejemplos paso a paso</div>
+        <div class="ej-grid">
+          <div class="ej-item"><strong>Reducción:</strong> $4x + 7y - 2x + 3y = (4 - 2)x + (7 + 3)y = 2x + 10y$.</div>
+          <div class="ej-item"><strong>Valorización:</strong> Si $a = 3$ y $b = -2$, entonces $5a - 2b = 5(3) - 2(-2) = 15 + 4 = 19$.</div>
+          <div class="ej-item"><strong>Ecuación:</strong> $3x - 5 = 16 \rightarrow 3x = 16 + 5 \rightarrow 3x = 21 \rightarrow x = 7$.</div>
+        </div>
+      </div>
+
+      <div class="box box-vida">
+        <div class="lab">Aplicación en la vida diaria</div>
+        Un plan de telefonía cobra un cargo fijo de $\$5.990$ más $\$40$ por cada minuto adicional ($m$). El costo mensual se modela mediante la expresión $5.990 + 40m$. Si la cuenta fue de $\$7.190$, planteamos $5.990 + 40m = 7.190$, de donde $m = 30\text{ minutos}$.
+      </div>
+
+      <div class="box box-dato">
+        <div class="lab">Dato histórico</div>
+        El matemático francés François Viète (siglo XVI) fue pionero en usar vocales para representar incógnitas y consonantes para cantidades conocidas, sentando las bases de la notación algebraica moderna.
+      </div>
+
+      <section class="recursos-tema" aria-label="Recursos del tema">
+        <h3>Recursos de estudio</h3>
+        <p class="rec-desc">Recursos para practicar modelamiento algebraico y resolución de ecuaciones.</p>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Guía de ejercicios</strong>
+            <span>Traducción de enunciados, reducción y ecuaciones con balanzas.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Presentación de clase</strong>
+            <span>Del patrón numérico a la expresión algebraica paso a paso.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Video explicativo</strong>
+            <span>Cómo despejar ecuaciones de primer grado sin errores de signo.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-lecciones">
+        <a class="nv" href="#L3">← Anterior: Porcentajes</a>
+        <a class="nv" href="#L5">Siguiente: Relaciones proporcionales →</a>
+      </div>
+    </article>
+
+    <!-- LECCIÓN 5 -->
+    <article class="lesson" id="L5" hidden>
+      <div class="meta-bar">
+        <span>Eje 2 · Álgebra y funciones</span>
+        <span>Tema 5 de 10 · OA 8</span>
+      </div>
+      <h1>Proporcionalidad directa e inversa</h1>
+      <p class="intro">Muchos fenómenos científicos, económicos y cotidianos dependen de cómo cambia una magnitud respecto de otra. Distinguir si dos variables son directamente proporcionales, inversamente proporcionales o no proporcionales es clave para predecir valores y construir gráficos.</p>
+
+      <div class="subtemas-wrap">
+        <div class="subtemas-label">Subtemas del programa</div>
+        <div class="subtemas-chips">
+          <span class="chip">Razones y proporciones</span>
+          <span class="chip">Proporcionalidad directa ($y = k \cdot x$)</span>
+          <span class="chip">Constante de proporcionalidad</span>
+          <span class="chip">Proporcionalidad inversa ($x \cdot y = k$)</span>
+          <span class="chip">Representación tabular y gráfica</span>
+        </div>
+      </div>
+
+      <h2>Desarrollo y conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Razón y proporción.</b> Una razón $\frac{a}{b}$ compara dos cantidades mediante división. Una proporción es la igualdad de dos razones ($\frac{a}{b} = \frac{c}{d}$) y cumple el teorema fundamental: $a \cdot d = b \cdot c$.</li>
+        <li><b>Proporcionalidad directa.</b> Dos variables $x$ e $y$ son directamente proporcionales si al multiplicar (o dividir) una por un número, la otra queda multiplicada (o dividida) por el mismo número. Su cociente es constante: $\frac{y}{x} = k$, es decir, $y = kx$. Su gráfico es una línea recta que pasa por el origen $(0,0)$.</li>
+        <li><b>Proporcionalidad inversa.</b> Dos variables son inversamente proporcionales si al aumentar una al doble, triple, etc., la otra disminuye a la mitad, tercera parte, respectivamente. Su producto es constante: $x \cdot y = k$, es decir, $y = \frac{k}{x}$. Su gráfico es una curva llamada hipérbola.</li>
+      </ul>
+
+      <div class="box box-ejemplos">
+        <div class="lab">Ejemplos paso a paso</div>
+        <div class="ej-grid">
+          <div class="ej-item"><strong>Directa:</strong> Si $4\text{ cuadernos}$ cuestan $\$3.600$, la constante es $k = \frac{3.600}{4} = \$900/\text{cuaderno}$. Entonces $7\text{ cuadernos}$ cuestan $7 \cdot 900 = \$6.300$.</div>
+          <div class="ej-item"><strong>Inversa:</strong> Si $3\text{ llaves}$ llenan un estanque en $12\text{ horas}$, la constante es $k = 3 \cdot 12 = 36$. Con $6\text{ llaves}$ tardarán $\frac{36}{6} = 6\text{ horas}$.</div>
+        </div>
+      </div>
+
+      <div class="box box-vida">
+        <div class="lab">Aplicación en la vida diaria</div>
+        Al preparar una receta para más invitados, los gramos de harina y el número de porciones mantienen una <strong>proporcionalidad directa</strong>. En cambio, al repartir un premio fijo de $\$120.000$ entre los ganadores de una rifa, el monto que recibe cada persona y la cantidad de ganadores tienen una <strong>proporcionalidad inversa</strong>.
+      </div>
+
+      <div class="box box-dato">
+        <div class="lab">Dato curioso</div>
+        En cartografía y arquitectura, las escalas de los planos (como $1 : 100$) son aplicaciones directas de la proporcionalidad: cada $1\text{ cm}$ dibujado en el plano representa $100\text{ cm}$ ($1\text{ metro}$) en la realidad.
+      </div>
+
+      <section class="recursos-tema" aria-label="Recursos del tema">
+        <h3>Recursos de estudio</h3>
+        <p class="rec-desc">Guías y presentaciones futuras para analizar tablas y gráficos proporcionales.</p>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Guía de ejercicios</strong>
+            <span>Identificación de proporcionalidad en tablas, gráficos y problemas.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Presentación de clase</strong>
+            <span>Comparación visual entre recta por el origen e hipérbola.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Video explicativo</strong>
+            <span>Cómo plantear correctamente reglas de tres directas e inversas.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-lecciones">
+        <a class="nv" href="#L4">← Anterior: Álgebra y ecuaciones</a>
+        <a class="nv" href="#L6">Siguiente: Plano cartesiano y vectores →</a>
+      </div>
+    </article>
+
+    <!-- LECCIÓN 6 -->
+    <article class="lesson" id="L6" hidden>
+      <div class="meta-bar">
+        <span>Eje 3 · Geometría</span>
+        <span>Tema 6 de 10 · OA 14</span>
+      </div>
+      <h1>Plano cartesiano y vectores</h1>
+      <p class="intro">El plano cartesiano une el álgebra con la geometría al permitir describir la ubicación exacta de cualquier punto mediante coordenadas numéricas y modelar desplazamientos en el plano a través de vectores.</p>
+
+      <div class="subtemas-wrap">
+        <div class="subtemas-label">Subtemas del programa</div>
+        <div class="subtemas-chips">
+          <span class="chip">Ejes coordenados X e Y</span>
+          <span class="chip">Ubicación de pares ordenados $(x, y)$</span>
+          <span class="chip">Los 4 cuadrantes del plano</span>
+          <span class="chip">Concepto y componentes de un vector</span>
+          <span class="chip">Traslación de puntos y polígonos</span>
+        </div>
+      </div>
+
+      <h2>Desarrollo y conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Sistema de coordenadas.</b> Está formado por dos rectas numéricas perpendiculares: el eje horizontal $X$ (abscisas) y el eje vertical $Y$ (ordenadas), que se intersecan en el punto $(0, 0)$ llamado origen.</li>
+        <li><b>Par ordenado $(x, y)$.</b> Para ubicar un punto, la primera coordenada ($x$) indica desplazamiento horizontal (derecha si es positivo, izquierda si es negativo) y la segunda ($y$) indica desplazamiento vertical (arriba si es positivo, abajo si es negativo).</li>
+        <li><b>Cuadrantes.</b> Los ejes dividen el plano en cuatro regiones: Cuadrante I $(+, +)$, Cuadrante II $(-, +)$, Cuadrante III $(-, -)$ y Cuadrante IV $(+, -)$.</li>
+        <li><b>Vectores y traslación.</b> Un vector $\vec{v} = (a, b)$ representa un desplazamiento con magnitud, dirección y sentido. Al aplicar el vector $\vec{v}(a, b)$ sobre un punto $P(x, y)$, se obtiene su imagen trasladada $P'(x + a, y + b)$.</li>
+      </ul>
+
+      <div class="box box-ejemplos">
+        <div class="lab">Ejemplos paso a paso</div>
+        <div class="ej-grid">
+          <div class="ej-item"><strong>Ubicación:</strong> El punto $A(-4, 3)$ se ubica $4$ unidades a la izquierda del origen y $3$ hacia arriba (Cuadrante II).</div>
+          <div class="ej-item"><strong>Traslación:</strong> Si el punto $B(2, -1)$ se traslada según el vector $\vec{u} = (-5, 4)$, su nueva posición es $B'(2 - 5, -1 + 4) = (-3, 3)$.</div>
+          <div class="ej-item"><strong>Vector entre dos puntos:</strong> Para ir de $P(1, 2)$ a $Q(4, -1)$, el vector es $\vec{PQ} = (4 - 1, -1 - 2) = (3, -3)$.</div>
+        </div>
+      </div>
+
+      <div class="box box-vida">
+        <div class="lab">Aplicación en la vida diaria</div>
+        Los videojuegos 2D, los sistemas GPS y los programas de diseño gráfico utilizan coordenadas cartesianas y vectores constantemente para mover personajes, calcular rutas y desplazar objetos en la pantalla.
+      </div>
+
+      <div class="box box-dato">
+        <div class="lab">Dato histórico</div>
+        Cuenta la tradición que René Descartes ideó las coordenadas cartesianas mientras observaba el movimiento de una mosca en el techo cuadriculado de su habitación, notando que podía describir su posición con dos distancias respecto a las paredes.
+      </div>
+
+      <section class="recursos-tema" aria-label="Recursos del tema">
+        <h3>Recursos de estudio</h3>
+        <p class="rec-desc">Actividades con GeoGebra y guías para dominar el plano cartesiano.</p>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Guía de ejercicios</strong>
+            <span>Dibujo de figuras en los 4 cuadrantes y traslaciones con vectores.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Presentación de clase</strong>
+            <span>Exploración interactiva de coordenadas y vectores en GeoGebra.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Video explicativo</strong>
+            <span>Cómo trasladar triángulos en el plano paso a paso.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-lecciones">
+        <a class="nv" href="#L5">← Anterior: Relaciones proporcionales</a>
+        <a class="nv" href="#L7">Siguiente: Círculo y circunferencia →</a>
+      </div>
+    </article>
+
+    <!-- LECCIÓN 7 -->
+    <article class="lesson" id="L7" hidden>
+      <div class="meta-bar">
+        <span>Eje 3 · Geometría</span>
+        <span>Tema 7 de 10 · OA 11</span>
+      </div>
+      <h1>Círculo y circunferencia</h1>
+      <p class="intro">Las formas circulares están presentes en la naturaleza, la ingeniería y la vida cotidiana. En este tema se diferencian los conceptos de circunferencia y círculo, se identifica la constante $\pi$ y se deducen las fórmulas de perímetro y área.</p>
+
+      <div class="subtemas-wrap">
+        <div class="subtemas-label">Subtemas del programa</div>
+        <div class="subtemas-chips">
+          <span class="chip">Elementos: centro, radio, diámetro, cuerda y arco</span>
+          <span class="chip">Diferencia entre círculo y circunferencia</span>
+          <span class="chip">El número irracional $\pi$</span>
+          <span class="chip">Perímetro de la circunferencia ($P = 2\pi r$)</span>
+          <span class="chip">Área del círculo ($A = \pi r^2$)</span>
+        </div>
+      </div>
+
+      <h2>Desarrollo y conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Circunferencia vs. círculo.</b> La <em>circunferencia</em> es la línea curva cerrada cuyos puntos están todos a igual distancia (radio $r$) de un punto fijo llamado centro. El <em>círculo</em> es toda la superficie interior limitada por la circunferencia. El diámetro $d$ es la mayor cuerda y mide el doble del radio: $d = 2r$.</li>
+        <li><b>El número $\pi$ (Pi).</b> Al dividir el perímetro de cualquier circunferencia por su diámetro, siempre se obtiene el mismo valor constante: $\pi \approx 3,14159\dots$ (en 7° básico suele aproximarse a $3,14$ o dejarse expresado en función de $\pi$).</li>
+        <li><b>Perímetro de la circunferencia.</b> Corresponde a la longitud del contorno: $P = d \cdot \pi = 2 \cdot \pi \cdot r$.</li>
+        <li><b>Área del círculo.</b> Corresponde a la medida de la superficie interior: $A = \pi \cdot r^2$. Es fundamental no confundir $r^2$ ($r \cdot r$) con $2r$.</li>
+      </ul>
+
+      <div class="box box-ejemplos">
+        <div class="lab">Ejemplos paso a paso</div>
+        <div class="ej-grid">
+          <div class="ej-item"><strong>Perímetro dado el radio ($r = 6\text{ cm}$, $\pi \approx 3,14$):</strong> $P = 2 \cdot 3,14 \cdot 6 = 37,68\text{ cm}$ (o $12\pi\text{ cm}$).</div>
+          <div class="ej-item"><strong>Área dado el diámetro ($d = 10\text{ cm}$):</strong> Primero hallamos el radio $r = \frac{10}{2} = 5\text{ cm}$. Luego $A = 3,14 \cdot 5^2 = 3,14 \cdot 25 = 78,5\text{ cm}^2$.</div>
+          <div class="ej-item"><strong>Semicírculo de radio $4\text{ cm}$:</strong> Su área es la mitad del círculo completo: $A = \frac{\pi \cdot 4^2}{2} = 8\pi \approx 25,12\text{ cm}^2$.</div>
+        </div>
+      </div>
+
+      <div class="box box-vida">
+        <div class="lab">Aplicación en la vida diaria</div>
+        Para saber si conviene comprar una pizza familiar de $40\text{ cm}$ de diámetro o dos pizzas individuales de $20\text{ cm}$ de diámetro, comparamos sus áreas: la familiar tiene $A = \pi \cdot 20^2 = 400\pi\text{ cm}^2$, mientras que dos individuales suman $2 \cdot (\pi \cdot 10^2) = 200\pi\text{ cm}^2$. ¡La pizza familiar tiene el doble de comida!
+      </div>
+
+      <div class="box box-dato">
+        <div class="lab">Dato curioso</div>
+        Arquímedes de Siracusa (siglo III a. C.) logró acotar el valor de $\pi$ entre $3\frac{10}{71}$ y $3\frac{1}{7}$ dibujando polígonos regulares de hasta $96$ lados inscritos y circunscritos en una circunferencia. ¡Puedes practicar sus decimales en nuestra sección de juegos!
+      </div>
+
+      <section class="recursos-tema" aria-label="Recursos del tema">
+        <h3>Recursos de estudio</h3>
+        <p class="rec-desc">Guías, presentaciones y videos para dominar perímetros y áreas circulares.</p>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Guía de ejercicios</strong>
+            <span>Cálculo de perímetros, áreas y regiones sombreadas con círculos.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Presentación de clase</strong>
+            <span>Demostración visual de por qué el área del círculo es $\pi r^2$.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Video explicativo</strong>
+            <span>Diferencia entre dejar el resultado en función de $\pi$ o aproximado.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-lecciones">
+        <a class="nv" href="#L6">← Anterior: Plano cartesiano y vectores</a>
+        <a class="nv" href="#L8">Siguiente: Construcciones geométricas →</a>
+      </div>
+    </article>
+
+    <!-- LECCIÓN 8 -->
+    <article class="lesson" id="L8" hidden>
+      <div class="meta-bar">
+        <span>Eje 3 · Geometría</span>
+        <span>Tema 8 de 10 · OA 12</span>
+      </div>
+      <h1>Construcciones y elementos del triángulo</h1>
+      <p class="intro">Las construcciones geométricas con regla y compás permiten trazar figuras exactas sin depender de mediciones aproximadas. En 7° básico se estudian rectas notables y los elementos secundarios del triángulo, junto con sus puntos de intersección.</p>
+
+      <div class="subtemas-wrap">
+        <div class="subtemas-label">Subtemas del programa</div>
+        <div class="subtemas-chips">
+          <span class="chip">Rectas paralelas y perpendiculares</span>
+          <span class="chip">Simetral (mediatriz) y circuncentro</span>
+          <span class="chip">Bisectriz e incentro</span>
+          <span class="chip">Alturas y ortocentro</span>
+          <span class="chip">Transversales de gravedad y baricentro</span>
+        </div>
+      </div>
+
+      <h2>Desarrollo y conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Simetral o mediatriz.</b> Es la recta perpendicular a un segmento que pasa por su punto medio. Todo punto de la simetral está a igual distancia de los dos extremos del segmento. Las tres simetrales de un triángulo se cortan en el <em>circuncentro</em>.</li>
+        <li><b>Bisectriz.</b> Es el rayo que divide un ángulo en dos ángulos de igual medida. Todo punto de la bisectriz equidista de los lados del ángulo. Las tres bisectrices de un triángulo se cortan en el <em>incentro</em>.</li>
+        <li><b>Altura ($h$).</b> Es el segmento perpendicular trazado desde un vértice hacia el lado opuesto (o hacia su prolongación). Las tres alturas se intersecan en el <em>ortocentro</em>.</li>
+        <li><b>Transversal de gravedad.</b> Es el segmento que une un vértice con el punto medio del lado opuesto. Las tres transversales se cortan en el <em>baricentro</em> (centro de gravedad del triángulo), que divide cada transversal en razón $2 : 1$.</li>
+      </ul>
+
+      <div class="box box-ejemplos">
+        <div class="lab">Ejemplos paso a paso</div>
+        <div class="ej-grid">
+          <div class="ej-item"><strong>Bisectriz:</strong> Si un ángulo mide $74^\circ$ y se traza su bisectriz, cada ángulo resultante mide $\frac{74^\circ}{2} = 37^\circ$.</div>
+          <div class="ej-item"><strong>Transversal de gravedad:</strong> En el $\triangle ABC$, si $M$ es el punto medio del lado $BC$ que mide $14\text{ cm}$, entonces $BM = MC = 7\text{ cm}$ y el segmento $AM$ es una transversal de gravedad.</div>
+          <div class="ej-item"><strong>Alturas en triángulo obtusángulo:</strong> Dos de sus tres alturas caen fuera del triángulo, sobre las prolongaciones de los lados que forman el ángulo obtuso.</div>
+        </div>
+      </div>
+
+      <div class="box box-vida">
+        <div class="lab">Aplicación en la vida diaria</div>
+        Si una municipalidad quiere instalar una antena de Wi-Fi que quede exactamente a la misma distancia de tres plazas ubicadas en los vértices de un triángulo, debe ubicarla en el <strong>circuncentro</strong> (intersección de las simetrales).
+      </div>
+
+      <div class="box box-dato">
+        <div class="lab">Dato curioso</div>
+        En cualquier triángulo que no sea equilátero, el ortocentro, el baricentro y el circuncentro siempre quedan perfectamente alineados sobre una misma línea recta, llamada la <em>Recta de Euler</em>.
+      </div>
+
+      <section class="recursos-tema" aria-label="Recursos del tema">
+        <h3>Recursos de estudio</h3>
+        <p class="rec-desc">Guías de trazado y animaciones en GeoGebra sobre elementos secundarios.</p>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Guía de ejercicios</strong>
+            <span>Construcciones paso a paso con regla y compás y cálculo de ángulos.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Presentación de clase</strong>
+            <span>Resumen visual de los 4 elementos secundarios y puntos notables.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Video explicativo</strong>
+            <span>Cómo trazar la simetral de un segmento y la bisectriz de un ángulo.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-lecciones">
+        <a class="nv" href="#L7">← Anterior: Círculo y circunferencia</a>
+        <a class="nv" href="#L9">Siguiente: Tablas de frecuencia y gráficos →</a>
+      </div>
+    </article>
+
+    <!-- LECCIÓN 9 -->
+    <article class="lesson" id="L9" hidden>
+      <div class="meta-bar">
+        <span>Eje 4 · Probabilidad y estadística</span>
+        <span>Tema 9 de 10 · OA 15 · OA 16</span>
+      </div>
+      <h1>Tablas de frecuencia y gráficos</h1>
+      <p class="intro">La estadística descriptiva permite recolectar, organizar y comunicar información de manera clara. En este tema se analiza la relación entre población y muestra, se construyen tablas de frecuencia completa y se elige el gráfico más adecuado según el tipo de variable.</p>
+
+      <div class="subtemas-wrap">
+        <div class="subtemas-label">Subtemas del programa</div>
+        <div class="subtemas-chips">
+          <span class="chip">Población, muestra y representatividad</span>
+          <span class="chip">Variables cualitativas y cuantitativas</span>
+          <span class="chip">Frecuencia absoluta ($f$) y acumulada ($F$)</span>
+          <span class="chip">Frecuencia relativa ($f_r$) y porcentual ($f_r\%$)</span>
+          <span class="chip">Gráficos de barras, circulares y de líneas</span>
+        </div>
+      </div>
+
+      <h2>Desarrollo y conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Población y muestra.</b> La <em>población</em> es el conjunto total de individuos u objetos sobre los cuales se desea obtener información. Cuando es muy grande, se selecciona una <em>muestra</em> (subconjunto) que debe ser aleatoria y representativa para evitar sesgos.</li>
+        <li><b>Frecuencia absoluta ($f$) y acumulada ($F$).</b> La frecuencia absoluta es la cantidad de veces que se repite un dato; la suma de todas las frecuencias absolutas es igual al total de datos ($n$). La frecuencia acumulada suma las frecuencias absolutas hasta esa fila.</li>
+        <li><b>Frecuencia relativa ($f_r$) y porcentual ($f_r\%$).</b> La frecuencia relativa es la proporción respecto al total: $f_r = \frac{f}{n}$ (siempre entre $0$ y $1$, y su suma total es $1$). Al multiplicarla por $100$ se obtiene el porcentaje ($f_r\%$).</li>
+        <li><b>Elección de gráficos.</b> El <em>gráfico de barras</em> compara frecuencias entre categorías; el <em>gráfico circular</em> muestra la composición porcentual de un todo (donde cada categoría ocupa un ángulo de $f_r \cdot 360^\circ$); y el <em>gráfico de líneas</em> muestra la evolución de una variable en el tiempo.</li>
+      </ul>
+
+      <div class="box box-ejemplos">
+        <div class="lab">Ejemplos paso a paso</div>
+        <div class="ej-grid">
+          <div class="ej-item"><strong>Cálculo de frecuencias:</strong> En una encuesta a $n = 25$ estudiantes, $10$ prefieren lectura. Entonces $f = 10$, $f_r = \frac{10}{25} = 0,40$ y $f_r\% = 40\%$.</div>
+          <div class="ej-item"><strong>Ángulo en gráfico circular:</strong> Ese $40\%$ corresponde a un sector circular de $0,40 \cdot 360^\circ = 144^\circ$.</div>
+        </div>
+      </div>
+
+      <div class="box box-vida">
+        <div class="lab">Aplicación en la vida diaria</div>
+        Antes de organizar una convivencia escolar, encuestas a $30$ compañeros sobre su colación favorita. Con la tabla de frecuencia porcentual sabes exactamente qué porcentaje del presupuesto destinar a cada opción sin que sobre ni falte comida.
+      </div>
+
+      <div class="box box-dato">
+        <div class="lab">Dato histórico</div>
+        Florence Nightingale, enfermera y estadística británica del siglo XIX, revolucionó la salud pública al crear gráficos circulares de área polar (diagramas de la rosa) para demostrar que la higiene en los hospitales salvaba miles de vidas.
+      </div>
+
+      <section class="recursos-tema" aria-label="Recursos del tema">
+        <h3>Recursos de estudio</h3>
+        <p class="rec-desc">Guías de análisis de datos e interpretación crítica de gráficos.</p>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Guía de ejercicios</strong>
+            <span>Completar tablas de frecuencia e interpretar gráficos de prensa.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Presentación de clase</strong>
+            <span>Cómo detectar gráficos engañosos con ejes truncados.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Video explicativo</strong>
+            <span>Construcción de tablas de frecuencia desde cero en planillas.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-lecciones">
+        <a class="nv" href="#L8">← Anterior: Construcciones geométricas</a>
+        <a class="nv" href="#L10">Siguiente: Probabilidad →</a>
+      </div>
+    </article>
+
+    <!-- LECCIÓN 10 -->
+    <article class="lesson" id="L10" hidden>
+      <div class="meta-bar">
+        <span>Eje 4 · Probabilidad y estadística</span>
+        <span>Tema 10 de 10 · OA 18 · OA 19</span>
+      </div>
+      <h1>Probabilidad y frecuencia relativa</h1>
+      <p class="intro">En la vida diaria enfrentamos situaciones donde el resultado depende del azar. La probabilidad entrega herramientas matemáticas para medir la incertidumbre, comparar posibilidades y conectar los experimentos repetidos con el cálculo teórico.</p>
+
+      <div class="subtemas-wrap">
+        <div class="subtemas-label">Subtemas del programa</div>
+        <div class="subtemas-chips">
+          <span class="chip">Experimentos deterministas vs. aleatorios</span>
+          <span class="chip">Espacio muestral ($\Omega$) y eventos</span>
+          <span class="chip">Frecuencia relativa y Ley de los Grandes Números</span>
+          <span class="chip">Regla de Laplace ($P(A) = \frac{\text{favorables}}{\text{posibles}}$)</span>
+          <span class="chip">Escala de probabilidad ($0$ a $1$)</span>
+        </div>
+      </div>
+
+      <h2>Desarrollo y conceptos clave</h2>
+      <ul class="conceptos">
+        <li><b>Experimento aleatorio y espacio muestral.</b> Un experimento es <em>aleatorio</em> si, repitiéndolo bajo las mismas condiciones, no se puede anticipar su resultado exacto (lanzar una moneda o un dado). El conjunto de todos los resultados posibles se llama <em>espacio muestral</em> ($\Omega$).</li>
+        <li><b>Probabilidad experimental (frecuencia relativa).</b> Al repetir un experimento muchas veces, la frecuencia relativa de un suceso ($\frac{\text{veces que ocurre}}{\text{total de repeticiones}}$) se estabiliza y se aproxima cada vez más a su probabilidad teórica.</li>
+        <li><b>Regla de Laplace.</b> Cuando todos los resultados del espacio muestral son equiprobables (tienen la misma posibilidad de ocurrir), la probabilidad de un evento $A$ es: $P(A) = \frac{\text{Número de casos favorables a } A}{\text{Número total de casos posibles}}$.</li>
+        <li><b>Propiedades de la probabilidad.</b> Para cualquier suceso $A$, se cumple $0 \le P(A) \le 1$. Si $P(A) = 0$, el suceso es <em>imposible</em>; si $P(A) = 1$, el suceso es <em>seguro</em>.</li>
+      </ul>
+
+      <div class="box box-ejemplos">
+        <div class="lab">Ejemplos paso a paso</div>
+        <div class="ej-grid">
+          <div class="ej-item"><strong>Dado común ($\Omega = \{1, 2, 3, 4, 5, 6\}$):</strong> La probabilidad de obtener un número primo ($\{2, 3, 5\}$) es $P(\text{primo}) = \frac{3}{6} = \frac{1}{2} = 0,5 = 50\%$.</div>
+          <div class="ej-item"><strong>Urna con fichas:</strong> En una caja con $4$ fichas verdes, $3$ amarillas y $5$ azules ($12$ en total), la probabilidad de sacar una amarilla es $P(\text{amarilla}) = \frac{3}{12} = \frac{1}{4} = 25\%$.</div>
+          <div class="ej-item"><strong>Suceso imposible:</strong> Al lanzar un dado de $6$ caras, $P(\text{obtener } 8) = \frac{0}{6} = 0$.</div>
+        </div>
+      </div>
+
+      <div class="box box-vida">
+        <div class="lab">Aplicación en la vida diaria</div>
+        Los pronósticos meteorológicos («$80\%$ de probabilidad de lluvia en Concepción»), los seguros médicos y los juegos de mesa utilizan modelos probabilísticos para estimar riesgos y tomar decisiones informadas.
+      </div>
+
+      <div class="box box-dato">
+        <div class="lab">Dato histórico</div>
+        En 1654, el escritor y jugador Antoine Gombaud (Caballero de Méré) le planteó a Blaise Pascal un problema sobre cómo repartir justamente las apuestas de un juego de dados interrumpido. El intercambio de cartas entre Pascal y Pierre de Fermat dio origen formal a la teoría de la probabilidad.
+      </div>
+
+      <section class="recursos-tema" aria-label="Recursos del tema">
+        <h3>Recursos de estudio</h3>
+        <p class="rec-desc">Guías de experimentos aleatorios y cálculo de probabilidades con Laplace.</p>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Guía de ejercicios</strong>
+            <span>Espacio muestral, regla de Laplace y experimentos con dados y monedas.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Presentación de clase</strong>
+            <span>Simulación de lanzamientos y convergencia de la frecuencia relativa.</span>
+          </div>
+          <div class="rec-card">
+            <span class="rec-badge">Por construir</span>
+            <strong>Video explicativo</strong>
+            <span>Cómo contar casos favorables y posibles sin repetir ni olvidar opciones.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="nav-lecciones">
+        <a class="nv" href="#L9">← Anterior: Tablas de frecuencia y gráficos</a>
+        <a class="nv" href="index.html">Volver al inicio ⌂</a>
+      </div>
+    </article>
+
+  </main>
 </div>
-<footer><div class="plaid"></div><div style="background:#3B2A22;color:#F6EEE0;font-size:14px"><div style="max-width:1120px;margin:0 auto;padding:26px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px"><span>Profe Boris · Matemática y computación</span><span>[TU CONTACTO]</span></div></div></footer>
-</div>
+
+<footer>© <span id="year"></span> Profe Boris · Matemática y computación</footer>
+
 <script>
-// Muestra solo la lección elegida (por ejemplo basico-7.html#L3) y marca su viñeta
-function mostrar(scroll){
-  var id=location.hash.slice(1);
-  var arts=document.querySelectorAll(".lesson"), hay=false;
-  arts.forEach(function(a){ if(a.id===id){hay=true;} });
-  if(!hay){ id="L1"; }
-  arts.forEach(function(a){ a.hidden=(a.id!==id); });
-  document.querySelectorAll(".side a").forEach(function(l){ l.classList.toggle("on", l.getAttribute("href")==="#"+id); });
-  if(scroll){ document.getElementById("contenido").scrollIntoView(); }
+// Muestra la lección seleccionada por hash (ej: basico-7.html#L4) y marca su enlace activo
+function mostrar(scroll) {
+  let id = location.hash.slice(1);
+  const arts = document.querySelectorAll('.lesson');
+  let hay = false;
+  arts.forEach(a => { if (a.id === id) hay = true; });
+  if (!hay) id = 'L1';
+
+  arts.forEach(a => { a.hidden = (a.id !== id); });
+  document.querySelectorAll('.side a.tema-link').forEach(l => {
+    l.classList.toggle('on', l.getAttribute('href') === '#' + id);
+  });
+
+  if (scroll) {
+    document.getElementById('contenido').scrollIntoView({ behavior: 'smooth' });
+  }
 }
-window.addEventListener("hashchange",function(){ mostrar(true); });
+
+window.addEventListener('hashchange', () => mostrar(true));
+document.getElementById('year').textContent = new Date().getFullYear();
 mostrar(false);
 </script>
 </body>
