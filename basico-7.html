@@ -5,7 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Contenidos, ejemplos y recursos de Matemática para 7° básico: Números, Álgebra, Geometría y Probabilidad.">
 <title>Profe Boris | Matemática 7° básico</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <style>
 :root{
   --cielo:#1262B0;
@@ -15,15 +28,15 @@
   --gris:#66656D;
   --fondo:#F7F6F2;
   --borde:#E6E4DD;
-  --serif:'Fraunces',Georgia,serif;
+  --display:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.65 Inter,system-ui,sans-serif}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.65 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--violeta);outline-offset:2px}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.02em;margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;letter-spacing:-.025em;margin:0}
 
 .wrap{width:min(1140px,100% - 32px);margin:auto}
 
@@ -249,7 +262,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
   <!-- MENÚ LATERAL POR EJES Y TEMAS -->
   <aside class="side" aria-label="Ejes y temas de 7° básico">
     <div class="eje-titulo"><span class="eje-num">1</span>Eje 1 · Números</div>
-    <a class="tema-link" href="#L1"><i></i><span>Números enteros (ℤ)</span></a>
+    <a class="tema-link" href="#L1"><i></i><span>Números enteros ($\mathbb{Z}$)</span></a>
     <a class="tema-link" href="#L2"><i></i><span>Fracciones y decimales</span></a>
     <a class="tema-link" href="#L3"><i></i><span>Porcentajes y aplicaciones</span></a>
 
@@ -276,7 +289,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
         <span>Eje 1 · Números</span>
         <span>Tema 1 de 10 · OA 1</span>
       </div>
-      <h1>Números enteros (ℤ)</h1>
+      <h1>Números enteros ($\mathbb{Z}$)</h1>
       <p class="intro">El conjunto de los números enteros ($\mathbb{Z}$) surge de la necesidad de representar situaciones cotidianas con sentidos opuestos que los números naturales no alcanzan a cubrir, como temperaturas bajo cero, deudas financieras, profundidades bajo el nivel del mar o años antes de nuestra era.</p>
 
       <div class="subtemas-wrap">
@@ -293,11 +306,11 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
 
       <h2>Desarrollo y conceptos clave</h2>
       <ul class="conceptos">
-        <li><b>Conjunto $\mathbb{Z}$ y recta numérica.</b> Está formado por los enteros negativos, el cero y los enteros positivos: $\mathbb{Z} = \{\dots, -3, -2, -1, 0, 1, 2, 3, \dots\}$. En la recta numérica horizontal, los negativos se ubican a la izquierda del $0$ y los positivos a la derecha.</li>
+        <li><b>Conjunto $\mathbb{Z}$ y recta numérica.</b> Está formado por los enteros negativos, el cero y los enteros positivos: $$\mathbb{Z} = \{\dots, -3, -2, -1, 0, 1, 2, 3, \dots\}$$ En la recta numérica horizontal, los negativos se ubican a la izquierda del $0$ y los positivos a la derecha.</li>
         <li><b>Valor absoluto e inverso aditivo.</b> El valor absoluto $|a|$ representa la distancia entre el número $a$ y el $0$, por lo que siempre es mayor o igual a cero ($|-6| = 6$). El inverso aditivo u opuesto de $a$ es $-a$, y juntos suman cero: $a + (-a) = 0$.</li>
         <li><b>Relación de orden.</b> Un número entero es mayor que otro si se encuentra más a la derecha en la recta numérica. Todo entero positivo es mayor que $0$, y $0$ es mayor que cualquier entero negativo. Entre dos negativos, es mayor el que está más cerca del $0$ (menor valor absoluto).</li>
         <li><b>Adición en $\mathbb{Z}$.</b> Si los sumandos tienen igual signo, se suman sus valores absolutos y se mantiene el signo común. Si tienen signos distintos, se restan sus valores absolutos (el mayor menos el menor) y se conserva el signo del número con mayor valor absoluto.</li>
-        <li><b>Sustracción en $\mathbb{Z}$ y operaciones combinadas.</b> Restar un número entero equivale a sumar su inverso aditivo: $a - b = a + (-b)$. En operaciones combinadas, se resuelven primero los paréntesis desde adentro hacia afuera y luego las sumas y restas de izquierda a derecha.</li>
+        <li><b>Sustracción en $\mathbb{Z}$ y operaciones combinadas.</b> Restar un número entero equivale a sumar su inverso aditivo: $$a - b = a + (-b)$$ En operaciones combinadas, se resuelven primero los paréntesis desde adentro hacia afuera y luego las sumas y restas de izquierda a derecha.</li>
       </ul>
 
       <div class="box box-ejemplos">
@@ -360,7 +373,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
       <div class="subtemas-wrap">
         <div class="subtemas-label">Subtemas del programa</div>
         <div class="subtemas-chips">
-          <span class="chip">Conversión fracción ↔ decimal</span>
+          <span class="chip">Conversión fracción $\leftrightarrow$ decimal</span>
           <span class="chip">Multiplicación de fracciones</span>
           <span class="chip">Inverso multiplicativo y división</span>
           <span class="chip">Multiplicación de decimales</span>
@@ -372,8 +385,8 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
       <h2>Desarrollo y conceptos clave</h2>
       <ul class="conceptos">
         <li><b>Relación entre fracción y decimal.</b> Toda fracción $\frac{a}{b}$ ($b \neq 0$) equivale al cociente $a \div b$. Por ejemplo, $\frac{3}{4} = 0,75$ y $0,6 = \frac{6}{10} = \frac{3}{5}$. Transformar todo a un mismo formato facilita los ejercicios combinados.</li>
-        <li><b>Multiplicación de fracciones.</b> Se multiplican numeradores entre sí y denominadores entre sí: $\frac{a}{b} \cdot \frac{c}{d} = \frac{a \cdot c}{b \cdot d}$. Siempre conviene simplificar cruzado antes de multiplicar para trabajar con números más pequeños.</li>
-        <li><b>División de fracciones.</b> Dividir por una fracción equivale a multiplicar por su inverso multiplicativo (recíproco): $\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \cdot \frac{d}{c}$.</li>
+        <li><b>Multiplicación de fracciones.</b> Se multiplican numeradores entre sí y denominadores entre sí: $$\frac{a}{b} \cdot \frac{c}{d} = \frac{a \cdot c}{b \cdot d}$$ Siempre conviene simplificar cruzado antes de multiplicar para trabajar con números más pequeños.</li>
+        <li><b>División de fracciones.</b> Dividir por una fracción equivale a multiplicar por su inverso multiplicativo (recíproco): $$\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \cdot \frac{d}{c}$$</li>
         <li><b>Multiplicación de decimales.</b> Se multiplican los números como si fueran naturales (ignorando las comas) y en el producto final se ubica la coma contando de derecha a izquierda tantas cifras decimales como sumen ambos factores.</li>
         <li><b>División de decimales.</b> Se amplifican el dividendo y el divisor por la misma potencia de $10$ ($10, 100, 1000\dots$) hasta que el divisor quede como número natural, y luego se divide de forma habitual.</li>
       </ul>
@@ -442,16 +455,16 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
           <span class="chip">Cálculo del $p\%$ de una cantidad</span>
           <span class="chip">Cálculo del total dado un porcentaje</span>
           <span class="chip">Qué porcentaje es una cantidad de otra</span>
-          <span class="chip">Aumentos, descuentos e IVA (19%)</span>
+          <span class="chip">Aumentos, descuentos e IVA ($19\%$)</span>
         </div>
       </div>
 
       <h2>Desarrollo y conceptos clave</h2>
       <ul class="conceptos">
         <li><b>Múltiples representaciones.</b> Decir $p\%$ significa $\frac{p}{100}$. Por ejemplo, $20\% = \frac{20}{100} = \frac{1}{5} = 0,2$. Conocer equivalencias rápidas ($50\% = \frac{1}{2}$, $25\% = \frac{1}{4}$, $10\% = \frac{1}{10}$) agiliza el cálculo mental.</li>
-        <li><b>Cálculo de porcentaje de un total.</b> Para hallar el $p\%$ de una cantidad $N$, se multiplica $N \cdot \frac{p}{100}$ (o $N$ por su decimal equivalente).</li>
+        <li><b>Cálculo de porcentaje de un total.</b> Para hallar el $p\%$ de una cantidad $N$, se calcula: $$N \cdot \frac{p}{100}$$</li>
         <li><b>Cálculo del total o del porcentaje.</b> Si sabes que una parte $a$ corresponde al $p\%$ del total $N$, entonces $N = \frac{a \cdot 100}{p}$. Si quieres saber qué porcentaje representa $a$ de $b$, calculas $\frac{a}{b} \cdot 100\%$.</li>
-        <li><b>Variaciones porcentuales.</b> Aumentar una cantidad en $p\%$ equivale a multiplicar por $(1 + \frac{p}{100})$. Descontar un $p\%$ equivale a multiplicar por $(1 - \frac{p}{100})$.</li>
+        <li><b>Variaciones porcentuales.</b> Aumentar una cantidad en $p\%$ equivale a multiplicar por $\left(1 + \frac{p}{100}\right)$. Descontar un $p\%$ equivale a multiplicar por $\left(1 - \frac{p}{100}\right)$.</li>
       </ul>
 
       <div class="box box-ejemplos">
@@ -471,7 +484,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
 
       <div class="box box-dato">
         <div class="lab">Dato curioso</div>
-        El símbolo <code>%</code> evolucionó a partir de la abreviatura italiana <em>per cento</em> («p. cento»), que los escribanos del siglo XV fueron simplificando hasta convertir las letras en dos círculos separados por una barra diagonal.
+        El símbolo $\%$ evolucionó a partir de la abreviatura italiana <em>per cento</em> («p. cento»), que los escribanos del siglo XV fueron simplificando hasta convertir las letras en dos círculos separados por una barra diagonal.
       </div>
 
       <section class="recursos-tema" aria-label="Recursos del tema">
@@ -486,7 +499,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
           <div class="rec-card">
             <span class="rec-badge">Por construir</span>
             <strong>Presentación de clase</strong>
-            <span>Estrategias de cálculo mental de porcentajes (10%, 5%, 1%).</span>
+            <span>Estrategias de cálculo mental de porcentajes ($10\%$, $5\%$, $1\%$).</span>
           </div>
           <div class="rec-card">
             <span class="rec-badge">Por construir</span>
@@ -514,7 +527,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
       <div class="subtemas-wrap">
         <div class="subtemas-label">Subtemas del programa</div>
         <div class="subtemas-chips">
-          <span class="chip">Traducción lenguaje natural ↔ algebraico</span>
+          <span class="chip">Traducción lenguaje natural $\leftrightarrow$ algebraico</span>
           <span class="chip">Término algebraico: coeficiente y factor literal</span>
           <span class="chip">Valorización de expresiones</span>
           <span class="chip">Reducción de términos semejantes</span>
@@ -527,7 +540,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
         <li><b>Lenguaje algebraico.</b> Permite escribir relaciones generales: si $x$ es un número cualquiera, su doble es $2x$, su sucesor es $x + 1$, su mitad es $\frac{x}{2}$ y el triple de su antecesor es $3(x - 1)$.</li>
         <li><b>Valorización algebraica.</b> Consiste en sustituir cada variable por un valor numérico dado y resolver las operaciones respetando la prioridad (paréntesis, potencias, multiplicación/división, suma/resta).</li>
         <li><b>Términos semejantes.</b> Dos o más términos son semejantes cuando tienen exactamente el mismo factor literal (mismas letras con iguales exponentes), como $7a$ y $-3a$. Se reducen sumando o restando sus coeficientes numéricos.</li>
-        <li><b>Ecuaciones de primer grado.</b> Es una igualdad con una incógnita ($ax + b = c$). Se resuelve aplicando operaciones inversas a ambos lados de la igualdad (propiedad de la balanza) hasta despejar la incógnita.</li>
+        <li><b>Ecuaciones de primer grado.</b> Es una igualdad con una incógnita: $$ax + b = c$$ Se resuelve aplicando operaciones inversas a ambos lados de la igualdad (propiedad de la balanza) hasta despejar la incógnita.</li>
       </ul>
 
       <div class="box box-ejemplos">
@@ -600,8 +613,8 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
       <h2>Desarrollo y conceptos clave</h2>
       <ul class="conceptos">
         <li><b>Razón y proporción.</b> Una razón $\frac{a}{b}$ compara dos cantidades mediante división. Una proporción es la igualdad de dos razones ($\frac{a}{b} = \frac{c}{d}$) y cumple el teorema fundamental: $a \cdot d = b \cdot c$.</li>
-        <li><b>Proporcionalidad directa.</b> Dos variables $x$ e $y$ son directamente proporcionales si al multiplicar (o dividir) una por un número, la otra queda multiplicada (o dividida) por el mismo número. Su cociente es constante: $\frac{y}{x} = k$, es decir, $y = kx$. Su gráfico es una línea recta que pasa por el origen $(0,0)$.</li>
-        <li><b>Proporcionalidad inversa.</b> Dos variables son inversamente proporcionales si al aumentar una al doble, triple, etc., la otra disminuye a la mitad, tercera parte, respectivamente. Su producto es constante: $x \cdot y = k$, es decir, $y = \frac{k}{x}$. Su gráfico es una curva llamada hipérbola.</li>
+        <li><b>Proporcionalidad directa.</b> Dos variables $x$ e $y$ son directamente proporcionales si al multiplicar (o dividir) una por un número, la otra queda multiplicada (o dividida) por el mismo número. Su cociente es constante: $$\frac{y}{x} = k \implies y = kx$$ Su gráfico es una línea recta que pasa por el origen $(0,0)$.</li>
+        <li><b>Proporcionalidad inversa.</b> Dos variables son inversamente proporcionales si al aumentar una al doble, triple, etc., la otra disminuye a la mitad, tercera parte, respectivamente. Su producto es constante: $$x \cdot y = k \implies y = \frac{k}{x}$$ Su gráfico es una curva llamada hipérbola.</li>
       </ul>
 
       <div class="box box-ejemplos">
@@ -662,9 +675,9 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
       <div class="subtemas-wrap">
         <div class="subtemas-label">Subtemas del programa</div>
         <div class="subtemas-chips">
-          <span class="chip">Ejes coordenados X e Y</span>
+          <span class="chip">Ejes coordenados $X$ e $Y$</span>
           <span class="chip">Ubicación de pares ordenados $(x, y)$</span>
-          <span class="chip">Los 4 cuadrantes del plano</span>
+          <span class="chip">Los $4$ cuadrantes del plano</span>
           <span class="chip">Concepto y componentes de un vector</span>
           <span class="chip">Traslación de puntos y polígonos</span>
         </div>
@@ -675,7 +688,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
         <li><b>Sistema de coordenadas.</b> Está formado por dos rectas numéricas perpendiculares: el eje horizontal $X$ (abscisas) y el eje vertical $Y$ (ordenadas), que se intersecan en el punto $(0, 0)$ llamado origen.</li>
         <li><b>Par ordenado $(x, y)$.</b> Para ubicar un punto, la primera coordenada ($x$) indica desplazamiento horizontal (derecha si es positivo, izquierda si es negativo) y la segunda ($y$) indica desplazamiento vertical (arriba si es positivo, abajo si es negativo).</li>
         <li><b>Cuadrantes.</b> Los ejes dividen el plano en cuatro regiones: Cuadrante I $(+, +)$, Cuadrante II $(-, +)$, Cuadrante III $(-, -)$ y Cuadrante IV $(+, -)$.</li>
-        <li><b>Vectores y traslación.</b> Un vector $\vec{v} = (a, b)$ representa un desplazamiento con magnitud, dirección y sentido. Al aplicar el vector $\vec{v}(a, b)$ sobre un punto $P(x, y)$, se obtiene su imagen trasladada $P'(x + a, y + b)$.</li>
+        <li><b>Vectores y traslación.</b> Un vector $\vec{v} = (a, b)$ representa un desplazamiento con magnitud, dirección y sentido. Al aplicar el vector $\vec{v}(a, b)$ sobre un punto $P(x, y)$, se obtiene su imagen trasladada: $$P'(x + a, y + b)$$</li>
       </ul>
 
       <div class="box box-ejemplos">
@@ -704,7 +717,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
           <div class="rec-card">
             <span class="rec-badge">Por construir</span>
             <strong>Guía de ejercicios</strong>
-            <span>Dibujo de figuras en los 4 cuadrantes y traslaciones con vectores.</span>
+            <span>Dibujo de figuras en los $4$ cuadrantes y traslaciones con vectores.</span>
           </div>
           <div class="rec-card">
             <span class="rec-badge">Por construir</span>
@@ -749,8 +762,8 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
       <ul class="conceptos">
         <li><b>Circunferencia vs. círculo.</b> La <em>circunferencia</em> es la línea curva cerrada cuyos puntos están todos a igual distancia (radio $r$) de un punto fijo llamado centro. El <em>círculo</em> es toda la superficie interior limitada por la circunferencia. El diámetro $d$ es la mayor cuerda y mide el doble del radio: $d = 2r$.</li>
         <li><b>El número $\pi$ (Pi).</b> Al dividir el perímetro de cualquier circunferencia por su diámetro, siempre se obtiene el mismo valor constante: $\pi \approx 3,14159\dots$ (en 7° básico suele aproximarse a $3,14$ o dejarse expresado en función de $\pi$).</li>
-        <li><b>Perímetro de la circunferencia.</b> Corresponde a la longitud del contorno: $P = d \cdot \pi = 2 \cdot \pi \cdot r$.</li>
-        <li><b>Área del círculo.</b> Corresponde a la medida de la superficie interior: $A = \pi \cdot r^2$. Es fundamental no confundir $r^2$ ($r \cdot r$) con $2r$.</li>
+        <li><b>Perímetro de la circunferencia.</b> Corresponde a la longitud del contorno: $$P = d \cdot \pi = 2 \cdot \pi \cdot r$$</li>
+        <li><b>Área del círculo.</b> Corresponde a la medida de la superficie interior: $$A = \pi \cdot r^2$$ Es fundamental no confundir $r^2$ ($r \cdot r$) con $2r$.</li>
       </ul>
 
       <div class="box box-ejemplos">
@@ -859,7 +872,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
           <div class="rec-card">
             <span class="rec-badge">Por construir</span>
             <strong>Presentación de clase</strong>
-            <span>Resumen visual de los 4 elementos secundarios y puntos notables.</span>
+            <span>Resumen visual de los $4$ elementos secundarios y puntos notables.</span>
           </div>
           <div class="rec-card">
             <span class="rec-badge">Por construir</span>
@@ -899,7 +912,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
       <ul class="conceptos">
         <li><b>Población y muestra.</b> La <em>población</em> es el conjunto total de individuos u objetos sobre los cuales se desea obtener información. Cuando es muy grande, se selecciona una <em>muestra</em> (subconjunto) que debe ser aleatoria y representativa para evitar sesgos.</li>
         <li><b>Frecuencia absoluta ($f$) y acumulada ($F$).</b> La frecuencia absoluta es la cantidad de veces que se repite un dato; la suma de todas las frecuencias absolutas es igual al total de datos ($n$). La frecuencia acumulada suma las frecuencias absolutas hasta esa fila.</li>
-        <li><b>Frecuencia relativa ($f_r$) y porcentual ($f_r\%$).</b> La frecuencia relativa es la proporción respecto al total: $f_r = \frac{f}{n}$ (siempre entre $0$ y $1$, y su suma total es $1$). Al multiplicarla por $100$ se obtiene el porcentaje ($f_r\%$).</li>
+        <li><b>Frecuencia relativa ($f_r$) y porcentual ($f_r\%$).</b> La frecuencia relativa es la proporción respecto al total: $$f_r = \frac{f}{n}$$ (siempre entre $0$ y $1$, y su suma total es $1$). Al multiplicarla por $100$ se obtiene el porcentaje ($f_r\%$).</li>
         <li><b>Elección de gráficos.</b> El <em>gráfico de barras</em> compara frecuencias entre categorías; el <em>gráfico circular</em> muestra la composición porcentual de un todo (donde cada categoría ocupa un ángulo de $f_r \cdot 360^\circ$); y el <em>gráfico de líneas</em> muestra la evolución de una variable en el tiempo.</li>
       </ul>
 
@@ -973,7 +986,7 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
       <ul class="conceptos">
         <li><b>Experimento aleatorio y espacio muestral.</b> Un experimento es <em>aleatorio</em> si, repitiéndolo bajo las mismas condiciones, no se puede anticipar su resultado exacto (lanzar una moneda o un dado). El conjunto de todos los resultados posibles se llama <em>espacio muestral</em> ($\Omega$).</li>
         <li><b>Probabilidad experimental (frecuencia relativa).</b> Al repetir un experimento muchas veces, la frecuencia relativa de un suceso ($\frac{\text{veces que ocurre}}{\text{total de repeticiones}}$) se estabiliza y se aproxima cada vez más a su probabilidad teórica.</li>
-        <li><b>Regla de Laplace.</b> Cuando todos los resultados del espacio muestral son equiprobables (tienen la misma posibilidad de ocurrir), la probabilidad de un evento $A$ es: $P(A) = \frac{\text{Número de casos favorables a } A}{\text{Número total de casos posibles}}$.</li>
+        <li><b>Regla de Laplace.</b> Cuando todos los resultados del espacio muestral son equiprobables (tienen la misma posibilidad de ocurrir), la probabilidad de un evento $A$ es: $$P(A) = \frac{\text{Número de casos favorables a } A}{\text{Número total de casos posibles}}$$</li>
         <li><b>Propiedades de la probabilidad.</b> Para cualquier suceso $A$, se cumple $0 \le P(A) \le 1$. Si $P(A) = 0$, el suceso es <em>imposible</em>; si $P(A) = 1$, el suceso es <em>seguro</em>.</li>
       </ul>
 
@@ -1042,6 +1055,10 @@ function mostrar(scroll) {
   document.querySelectorAll('.side a.tema-link').forEach(l => {
     l.classList.toggle('on', l.getAttribute('href') === '#' + id);
   });
+
+  if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+    window.MathJax.typesetPromise();
+  }
 
   if (scroll) {
     document.getElementById('contenido').scrollIntoView({ behavior: 'smooth' });
