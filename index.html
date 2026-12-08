@@ -308,11 +308,32 @@ summary small{display:block;font:400 14px var(--display);color:var(--gris);lette
 .fantasma-meta::after{right:5px}
 
 .pregunta-retro{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
   font-family:'Press Start 2P', monospace;
   font-size:clamp(20px, 4vw, 32px);
   color:#fff;
   margin:14px 0 20px;
-  line-height:1.4;
+  line-height:1.35;
+}
+.fraccion{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  vertical-align:middle;
+  line-height:1.15;
+  font-size:.78em;
+}
+.fraccion .num{
+  padding:0 6px 4px;
+  border-bottom:3px solid currentColor;
+}
+.fraccion .den{
+  padding:4px 6px 0;
 }
 .form-retro{
   display:flex;
@@ -919,9 +940,13 @@ document.querySelectorAll('.btn-modo').forEach(btn => {
 /* ==========================================
 1. MATH-MAN (1 UNIDAD A LA DERECHA AL ACERTAR)
    ========================================== */
+function fracHtml(num, den) {
+  return `<span class="fraccion" aria-label="${num} sobre ${den}"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+}
+
 const ejerciciosMM = [
   () => { const a = R(12,60), b = R(3,9), c = R(2,9); return [`${a} + ${b} × ${c}`, a + b*c, `Primero ${b} × ${c} = ${b*c}; luego suma ${a}.`]; },
-  () => { const d = R(3,9), n = R(1,d-1), k = R(2,9); return [`${n}/${d} de ${d*k}`, n*k, `${d*k} ÷ ${d} = ${k}; luego ${k} × ${n} = ${n*k}.`]; },
+  () => { const d = R(3,9), n = R(1,d-1), k = R(2,9); return [`${fracHtml(n, d)} de ${d*k}`, n*k, `${d*k} ÷ ${d} = ${k}; luego ${k} × ${n} = ${n*k}.`]; },
   () => { const x = R(-6,12), a = R(2,9), b = R(1,20); return [`${a}x + ${b} = ${a*x+b}`, x, `${a}x = ${a*x}, entonces x = ${x}.`]; },
   () => { const p = [10,20,25,50,75][R(0,4)], n = R(2,20)*20; return [`${p}% de ${n}`, p*n/100, `${n} × ${p} ÷ 100 = ${p*n/100}.`]; }
 ];
@@ -950,7 +975,7 @@ function nuevoMM() {
   }
   mmResuelto = false;
   mmActual = ejerciciosMM[R(0, ejerciciosMM.length - 1)]();
-  $('mm-q').textContent = mmActual[0];
+  $('mm-q').innerHTML = mmActual[0];
   $('mm-resp').value = '';
   $('mm-fb').textContent = '';
   $('mm-fb').className = 'fb-retro';
@@ -1205,7 +1230,7 @@ $('pato-form').onsubmit = e => {
 /* ==========================================
 4. JUEGO 2048 CON DESLIZAMIENTO FLUIDO POR ID DE FICHA
    ========================================== */
-let grid2048 = []; // cada celda guarda { id, val } o null
+let grid2048 = [];
 let seqFicha2048 = 1;
 let score2048 = 0;
 let best2048 = Number(localStorage.getItem('best2048_profe_boris') || 0);
@@ -1249,13 +1274,11 @@ function sincronizarFichas2048({ nuevasIds = new Set(), combinadasIds = new Set(
     }
   }
 
-  // Eliminar elementos DOM de fichas que ya no existen
   capa.querySelectorAll('.ficha-2048').forEach(el => {
     const id = Number(el.dataset.id);
     if (!posiciones.has(id)) el.remove();
   });
 
-  // Actualizar o crear fichas manteniendo su elemento para que CSS anime transform
   posiciones.forEach((info, id) => {
     let el = capa.querySelector(`.ficha-2048[data-id="${id}"]`);
     if (!el) {
@@ -1263,7 +1286,6 @@ function sincronizarFichas2048({ nuevasIds = new Set(), combinadasIds = new Set(
       el.className = 'ficha-2048';
       el.dataset.id = String(id);
       el.innerHTML = `<div class="ficha-2048-inner">${info.val}</div>`;
-      // Posicionar inicialmente antes de animar
       el.style.setProperty('--row', info.r);
       el.style.setProperty('--col', info.c);
       capa.appendChild(el);
@@ -1359,10 +1381,8 @@ function mover2048(dir) {
       localStorage.setItem('best2048_profe_boris', String(best2048));
     }
 
-    // Primer paso: deslizar fichas existentes a su nueva posición
     sincronizarFichas2048({ combinadasIds });
 
-    // Segundo paso: aparecer nueva ficha tras el deslizamiento para apreciar bien el movimiento
     const demora = quieto ? 0 : 120;
     setTimeout(() => {
       const nuevasIds = new Set();
@@ -1383,7 +1403,6 @@ document.querySelectorAll('.controles-2048 button[data-dir]').forEach(btn => {
 });
 $('g2048-reiniciar').addEventListener('click', reiniciar2048);
 
-// Soporte táctil para deslizar en el tablero de 2048
 let inicioToque = null;
 $('tablero-2048').addEventListener('touchstart', e => {
   if (!e.touches.length) return;
