@@ -369,12 +369,13 @@ summary small{display:block;font:400 14px var(--display);color:var(--gris);lette
   0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}
 }
 
-/* 2. JUEGO NÚMERO PI Y BARRA DE DECIMALES */
+/* 2. JUEGO NÚMERO PI Y BARRA DE DECIMALES (INGRESO CONSECUTIVO SIN COMPROBAR) */
 .pi-display{
   font-family:'Press Start 2P', monospace;
   font-size:clamp(18px, 3vw, 26px);
   color:var(--pac-amarillo);
   margin:10px 0 14px;
+  word-break:break-word;
 }
 .barra-pi{
   display:flex;
@@ -399,12 +400,14 @@ summary small{display:block;font:400 14px var(--display);color:var(--gris);lette
   background:#151530;
   color:#7c82b8;
   border:2px solid #282854;
+  transition:transform .16s ease, background .18s ease, border-color .18s ease;
 }
 .celda-pi.correcto{
   background:rgba(34, 197, 94, .2);
   border-color:var(--ok);
   color:#4ade80;
   box-shadow:0 0 10px rgba(34, 197, 94, .3);
+  transform:scale(1.04);
 }
 .celda-pi.incorrecto{
   background:rgba(239, 68, 68, .22);
@@ -415,6 +418,11 @@ summary small{display:block;font:400 14px var(--display);color:var(--gris);lette
 .celda-pi.actual{
   border-color:var(--pac-amarillo);
   color:#fff;
+  box-shadow:0 0 12px rgba(255, 204, 0, .25);
+}
+.input-pi-continuo{
+  width:min(360px, 100%);
+  letter-spacing:6px;
 }
 
 /* 3. PATO MULTIPLICADOR (SIN LÍMITE DE TIEMPO) */
@@ -479,7 +487,7 @@ summary small{display:block;font:400 14px var(--display);color:var(--gris);lette
   border-color:#fff;
 }
 
-/* 4. JUEGO 2048 */
+/* 4. JUEGO 2048 CON MOVIMIENTO FLUIDO POR TRANSFORM */
 .panel-2048{
   display:flex;
   justify-content:space-between;
@@ -491,39 +499,90 @@ summary small{display:block;font:400 14px var(--display);color:var(--gris);lette
   font-size:11px;
 }
 .tablero-2048{
-  width:min(340px, 100%);
+  --gap-2048: 8px;
+  --pad-2048: 10px;
+  position:relative;
+  width:min(352px, 100%);
   aspect-ratio:1 / 1;
   margin:0 auto 14px;
-  padding:10px;
+  padding:var(--pad-2048);
   background:#181834;
   border:3px solid var(--pac-azul);
   border-radius:12px;
+  touch-action:none;
+}
+.grilla-fondo-2048{
+  width:100%;
+  height:100%;
   display:grid;
   grid-template-columns:repeat(4, 1fr);
   grid-template-rows:repeat(4, 1fr);
-  gap:8px;
+  gap:var(--gap-2048);
 }
-.ficha-2048{
+.celda-fondo-2048{
   border-radius:8px;
   background:#0c0c1e;
+}
+.capa-fichas-2048{
+  position:absolute;
+  inset:var(--pad-2048);
+}
+.ficha-2048{
+  position:absolute;
+  top:0;
+  left:0;
+  width:calc((100% - var(--gap-2048) * 3) / 4);
+  height:calc((100% - var(--gap-2048) * 3) / 4);
+  transform:translate3d(
+    calc(var(--col, 0) * (100% + var(--gap-2048))),
+    calc(var(--row, 0) * (100% + var(--gap-2048))),
+    0
+  );
+  transition:transform 175ms cubic-bezier(.22, 1, .36, 1), background-color 140ms ease, color 140ms ease;
+  will-change:transform;
+  z-index:2;
+}
+.ficha-2048-inner{
+  width:100%;
+  height:100%;
+  border-radius:8px;
+  background:#25285c;
   display:grid;
   place-items:center;
   font-family:'Press Start 2P', monospace;
   font-size:clamp(14px, 3vw, 20px);
-  color:#fff;
-  transition:transform .12s ease, background .15s ease;
+  color:#e0e7ff;
+  box-shadow:0 3px 10px rgba(0, 0, 0, .35);
 }
-.ficha-2048[data-val="2"]{background:#25285c;color:#e0e7ff}
-.ficha-2048[data-val="4"]{background:#31357a;color:#e0e7ff}
-.ficha-2048[data-val="8"]{background:#4f46e5;color:#fff}
-.ficha-2048[data-val="16"]{background:#7c3aed;color:#fff}
-.ficha-2048[data-val="32"]{background:#9333ea;color:#fff}
-.ficha-2048[data-val="64"]{background:#db2777;color:#fff}
-.ficha-2048[data-val="128"]{background:#ea580c;color:#fff;font-size:16px}
-.ficha-2048[data-val="256"]{background:#d97706;color:#fff;font-size:16px}
-.ficha-2048[data-val="512"]{background:#ca8a04;color:#000;font-size:16px}
-.ficha-2048[data-val="1024"]{background:#eab308;color:#000;font-size:13px}
-.ficha-2048[data-val="2048"]{background:#39FF14;color:#000;font-size:13px;box-shadow:0 0 16px #39FF14}
+.ficha-2048.nueva .ficha-2048-inner{
+  animation:aparecerFicha .18s ease-out backwards;
+}
+.ficha-2048.combinada{
+  z-index:3;
+}
+.ficha-2048.combinada .ficha-2048-inner{
+  animation:pulsoFusion .2s ease-out;
+}
+@keyframes aparecerFicha{
+  from{transform:scale(.35);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+@keyframes pulsoFusion{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.16)}
+  100%{transform:scale(1)}
+}
+.ficha-2048[data-val="2"] .ficha-2048-inner{background:#25285c;color:#e0e7ff}
+.ficha-2048[data-val="4"] .ficha-2048-inner{background:#31357a;color:#e0e7ff}
+.ficha-2048[data-val="8"] .ficha-2048-inner{background:#4f46e5;color:#fff}
+.ficha-2048[data-val="16"] .ficha-2048-inner{background:#7c3aed;color:#fff}
+.ficha-2048[data-val="32"] .ficha-2048-inner{background:#9333ea;color:#fff}
+.ficha-2048[data-val="64"] .ficha-2048-inner{background:#db2777;color:#fff}
+.ficha-2048[data-val="128"] .ficha-2048-inner{background:#ea580c;color:#fff;font-size:16px}
+.ficha-2048[data-val="256"] .ficha-2048-inner{background:#d97706;color:#fff;font-size:16px}
+.ficha-2048[data-val="512"] .ficha-2048-inner{background:#ca8a04;color:#000;font-size:16px}
+.ficha-2048[data-val="1024"] .ficha-2048-inner{background:#eab308;color:#000;font-size:13px}
+.ficha-2048[data-val="2048"] .ficha-2048-inner{background:#39FF14;color:#000;font-size:13px;box-shadow:0 0 16px #39FF14}
 
 .controles-2048{
   display:grid;
@@ -627,7 +686,7 @@ footer{text-align:center;padding:28px 16px;color:var(--gris);font-size:14px}
         </button>
         <button type="button" class="pestana-juego" data-abrir-juego="pi">
           <strong>2. Número π</strong>
-          <span>Pon a prueba los decimales de Pi con barra verde/roja.</span>
+          <span>Ingresa los decimales de Pi de corrido con barra verde/roja.</span>
           <small>Jugar en pantalla completa →</small>
         </button>
         <button type="button" class="pestana-juego" data-abrir-juego="pato">
@@ -637,7 +696,7 @@ footer{text-align:center;padding:28px 16px;color:var(--gris);font-size:14px}
         </button>
         <button type="button" class="pestana-juego" data-abrir-juego="juego2048">
           <strong>4. 2048</strong>
-          <span>Combina potencias de 2 y alcanza la ficha 2048.</span>
+          <span>Combina potencias de 2 con deslizamiento fluido hasta 2048.</span>
           <small>Jugar en pantalla completa →</small>
         </button>
       </div>
@@ -710,7 +769,7 @@ footer{text-align:center;padding:28px 16px;color:var(--gris);font-size:14px}
     </div>
   </div>
 
-  <!-- JUEGO 2: NÚMERO PI Y SUS DECIMALES CON BARRA INDICADORA -->
+  <!-- JUEGO 2: NÚMERO PI Y SUS DECIMALES CON INGRESO CONSECUTIVO SIN COMPROBAR -->
   <div class="escena-juego" id="escena-pi">
     <div class="cabina" id="cabina-pi">
       <div class="hud">
@@ -720,17 +779,17 @@ footer{text-align:center;padding:28px 16px;color:var(--gris);font-size:14px}
       </div>
 
       <div class="pi-display">π = 3 , <span id="pi-preview">_</span></div>
-      <p class="sub-retro" style="margin-bottom:10px">BARRA DE DECIMALES (VERDE = CORRECTO • ROJO = ERROR)</p>
+      <p class="sub-retro" style="margin-bottom:10px">ESCRIBE LOS DECIMALES SEGUIDOS (SIN NECESIDAD DE COMPROBAR)</p>
       <div class="barra-pi" id="barra-pi" aria-label="Barra de verificación de decimales de Pi"></div>
 
-      <form class="form-retro" id="pi-form" autocomplete="off">
-        <input class="input-retro" id="pi-input" type="text" inputmode="numeric" maxlength="1" placeholder="0-9" aria-label="Ingresa el siguiente decimal de Pi">
-        <button type="submit" class="btn-retro">COMPROBAR</button>
-      </form>
+      <div class="form-retro">
+        <input class="input-retro input-pi-continuo" id="pi-input" type="text" inputmode="numeric" placeholder="14159..." aria-label="Ingresa los decimales de Pi de manera consecutiva">
+      </div>
 
       <p class="fb-retro" id="pi-fb" role="status"></p>
 
       <div class="acciones-retro">
+        <button type="button" class="btn-sec-retro" id="pi-borrar">⌫ BORRAR ÚLTIMO</button>
         <button type="button" class="btn-sec-retro" id="pi-pista">💡 PISTA</button>
         <button type="button" class="btn-sec-retro" id="pi-reiniciar">🔄 REINICIAR π</button>
       </div>
@@ -781,7 +840,10 @@ footer{text-align:center;padding:28px 16px;color:var(--gris);font-size:14px}
         <button type="button" class="btn-sec-retro" id="g2048-reiniciar">🔄 NUEVO</button>
       </div>
 
-      <div class="tablero-2048" id="tablero-2048" role="grid" aria-label="Tablero de 2048"></div>
+      <div class="tablero-2048" id="tablero-2048" role="grid" aria-label="Tablero de 2048">
+        <div class="grilla-fondo-2048" id="grilla-fondo-2048" aria-hidden="true"></div>
+        <div class="capa-fichas-2048" id="capa-fichas-2048"></div>
+      </div>
 
       <div class="controles-2048" aria-label="Mover fichas">
         <div></div>
@@ -792,7 +854,7 @@ footer{text-align:center;padding:28px 16px;color:var(--gris);font-size:14px}
         <button type="button" data-dir="right" aria-label="Derecha">▶</button>
       </div>
 
-      <p class="fb-retro" id="g2048-fb" role="status">USA LAS FLECHAS DEL TECLADO O LOS BOTONES</p>
+      <p class="fb-retro" id="g2048-fb" role="status">USA FLECHAS, BOTONES O DESLIZA SOBRE EL TABLERO</p>
     </div>
   </div>
 </div>
@@ -823,6 +885,7 @@ function cambiarJuego(modo) {
   if (modo === 'mathman' && !$('mm-resp').disabled) $('mm-resp').focus();
   if (modo === 'pi') $('pi-input').focus();
   if (modo === 'pato') $('pato-resp').focus();
+  if (modo === 'juego2048') sincronizarFichas2048({ nuevasIds: new Set(), combinadasIds: new Set() });
 }
 
 function abrirPantallaJuegos(modoInicial = 'mathman', origen = null) {
@@ -942,7 +1005,7 @@ $('mm-form').onsubmit = e => {
 };
 
 /* ==========================================
-2. JUEGO NÚMERO PI Y BARRA DE DECIMALES
+2. JUEGO NÚMERO PI (INGRESO CONSECUTIVO SIN COMPROBAR)
    ========================================== */
 const DECIMALES_PI = '14159265358979323846264338327950288419716939937510';
 const LONGITUD_BARRA_PI = 16;
@@ -951,38 +1014,99 @@ let piOk = 0, piErr = 0;
 
 function renderizarBarraPi() {
   const actualIdx = estadoPi.length;
-  $('pi-idx').textContent = actualIdx + 1;
+  $('pi-idx').textContent = Math.min(actualIdx + 1, DECIMALES_PI.length);
   $('pi-ok').textContent = piOk;
   $('pi-err').textContent = piErr;
 
-  const confirmadosCorrectos = estadoPi.filter(x => x.ok).map(x => x.digit).join('');
-  $('pi-preview').textContent = (confirmadosCorrectos || '') + '_';
+  const ingresados = estadoPi.map(x => x.digit).join('');
+  $('pi-preview').textContent = actualIdx < DECIMALES_PI.length ? (ingresados + '_') : ingresados;
 
-  const inicioVentana = Math.max(0, actualIdx - LONGITUD_BARRA_PI + 1);
+  const inicioVentana = Math.max(0, Math.min(actualIdx - LONGITUD_BARRA_PI + 1, DECIMALES_PI.length - LONGITUD_BARRA_PI));
   let html = '';
-  for (let i = inicioVentana; i < inicioVentana + LONGITUD_BARRA_PI; i++) {
-    if (i < DECIMALES_PI.length) {
-      const item = estadoPi[i];
-      if (item) {
-        const clase = item.ok ? 'correcto' : 'incorrecto';
-        const signo = item.ok ? '✓' : '✕';
-        html += `<div class="celda-pi ${clase}" title="Decimal ${i + 1}: ${item.digit} (${signo})">${item.digit}</div>`;
-      } else if (i === actualIdx) {
-        html += `<div class="celda-pi actual" aria-label="Decimal actual">?</div>`;
-      } else {
-        html += `<div class="celda-pi">·</div>`;
-      }
+  for (let i = inicioVentana; i < inicioVentana + LONGITUD_BARRA_PI && i < DECIMALES_PI.length; i++) {
+    const item = estadoPi[i];
+    if (item) {
+      const clase = item.ok ? 'correcto' : 'incorrecto';
+      const signo = item.ok ? '✓' : '✕';
+      html += `<div class="celda-pi ${clase}" title="Decimal ${i + 1}: ${item.digit} (${signo})">${item.digit}</div>`;
+    } else if (i === actualIdx) {
+      html += `<div class="celda-pi actual" aria-label="Decimal actual">?</div>`;
+    } else {
+      html += `<div class="celda-pi">·</div>`;
     }
   }
   $('barra-pi').innerHTML = html;
 }
+
+function procesarDigitosConsecutivosPi(texto) {
+  const digitos = texto.match(/[0-9]/g);
+  if (!digitos || !digitos.length) {
+    $('pi-input').value = '';
+    return;
+  }
+
+  let ultimoMensaje = '';
+  let ultimoTipo = 'ok';
+  let huboError = false;
+
+  for (const d of digitos) {
+    const idx = estadoPi.length;
+    if (idx >= DECIMALES_PI.length) {
+      ultimoMensaje = '¡COMPLETASTE TODOS LOS DECIMALES DE ESTA RONDA!';
+      ultimoTipo = 'ok';
+      break;
+    }
+    const esperado = DECIMALES_PI[idx];
+    const esCorrecto = d === esperado;
+    estadoPi.push({ digit: d, ok: esCorrecto });
+
+    if (esCorrecto) {
+      piOk++;
+      ultimoTipo = 'ok';
+      ultimoMensaje = `✓ DECIMAL #${idx + 1} (${esperado}) CORRECTO • SIGUE ESCRIBIENDO`;
+    } else {
+      piErr++;
+      huboError = true;
+      ultimoTipo = 'err';
+      ultimoMensaje = `✕ EN DECIMAL #${idx + 1} INGRESASTE ${d}, TOCABA ${esperado}`;
+    }
+  }
+
+  if (huboError) {
+    $('cabina-pi').classList.remove('sacudir');
+    void $('cabina-pi').offsetWidth;
+    $('cabina-pi').classList.add('sacudir');
+  }
+
+  $('pi-fb').className = `fb-retro ${ultimoTipo}`;
+  $('pi-fb').textContent = ultimoMensaje;
+  $('pi-input').value = '';
+  renderizarBarraPi();
+}
+
+$('pi-input').addEventListener('input', e => {
+  if (e.target.value) {
+    procesarDigitosConsecutivosPi(e.target.value);
+  }
+});
+
+$('pi-borrar').onclick = () => {
+  if (!estadoPi.length) return;
+  const eliminado = estadoPi.pop();
+  if (eliminado.ok) piOk = Math.max(0, piOk - 1);
+  else piErr = Math.max(0, piErr - 1);
+  $('pi-fb').className = 'fb-retro';
+  $('pi-fb').textContent = `ÚLTIMO DECIMAL BORRADO • CONTINÚA EN #${estadoPi.length + 1}`;
+  renderizarBarraPi();
+  $('pi-input').focus();
+};
 
 function reiniciarPi() {
   estadoPi = [];
   piOk = 0;
   piErr = 0;
   $('pi-fb').className = 'fb-retro';
-  $('pi-fb').textContent = 'EMPIEZA CON EL PRIMER DECIMAL DE π (3,14...)';
+  $('pi-fb').textContent = 'ESCRIBE LOS DECIMALES SEGUIDOS DE π (3,14159...)';
   $('pi-input').value = '';
   renderizarBarraPi();
 }
@@ -994,41 +1118,6 @@ $('pi-pista').onclick = () => {
     $('pi-fb').className = 'fb-retro';
     $('pi-fb').textContent = `PISTA: EL DECIMAL #${idx + 1} ES ${DECIMALES_PI[idx]}`;
   }
-};
-
-$('pi-form').onsubmit = e => {
-  e.preventDefault();
-  const raw = $('pi-input').value.trim();
-  if (!/^[0-9]$/.test(raw)) {
-    $('pi-fb').className = 'fb-retro err';
-    $('pi-fb').textContent = 'INGRESA UN SOLO DÍGITO DEL 0 AL 9.';
-    return;
-  }
-  const idx = estadoPi.length;
-  if (idx >= DECIMALES_PI.length) {
-    $('pi-fb').className = 'fb-retro ok';
-    $('pi-fb').textContent = '¡COMPLETASTE TODOS LOS DECIMALES DE ESTA RONDA!';
-    return;
-  }
-  const esperado = DECIMALES_PI[idx];
-  const esCorrecto = raw === esperado;
-  estadoPi.push({ digit: raw, ok: esCorrecto });
-
-  if (esCorrecto) {
-    piOk++;
-    $('pi-fb').className = 'fb-retro ok';
-    $('pi-fb').textContent = `¡CORRECTO! EL DECIMAL #${idx + 1} ES ${esperado}.`;
-  } else {
-    piErr++;
-    $('cabina-pi').classList.remove('sacudir');
-    void $('cabina-pi').offsetWidth;
-    $('cabina-pi').classList.add('sacudir');
-    $('pi-fb').className = 'fb-retro err';
-    $('pi-fb').textContent = `INCORRECTO: PUSISTE ${raw}, PERO TOCABA ${esperado}.`;
-  }
-
-  $('pi-input').value = '';
-  renderizarBarraPi();
   $('pi-input').focus();
 };
 
@@ -1114,61 +1203,125 @@ $('pato-form').onsubmit = e => {
 };
 
 /* ==========================================
-4. JUEGO 2048
+4. JUEGO 2048 CON DESLIZAMIENTO FLUIDO POR ID DE FICHA
    ========================================== */
-let grid2048 = [];
+let grid2048 = []; // cada celda guarda { id, val } o null
+let seqFicha2048 = 1;
 let score2048 = 0;
 let best2048 = Number(localStorage.getItem('best2048_profe_boris') || 0);
+let animando2048 = false;
+
+function construirGrillaFondo2048() {
+  $('grilla-fondo-2048').innerHTML = Array.from({ length: 16 }, () => '<div class="celda-fondo-2048"></div>').join('');
+}
 
 function vacias2048() {
   const celdas = [];
   for (let r = 0; r < 4; r++) {
     for (let c = 0; c < 4; c++) {
-      if (grid2048[r][c] === 0) celdas.push([r, c]);
+      if (!grid2048[r][c]) celdas.push([r, c]);
     }
   }
   return celdas;
 }
 
-function agregarFicha2048() {
+function agregarFicha2048(nuevasIds) {
   const libres = vacias2048();
-  if (!libres.length) return;
+  if (!libres.length) return null;
   const [r, c] = libres[R(0, libres.length - 1)];
-  grid2048[r][c] = Math.random() < 0.9 ? 2 : 4;
+  const ficha = { id: seqFicha2048++, val: Math.random() < 0.9 ? 2 : 4 };
+  grid2048[r][c] = ficha;
+  if (nuevasIds) nuevasIds.add(ficha.id);
+  return ficha;
 }
 
-function dibujar2048() {
+function sincronizarFichas2048({ nuevasIds = new Set(), combinadasIds = new Set() } = {}) {
   $('g2048-score').textContent = score2048;
   $('g2048-best').textContent = best2048;
-  $('tablero-2048').innerHTML = grid2048.flat().map(val =>
-    `<div class="ficha-2048" ${val ? `data-val="${val}"` : ''}>${val || ''}</div>`
-  ).join('');
+
+  const capa = $('capa-fichas-2048');
+  const posiciones = new Map();
+
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 4; c++) {
+      const ficha = grid2048[r][c];
+      if (ficha) posiciones.set(ficha.id, { r, c, val: ficha.val });
+    }
+  }
+
+  // Eliminar elementos DOM de fichas que ya no existen
+  capa.querySelectorAll('.ficha-2048').forEach(el => {
+    const id = Number(el.dataset.id);
+    if (!posiciones.has(id)) el.remove();
+  });
+
+  // Actualizar o crear fichas manteniendo su elemento para que CSS anime transform
+  posiciones.forEach((info, id) => {
+    let el = capa.querySelector(`.ficha-2048[data-id="${id}"]`);
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'ficha-2048';
+      el.dataset.id = String(id);
+      el.innerHTML = `<div class="ficha-2048-inner">${info.val}</div>`;
+      // Posicionar inicialmente antes de animar
+      el.style.setProperty('--row', info.r);
+      el.style.setProperty('--col', info.c);
+      capa.appendChild(el);
+    }
+
+    el.dataset.val = String(info.val);
+    const inner = el.querySelector('.ficha-2048-inner');
+    if (inner.textContent !== String(info.val)) inner.textContent = String(info.val);
+
+    el.classList.remove('nueva', 'combinada');
+    if (nuevasIds.has(id)) {
+      void el.offsetWidth;
+      el.classList.add('nueva');
+    } else if (combinadasIds.has(id)) {
+      void el.offsetWidth;
+      el.classList.add('combinada');
+    }
+
+    requestAnimationFrame(() => {
+      el.style.setProperty('--row', info.r);
+      el.style.setProperty('--col', info.c);
+    });
+  });
 }
 
 function reiniciar2048() {
-  grid2048 = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+  grid2048 = Array.from({ length: 4 }, () => [null, null, null, null]);
   score2048 = 0;
+  animando2048 = false;
   $('g2048-fb').className = 'fb-retro';
   $('g2048-fb').textContent = 'COMBINA NÚMEROS IGUALES PARA LLEGAR A 2048';
-  agregarFicha2048();
-  agregarFicha2048();
-  dibujar2048();
+  $('capa-fichas-2048').innerHTML = '';
+  const nuevas = new Set();
+  agregarFicha2048(nuevas);
+  agregarFicha2048(nuevas);
+  sincronizarFichas2048({ nuevasIds: nuevas });
 }
 
-function comprimirYCombinarFila(fila) {
-  let nums = fila.filter(n => n !== 0);
+function comprimirYCombinarFila(fila, combinadasIds) {
+  const compacta = fila.filter(Boolean);
+  const resultado = [];
   let puntosGanados = 0;
-  for (let i = 0; i < nums.length - 1; i++) {
-    if (nums[i] === nums[i + 1]) {
-      nums[i] *= 2;
-      puntosGanados += nums[i];
-      nums[i + 1] = 0;
+
+  for (let i = 0; i < compacta.length; i++) {
+    if (i < compacta.length - 1 && compacta[i].val === compacta[i + 1].val) {
+      const nuevoVal = compacta[i].val * 2;
+      const fusionada = { id: seqFicha2048++, val: nuevoVal };
+      puntosGanados += nuevoVal;
+      combinadasIds.add(fusionada.id);
+      resultado.push(fusionada);
       i++;
+    } else {
+      resultado.push(compacta[i]);
     }
   }
-  nums = nums.filter(n => n !== 0);
-  while (nums.length < 4) nums.push(0);
-  return { fila: nums, puntosGanados };
+
+  while (resultado.length < 4) resultado.push(null);
+  return { fila: resultado, puntosGanados };
 }
 
 function rotarTablero(matriz) {
@@ -1176,16 +1329,18 @@ function rotarTablero(matriz) {
 }
 
 function mover2048(dir) {
-  if (!pantallaJuegos.classList.contains('abierto') || juegoActual !== 'juego2048') return;
-  const antes = JSON.stringify(grid2048);
+  if (!pantallaJuegos.classList.contains('abierto') || juegoActual !== 'juego2048' || animando2048) return;
+
+  const firmaAntes = grid2048.map(fila => fila.map(c => c ? c.val : 0).join(',')).join('|');
   let trabajo = grid2048.map(r => [...r]);
+  const combinadasIds = new Set();
 
   const rotaciones = { left: 0, up: 3, right: 2, down: 1 }[dir];
   for (let i = 0; i < rotaciones; i++) trabajo = rotarTablero(trabajo);
 
   let sumados = 0;
   trabajo = trabajo.map(fila => {
-    const res = comprimirYCombinarFila(fila);
+    const res = comprimirYCombinarFila(fila, combinadasIds);
     sumados += res.puntosGanados;
     return res.fila;
   });
@@ -1193,19 +1348,33 @@ function mover2048(dir) {
   const volver = (4 - rotaciones) % 4;
   for (let i = 0; i < volver; i++) trabajo = rotarTablero(trabajo);
 
-  if (JSON.stringify(trabajo) !== antes) {
+  const firmaDespues = trabajo.map(fila => fila.map(c => c ? c.val : 0).join(',')).join('|');
+
+  if (firmaDespues !== firmaAntes) {
+    animando2048 = true;
     grid2048 = trabajo;
     score2048 += sumados;
     if (score2048 > best2048) {
       best2048 = score2048;
       localStorage.setItem('best2048_profe_boris', String(best2048));
     }
-    agregarFicha2048();
-    dibujar2048();
-    if (grid2048.flat().includes(2048)) {
-      $('g2048-fb').className = 'fb-retro ok';
-      $('g2048-fb').textContent = '¡LO LOGRASTE! LLEGAS A 2048 🎉';
-    }
+
+    // Primer paso: deslizar fichas existentes a su nueva posición
+    sincronizarFichas2048({ combinadasIds });
+
+    // Segundo paso: aparecer nueva ficha tras el deslizamiento para apreciar bien el movimiento
+    const demora = quieto ? 0 : 120;
+    setTimeout(() => {
+      const nuevasIds = new Set();
+      agregarFicha2048(nuevasIds);
+      sincronizarFichas2048({ nuevasIds, combinadasIds });
+      animando2048 = false;
+
+      if (grid2048.flat().some(f => f && f.val === 2048)) {
+        $('g2048-fb').className = 'fb-retro ok';
+        $('g2048-fb').textContent = '¡LO LOGRASTE! LLEGASTE A 2048 🎉';
+      }
+    }, demora);
   }
 }
 
@@ -1213,6 +1382,26 @@ document.querySelectorAll('.controles-2048 button[data-dir]').forEach(btn => {
   btn.addEventListener('click', () => mover2048(btn.dataset.dir));
 });
 $('g2048-reiniciar').addEventListener('click', reiniciar2048);
+
+// Soporte táctil para deslizar en el tablero de 2048
+let inicioToque = null;
+$('tablero-2048').addEventListener('touchstart', e => {
+  if (!e.touches.length) return;
+  inicioToque = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+}, { passive: true });
+
+$('tablero-2048').addEventListener('touchend', e => {
+  if (!inicioToque || !e.changedTouches.length) return;
+  const dx = e.changedTouches[0].clientX - inicioToque.x;
+  const dy = e.changedTouches[0].clientY - inicioToque.y;
+  inicioToque = null;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+  if (Math.abs(dx) > Math.abs(dy)) {
+    mover2048(dx > 0 ? 'right' : 'left');
+  } else {
+    mover2048(dy > 0 ? 'down' : 'up');
+  }
+}, { passive: true });
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && pantallaJuegos.classList.contains('abierto')) {
@@ -1256,6 +1445,7 @@ if (!quieto) {
 }
 
 $('year').textContent = new Date().getFullYear();
+construirGrillaFondo2048();
 renderizarPistaMM();
 nuevoMM();
 reiniciarPi();
