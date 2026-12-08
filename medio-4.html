@@ -3,26 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Matemática 4° Medio — Contenidos, Definiciones y Ejercicios | Guía Didáctica</title>
+  <title>Matemática 4° Medio — Mr. Boris</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <style>
-    /* ==========================================================================
-       VARIABLES DE ESTILO (Idénticas a medio-3.html)
-       ========================================================================== */
     :root {
-      --bg-page: #f4f6f9;
-      --bg-surface: #ffffff;
-      --bg-subtle: #eef2f7;
-      --text-primary: #1b2432;
-      --text-secondary: #4a5568;
-      --accent-primary: #1e40af;      /* Azul institucional */
-      --accent-secondary: #0f766e;    /* Verde secundario */
-      --accent-warm: #b45309;         /* Énfasis / orientaciones */
-      --border-color: #d8e0ea;
-      --radius-md: 10px;
-      --radius-lg: 14px;
-      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --bg-canvas: #f7f6f1;
+      --bg-card: #ffffff;
+      --bg-pill-bar: #ffffff;
+      --primary: #5b21b6;
+      --primary-grad: linear-gradient(90deg, #2563eb 0%, #6d28d9 100%);
+      --primary-soft: #ede9fe;
+      --text-main: #18181b;
+      --text-muted: #52525b;
+      --border: #e7e5e4;
+      --term-bg: #07140d;
+      --term-text: #4ade80;
+      --term-border: #14532d;
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-soft: 0 10px 30px rgba(24, 24, 27, 0.06);
+      --shadow-pill: 0 8px 24px rgba(37, 99, 235, 0.16);
     }
 
     * {
@@ -32,839 +41,1103 @@
     }
 
     body {
-      font-family: var(--font-sans);
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      line-height: 1.6;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
     }
 
-    /* Encabezado */
-    .site-header {
-      background: linear-gradient(135deg, var(--accent-primary), #172554);
-      color: #ffffff;
-      padding: 2.25rem 1.5rem;
-      border-bottom: 4px solid var(--accent-secondary);
+    /* Franja superior degradada + barra flotante */
+    .top-banner {
+      background: var(--primary-grad);
+      padding: 1rem 1.25rem 2.4rem;
+      position: relative;
     }
 
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 1.25rem;
+    .top-banner::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 36px;
+      background: linear-gradient(to bottom, rgba(247, 246, 241, 0), var(--bg-canvas));
     }
 
-    .header-meta {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      opacity: 0.9;
-      margin-bottom: 0.4rem;
-    }
-
-    .site-header h1 {
-      font-size: clamp(1.6rem, 3vw, 2.35rem);
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-
-    .site-header p {
+    .pill-nav {
       max-width: 780px;
-      font-size: 1rem;
-      opacity: 0.95;
-    }
-
-    /* Barra de filtros por eje */
-    .axis-nav {
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border-color);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .axis-nav-inner {
-      display: flex;
-      gap: 0.5rem;
-      overflow-x: auto;
-      padding: 0.75rem 0;
-    }
-
-    .filter-btn {
-      background: var(--bg-subtle);
-      color: var(--text-primary);
-      border: 1px solid var(--border-color);
-      padding: 0.5rem 1rem;
+      margin: 0 auto;
+      background: var(--bg-pill-bar);
       border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s ease;
+      padding: 0.45rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-pill);
+      position: relative;
+      z-index: 10;
     }
 
-    .filter-btn:hover {
-      border-color: var(--accent-primary);
-      color: var(--accent-primary);
+    .brand-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-main);
     }
 
-    .filter-btn.active {
-      background: var(--accent-primary);
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1e3a8a, #6d28d9);
       color: #ffffff;
-      border-color: var(--accent-primary);
-    }
-
-    /* Contenido principal */
-    main {
-      padding: 2rem 0 3.5rem;
-    }
-
-    .axis-section {
-      margin-bottom: 2.75rem;
-      animation: fadeIn 0.3s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .axis-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.6rem;
-      border-bottom: 2px solid var(--border-color);
-    }
-
-    .axis-title {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--accent-primary);
-    }
-
-    .axis-badge {
-      background: var(--bg-subtle);
-      color: var(--accent-secondary);
-      border: 1px solid var(--border-color);
-      padding: 0.25rem 0.75rem;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 1.25rem;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 1.4rem;
-      box-shadow: var(--shadow-sm);
+    .nav-links {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      align-items: center;
+      gap: 1.35rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
     }
 
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
+    .nav-links button {
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      padding: 0.25rem 0.35rem;
+      border-radius: 8px;
+      transition: color 0.2s ease, background 0.2s ease;
     }
 
-    .card-unit {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent-secondary);
-      margin-bottom: 0.35rem;
+    .nav-links button:hover,
+    .nav-links button.active {
+      color: var(--primary);
+      background: var(--primary-soft);
     }
 
-    .card h3 {
-      font-size: 1.15rem;
+    /* Layout principal de dos columnas */
+    .workspace {
+      max-width: 1120px;
+      margin: -0.75rem auto 3.5rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: start;
+      position: relative;
+      z-index: 5;
+    }
+
+    @media (max-width: 860px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .pill-nav {
+        border-radius: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    /* Sidebar de unidades */
+    .sidebar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1rem;
+      box-shadow: var(--shadow-soft);
+      position: sticky;
+      top: 1.25rem;
+    }
+
+    @media (max-width: 860px) {
+      .sidebar {
+        position: static;
+      }
+    }
+
+    .unit-group {
       margin-bottom: 0.65rem;
-      color: var(--text-primary);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: background 0.2s ease;
     }
 
-    .card p {
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-      margin-bottom: 0.85rem;
-    }
-
-    /* Bloque de definiciones y fórmulas */
-    .def-box {
-      background: #f8fafc;
-      border: 1px solid var(--border-color);
-      border-left: 3px solid var(--accent-primary);
-      border-radius: var(--radius-md);
-      padding: 0.85rem 1rem;
-      margin-bottom: 0.95rem;
-      font-size: 0.9rem;
-    }
-
-    .def-box h4 {
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent-primary);
-      margin-bottom: 0.45rem;
-    }
-
-    .def-item {
-      margin-bottom: 0.45rem;
-      color: var(--text-primary);
-    }
-
-    .def-item:last-child {
+    .unit-group:last-child {
       margin-bottom: 0;
     }
 
-    .formula-pill {
-      display: inline-block;
-      background: #e0e7ff;
-      color: #1e3a8a;
-      font-family: "Cambria Math", "Times New Roman", serif;
-      font-weight: 600;
-      padding: 0.15rem 0.55rem;
-      border-radius: 6px;
-      margin: 0.2rem 0;
-      font-size: 0.93rem;
+    .unit-trigger {
+      width: 100%;
+      background: #fafaf9;
+      border: 1px solid #f0efeb;
+      border-radius: var(--radius-lg);
+      padding: 0.85rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .unit-trigger:hover {
+      border-color: #c4b5fd;
+      background: #f5f3ff;
+    }
+
+    .unit-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .unit-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #4f46e5;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .unit-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .chevron {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      transition: transform 0.25s ease;
+    }
+
+    .unit-group.open .chevron {
+      transform: rotate(180deg);
     }
 
     .topic-list {
-      list-style: none;
+      display: none;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 0.5rem 0.25rem 0.35rem;
+      animation: slideDown 0.22s ease;
+    }
+
+    .unit-group.open .topic-list {
+      display: flex;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .topic-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      transition: all 0.18s ease;
+    }
+
+    .topic-btn::before {
+      content: "•";
+      color: #a1a1aa;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .topic-btn:hover {
+      background: #f4f4f5;
+    }
+
+    .topic-btn.active {
+      background: linear-gradient(135deg, #6d28d9, #4f46e5);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(109, 40, 217, 0.25);
+    }
+
+    .topic-btn.active::before {
+      content: "•";
+      color: #facc15;
+    }
+
+    /* Panel principal de contenido */
+    .content-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 2.25rem 2.4rem;
+      box-shadow: var(--shadow-soft);
+      animation: fadePanel 0.28s ease;
+    }
+
+    @media (max-width: 600px) {
+      .content-panel {
+        padding: 1.4rem 1.2rem;
+      }
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .meta-tag-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      background: #eef2ff;
+      color: #4338ca;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
       margin-bottom: 1rem;
     }
 
-    .topic-list li {
-      position: relative;
-      padding-left: 1.15rem;
-      font-size: 0.92rem;
-      color: var(--text-primary);
-      margin-bottom: 0.4rem;
+    .topic-title {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: #09090b;
+      margin-bottom: 1.1rem;
     }
 
-    .topic-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0.25rem;
-      color: var(--accent-primary);
-      font-weight: bold;
+    .lead-paragraph {
+      font-size: 1.04rem;
+      color: #27272a;
+      margin-bottom: 1.35rem;
     }
 
-    /* Bloque de ejercicio interactivo */
-    .exercise-box {
-      background: #f0fdfa;
-      border: 1px solid #ccfbf1;
-      border-radius: var(--radius-md);
-      padding: 0.9rem 1rem;
-      margin-bottom: 0.95rem;
-      font-size: 0.9rem;
+    /* Bloque tipo terminal / esquema visual */
+    .terminal-card {
+      background: var(--term-bg);
+      color: var(--term-text);
+      border: 1px solid var(--term-border);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.3rem;
+      margin-bottom: 1.6rem;
+      box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.08);
+      overflow-x: auto;
     }
 
-    .exercise-header {
+    .terminal-header {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #86efac;
+      margin-bottom: 0.65rem;
+    }
+
+    .terminal-card pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--term-text);
+      white-space: pre;
+    }
+
+    /* Secciones internas: Definiciones y Ejercicios */
+    .section-block {
+      margin-top: 1.6rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-heading {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.85rem;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.45rem;
       gap: 0.5rem;
     }
 
-    .exercise-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent-secondary);
+    .def-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.9rem;
     }
 
-    .toggle-sol-btn {
-      background: var(--accent-secondary);
+    .def-card {
+      background: #fafaf9;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.05rem;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .def-card:hover {
+      transform: translateY(-2px);
+      border-color: #c4b5fd;
+    }
+
+    .def-card strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 0.3rem;
+    }
+
+    .def-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .exercise-item {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1.15rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .exercise-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .exercise-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .exercise-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+
+    .sol-btn {
+      background: #4f46e5;
       color: #ffffff;
       border: none;
-      padding: 0.3rem 0.7rem;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.2s ease, transform 0.15s ease;
+      transition: transform 0.15s ease, background 0.2s ease;
     }
 
-    .toggle-sol-btn:hover {
-      opacity: 0.9;
+    .sol-btn:hover {
+      background: #4338ca;
+      transform: translateY(-1px);
     }
 
-    .toggle-sol-btn:active {
-      transform: scale(0.97);
+    .exercise-q {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 0.45rem;
     }
 
-    .exercise-prompt {
-      color: var(--text-primary);
-      margin-bottom: 0.5rem;
+    .exercise-ans {
+      display: none;
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed #c4b5fd;
+      font-size: 0.91rem;
+      color: #27272a;
+      animation: fadePanel 0.22s ease;
     }
 
-    .exercise-solution {
-      margin-top: 0.6rem;
-      padding-top: 0.6rem;
-      border-top: 1px dashed #99f6e4;
-      color: var(--text-secondary);
+    .exercise-ans.visible {
+      display: block;
+    }
+
+    .curriculum-note {
+      margin-top: 1.25rem;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
       font-size: 0.88rem;
-      animation: fadeIn 0.25s ease;
+      color: #78350f;
     }
 
-    .exercise-solution strong {
-      color: var(--text-primary);
+    .topic-footer-nav {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
-    /* Caja docente inferior */
-    .doc-box {
-      background: var(--bg-subtle);
-      border-left: 3px solid var(--accent-warm);
-      padding: 0.75rem 0.9rem;
-      border-radius: 0 var(--radius-md) var(--radius-md) 0;
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-    }
-
-    .doc-box strong {
-      color: var(--text-primary);
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .site-footer {
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border-color);
-      padding: 1.5rem 0;
-      text-align: center;
+    .nav-step-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
       font-size: 0.88rem;
-      color: var(--text-secondary);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-step-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #faf5ff;
+    }
+
+    .nav-step-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
     }
   </style>
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="container">
-      <div class="header-meta">Matemática · 4° Medio · Formación General</div>
-      <h1>Contenidos por Ejes Temáticos, Definiciones y Ejercicios</h1>
-      <p>
-        Organización curricular y didáctica basada en el Texto del Estudiante (tramo 4° medio)
-        y Programa de Estudio MINEDUC (OA 1 a OA 4), articulada por ejes con definiciones clave,
-        fórmulas y ejercicios resueltos paso a paso.
-      </p>
-    </div>
-  </header>
-
-  <nav class="axis-nav" aria-label="Filtrar por eje temático">
-    <div class="container axis-nav-inner">
-      <button class="filter-btn active" data-axis="all">Todos los ejes</button>
-      <button class="filter-btn" data-axis="numeros-finanzas">Números y Matemática Financiera</button>
-      <button class="filter-btn" data-axis="algebra-funciones">Álgebra y Funciones</button>
-      <button class="filter-btn" data-axis="geometria">Geometría Analítica</button>
-      <button class="filter-btn" data-axis="probabilidad-estadistica">Probabilidad y Estadística</button>
-    </div>
-  </nav>
-
-  <main class="container">
-
-    <!-- EJE 1: NÚMEROS Y MATEMÁTICA FINANCIERA -->
-    <section class="axis-section" data-axis="numeros-finanzas">
-      <div class="axis-header">
-        <h2 class="axis-title">Eje: Números y Matemática Financiera</h2>
-        <span class="axis-badge">Unidad 1 (TE) / Unidad 2 (Prog.) · OA 1 (OA d, OA f)</span>
+  <div class="top-banner">
+    <header class="pill-nav">
+      <div class="brand-badge">
+        <span class="brand-emblem">4°M</span>
+        <span>Mr. Boris</span>
       </div>
-      <div class="cards-grid">
-        <!-- TARJETA 1 -->
-        <article class="card">
-          <div>
-            <div class="card-unit">Unidad 1 · Lección 1 (Economía Personal)</div>
-            <h3>Remuneraciones, ahorro y créditos de consumo</h3>
-            <p>
-              Fundamentación de decisiones financieras personales mediante cálculo de descuentos legales,
-              interés compuesto y amortización de créditos.
-            </p>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <button id="btn-niveles" class="active" onclick="irAInicio()">Niveles</button>
+        <button id="btn-juegos" onclick="irAQuizAleatorio()">Juegos</button>
+        <button id="btn-profe" onclick="irADocente()">Mr. Boris</button>
+      </nav>
+    </header>
+  </div>
 
-            <div class="def-box">
-              <h4>Definiciones y Fórmulas Clave</h4>
-              <div class="def-item">
-                <strong>Sueldo Líquido:</strong> Remuneración imponible menos descuentos previsionales obligatorios (AFP ≈ 10% + comisión, Salud 7%, Seguro de Cesantía 0,6%).
-              </div>
-              <div class="def-item">
-                <strong>Capital Final (Interés Compuesto):</strong>
-                <span class="formula-pill">C_f = C_i · (1 + r)^t</span>
-                donde <em>r</em> es la tasa por período y <em>t</em> el número de períodos.
-              </div>
-              <div class="def-item">
-                <strong>Cuota Fija de Crédito:</strong>
-                <span class="formula-pill">C = [M · i · (1 + i)^n] / [(1 + i)^n − 1]</span>
-              </div>
-            </div>
+  <div class="workspace">
+    <!-- BARRA LATERAL DE UNIDADES Y TEMAS -->
+    <aside class="sidebar" id="sidebar" aria-label="Unidades de 4° Medio"></aside>
 
-            <ul class="topic-list">
-              <li>Análisis de liquidaciones de sueldo y capacidad de ahorro mensual.</li>
-              <li>Comparación de créditos según Carga Anual Equivalente (CAE) y Costo Total del Crédito (CTC).</li>
-              <li>Simulación de refinanciamiento y ahorro previsional.</li>
-            </ul>
-
-            <div class="exercise-box">
-              <div class="exercise-header">
-                <span class="exercise-title">Ejercicio Modelo · Ahorro</span>
-                <button class="toggle-sol-btn" onclick="toggleSolucion(this)">Ver resolución</button>
-              </div>
-              <div class="exercise-prompt">
-                Un estudiante deposita $200.000 en un depósito a plazo con una tasa de interés compuesto del 0,5% mensual durante 6 meses. ¿Cuál es el monto acumulado al finalizar el plazo?
-              </div>
-              <div class="exercise-solution hidden">
-                <strong>Resolución:</strong><br>
-                1. Identificamos los datos: C_i = 200.000, r = 0,005 y t = 6.<br>
-                2. Aplicamos la fórmula: C_f = 200.000 · (1 + 0,005)^6 = 200.000 · (1,005)^6.<br>
-                3. Calculamos: (1,005)^6 ≈ 1,030378 → C_f ≈ <strong>$206.076</strong> (ganancia de $6.076).
-              </div>
-            </div>
-          </div>
-
-          <div class="doc-box">
-            <strong>Orientación Docente:</strong> Trabajar con simuladores reales (CMF Educa) para comparar dos ofertas bancarias con distinta CAE y plazo.
-          </div>
-        </article>
-
-        <!-- TARJETA 2 -->
-        <article class="card">
-          <div>
-            <div class="card-unit">Unidad 1 · Lección 2 (Indicadores Económicos)</div>
-            <h3>IPC, inflación, poder adquisitivo y reajustabilidad</h3>
-            <p>
-              Interpretación de índices económicos nacionales e internacionales para evaluar variaciones
-              de precios, salarios reales y divisas.
-            </p>
-
-            <div class="def-box">
-              <h4>Definiciones y Fórmulas Clave</h4>
-              <div class="def-item">
-                <strong>IPC (Índice de Precios al Consumidor):</strong> Indicador que mide la variación mensual de precios de una canasta básica de bienes y servicios.
-              </div>
-              <div class="def-item">
-                <strong>Tasa de Variación Porcentual (Inflación):</strong>
-                <span class="formula-pill">Δ% = [(IPC_final − IPC_inicial) / IPC_inicial] · 100</span>
-              </div>
-              <div class="def-item">
-                <strong>Unidad de Fomento (UF):</strong> Unidad reajustable diariamente según la variación del IPC del mes anterior.
-              </div>
-            </div>
-
-            <ul class="topic-list">
-              <li>Cálculo de inflación acumulada y pérdida/ganancia de poder adquisitivo.</li>
-              <li>Conversión entre pesos chilenos (CLP), UF y Dólar Observado.</li>
-              <li>Reajuste de sueldos y arriendos indexados al IPC o UF.</li>
-            </ul>
-
-            <div class="exercise-box">
-              <div class="exercise-header">
-                <span class="exercise-title">Ejercicio Modelo · IPC y Reajuste</span>
-                <button class="toggle-sol-btn" onclick="toggleSolucion(this)">Ver resolución</button>
-              </div>
-              <div class="exercise-prompt">
-                Si un arriendo pactado en $450.000 se reajusta semestralmente según el IPC, y la inflación acumulada del semestre fue de 2,4%, ¿cuál será el nuevo valor del arriendo?
-              </div>
-              <div class="exercise-solution hidden">
-                <strong>Resolución:</strong><br>
-                1. Calculamos el factor de reajuste: 1 + (2,4 / 100) = 1,024.<br>
-                2. Multiplicamos el valor base: 450.000 · 1,024 = <strong>$460.800</strong>.<br>
-                3. El incremento mensual corresponde a $10.800 para mantener el poder adquisitivo.
-              </div>
-            </div>
-          </div>
-
-          <div class="doc-box">
-            <strong>Orientación Docente:</strong> Contrastar series históricas del INE y Banco Central para distinguir entre salario nominal y salario real.
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- EJE 2: ÁLGEBRA Y FUNCIONES -->
-    <section class="axis-section" data-axis="algebra-funciones">
-      <div class="axis-header">
-        <h2 class="axis-title">Eje: Álgebra y Funciones</h2>
-        <span class="axis-badge">Unidad 2 (TE) / Unidad 3 (Prog.) · OA 3 (OA e, OA f)</span>
-      </div>
-      <div class="cards-grid">
-        <!-- TARJETA 3 -->
-        <article class="card">
-          <div>
-            <div class="card-unit">Unidad 2 · Lección 3 (Modelamiento Algebraico)</div>
-            <h3>Aplicación de modelos con la función potencia</h3>
-            <p>
-              Modelamiento de fenómenos de crecimiento y decrecimiento polinomial o inversamente
-              proporcional mediante análisis de parámetros y traslaciones.
-            </p>
-
-            <div class="def-box">
-              <h4>Definiciones y Fórmulas Clave</h4>
-              <div class="def-item">
-                <strong>Función Potencia:</strong> Función de la forma <span class="formula-pill">f(x) = a · x^n</span> con <em>a ∈ ℝ − {0}</em> y <em>n ∈ ℤ − {0}</em>.
-              </div>
-              <div class="def-item">
-                <strong>Exponente positivo (n &gt; 0):</strong> Si <em>n</em> es par, su gráfica es simétrica respecto al eje Y; si <em>n</em> es impar, es simétrica respecto al origen.
-              </div>
-              <div class="def-item">
-                <strong>Exponente negativo (n &lt; 0):</strong> Presenta asíntotas en los ejes coordenados (Dom f = ℝ − {0}).
-              </div>
-            </div>
-
-            <ul class="topic-list">
-              <li>Análisis de dominio, recorrido, concavidad y simetría según signo de <em>a</em> y paridad de <em>n</em>.</li>
-              <li>Traslaciones horizontales y verticales: <span class="formula-pill">g(x) = a(x − h)^n + k</span>.</li>
-              <li>Modelamiento en física y geometría (ley de gravitación, volúmenes, resistencia).</li>
-            </ul>
-
-            <div class="exercise-box">
-              <div class="exercise-header">
-                <span class="exercise-title">Ejercicio Modelo · Función Potencia</span>
-                <button class="toggle-sol-btn" onclick="toggleSolucion(this)">Ver resolución</button>
-              </div>
-              <div class="exercise-prompt">
-                La intensidad luminosa <em>I</em> (en lux) a una distancia <em>d</em> (en metros) de un foco sigue el modelo I(d) = 1.200 · d⁻². ¿Cuál es la intensidad a 2 m y qué ocurre si la distancia se duplica a 4 m?
-              </div>
-              <div class="exercise-solution hidden">
-                <strong>Resolución:</strong><br>
-                1. Para d = 2 m: I(2) = 1.200 · 2⁻² = 1.200 / 4 = <strong>300 lux</strong>.<br>
-                2. Para d = 4 m: I(4) = 1.200 · 4⁻² = 1.200 / 16 = <strong>75 lux</strong>.<br>
-                3. Al duplicar la distancia, la intensidad se reduce a la cuarta parte (25%).
-              </div>
-            </div>
-          </div>
-
-          <div class="doc-box">
-            <strong>Orientación Docente:</strong> Utilizar deslizadores en GeoGebra para visualizar el cambio de concavidad y comportamiento asintótico al variar <em>a</em> y <em>n</em>.
-          </div>
-        </article>
-
-        <!-- TARJETA 4 -->
-        <article class="card">
-          <div>
-            <div class="card-unit">Unidad 2 · Lección 4 (Fenómenos Periódicos)</div>
-            <h3>Aplicación de modelos con las funciones seno y coseno</h3>
-            <p>
-              Construcción y análisis de modelos trigonométricos para describir movimientos cíclicos,
-              ondas, mareas y variaciones estacionales de temperatura.
-            </p>
-
-            <div class="def-box">
-              <h4>Definiciones y Fórmulas Clave</h4>
-              <div class="def-item">
-                <strong>Medida en Radianes:</strong> Ángulo central cuyo arco mide igual que el radio (<span class="formula-pill">180° = π rad</span>).
-              </div>
-              <div class="def-item">
-                <strong>Modelo Sinusoidal General:</strong>
-                <span class="formula-pill">f(x) = A · sen(B(x − C)) + D</span>
-              </div>
-              <div class="def-item">
-                <strong>Parámetros:</strong> Amplitud <span class="formula-pill">|A| = (Máx − Mín)/2</span>, Período <span class="formula-pill">T = 2π / |B|</span>, Desfase <em>C</em> y Desplazamiento vertical <span class="formula-pill">D = (Máx + Mín)/2</span>.
-              </div>
-            </div>
-
-            <ul class="topic-list">
-              <li>Conversión entre grados sexagesimales y radianes en la circunferencia unitaria.</li>
-              <li>Identificación de valores máximos, mínimos, amplitud y período desde gráficos o tablas.</li>
-              <li>Contrastación de datos reales (mareas, luz solar, ruedas de la fortuna).</li>
-            </ul>
-
-            <div class="exercise-box">
-              <div class="exercise-header">
-                <span class="exercise-title">Ejercicio Modelo · Función Seno</span>
-                <button class="toggle-sol-btn" onclick="toggleSolucion(this)">Ver resolución</button>
-              </div>
-              <div class="exercise-prompt">
-                La altura <em>h(t)</em> (en metros) de una cabina de rueda de la fortuna respecto al suelo está dada por h(t) = 15 · sen((π/10)·t) + 17, con <em>t</em> en segundos. Determina la altura máxima, mínima y el tiempo de una vuelta completa.
-              </div>
-              <div class="exercise-solution hidden">
-                <strong>Resolución:</strong><br>
-                1. Amplitud |A| = 15 y eje central D = 17.<br>
-                2. Altura máxima: 17 + 15 = <strong>32 m</strong>; Altura mínima: 17 − 15 = <strong>2 m</strong>.<br>
-                3. Período (una vuelta): T = 2π / (π/10) = <strong>20 segundos</strong>.
-              </div>
-            </div>
-          </div>
-
-          <div class="doc-box">
-            <strong>Orientación Docente:</strong> Reforzar la lectura crítica de gráficos periódicos y la verificación de fuentes digitales (OA f).
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- EJE 3: GEOMETRÍA ANALÍTICA -->
-    <section class="axis-section" data-axis="geometria">
-      <div class="axis-header">
-        <h2 class="axis-title">Eje: Geometría Analítica</h2>
-        <span class="axis-badge">Unidad 4 (Programa MINEDUC) · OA 4 (OA d, OA e)</span>
-      </div>
-      <div class="cards-grid">
-        <!-- TARJETA 5 -->
-        <article class="card">
-          <div>
-            <div class="card-unit">Unidad 4 · Programa (Rectas en el Plano)</div>
-            <h3>Representación analítica de rectas y sistemas</h3>
-            <p>
-              Resolución de problemas geométricos y aplicados (costos, ingresos, trayectorias)
-              mediante ecuaciones de la recta en el plano cartesiano.
-            </p>
-
-            <div class="def-box">
-              <h4>Definiciones y Fórmulas Clave</h4>
-              <div class="def-item">
-                <strong>Ecuación Principal de la Recta:</strong> <span class="formula-pill">y = m·x + n</span>, donde <em>m</em> es la pendiente y <em>n</em> el coeficiente de posición.
-              </div>
-              <div class="def-item">
-                <strong>Pendiente entre dos puntos:</strong> <span class="formula-pill">m = (y₂ − y₁) / (x₂ − x₁)</span>
-              </div>
-              <div class="def-item">
-                <strong>Posiciones Relativas:</strong> Paralelas si <span class="formula-pill">m₁ = m₂</span>; Perpendiculares si <span class="formula-pill">m₁ · m₂ = −1</span>.
-              </div>
-            </div>
-
-            <ul class="topic-list">
-              <li>Determinación de ecuaciones punto-pendiente y ecuación general <span class="formula-pill">Ax + By + C = 0</span>.</li>
-              <li>Cálculo de intersección entre rectas (punto de equilibrio económico o encuentro).</li>
-              <li>Distancia entre dos puntos y distancia de un punto a una recta.</li>
-            </ul>
-
-            <div class="exercise-box">
-              <div class="exercise-header">
-                <span class="exercise-title">Ejercicio Modelo · Rectas</span>
-                <button class="toggle-sol-btn" onclick="toggleSolucion(this)">Ver resolución</button>
-              </div>
-              <div class="exercise-prompt">
-                Encuentra la ecuación principal de la recta perpendicular a y = −2x + 5 que pasa por el punto P(4, 3).
-              </div>
-              <div class="exercise-solution hidden">
-                <strong>Resolución:</strong><br>
-                1. La recta dada tiene pendiente m₁ = −2. Para que sea perpendicular: (−2) · m₂ = −1 → m₂ = <strong>1/2</strong>.<br>
-                2. Usamos punto-pendiente: y − 3 = (1/2)(x − 4) → y − 3 = (1/2)x − 2.<br>
-                3. Ecuación principal: <strong>y = (1/2)x + 1</strong>.
-              </div>
-            </div>
-          </div>
-
-          <div class="doc-box">
-            <strong>Orientación Docente:</strong> Este contenido corresponde al OA 4 del Programa de Estudio (no incluido como lección en 4°M del Texto Escolar); complementar con guías y GeoGebra.
-          </div>
-        </article>
-
-        <!-- TARJETA 6 -->
-        <article class="card">
-          <div>
-            <div class="card-unit">Unidad 4 · Programa (Circunferencia en el Plano)</div>
-            <h3>Ecuación de la circunferencia e intersecciones</h3>
-            <p>
-              Modelamiento analítico de circunferencias en el plano cartesiano y determinación de
-              puntos de encuentro con rectas u otras circunferencias.
-            </p>
-
-            <div class="def-box">
-              <h4>Definiciones y Fórmulas Clave</h4>
-              <div class="def-item">
-                <strong>Circunferencia:</strong> Lugar geométrico de los puntos P(x, y) que equidistan a una distancia constante <em>r</em> (radio) de un centro C(h, k).
-              </div>
-              <div class="def-item">
-                <strong>Ecuación Canónica:</strong> <span class="formula-pill">(x − h)² + (y − k)² = r²</span>
-              </div>
-              <div class="def-item">
-                <strong>Ecuación General:</strong> <span class="formula-pill">x² + y² + Dx + Ey + F = 0</span> (se reduce completando cuadrados).
-              </div>
-            </div>
-
-            <ul class="topic-list">
-              <li>Identificación de centro C(h, k) y radio <em>r</em> desde la ecuación canónica o general.</li>
-              <li>Posición relativa entre una recta y una circunferencia (secante, tangente o exterior).</li>
-              <li>Aplicaciones en zonas de cobertura, seguridad laboral y diseño urbano.</li>
-            </ul>
-
-            <div class="exercise-box">
-              <div class="exercise-header">
-                <span class="exercise-title">Ejercicio Modelo · Circunferencia</span>
-                <button class="toggle-sol-btn" onclick="toggleSolucion(this)">Ver resolución</button>
-              </div>
-              <div class="exercise-prompt">
-                Determina el centro y el radio de la circunferencia cuya ecuación general es x² + y² − 6x + 4y − 3 = 0.
-              </div>
-              <div class="exercise-solution hidden">
-                <strong>Resolución:</strong><br>
-                1. Agrupamos variables: (x² − 6x) + (y² + 4y) = 3.<br>
-                2. Completamos cuadrados: (x² − 6x + 9) + (y² + 4y + 4) = 3 + 9 + 4.<br>
-                3. Factorizamos: (x − 3)² + (y + 2)² = 16 → Centro <strong>C(3, −2)</strong> y radio <strong>r = 4</strong>.
-              </div>
-            </div>
-          </div>
-
-          <div class="doc-box">
-            <strong>Orientación Docente:</strong> Verificar algebraicamente las intersecciones sustituyendo la recta en la circunferencia y comprobando en GeoGebra.
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- EJE 4: PROBABILIDAD Y ESTADÍSTICA -->
-    <section class="axis-section" data-axis="probabilidad-estadistica">
-      <div class="axis-header">
-        <h2 class="axis-title">Eje: Probabilidad y Estadística</h2>
-        <span class="axis-badge">Unidad 3 (TE) / Unidad 1 (Prog.) · OA 2 (OA c, OA f)</span>
-      </div>
-      <div class="cards-grid">
-        <!-- TARJETA 7 -->
-        <article class="card">
-          <div>
-            <div class="card-unit">Unidad 3 · Lección 5 (Modelo Binomial)</div>
-            <h3>Toma de decisiones con el modelo binomial</h3>
-            <p>
-              Modelamiento de experimentos aleatorios dicotómicos independientes para calcular
-              probabilidades puntuales, acumuladas y esperanza matemática.
-            </p>
-
-            <div class="def-box">
-              <h4>Definiciones y Fórmulas Clave</h4>
-              <div class="def-item">
-                <strong>Distribución Binomial X ~ B(n, p):</strong> Cuenta el número de éxitos <em>k</em> en <em>n</em> ensayos independientes de Bernoulli, cada uno con probabilidad de éxito <em>p</em> y fracaso <span class="formula-pill">q = 1 − p</span>.
-              </div>
-              <div class="def-item">
-                <strong>Función de Probabilidad:</strong>
-                <span class="formula-pill">P(X = k) = C(n, k) · p^k · (1 − p)^(n − k)</span>
-              </div>
-              <div class="def-item">
-                <strong>Parámetros:</strong> Esperanza <span class="formula-pill">E(X) = n·p</span> y Desviación Estándar <span class="formula-pill">σ = √(n·p·q)</span>.
-              </div>
-            </div>
-
-            <ul class="topic-list">
-              <li>Verificación de condiciones del modelo binomial (ensayos fijos, independencia, probabilidad constante).</li>
-              <li>Cálculo de probabilidad acumulada <span class="formula-pill">P(X ≤ k)</span> y complemento <span class="formula-pill">P(X ≥ 1) = 1 − P(X = 0)</span>.</li>
-              <li>Simulación mediante aparato de Galton y control de calidad.</li>
-            </ul>
-
-            <div class="exercise-box">
-              <div class="exercise-header">
-                <span class="exercise-title">Ejercicio Modelo · Binomial</span>
-                <button class="toggle-sol-btn" onclick="toggleSolucion(this)">Ver resolución</button>
-              </div>
-              <div class="exercise-prompt">
-                La probabilidad de que un paciente responda favorablemente a un tratamiento es 0,8. Si se aplica a 5 pacientes independientes, ¿cuál es la probabilidad de que exactamente 4 respondan bien?
-              </div>
-              <div class="exercise-solution hidden">
-                <strong>Resolución:</strong><br>
-                1. Definimos X ~ B(n = 5, p = 0,8), con q = 0,2 y k = 4.<br>
-                2. Calculamos la combinatoria: C(5, 4) = 5.<br>
-                3. P(X = 4) = 5 · (0,8)⁴ · (0,2)¹ = 5 · 0,4096 · 0,2 = <strong>0,4096 (40,96%)</strong>.
-              </div>
-            </div>
-          </div>
-
-          <div class="doc-box">
-            <strong>Orientación Docente:</strong> Enfatizar la diferencia entre calcular "exactamente <em>k</em>" y "a lo más <em>k</em>" éxitos al fundamentar decisiones.
-          </div>
-        </article>
-
-        <!-- TARJETA 8 -->
-        <article class="card">
-          <div>
-            <div class="card-unit">Unidad 3 · Lección 6 (Modelo Normal)</div>
-            <h3>Toma de decisiones con el modelo normal</h3>
-            <p>
-              Análisis de variables aleatorias continuas mediante la campana de Gauss, regla empírica
-              y estandarización para comparar poblaciones.
-            </p>
-
-            <div class="def-box">
-              <h4>Definiciones y Fórmulas Clave</h4>
-              <div class="def-item">
-                <strong>Distribución Normal X ~ N(μ, σ):</strong> Distribución continua simétrica respecto a la media <em>μ</em>, cuya dispersión determina la desviación estándar <em>σ</em>.
-              </div>
-              <div class="def-item">
-                <strong>Regla Empírica:</strong> Aproximadamente el <strong>68,3%</strong> de los datos está en [μ − σ, μ + σ], el <strong>95,4%</strong> en [μ − 2σ, μ + 2σ] y el <strong>99,7%</strong> en [μ − 3σ, μ + 3σ].
-              </div>
-              <div class="def-item">
-                <strong>Estandarización Z ~ N(0, 1):</strong>
-                <span class="formula-pill">Z = (X − μ) / σ</span>
-              </div>
-            </div>
-
-            <ul class="topic-list">
-              <li>Interpretación de áreas bajo la curva normal como probabilidades.</li>
-              <li>Uso de tabla de distribución normal estándar para calcular <span class="formula-pill">P(Z ≤ z)</span>.</li>
-              <li>Aproximación de la distribución binomial a la normal cuando <em>n</em> es grande.</li>
-            </ul>
-
-            <div class="exercise-box">
-              <div class="exercise-header">
-                <span class="exercise-title">Ejercicio Modelo · Estandarización Z</span>
-                <button class="toggle-sol-btn" onclick="toggleSolucion(this)">Ver resolución</button>
-              </div>
-              <div class="exercise-prompt">
-                Los puntajes de una prueba siguen una distribución N(500, 100). Si un estudiante obtiene 650 puntos, ¿cuál es su puntaje estandarizado Z y qué porcentaje aproximado de estudiantes obtuvo menos puntaje? (Dato: P(Z ≤ 1,5) ≈ 0,9332).
-              </div>
-              <div class="exercise-solution hidden">
-                <strong>Resolución:</strong><br>
-                1. Estandarizamos: Z = (650 − 500) / 100 = 150 / 100 = <strong>1,5</strong> (está 1,5 desviaciones sobre la media).<br>
-                2. Consultando el valor dado: P(X ≤ 650) = P(Z ≤ 1,5) ≈ <strong>93,32%</strong>.<br>
-                3. El estudiante superó aproximadamente al 93,32% de los evaluados.
-              </div>
-            </div>
-          </div>
-
-          <div class="doc-box">
-            <strong>Orientación Docente:</strong> Trabajar la simetría de la campana de Gauss antes de recurrir mecánicamente a la tabla Z.
-          </div>
-        </article>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      4° Medio Matemática · Estructura alineada con Texto del Estudiante (Santillana) y Programa de Estudio MINEDUC (OA 1 a OA 4).
-    </div>
-  </footer>
+    <!-- PANEL PRINCIPAL DE CONTENIDO -->
+    <main class="content-panel" id="content-panel"></main>
+  </div>
 
   <script>
-    // Filtro por ejes temáticos (idéntico al flujo de medio-3.html)
-    const buttons = document.querySelectorAll('.filter-btn');
-    const sections = document.querySelectorAll('.axis-section');
-
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        buttons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const selected = btn.dataset.axis;
-        sections.forEach((sec) => {
-          if (selected === 'all' || sec.dataset.axis === selected) {
-            sec.classList.remove('hidden');
-          } else {
-            sec.classList.add('hidden');
+    const unidades4Medio = [
+      {
+        id: "u1",
+        numero: 1,
+        tituloSidebar: "UNIDAD 1 · FINANZAS Y ECONOMÍA",
+        oaLabel: "OA 1",
+        temas: [
+          {
+            id: "u1-t1",
+            tituloSidebar: "Economía personal y créditos",
+            titulo: "Economía personal, ahorro y créditos",
+            resumen: "Tomar decisiones financieras responsables exige distinguir entre remuneración bruta, imponible y líquida, proyectar el ahorro mediante interés compuesto y evaluar el costo real de endeudarse mediante cuotas fijas y Carga Anual Equivalente (CAE).",
+            terminalTitle: ">_ FIN.SYS // INTERÉS COMPUESTO Y CUOTA FIJA",
+            terminalCode:
+`Capital final:  C_f = C_i * (1 + r)^t
+Cuota fija:     C   = M * [ i * (1 + i)^n ] / [ (1 + i)^n - 1 ]
+Descuentos:     Líquido = Imponible - AFP - Salud - Cesantía`,
+            definiciones: [
+              {
+                titulo: "Sueldo líquido",
+                texto: "Monto que recibe efectivamente el trabajador tras descontar cotizaciones previsionales obligatorias (AFP, salud y seguro de cesantía) y posibles impuestos legales."
+              },
+              {
+                titulo: "Interés compuesto",
+                texto: "Modalidad en que los intereses generados en cada período se suman al capital para producir nuevos intereses en el período siguiente: $C_f = C_i(1 + r)^t$."
+              },
+              {
+                titulo: "Amortización y CAE",
+                texto: "La amortización corresponde a la devolución gradual del capital prestado; la CAE permite comparar el costo anual de créditos en igualdad de condiciones."
+              }
+            ],
+            ejercicios: [
+              {
+                nivel: "Básico",
+                enunciado: "Si inviertes $\\$300.000$ a una tasa compuesta mensual del $1\\%$ durante $3$ meses, ¿cuál es el capital acumulado al final del tercer mes?",
+                resolucion: "Aplicamos $C_f = 300.000 \\cdot (1 + 0,01)^3 = 300.000 \\cdot 1,030301 = \\mathbf{\\$309.090,3}$ (aprox. $\\$309.090$)."
+              },
+              {
+                nivel: "Aplicación",
+                enunciado: "Un trabajador tiene un sueldo imponible de $\\$900.000$. Si sus descuentos legales suman un $19,6\\%$ y no tiene otros descuentos, ¿cuál es su sueldo líquido?",
+                resolucion: "Descuento total: $900.000 \\cdot 0,196 = \\$176.400$. Sueldo líquido: $900.000 - 176.400 = \\mathbf{\\$723.600}$."
+              }
+            ],
+            notaCurricular: "Alineación: Unidad 1 (Lección 1) del Texto del Estudiante y Unidad 2 del Programa MINEDUC."
+          },
+          {
+            id: "u1-t2",
+            tituloSidebar: "IPC, inflación y reajustabilidad",
+            titulo: "IPC, inflación y reajustabilidad",
+            resumen: "Los indicadores económicos como el Índice de Precios al Consumidor (IPC), la Unidad de Fomento (UF) y el tipo de cambio permiten medir la variación del costo de la vida, proteger el poder adquisitivo y reajustar contratos o remuneraciones.",
+            terminalTitle: ">_ ECO.SYS // VARIACIÓN PORCENTUAL E IPC",
+            terminalCode:
+`Variación %:    Δ% = [ (IPC_final - IPC_inicial) / IPC_inicial ] * 100
+Valor reajust.: V_nuevo = V_antiguo * (1 + r_ipc)
+Poder compra:   Sube si Δ% sueldo > Δ% inflación`,
+            definiciones: [
+              {
+                titulo: "IPC e inflación",
+                texto: "El IPC mide la evolución de precios de una canasta representativa de bienes y servicios. Un alza sostenida del nivel general de precios corresponde a inflación."
+              },
+              {
+                titulo: "Poder adquisitivo",
+                texto: "Cantidad de bienes o servicios que se pueden comprar con una determinada suma de dinero en un momento dado."
+              },
+              {
+                titulo: "Unidad de Fomento (UF)",
+                texto: "Unidad de cuenta reajustable de acuerdo con la variación del IPC, usada habitualmente en créditos hipotecarios, arriendos y planes de salud."
+              }
+            ],
+            ejercicios: [
+              {
+                nivel: "Básico",
+                enunciado: "El precio de un pasaje sube de $\\$800$ a $\\$840$. ¿Cuál fue la variación porcentual?",
+                resolucion: "$\\Delta\\% = \\frac{840 - 800}{800} \\cdot 100 = \\frac{40}{800} \\cdot 100 = \\mathbf{5\\%}$."
+              },
+              {
+                nivel: "Aplicación",
+                enunciado: "Un arriendo de $\\$500.000$ se reajusta en un $3,2\\%$ por inflación acumulada. ¿Cuál es el nuevo monto mensual?",
+                resolucion: "$V_{\\text{nuevo}} = 500.000 \\cdot (1 + 0,032) = 500.000 \\cdot 1,032 = \\mathbf{\\$516.000}$."
+              }
+            ],
+            notaCurricular: "Alineación: Unidad 1 (Lección 2) del Texto del Estudiante y Unidad 2 del Programa MINEDUC."
           }
+        ]
+      },
+      {
+        id: "u2",
+        numero: 2,
+        tituloSidebar: "UNIDAD 2 · ÁLGEBRA Y FUNCIONES",
+        oaLabel: "OA 3",
+        temas: [
+          {
+            id: "u2-t1",
+            tituloSidebar: "Función potencia y traslaciones",
+            titulo: "Función potencia y traslaciones",
+            resumen: "Las funciones potencia modelan relaciones de crecimiento, decrecimiento o proporcionalidad inversa mediante potencias enteras. Analizar el signo de $a$, la paridad de $n$ y las traslaciones permite anticipar su gráfica y su recorrido.",
+            terminalTitle: ">_ FUNC.SYS // MODELO POTENCIA Y TRASLACIONES",
+            terminalCode:
+`Base:       f(x) = a * x^n   (a != 0, n entero != 0)
+Trasladada: g(x) = a * (x - h)^n + k
+Si n > 0 par:  simetría respecto al eje Y
+Si n > 0 impar: simetría respecto al origen`,
+            definiciones: [
+              {
+                titulo: "Función potencia",
+                texto: "Función real de la forma $f(x) = a \\cdot x^n$, donde $a \\in \\mathbb{R} \\setminus \\{0\\}$ y $n \\in \\mathbb{Z} \\setminus \\{0\\}$."
+              },
+              {
+                titulo: "Paridad y comportamiento",
+                texto: "Cuando $n$ es par y $a > 0$, la gráfica abre hacia arriba con recorrido $[0, +\\infty[$; cuando $n$ es impar y $a > 0$, es creciente en tramos y simétrica al origen."
+              },
+              {
+                titulo: "Traslación en el plano",
+                texto: "En $g(x) = a(x - h)^n + k$, el parámetro $h$ desplaza horizontalmente ($h$ unidades a la derecha si $h > 0$) y $k$ desplaza verticalmente."
+              }
+            ],
+            ejercicios: [
+              {
+                nivel: "Básico",
+                enunciado: "Dada $f(x) = -2x^4$, indica el signo del coeficiente, la paridad del exponente y el recorrido de $f$.",
+                resolucion: "$a = -2 < 0$ y $n = 4$ (par). Al estar invertida, el máximo es $f(0) = 0$, por lo que $\\text{Rec}(f) = \\mathbf{]-\\infty, 0]}$."
+              },
+              {
+                nivel: "Aplicación",
+                enunciado: "La gráfica de $f(x) = x^3$ se traslada $2$ unidades a la derecha y $5$ unidades hacia abajo. Escribe la nueva función $g(x)$ y evalúa $g(3)$.",
+                resolucion: "$g(x) = (x - 2)^3 - 5$. Evaluando en $x = 3$: $g(3) = (3 - 2)^3 - 5 = 1 - 5 = \\mathbf{-4}$."
+              }
+            ],
+            notaCurricular: "Alineación: Unidad 2 (Lección 3) del Texto del Estudiante y Unidad 3 del Programa MINEDUC."
+          },
+          {
+            id: "u2-t2",
+            tituloSidebar: "Funciones seno y coseno",
+            titulo: "Funciones seno y coseno",
+            resumen: "Los fenómenos periódicos —como mareas, oscilaciones o ciclos horarios— se modelan mediante funciones trigonométricas expresadas en radianes, caracterizadas por su amplitud, período, desfase y línea media.",
+            terminalTitle: ">_ TRIG.SYS // ONDAS SENO Y COSENO",
+            terminalCode:
+`Radianes:   180° = π rad   |   1 rad ≈ 57,3°
+Modelo:     f(x) = A * sen(B(x - C)) + D
+Amplitud:   |A| = (Máx - Mín) / 2
+Período:    T   = 2π / |B|`,
+            definiciones: [
+              {
+                titulo: "Radián",
+                texto: "Medida de ángulo central en una circunferencia cuya longitud de arco coincide con la medida del radio. Una vuelta completa equivale a $2\\pi\\text{ rad}$."
+              },
+              {
+                titulo: "Amplitud y período",
+                texto: "La amplitud $|A|$ indica la semi-distancia entre el valor máximo y mínimo; el período $T = \\frac{2\\pi}{|B|}$ indica la longitud del intervalo donde la onda repite su ciclo."
+              },
+              {
+                titulo: "Desplazamiento vertical (D)",
+                texto: "Representa el eje central o valor medio de la oscilación: $D = \\frac{\\text{Máx} + \\text{Mín}}{2}$."
+              }
+            ],
+            ejercicios: [
+              {
+                nivel: "Básico",
+                enunciado: "Convierte $135^\\circ$ a radianes en términos de $\\pi$.",
+                resolucion: "$135^\\circ \\cdot \\frac{\\pi}{180^\\circ} = \\frac{135}{180}\\pi = \\mathbf{\\frac{3\\pi}{4}\\text{ rad}}$."
+              },
+              {
+                nivel: "Aplicación",
+                enunciado: "Para $f(x) = 4\\cos(2x) + 1$, determina la amplitud, el período y los valores máximo y mínimo.",
+                resolucion: "Amplitud: $|4| = \\mathbf{4}$. Período: $T = \\frac{2\\pi}{2} = \\mathbf{\\pi}$. Máximo: $1 + 4 = \\mathbf{5}$; Mínimo: $1 - 4 = \\mathbf{-3}$."
+              }
+            ],
+            notaCurricular: "Alineación: Unidad 2 (Lección 4) del Texto del Estudiante y Unidad 3 del Programa MINEDUC."
+          }
+        ]
+      },
+      {
+        id: "u3",
+        numero: 3,
+        tituloSidebar: "UNIDAD 3 · GEOMETRÍA ANALÍTICA",
+        oaLabel: "OA 4",
+        temas: [
+          {
+            id: "u3-t1",
+            tituloSidebar: "Rectas en el plano cartesiano",
+            titulo: "Rectas en el plano cartesiano",
+            resumen: "Representar rectas mediante ecuaciones algebraicas permite calcular pendientes, determinar paralelismo o perpendicularidad y hallar puntos de intersección (como puntos de equilibrio o trayectorias cruzadas).",
+            terminalTitle: ">_ GEO.SYS // ECUACIÓN DE LA RECTA",
+            terminalCode:
+`Pendiente:      m = (y2 - y1) / (x2 - x1)
+Punto-pendiente: y - y1 = m * (x - x1)
+Principal:      y = m * x + n
+Paralelas:      m1 = m2   |   Perpendiculares: m1 * m2 = -1`,
+            definiciones: [
+              {
+                titulo: "Pendiente de una recta",
+                texto: "Razón de cambio vertical respecto al cambio horizontal entre dos puntos distintos $(x_1, y_1)$ y $(x_2, y_2)$: $m = \\frac{y_2 - y_1}{x_2 - x_1}$."
+              },
+              {
+                titulo: "Ecuación principal",
+                texto: "Expresión $y = mx + n$, donde $m$ es la pendiente y $n$ es la ordenada en el origen (corte con el eje $Y$ en $(0, n)$)."
+              },
+              {
+                titulo: "Rectas paralelas y perpendiculares",
+                texto: "Dos rectas no verticales son paralelas si tienen igual pendiente; son perpendiculares si el producto de sus pendientes es $-1$."
+              }
+            ],
+            ejercicios: [
+              {
+                nivel: "Básico",
+                enunciado: "Calcula la pendiente de la recta que pasa por $A(1, 2)$ y $B(5, 10)$.",
+                resolucion: "$m = \\frac{10 - 2}{5 - 1} = \\frac{8}{4} = \\mathbf{2}$."
+              },
+              {
+                nivel: "Aplicación",
+                enunciado: "Halla la ecuación principal de la recta que pasa por $(-2, 7)$ y es paralela a $y = 3x - 1$.",
+                resolucion: "Por paralelismo, $m = 3$. Usamos $y - 7 = 3(x - (-2)) \\Rightarrow y - 7 = 3x + 6 \\Rightarrow \\mathbf{y = 3x + 13}$."
+              }
+            ],
+            notaCurricular: "Alineación: Unidad 4 del Programa MINEDUC (OA 4). Complementar el Texto Escolar con guías y GeoGebra."
+          },
+          {
+            id: "u3-t2",
+            tituloSidebar: "Circunferencia en el plano",
+            titulo: "Ecuación de la circunferencia",
+            resumen: "En geometría analítica, la circunferencia se define como el conjunto de puntos $(x, y)$ cuya distancia al centro $C(h, k)$ es constante e igual al radio $r$, permitiendo analizar posiciones relativas con rectas y otras circunferencias.",
+            terminalTitle: ">_ GEO.SYS // CIRCUNFERENCIA EN EL PLANO",
+            terminalCode:
+`Canónica: (x - h)^2 + (y - k)^2 = r^2   [Centro C(h, k), radio r]
+General:  x^2 + y^2 + Dx + Ey + F = 0
+Distancia punto P(x,y) a C(h,k): d = sqrt((x - h)^2 + (y - k)^2)`,
+            definiciones: [
+              {
+                titulo: "Ecuación canónica",
+                texto: "Ecuación $(x - h)^2 + (y - k)^2 = r^2$ (con $r > 0$), que muestra directamente las coordenadas del centro $C(h, k)$ y el radio $r$."
+              },
+              {
+                titulo: "Completación de cuadrados",
+                texto: "Procedimiento algebraico para llevar la ecuación general $x^2 + y^2 + Dx + Ey + F = 0$ a su forma canónica y identificar centro y radio."
+              },
+              {
+                titulo: "Punto interior, sobre o exterior",
+                texto: "Comparando $(x - h)^2 + (y - k)^2$ con $r^2$: si es menor, es interior; si es igual, pertenece a la circunferencia; si es mayor, es exterior."
+              }
+            ],
+            ejercicios: [
+              {
+                nivel: "Básico",
+                enunciado: "Indica el centro y el radio de $(x + 4)^2 + (y - 1)^2 = 25$.",
+                resolucion: "Centro $\\mathbf{C(-4, 1)}$ y radio $r = \\sqrt{25} = \\mathbf{5}$."
+              },
+              {
+                nivel: "Aplicación",
+                enunciado: "Determina el centro y el radio de $x^2 + y^2 - 4x + 6y - 3 = 0$.",
+                resolucion: "Completamos cuadrados: $(x^2 - 4x + 4) + (y^2 + 6y + 9) = 3 + 4 + 9 \\Rightarrow (x - 2)^2 + (y + 3)^2 = 16$. Centro $\\mathbf{C(2, -3)}$ y radio $\\mathbf{4}$."
+              }
+            ],
+            notaCurricular: "Alineación: Unidad 4 del Programa MINEDUC (OA 4). Ideal para graficar y verificar intersecciones en GeoGebra."
+          }
+        ]
+      },
+      {
+        id: "u4",
+        numero: 4,
+        tituloSidebar: "UNIDAD 4 · PROBABILIDAD Y ESTADÍSTICA",
+        oaLabel: "OA 2",
+        temas: [
+          {
+            id: "u4-t1",
+            tituloSidebar: "Modelo binomial",
+            titulo: "Toma de decisiones con el modelo binomial",
+            resumen: "Cuando repetimos $n$ veces un experimento dicotómico independiente con probabilidad de éxito $p$ constante, la variable aleatoria $X$ (número de éxitos) sigue una distribución binomial que permite calcular riesgos y valores esperados.",
+            terminalTitle: ">_ PROB.SYS // DISTRIBUCIÓN BINOMIAL B(n, p)",
+            terminalCode:
+`Modelo:     X ~ B(n, p)   |   q = 1 - p
+Función:    P(X = k) = C(n, k) * p^k * q^(n - k)
+Esperanza:  E(X) = n * p
+Desviación: σ(X) = sqrt(n * p * q)`,
+            definiciones: [
+              {
+                titulo: "Ensayo de Bernoulli",
+                texto: "Experimento aleatorio con dos resultados posibles: éxito (probabilidad $p$) o fracaso (probabilidad $1 - p$)."
+              },
+              {
+                titulo: "Distribución binomial",
+                texto: "Modelo discreto para $n$ ensayos independientes idénticos donde $P(X = k) = \\binom{n}{k} p^k (1 - p)^{n-k}$ con $k \\in \\{0, 1, \\dots, n\\}$."
+              },
+              {
+                titulo: "Esperanza matemática",
+                texto: "Promedio teórico a largo plazo de éxitos en $n$ repeticiones: $E(X) = n \\cdot p$."
+              }
+            ],
+            ejercicios: [
+              {
+                nivel: "Básico",
+                enunciado: "Si $X \\sim B(4;\\ 0,5)$, calcula la esperanza $E(X)$ y la probabilidad de obtener exactamente $2$ éxitos.",
+                resolucion: "$E(X) = 4 \\cdot 0,5 = \\mathbf{2}$. Además, $P(X = 2) = \\binom{4}{2}(0,5)^2(0,5)^2 = 6 \\cdot 0,0625 = \\mathbf{0,375}$."
+              },
+              {
+                nivel: "Aplicación",
+                enunciado: "Un arquero acierta el $75\\%$ de sus tiros. Si lanza $3$ veces de forma independiente, ¿cuál es la probabilidad de acertar al menos una vez?",
+                resolucion: "Usamos complemento: $P(X \\ge 1) = 1 - P(X = 0) = 1 - (0,25)^3 = 1 - 0,015625 = \\mathbf{0,984375}$ ($98,44\\%$)."
+              }
+            ],
+            notaCurricular: "Alineación: Unidad 3 (Lección 5) del Texto del Estudiante y Unidad 1 del Programa MINEDUC."
+          },
+          {
+            id: "u4-t2",
+            tituloSidebar: "Modelo normal y puntaje Z",
+            titulo: "Toma de decisiones con el modelo normal",
+            resumen: "La distribución normal modela variables continuas simétricas en torno a la media $\\mu$. Al estandarizar mediante el puntaje $Z$, podemos comparar datos de distintas escalas y calcular probabilidades acumuladas en $N(0, 1)$.",
+            terminalTitle: ">_ STAT.SYS // CAMPANA NORMAL Y PUNTAJE Z",
+            terminalCode:
+`Modelo:          X ~ N(μ, σ)
+Estandarización: Z = (X - μ) / σ   -->   Z ~ N(0, 1)
+Regla empírica:  ~68,3% en [μ - σ, μ + σ]
+                 ~95,4% en [μ - 2σ, μ + 2σ]
+                 ~99,7% en [μ - 3σ, μ + 3σ]`,
+            definiciones: [
+              {
+                titulo: "Distribución normal",
+                texto: "Distribución continua en forma de campana simétrica respecto a la media $\\mu$, con mediana y moda coincidentes en $\\mu$."
+              },
+              {
+                titulo: "Puntaje estandarizado Z",
+                texto: "Indica cuántas desviaciones estándar $\\sigma$ se ubica un valor $X$ por encima ($Z > 0$) o por debajo ($Z < 0$) de la media $\\mu$: $Z = \\frac{X - \\mu}{\\sigma}$."
+              },
+              {
+                titulo: "Regla empírica",
+                texto: "Aproximación práctica del área bajo la curva normal para intervalos centrados en la media de $1\\sigma$, $2\\sigma$ y $3\\sigma$."
+              }
+            ],
+            ejercicios: [
+              {
+                nivel: "Básico",
+                enunciado: "En una distribución $N(50, 10)$, calcula el puntaje $Z$ asociado a $X = 65$.",
+                resolucion: "$Z = \\frac{65 - 50}{10} = \\frac{15}{10} = \\mathbf{1,5}$."
+              },
+              {
+                nivel: "Aplicación",
+                enunciado: "La estatura de un grupo sigue $N(170\\text{ cm}, 6\\text{ cm})$. Según la regla empírica, ¿qué porcentaje aproximado mide entre $158\\text{ cm}$ y $182\\text{ cm}$?",
+                resolucion: "$158 = 170 - 2(6)$ y $182 = 170 + 2(6)$, es decir, $\\mu \\pm 2\\sigma$. Por regla empírica corresponde a aproximadamente $\\mathbf{95,4\\%}$."
+              }
+            ],
+            notaCurricular: "Alineación: Unidad 3 (Lección 6) del Texto del Estudiante y Unidad 1 del Programa MINEDUC."
+          }
+        ]
+      }
+    ];
+
+    // Estado de navegación
+    let estado = {
+      unidadAbiertaId: "u1",
+      temaActivoId: "u1-t1",
+      modoEspecial: null // null | 'juegos' | 'docente'
+    };
+
+    const sidebarEl = document.getElementById("sidebar");
+    const panelEl = document.getElementById("content-panel");
+
+    function obtenerListaPlanaTemas() {
+      const lista = [];
+      unidades4Medio.forEach((u) => {
+        u.temas.forEach((t) => {
+          lista.push({ unidad: u, tema: t });
         });
       });
-    });
-
-    // Alternar visibilidad de la resolución paso a paso en cada ejercicio
-    function toggleSolucion(boton) {
-      const box = boton.closest('.exercise-box');
-      const solucion = box.querySelector('.exercise-solution');
-      const oculta = solucion.classList.toggle('hidden');
-      boton.textContent = oculta ? 'Ver resolución' : 'Ocultar resolución';
+      return lista;
     }
+
+    function renderSidebar() {
+      sidebarEl.innerHTML = "";
+
+      unidades4Medio.forEach((unidad) => {
+        const group = document.createElement("div");
+        group.className = "unit-group" + (estado.unidadAbiertaId === unidad.id ? " open" : "");
+
+        const trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "unit-trigger";
+        trigger.innerHTML = `
+          <span class="unit-trigger-left">
+            <span class="unit-num">${unidad.numero}</span>
+            <span class="unit-label">${unidad.tituloSidebar}</span>
+          </span>
+          <span class="chevron">▼</span>
+        `;
+
+        trigger.addEventListener("click", () => {
+          estado.unidadAbiertaId = estado.unidadAbiertaId === unidad.id ? null : unidad.id;
+          renderSidebar();
+        });
+
+        const topicList = document.createElement("div");
+        topicList.className = "topic-list";
+
+        unidad.temas.forEach((tema) => {
+          const tBtn = document.createElement("button");
+          tBtn.type = "button";
+          const isActive = estado.modoEspecial === null && estado.temaActivoId === tema.id;
+          tBtn.className = "topic-btn" + (isActive ? " active" : "");
+          tBtn.textContent = tema.tituloSidebar;
+
+          tBtn.addEventListener("click", () => {
+            estado.modoEspecial = null;
+            estado.unidadAbiertaId = unidad.id;
+            estado.temaActivoId = tema.id;
+            actualizarNavTop("niveles");
+            renderSidebar();
+            renderPanel();
+          });
+
+          topicList.appendChild(tBtn);
+        });
+
+        group.appendChild(trigger);
+        group.appendChild(topicList);
+        sidebarEl.appendChild(group);
+      });
+    }
+
+    function renderPanel() {
+      panelEl.style.animation = "none";
+      void panelEl.offsetWidth;
+      panelEl.style.animation = "fadePanel 0.28s ease";
+
+      if (estado.modoEspecial === "docente") {
+        panelEl.innerHTML = `
+          <div class="meta-tag-row">
+            <span>GUÍA DOCENTE · 4° MEDIO</span>
+            <span>MR. BORIS</span>
+          </div>
+          <h1 class="topic-title">Secuenciación y cobertura — 4° Medio</h1>
+          <p class="lead-paragraph">
+            Resumen operativo de las cuatro unidades de 4° medio articulando el Programa de Estudio (MINEDUC) y el Texto del Estudiante.
+          </p>
+          <div class="terminal-card">
+            <div class="terminal-header">&gt;_ RESUMEN.CUR // MAPA DE UNIDADES 4° MEDIO</div>
+            <pre>Unidad 1 (Finanzas y Economía - OA 1):  Lecciones 1 y 2 del Texto (U2 Programa)
+Unidad 2 (Álgebra y Funciones - OA 3):   Lecciones 3 y 4 del Texto (U3 Programa)
+Unidad 3 (Geometría Analítica - OA 4):  U4 Programa -> Reforzar con guías y GeoGebra
+Unidad 4 (Probabilidad/Estad. - OA 2):   Lecciones 5 y 6 del Texto (U1 Programa)</pre>
+          </div>
+          <div class="curriculum-note">
+            <strong>Nota de aula:</strong> El tema de <em>Rectas y Circunferencias en el plano cartesiano</em> (OA 4) pertenece al Programa de 4° medio, por lo que conviene apoyarlo con actividades en GeoGebra y tickets de salida.
+          </div>
+          <div class="topic-footer-nav">
+            <button type="button" class="nav-step-btn" onclick="irAInicio()">← Volver a los temas</button>
+          </div>
+        `;
+        tiposetMath();
+        return;
+      }
+
+      const plana = obtenerListaPlanaTemas();
+      const idx = plana.findIndex((item) => item.tema.id === estado.temaActivoId);
+      const actual = idx >= 0 ? plana[idx] : plana[0];
+      const { unidad, tema } = actual;
+
+      const defsHTML = tema.definiciones
+        .map(
+          (d) => `
+          <div class="def-card">
+            <strong>${d.titulo}</strong>
+            <p>${d.texto}</p>
+          </div>
+        `
+        )
+        .join("");
+
+      const ejHTML = tema.ejercicios
+        .map(
+          (ej, i) => `
+          <div class="exercise-item">
+            <div class="exercise-top">
+              <span class="exercise-badge">Ejercicio ${i + 1} · ${ej.nivel}</span>
+              <button type="button" class="sol-btn" onclick="alternarSolucion(this)">Ver resolución</button>
+            </div>
+            <p class="exercise-q">${ej.enunciado}</p>
+            <div class="exercise-ans">${ej.resolucion}</div>
+          </div>
+        `
+        )
+        .join("");
+
+      const prevBtnDisabled = idx <= 0 ? "disabled" : "";
+      const nextBtnDisabled = idx >= plana.length - 1 ? "disabled" : "";
+
+      panelEl.innerHTML = `
+        <div class="meta-tag-row">
+          <span>${unidad.tituloSidebar}</span>
+          <span>TEMA ${idx + 1} DE ${plana.length} · ${unidad.oaLabel}</span>
+        </div>
+
+        <h1 class="topic-title">${tema.titulo}</h1>
+        <p class="lead-paragraph">${tema.resumen}</p>
+
+        <div class="terminal-card">
+          <div class="terminal-header">${tema.terminalTitle}</div>
+          <pre>${tema.terminalCode}</pre>
+        </div>
+
+        <section class="section-block">
+          <h2 class="section-heading">Definiciones y fórmulas clave</h2>
+          <div class="def-grid">${defsHTML}</div>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-heading">Ejercicios propuestos y resolución</h2>
+          ${ejHTML}
+        </section>
+
+        <div class="curriculum-note">${tema.notaCurricular}</div>
+
+        <div class="topic-footer-nav">
+          <button type="button" class="nav-step-btn" ${prevBtnDisabled} onclick="irPaso(${idx - 1})">← Tema anterior</button>
+          <button type="button" class="nav-step-btn" ${nextBtnDisabled} onclick="irPaso(${idx + 1})">Siguiente tema →</button>
+        </div>
+      `;
+
+      tiposetMath();
+    }
+
+    function alternarSolucion(btn) {
+      const ans = btn.closest(".exercise-item").querySelector(".exercise-ans");
+      const abierta = ans.classList.toggle("visible");
+      btn.textContent = abierta ? "Ocultar resolución" : "Ver resolución";
+      if (abierta) tiposetMath();
+    }
+
+    function irPaso(nuevoIdx) {
+      const plana = obtenerListaPlanaTemas();
+      if (nuevoIdx < 0 || nuevoIdx >= plana.length) return;
+      estado.modoEspecial = null;
+      estado.unidadAbiertaId = plana[nuevoIdx].unidad.id;
+      estado.temaActivoId = plana[nuevoIdx].tema.id;
+      actualizarNavTop("niveles");
+      renderSidebar();
+      renderPanel();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function irAInicio() {
+      estado.modoEspecial = null;
+      actualizarNavTop("niveles");
+      renderSidebar();
+      renderPanel();
+    }
+
+    function irAQuizAleatorio() {
+      const plana = obtenerListaPlanaTemas();
+      const randomItem = plana[Math.floor(Math.random() * plana.length)];
+      estado.modoEspecial = null;
+      estado.unidadAbiertaId = randomItem.unidad.id;
+      estado.temaActivoId = randomItem.tema.id;
+      actualizarNavTop("niveles");
+      renderSidebar();
+      renderPanel();
+      setTimeout(() => {
+        const firstBtn = panelEl.querySelector(".sol-btn");
+        if (firstBtn) firstBtn.click();
+      }, 120);
+    }
+
+    function irADocente() {
+      estado.modoEspecial = "docente";
+      actualizarNavTop("docente");
+      renderSidebar();
+      renderPanel();
+    }
+
+    function actualizarNavTop(activo) {
+      document.getElementById("btn-niveles").classList.toggle("active", activo === "niveles");
+      document.getElementById("btn-juegos").classList.remove("active");
+      document.getElementById("btn-profe").classList.toggle("active", activo === "docente");
+    }
+
+    function tiposetMath() {
+      if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+        window.MathJax.typesetPromise([panelEl]).catch(() => {});
+      }
+    }
+
+    renderSidebar();
+    renderPanel();
   </script>
 </body>
 </html>
