@@ -1,1096 +1,1143 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Miniensayos interactivos PAES Matemática M1 por eje - Profe Boris">
-<title>Miniensayos PAES M1 | Profe Boris</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root { --ink:#3B2A22; --muted:#5E4A3C; --line:#E4D5BC; --paper:#FBF9F5; --soft:#F3EEE4; --card:#FFFCF6; --burdeo:#762F40; --burdeo-dark:#5A2030; --gold:#B8892B; --gold-soft:#E8C873; --gold-text:#F0D9A0; --success:#2d6a4f; --error:#9b2226; --sel:#D5D8DD; --sel-line:#4B5563; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 'Instrument Sans',system-ui,sans-serif; }
-  a { color:inherit; text-decoration:none; }
-  .wrap { width:min(900px, calc(100% - 40px)); margin:auto; }
-  h1,h2 { font-family:'Newsreader',Georgia,serif; font-weight:500; margin:0; }
-  .plaid { height:14px; background:repeating-linear-gradient(90deg,#5A2030 0 28px,#F3EEE4 28px 34px,#B8892B 34px 40px,#F3EEE4 40px 46px); }
-  header { background:var(--burdeo); color:#FFFCF6; padding:16px 0; }
-  .nav-bar { display:flex; justify-content:space-between; align-items:center; gap:12px; }
-  .brand { font-family:'Newsreader',Georgia,serif; font-size:22px; font-weight:600; }
-  .back-link { font-size:14px; color:var(--gold-text); font-weight:600; }
-  .back-link:hover { text-decoration:underline; }
-  main { padding:40px 0 60px; }
-  .quiz-header { margin-bottom:24px; text-align:center; }
-  .quiz-header .eyebrow { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--burdeo); font-weight:600; margin-bottom:8px; }
-  .quiz-header h1 { font-size:32px; margin-bottom:8px; }
-  .quiz-header p { color:var(--muted); font-size:16px; margin:0; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Generador y ensayos interactivos PAES Matemática M1 y M2 - Profe Boris">
+  <title>Entrenador PAES M1 y M2 | Profe Boris</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  .tabs { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-bottom:12px; }
-  .tab { display:flex; flex-direction:column; align-items:flex-start; gap:2px; text-align:left; font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 16px; cursor:pointer; box-shadow:0 2px 0 var(--line); }
-  .tab:hover { border-color:var(--burdeo); }
-  .tab .tab-name { font-weight:600; }
-  .tab .tab-cnt { font-size:13px; color:var(--muted); }
-  .tab.on { background:var(--burdeo); border-color:var(--burdeo); color:#FFFCF6; }
-  .tab.on .tab-cnt { color:var(--gold-text); }
-  .eje-title { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 16px; margin:22px 0 14px; }
-  .eje-title h2 { font-size:26px; }
-  .eje-title span { font-size:14px; color:var(--muted); }
+  <!-- MathJax para renderizar fórmulas en LaTeX -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-  .question-card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; margin-bottom:20px; box-shadow:0 2px 0 var(--line); }
-  .q-number { font-size:13px; font-weight:600; color:var(--burdeo); margin-bottom:6px; letter-spacing:.04em; }
-  .q-text { font-size:17px; font-weight:500; margin-bottom:16px; color:var(--ink); }
+  <style>
+    :root {
+      --ink: #3B2A22;
+      --muted: #5E4A3C;
+      --line: #E4D5BC;
+      --paper: #FBF9F5;
+      --soft: #F3EEE4;
+      --card: #FFFCF6;
+      --burdeo: #762F40;
+      --burdeo-dark: #5A2030;
+      --burdeo-soft: #F6ECEF;
+      --gold: #B8892B;
+      --gold-soft: #E8C873;
+      --gold-text: #F0D9A0;
+      --success: #2d6a4f;
+      --error: #9b2226;
+      --sel: #D5D8DD;
+      --sel-line: #4B5563;
+      --sidebar-w: 265px;
+      --sidebar-mini-w: 68px;
+    }
 
-  .options { display:grid; gap:10px; }
-  .option-btn { width:100%; text-align:left; background:var(--soft); border:1px solid var(--line); padding:12px 16px; border-radius:10px; font:inherit; color:var(--ink); cursor:pointer; transition:all 0.2s; display:flex; align-items:flex-start; gap:10px; }
-  .option-btn .letter { flex:none; font-weight:600; }
-  .option-btn:hover:not(:disabled):not(.sel) { border-color:var(--burdeo); background:#f0e5d8; }
-  .option-btn.sel { background:var(--sel); border-color:var(--sel-line); box-shadow:inset 0 0 0 1px var(--sel-line); font-weight:600; color:#111827; }
-  .option-btn.correct { background:#d8f3dc !important; border-color:var(--success) !important; color:#081c15; font-weight:600; box-shadow:none; }
-  .option-btn.incorrect { background:#f8d7da !important; border-color:var(--error) !important; color:#58151c; box-shadow:none; }
-  .option-btn:disabled { cursor:default; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.6 'Instrument Sans', system-ui, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { font-family: 'Newsreader', Georgia, serif; font-weight: 500; margin: 0; }
 
-  .submit-container { text-align:center; margin-top:32px; }
-  .progress { color:var(--muted); font-size:14px; margin-bottom:10px; }
-  .btn-submit { background:var(--burdeo); color:#FFFCF6; border:none; padding:14px 32px; font-size:16px; font-weight:600; border-radius:12px; cursor:pointer; transition:background 0.2s; font-family:inherit; }
-  .btn-submit:hover { background:var(--burdeo-dark); }
+    /* Franja superior y cabecera */
+    .plaid {
+      height: 12px;
+      background: repeating-linear-gradient(90deg, #5A2030 0 28px, #F3EEE4 28px 34px, #B8892B 34px 40px, #F3EEE4 40px 46px);
+    }
+    header {
+      background: var(--burdeo);
+      color: #FFFCF6;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 8px rgba(59, 42, 34, 0.14);
+    }
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-left { display: flex; align-items: center; gap: 12px; }
+    .icon-btn {
+      background: rgba(255, 252, 246, 0.12);
+      border: 1px solid rgba(240, 217, 160, 0.35);
+      color: #FFFCF6;
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .icon-btn:hover { background: rgba(255, 252, 246, 0.22); }
+    .brand { font-family: 'Newsreader', Georgia, serif; font-size: 22px; font-weight: 600; }
+    .brand-tag {
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: #231710;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .back-link { font-size: 14px; color: var(--gold-text); font-weight: 600; }
+    .back-link:hover { text-decoration: underline; }
 
-  .results-box { display:none; background:var(--card); border:2px solid var(--burdeo); border-radius:18px; padding:32px; text-align:center; margin-top:32px; animation:fadeIn 0.4s ease-in-out; }
-  .results-box h2 { font-size:28px; color:var(--burdeo); margin-bottom:12px; }
-  .score-display { font-size:42px; font-family:'Newsreader',serif; font-weight:600; color:var(--ink); margin:16px 0 4px; }
-  .score-note { font-size:13px; color:var(--muted); margin-bottom:20px; }
-  .score-desc { color:var(--muted); font-size:15px; }
-  .btn-row { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
-  .btn-retry, .btn-next { border:none; padding:10px 24px; font-weight:600; border-radius:10px; cursor:pointer; font-family:inherit; font-size:15px; }
-  .btn-retry { background:var(--gold-soft); color:var(--ink); }
-  .btn-next { background:var(--soft); color:var(--burdeo); border:1px solid var(--line); }
+    /* Layout general con barra lateral desplegable */
+    .app-shell {
+      display: flex;
+      min-height: calc(100vh - 78px);
+      position: relative;
+    }
 
-  @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
-</style>
+    /* Barra lateral izquierda */
+    aside.sidebar {
+      width: var(--sidebar-w);
+      flex: none;
+      background: var(--card);
+      border-right: 1px solid var(--line);
+      padding: 18px 12px;
+      transition: width 0.22s ease, transform 0.25s ease;
+      position: sticky;
+      top: 66px;
+      height: calc(100vh - 66px);
+      overflow-y: auto;
+      z-index: 35;
+    }
+    aside.sidebar.collapsed {
+      width: var(--sidebar-mini-w);
+    }
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+    .sidebar-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    aside.sidebar.collapsed .sidebar-title,
+    aside.sidebar.collapsed .nav-label,
+    aside.sidebar.collapsed .nav-chevron,
+    aside.sidebar.collapsed .sub-menu {
+      display: none;
+    }
+    .nav-group { margin-bottom: 6px; }
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      font: 500 14px/1.3 'Instrument Sans', sans-serif;
+      cursor: pointer;
+      text-align: left;
+    }
+    .nav-item:hover { background: var(--soft); }
+    .nav-item.active {
+      background: var(--burdeo-soft);
+      color: var(--burdeo-dark);
+      border-color: var(--line);
+      font-weight: 700;
+    }
+    .nav-item-main { display: flex; align-items: center; gap: 10px; }
+    .nav-icon { width: 20px; text-align: center; font-size: 16px; flex: none; }
+    .sub-menu {
+      padding: 4px 0 6px 28px;
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .sub-menu.open { display: flex; }
+    .sub-link {
+      background: transparent;
+      border: none;
+      text-align: left;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font: 500 13px/1.3 'Instrument Sans', sans-serif;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .sub-link:hover { background: var(--soft); color: var(--ink); }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 23, 16, 0.45);
+      z-index: 30;
+    }
+
+    /* Contenido principal */
+    main.content-area {
+      flex: 1;
+      min-width: 0;
+      padding: 28px clamp(18px, 4vw, 44px) 64px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .page-head { margin-bottom: 24px; }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--burdeo);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .page-head h1 { font-size: clamp(28px, 4vw, 36px); margin-bottom: 6px; }
+    .page-head p { color: var(--muted); margin: 0; }
+
+    /* Configurador estilo Puntaje Nacional */
+    .builder-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 2px 0 var(--line);
+      margin-bottom: 28px;
+    }
+    .builder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .section-label {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 22px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .field-group { margin-bottom: 18px; }
+    .field-group label.field-title {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font: 500 15px/1.3 'Instrument Sans', sans-serif;
+    }
+
+    .preset-list { display: grid; gap: 10px; }
+    .preset-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .preset-option.selected {
+      border-color: var(--burdeo);
+      background: var(--burdeo-soft);
+      box-shadow: inset 0 0 0 1px var(--burdeo);
+    }
+    .preset-left { display: flex; align-items: center; gap: 10px; }
+    .preset-meta { display: flex; gap: 16px; font-size: 14px; color: var(--muted); }
+    .custom-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    /* Acordeones de Ejes, Contenidos y Habilidades */
+    .accordion {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .accordion-btn {
+      width: 100%;
+      padding: 13px 16px;
+      background: var(--soft);
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font: 600 15px/1.3 'Instrument Sans', sans-serif;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .accordion-body { padding: 14px 16px; display: none; }
+    .accordion-body.open { display: block; }
+
+    .eje-row {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--card);
+      margin-bottom: 10px;
+      padding: 10px 12px;
+    }
+    .eje-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .check-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .temas-box {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+      display: none;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+    .temas-box.open { display: flex; }
+    .tema-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .habilidades-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+    }
+
+    .builder-footer {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .pool-summary { font-size: 14px; color: var(--muted); }
+    .pool-summary strong { color: var(--burdeo); }
+
+    .btn-primary {
+      background: var(--burdeo);
+      color: #FFFCF6;
+      border: none;
+      padding: 13px 26px;
+      font: 600 15px/1.2 'Instrument Sans', sans-serif;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover { background: var(--burdeo-dark); }
+    .btn-secondary {
+      background: var(--soft);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 10px 18px;
+      font: 600 14px/1.2 'Instrument Sans', sans-serif;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--burdeo); }
+
+    /* Área de ensayo activo */
+    #exam-runner { display: none; }
+    .exam-topbar {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 0 var(--line);
+    }
+    .timer-pill {
+      background: var(--burdeo-soft);
+      color: var(--burdeo-dark);
+      border: 1px solid var(--line);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 0 var(--line);
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .q-number { font-size: 13px; font-weight: 700; color: var(--burdeo); letter-spacing: .04em; }
+    .q-badge {
+      font-size: 12px;
+      background: var(--soft);
+      color: var(--muted);
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+    .q-text { font-size: 17px; font-weight: 500; margin-bottom: 16px; color: var(--ink); white-space: pre-line; }
+
+    .options { display: grid; gap: 10px; }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font: inherit;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .option-btn .letter { flex: none; font-weight: 700; }
+    .option-btn:hover:not(:disabled):not(.sel) { border-color: var(--burdeo); background: #f0e5d8; }
+    .option-btn.sel {
+      background: var(--sel);
+      border-color: var(--sel-line);
+      box-shadow: inset 0 0 0 1px var(--sel-line);
+      font-weight: 600;
+      color: #111827;
+    }
+    .option-btn.correct {
+      background: #d8f3dc !important;
+      border-color: var(--success) !important;
+      color: #081c15;
+      font-weight: 600;
+    }
+    .option-btn.incorrect {
+      background: #f8d7da !important;
+      border-color: var(--error) !important;
+      color: #58151c;
+    }
+    .option-btn:disabled { cursor: default; }
+
+    .q-exp {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--soft);
+      border-left: 4px solid var(--gold);
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .q-exp.show { display: block; }
+
+    .submit-container { text-align: center; margin-top: 28px; }
+    .progress { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+
+    .results-box {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--burdeo);
+      border-radius: 18px;
+      padding: 32px;
+      text-align: center;
+      margin-top: 28px;
+    }
+    .score-display {
+      font-size: 44px;
+      font-family: 'Newsreader', serif;
+      font-weight: 600;
+      margin: 12px 0 4px;
+    }
+    .score-note { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+    .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+    @media (max-width: 860px) {
+      aside.sidebar {
+        position: fixed;
+        top: 66px;
+        left: 0;
+        height: calc(100vh - 66px);
+        transform: translateX(-100%);
+        width: var(--sidebar-w) !important;
+      }
+      aside.sidebar.mobile-open { transform: translateX(0); }
+      .drawer-backdrop.show { display: block; }
+    }
+  </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap nav-bar">
-    <div class="brand">Profe Boris</div>
-    <a class="back-link" href="index.html">← Volver al inicio</a>
-  </div>
-</header>
-<div class="plaid"></div>
-
-<main class="wrap">
-  <div class="quiz-header">
-    <div class="eyebrow">Ensayo de Prueba M1 · 4 ejes</div>
-    <h1>Miniensayos PAES</h1>
-    <p>Elige un eje y responde sus 20 preguntas. Al finalizar, verás tus aciertos y un puntaje estimado.</p>
-  </div>
-
-  <div class="tabs" id="tabs" role="tablist" aria-label="Ejes temáticos"></div>
-
-  <div class="eje-title"><h2 id="eje-name"></h2><span id="eje-info"></span></div>
-
-  <div id="quiz-container"></div>
-
-  <div class="submit-container" id="submit-area">
-    <div class="progress" id="progress"></div>
-    <button class="btn-submit" id="check-btn" type="button" onclick="evaluateEje()">Ver mis resultados y puntaje</button>
-  </div>
-
-  <div class="results-box" id="results-box">
-    <h2>¡Eje completado!</h2>
-    <div class="score-desc" id="score-text"></div>
-    <div class="score-display" id="score-number"></div>
-    <div class="score-note">Puntaje referencial, no equivale al puntaje oficial de la PAES.</div>
-    <div class="btn-row">
-      <button class="btn-retry" type="button" onclick="resetEje()">Intentar nuevamente</button>
-      <button class="btn-next" type="button" onclick="nextEje()">Siguiente eje →</button>
+  <header>
+    <div class="nav-bar">
+      <div class="nav-left">
+        <button class="icon-btn" id="toggle-sidebar-btn" type="button" aria-label="Alternar menú lateral" title="Menú lateral">☰</button>
+        <div class="brand">Profe Boris</div>
+        <span class="brand-tag">PAES M1 · M2</span>
+      </div>
+      <a class="back-link" href="index.html">← Volver al inicio</a>
     </div>
+  </header>
+  <div class="plaid"></div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeMobileDrawer()"></div>
+
+  <div class="app-shell">
+    <!-- Barra lateral izquierda desplegable -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación PAES">
+      <div class="sidebar-header">
+        <span class="sidebar-title">Menú PAES</span>
+        <button class="sub-link" type="button" onclick="toggleDesktopSidebar()" title="Contraer/Expandir">⟨⟩</button>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-item active" type="button" onclick="focusBuilder()">
+          <span class="nav-item-main"><span class="nav-icon">📝</span><span class="nav-label">Generar evaluación</span></span>
+        </button>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-item" type="button" onclick="toggleSubmenu('sub-ensayos', this)">
+          <span class="nav-item-main"><span class="nav-icon">⏱️</span><span class="nav-label">Ensayos oficiales</span></span>
+          <span class="nav-chevron">▾</span>
+        </button>
+        <div class="sub-menu open" id="sub-ensayos">
+          <button class="sub-link" type="button" onclick="quickExam('M1', 65, 140)">Ensayo M1 completo (65p · 140m)</button>
+          <button class="sub-link" type="button" onclick="quickExam('M2', 55, 140)">Ensayo M2 completo (55p · 140m)</button>
+          <button class="sub-link" type="button" onclick="quickExam('M1', 32, 70)">Miniensayo M1 (32p · 70m)</button>
+          <button class="sub-link" type="button" onclick="quickExam('M2', 25, 65)">Miniensayo M2 (25p · 65m)</button>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-item" type="button" onclick="toggleSubmenu('sub-ejes', this)">
+          <span class="nav-item-main"><span class="nav-icon">📐</span><span class="nav-label">Practicar por eje</span></span>
+          <span class="nav-chevron">▾</span>
+        </button>
+        <div class="sub-menu" id="sub-ejes">
+          <button class="sub-link" type="button" onclick="quickEje('Números')">Números</button>
+          <button class="sub-link" type="button" onclick="quickEje('Álgebra y funciones')">Álgebra y funciones</button>
+          <button class="sub-link" type="button" onclick="quickEje('Geometría')">Geometría</button>
+          <button class="sub-link" type="button" onclick="quickEje('Probabilidad y estadística')">Probabilidad y estadística</button>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-item" type="button" onclick="toggleSubmenu('sub-hab', this)">
+          <span class="nav-item-main"><span class="nav-icon">🎯</span><span class="nav-label">Por habilidad</span></span>
+          <span class="nav-chevron">▾</span>
+        </button>
+        <div class="sub-menu" id="sub-hab">
+          <button class="sub-link" type="button" onclick="quickHabilidad('Resolver problemas')">Resolver problemas</button>
+          <button class="sub-link" type="button" onclick="quickHabilidad('Modelar')">Modelar</button>
+          <button class="sub-link" type="button" onclick="quickHabilidad('Representar')">Representar</button>
+          <button class="sub-link" type="button" onclick="quickHabilidad('Argumentar')">Argumentar</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área principal -->
+    <main class="content-area">
+      <div class="page-head">
+        <div class="eyebrow">Competencia Matemática · M1 y M2</div>
+        <h1>Generar evaluación PAES</h1>
+        <p>Configura un ensayo por nivel (M1 o M2) o personalízalo según ejes, contenidos/temas y habilidades a partir de <code>bancopreguntas.js</code>.</p>
+      </div>
+
+      <!-- Configurador -->
+      <section class="builder-card" id="builder-section">
+        <div class="builder-grid">
+          <!-- Columna izquierda: Nivel, cantidad y tiempo -->
+          <div>
+            <h2 class="section-label">Configurar</h2>
+
+            <div class="field-group">
+              <label class="field-title" for="nivel-select">Escoge nivel</label>
+              <select id="nivel-select" onchange="onConfigChange()">
+                <option value="M1">Competencia matemática M1</option>
+                <option value="M2">Competencia matemática M2</option>
+                <option value="AMBAS">M1 + M2 (Banco completo)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-title">Cantidad de preguntas y tiempo</label>
+              <div class="preset-list" id="preset-list">
+                <div class="preset-option selected" data-preset="65-140" onclick="selectPreset(this, 65, 140)">
+                  <div class="preset-left">
+                    <input type="radio" name="preset" checked>
+                    <span><strong>65</strong> preguntas</span>
+                  </div>
+                  <div class="preset-meta"><span>⏱ 140 minutos</span></div>
+                </div>
+
+                <div class="preset-option" data-preset="32-70" onclick="selectPreset(this, 32, 70)">
+                  <div class="preset-left">
+                    <input type="radio" name="preset">
+                    <span><strong>32</strong> preguntas</span>
+                  </div>
+                  <div class="preset-meta"><span>⏱ 70 minutos</span></div>
+                </div>
+
+                <div class="preset-option" data-preset="16-35" onclick="selectPreset(this, 16, 35)">
+                  <div class="preset-left">
+                    <input type="radio" name="preset">
+                    <span><strong>16</strong> preguntas</span>
+                  </div>
+                  <div class="preset-meta"><span>⏱ 35 minutos</span></div>
+                </div>
+
+                <div class="preset-option" data-preset="custom" onclick="selectCustomPreset(this)">
+                  <div class="preset-left">
+                    <input type="radio" name="preset" id="radio-custom">
+                    <span>Personalizada</span>
+                  </div>
+                  <div class="preset-meta"><span>A tu medida</span></div>
+                </div>
+              </div>
+
+              <div class="custom-inputs" id="custom-inputs" style="display:none;">
+                <div>
+                  <label class="field-title" for="custom-q">N° de preguntas</label>
+                  <input type="number" id="custom-q" min="1" max="100" value="10" onchange="onConfigChange()">
+                </div>
+                <div>
+                  <label class="field-title" for="custom-t">Tiempo (min)</label>
+                  <input type="number" id="custom-t" min="1" max="240" value="25" onchange="onConfigChange()">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Personalizar por Eje, Contenidos y Habilidad -->
+          <div>
+            <h2 class="section-label">Personalizar</h2>
+            <p style="font-size:14px; color:var(--muted); margin:-8px 0 14px;">
+              Selecciona ejes, contenidos específicos o habilidades PAES.
+            </p>
+
+            <!-- Acordeón Ejes y Contenidos -->
+            <div class="accordion">
+              <button class="accordion-btn" type="button" onclick="toggleAccordion('acc-ejes')">
+                <span>Eje PAES y contenidos</span>
+                <span>▾</span>
+              </button>
+              <div class="accordion-body open" id="acc-ejes"></div>
+            </div>
+
+            <!-- Acordeón Habilidades -->
+            <div class="accordion">
+              <button class="accordion-btn" type="button" onclick="toggleAccordion('acc-hab')">
+                <span>Habilidad PAES</span>
+                <span>▾</span>
+              </button>
+              <div class="accordion-body open" id="acc-hab">
+                <div class="habilidades-grid" id="habilidades-container"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="builder-footer">
+          <div class="pool-summary" id="pool-summary">Cargando banco de preguntas...</div>
+          <button class="btn-primary" type="button" onclick="startCustomExam()">▶ REALIZAR ENSAYO</button>
+        </div>
+      </section>
+
+      <!-- Ensayo en ejecución -->
+      <section id="exam-runner">
+        <div class="exam-topbar">
+          <div>
+            <div class="eyebrow" id="runner-meta"></div>
+            <h2 id="runner-title">Ensayo PAES</h2>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="timer-pill" id="timer-display">⏱ 140:00</span>
+            <button class="btn-secondary" type="button" onclick="backToBuilder()">← Configurar otro</button>
+          </div>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div class="submit-container" id="submit-area">
+          <div class="progress" id="progress"></div>
+          <button class="btn-primary" type="button" onclick="evaluateExam()">Ver mis resultados y puntaje</button>
+        </div>
+
+        <div class="results-box" id="results-box">
+          <h2>¡Evaluación finalizada!</h2>
+          <p id="score-text" style="color:var(--muted);"></p>
+          <div class="score-display" id="score-number"></div>
+          <div class="score-note">Puntaje referencial calculado sobre escala 100–1000 puntos.</div>
+          <div class="btn-row">
+            <button class="btn-secondary" style="background:var(--gold-soft); border-color:var(--gold);" type="button" onclick="retryCurrentExam()">Intentar nuevamente</button>
+            <button class="btn-primary" type="button" onclick="backToBuilder()">Nueva configuración</button>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
-</main>
 
-<script>
-  // Banco de preguntas tipo PAES M1: 4 ejes del temario oficial, 20 preguntas por eje.
-  // Cada pregunta: t = enunciado, o = alternativas (A a D), c = índice de la correcta (A=0, B=1, C=2, D=3).
-  const EJES = [
- {
-  "name": "Números",
-  "q": [
-   {
-    "t": "¿Cuál es el valor de −3 · (−4) + 2 · (−5)?",
-    "o": [
-     "−2",
-     "2",
-     "22",
-     "−22"
-    ],
-    "c": 1
-   },
-   {
-    "t": "El resultado de 1/2 + 1/3 − 1/6 es:",
-    "o": [
-     "1/3",
-     "1/2",
-     "5/6",
-     "2/3"
-    ],
-    "c": 3
-   },
-   {
-    "t": "¿Cuál es el valor de (3/4) ÷ (9/8)?",
-    "o": [
-     "2/3",
-     "27/32",
-     "3/2",
-     "1/2"
-    ],
-    "c": 0
-   },
-   {
-    "t": "¿Cuál de los siguientes números es mayor que 2/3 y menor que 3/4?",
-    "o": [
-     "0,65",
-     "0,75",
-     "0,70",
-     "0,80"
-    ],
-    "c": 2
-   },
-   {
-    "t": "El mínimo común múltiplo (m.c.m.) de 12 y 18 es:",
-    "o": [
-     "6",
-     "24",
-     "36",
-     "216"
-    ],
-    "c": 2
-   },
-   {
-    "t": "Dos cuerdas de 48 cm y 72 cm se cortan en trozos iguales, lo más largos posible y sin que sobre cuerda. ¿Cuánto mide cada trozo?",
-    "o": [
-     "24 cm",
-     "8 cm",
-     "12 cm",
-     "144 cm"
-    ],
-    "c": 0
-   },
-   {
-    "t": "¿Para qué valor del dígito d el número 5d4 es divisible por 3?",
-    "o": [
-     "1",
-     "2",
-     "4",
-     "3"
-    ],
-    "c": 3
-   },
-   {
-    "t": "¿Cuál es el 35 % de 240?",
-    "o": [
-     "72",
-     "84",
-     "96",
-     "105"
-    ],
-    "c": 1
-   },
-   {
-    "t": "Un televisor cuesta $250.000 y tiene un 20 % de descuento. ¿Cuánto se paga por él?",
-    "o": [
-     "$150.000",
-     "$180.000",
-     "$230.000",
-     "$200.000"
-    ],
-    "c": 3
-   },
-   {
-    "t": "¿Qué porcentaje de 80 es 20?",
-    "o": [
-     "20 %",
-     "25 %",
-     "40 %",
-     "400 %"
-    ],
-    "c": 1
-   },
-   {
-    "t": "Un precio sube un 10 % y luego baja un 10 %. Respecto del precio original, el precio final:",
-    "o": [
-     "es igual",
-     "sube un 1 %",
-     "baja un 1 %",
-     "baja un 10 %"
-    ],
-    "c": 2
-   },
-   {
-    "t": "Si el 40 % de un número es 36, ¿cuál es el número?",
-    "o": [
-     "90",
-     "14,4",
-     "72",
-     "144"
-    ],
-    "c": 0
-   },
-   {
-    "t": "El valor de 2⁻³ + 2⁻² es:",
-    "o": [
-     "3/8",
-     "1/32",
-     "1/2",
-     "5/8"
-    ],
-    "c": 0
-   },
-   {
-    "t": "El valor de (3⁵ · 3⁻²) / 3² es:",
-    "o": [
-     "1",
-     "9",
-     "3",
-     "27"
-    ],
-    "c": 2
-   },
-   {
-    "t": "El valor de 8^(2/3) es:",
-    "o": [
-     "2",
-     "4",
-     "6",
-     "16"
-    ],
-    "c": 1
-   },
-   {
-    "t": "El valor de √50 − √18 es:",
-    "o": [
-     "2",
-     "4√2",
-     "√32",
-     "2√2"
-    ],
-    "c": 3
-   },
-   {
-    "t": "Al racionalizar 6/√3 se obtiene:",
-    "o": [
-     "2",
-     "3√3",
-     "2√3",
-     "6√3"
-    ],
-    "c": 2
-   },
-   {
-    "t": "El valor de ∛(−27) + √16 es:",
-    "o": [
-     "1",
-     "−7",
-     "−1",
-     "7"
-    ],
-    "c": 0
-   },
-   {
-    "t": "Un recipiente contiene 3/4 de litro de jugo. Si se sirven vasos de 1/8 de litro, ¿cuántos vasos se llenan?",
-    "o": [
-     "3",
-     "6",
-     "4",
-     "8"
-    ],
-    "c": 1
-   },
-   {
-    "t": "La temperatura a las 8:00 era −4 °C y a las 15:00 era 9 °C. ¿Cuántos grados subió?",
-    "o": [
-     "5 °C",
-     "9 °C",
-     "15 °C",
-     "13 °C"
-    ],
-    "c": 3
-   }
-  ]
- },
- {
-  "name": "Álgebra y funciones",
-  "q": [
-   {
-    "t": "El desarrollo de (x + 5)² es:",
-    "o": [
-     "x² + 10x + 25",
-     "x² + 25",
-     "x² + 5x + 25",
-     "x² + 10x + 10"
-    ],
-    "c": 0
-   },
-   {
-    "t": "El producto (2a − 3)(2a + 3) es igual a:",
-    "o": [
-     "4a² + 9",
-     "2a² − 9",
-     "4a² − 6a − 9",
-     "4a² − 9"
-    ],
-    "c": 3
-   },
-   {
-    "t": "La expresión x² − 7x + 12 factorizada es:",
-    "o": [
-     "(x + 3)(x + 4)",
-     "(x − 3)(x − 4)",
-     "(x − 2)(x − 6)",
-     "(x − 3)(x + 4)"
-    ],
-    "c": 1
-   },
-   {
-    "t": "Al factorizar completamente 6x² − 9x se obtiene:",
-    "o": [
-     "3x(2x + 3)",
-     "3(2x − 3)",
-     "9x(x − 1)",
-     "3x(2x − 3)"
-    ],
-    "c": 3
-   },
-   {
-    "t": "Al simplificar (x² − 9)/(x + 3), con x ≠ −3, se obtiene:",
-    "o": [
-     "x + 3",
-     "x − 3",
-     "x² − 3",
-     "3 − x"
-    ],
-    "c": 1
-   },
-   {
-    "t": "Si a = 2 y b = −3, el valor de a² − 2ab + b² es:",
-    "o": [
-     "1",
-     "13",
-     "25",
-     "−11"
-    ],
-    "c": 2
-   },
-   {
-    "t": "Si 5 cuadernos cuestan $4.000, ¿cuánto cuestan 8 cuadernos?",
-    "o": [
-     "$6.400",
-     "$5.600",
-     "$6.000",
-     "$7.200"
-    ],
-    "c": 0
-   },
-   {
-    "t": "Seis máquinas producen un lote en 10 horas. Si se usan 15 máquinas iguales, ¿en cuántas horas lo producen?",
-    "o": [
-     "4 horas",
-     "6 horas",
-     "9 horas",
-     "25 horas"
-    ],
-    "c": 0
-   },
-   {
-    "t": "En una proporcionalidad directa, cuando x = 3 se tiene y = 12. ¿Cuánto vale y cuando x = 7?",
-    "o": [
-     "16",
-     "21",
-     "28",
-     "84"
-    ],
-    "c": 2
-   },
-   {
-    "t": "El valor de x en la ecuación 3(x − 2) = 2x + 5 es:",
-    "o": [
-     "−11",
-     "11",
-     "1",
-     "7"
-    ],
-    "c": 1
-   },
-   {
-    "t": "Al resolver x/2 + x/3 = 10 se obtiene x =",
-    "o": [
-     "6",
-     "9",
-     "15",
-     "12"
-    ],
-    "c": 3
-   },
-   {
-    "t": "La suma de tres números consecutivos es 87. ¿Cuál es el mayor de ellos?",
-    "o": [
-     "28",
-     "29",
-     "30",
-     "31"
-    ],
-    "c": 2
-   },
-   {
-    "t": "Ana tiene el doble de la edad de Beto. Dentro de 5 años, la suma de sus edades será 40. ¿Qué edad tiene hoy Beto?",
-    "o": [
-     "10 años",
-     "5 años",
-     "15 años",
-     "20 años"
-    ],
-    "c": 0
-   },
-   {
-    "t": "La solución del sistema x + y = 7 y x − y = 1 es:",
-    "o": [
-     "(3, 4)",
-     "(4, 3)",
-     "(5, 2)",
-     "(6, 1)"
-    ],
-    "c": 1
-   },
-   {
-    "t": "En un kiosco, 2 helados y 1 jugo cuestan $2.500, y 1 helado y 1 jugo cuestan $1.800. ¿Cuánto cuesta un helado?",
-    "o": [
-     "$500",
-     "$800",
-     "$1.100",
-     "$700"
-    ],
-    "c": 3
-   },
-   {
-    "t": "El conjunto solución de la inecuación 2x − 3 > 7 es:",
-    "o": [
-     "x < 5",
-     "x > 5",
-     "x > 2",
-     "x < 2"
-    ],
-    "c": 1
-   },
-   {
-    "t": "Al resolver −3x + 4 ≤ 10 se obtiene:",
-    "o": [
-     "x ≤ −2",
-     "x ≥ 2",
-     "x ≤ 2",
-     "x ≥ −2"
-    ],
-    "c": 3
-   },
-   {
-    "t": "La recta que pasa por los puntos (0, 3) y (2, 7) tiene ecuación:",
-    "o": [
-     "y = 2x + 3",
-     "y = 3x + 2",
-     "y = 2x − 3",
-     "y = 4x + 3"
-    ],
-    "c": 0
-   },
-   {
-    "t": "¿Cuáles son las coordenadas del vértice de f(x) = x² − 6x + 5?",
-    "o": [
-     "(−3, −4)",
-     "(3, 4)",
-     "(3, −4)",
-     "(6, 5)"
-    ],
-    "c": 2
-   },
-   {
-    "t": "Las soluciones de la ecuación x² − 5x + 6 = 0 son:",
-    "o": [
-     "x = −2 y x = −3",
-     "x = 1 y x = 6",
-     "x = 2 y x = 3",
-     "x = −1 y x = −6"
-    ],
-    "c": 2
-   }
-  ]
- },
- {
-  "name": "Geometría",
-  "q": [
-   {
-    "t": "Un triángulo rectángulo tiene catetos de 9 cm y 12 cm. ¿Cuánto mide su hipotenusa?",
-    "o": [
-     "13 cm",
-     "18 cm",
-     "15 cm",
-     "21 cm"
-    ],
-    "c": 2
-   },
-   {
-    "t": "Una escalera de 13 m se apoya en una pared con su base a 5 m de ella. ¿A qué altura de la pared llega?",
-    "o": [
-     "12 m",
-     "8 m",
-     "10 m",
-     "18 m"
-    ],
-    "c": 0
-   },
-   {
-    "t": "Un triángulo tiene base 10 cm y altura 7 cm. Su área es:",
-    "o": [
-     "35 cm²",
-     "17 cm²",
-     "49 cm²",
-     "70 cm²"
-    ],
-    "c": 0
-   },
-   {
-    "t": "Un trapecio tiene bases de 12 cm y 8 cm y altura de 5 cm. ¿Cuál es su área?",
-    "o": [
-     "40 cm²",
-     "60 cm²",
-     "50 cm²",
-     "100 cm²"
-    ],
-    "c": 2
-   },
-   {
-    "t": "Un paralelogramo tiene base 9 cm, altura 4 cm y su otro lado mide 5 cm. ¿Cuál es su área?",
-    "o": [
-     "18 cm²",
-     "36 cm²",
-     "20 cm²",
-     "45 cm²"
-    ],
-    "c": 1
-   },
-   {
-    "t": "El área de un círculo de radio 6 cm es:",
-    "o": [
-     "6π cm²",
-     "12π cm²",
-     "18π cm²",
-     "36π cm²"
-    ],
-    "c": 3
-   },
-   {
-    "t": "El perímetro de una circunferencia es 20π cm. ¿Cuál es su radio?",
-    "o": [
-     "5 cm",
-     "20 cm",
-     "10 cm",
-     "40 cm"
-    ],
-    "c": 2
-   },
-   {
-    "t": "El área de un cuadrado es 49 cm². ¿Cuál es su perímetro?",
-    "o": [
-     "28 cm",
-     "14 cm",
-     "49 cm",
-     "196 cm"
-    ],
-    "c": 0
-   },
-   {
-    "t": "El volumen de un paralelepípedo de dimensiones 4 cm, 5 cm y 6 cm es:",
-    "o": [
-     "30 cm³",
-     "120 cm³",
-     "60 cm³",
-     "148 cm³"
-    ],
-    "c": 1
-   },
-   {
-    "t": "La arista de un cubo mide 3 cm. ¿Cuál es el área total de su superficie?",
-    "o": [
-     "9 cm²",
-     "27 cm²",
-     "36 cm²",
-     "54 cm²"
-    ],
-    "c": 3
-   },
-   {
-    "t": "Un cilindro tiene radio 3 cm y altura 10 cm. Su volumen es:",
-    "o": [
-     "30π cm³",
-     "90π cm³",
-     "60π cm³",
-     "180π cm³"
-    ],
-    "c": 1
-   },
-   {
-    "t": "El área lateral de un cilindro de radio 2 cm y altura 7 cm es:",
-    "o": [
-     "14π cm²",
-     "22π cm²",
-     "56π cm²",
-     "28π cm²"
-    ],
-    "c": 3
-   },
-   {
-    "t": "Una piscina de 10 m de largo, 4 m de ancho y 2 m de profundidad se llena por completo. ¿Cuántos m³ de agua contiene?",
-    "o": [
-     "80 m³",
-     "16 m³",
-     "40 m³",
-     "160 m³"
-    ],
-    "c": 0
-   },
-   {
-    "t": "¿Cuál es la distancia entre los puntos (1, 2) y (4, 6)?",
-    "o": [
-     "3",
-     "7",
-     "5",
-     "25"
-    ],
-    "c": 2
-   },
-   {
-    "t": "Al trasladar el punto A(2, −1) con el vector v = (3, 4), se obtiene:",
-    "o": [
-     "(5, −5)",
-     "(−1, −5)",
-     "(5, 3)",
-     "(6, −4)"
-    ],
-    "c": 2
-   },
-   {
-    "t": "¿Cuáles son las coordenadas de la imagen del punto (3, −2) al reflejarlo respecto del eje X?",
-    "o": [
-     "(3, 2)",
-     "(−3, −2)",
-     "(−3, 2)",
-     "(−2, 3)"
-    ],
-    "c": 0
-   },
-   {
-    "t": "Al rotar 180° en torno al origen el punto (4, −1), se obtiene:",
-    "o": [
-     "(4, 1)",
-     "(−4, −1)",
-     "(1, 4)",
-     "(−4, 1)"
-    ],
-    "c": 3
-   },
-   {
-    "t": "El punto medio del segmento de extremos (−2, 6) y (4, 2) es:",
-    "o": [
-     "(3, 4)",
-     "(1, 4)",
-     "(2, 8)",
-     "(1, 2)"
-    ],
-    "c": 1
-   },
-   {
-    "t": "En un plano a escala 1 : 200, una pared mide 5 cm. ¿Cuánto mide en la realidad?",
-    "o": [
-     "1 m",
-     "2,5 m",
-     "40 m",
-     "10 m"
-    ],
-    "c": 3
-   },
-   {
-    "t": "Dos triángulos son semejantes. El menor tiene lados de 3, 4 y 5 cm y el lado menor del mayor mide 9 cm. ¿Cuánto mide el lado mayor del triángulo mayor?",
-    "o": [
-     "12 cm",
-     "15 cm",
-     "18 cm",
-     "20 cm"
-    ],
-    "c": 1
-   }
-  ]
- },
- {
-  "name": "Probabilidad y estadística",
-  "q": [
-   {
-    "t": "En un curso de 40 estudiantes, 10 prefieren fútbol. ¿Cuál es la frecuencia relativa de quienes prefieren fútbol?",
-    "o": [
-     "0,10",
-     "0,40",
-     "0,75",
-     "0,25"
-    ],
-    "c": 3
-   },
-   {
-    "t": "En una encuesta, 18 de 60 personas respondieron «sí». ¿Qué porcentaje es?",
-    "o": [
-     "18 %",
-     "33 %",
-     "30 %",
-     "42 %"
-    ],
-    "c": 2
-   },
-   {
-    "t": "El promedio de las notas 5,0; 6,0; 4,0 y 7,0 es:",
-    "o": [
-     "5,5",
-     "5,0",
-     "5,75",
-     "6,0"
-    ],
-    "c": 0
-   },
-   {
-    "t": "El promedio de cuatro números es 12. Si tres de ellos son 10, 11 y 15, ¿cuál es el cuarto?",
-    "o": [
-     "10",
-     "12",
-     "14",
-     "16"
-    ],
-    "c": 1
-   },
-   {
-    "t": "La mediana de los datos 3, 8, 5, 9, 4 es:",
-    "o": [
-     "4",
-     "5,8",
-     "8",
-     "5"
-    ],
-    "c": 3
-   },
-   {
-    "t": "Los datos 2, 3, 3, 5, 5, 5, 7 tienen moda:",
-    "o": [
-     "3",
-     "5",
-     "4",
-     "7"
-    ],
-    "c": 1
-   },
-   {
-    "t": "La mediana de los datos 2, 4, 6, 10, 12, 14 es:",
-    "o": [
-     "6",
-     "10",
-     "14",
-     "8"
-    ],
-    "c": 3
-   },
-   {
-    "t": "En un conjunto ordenado de 12 datos, ¿cuántos datos quedan, aproximadamente, bajo el primer cuartil (Q₁)?",
-    "o": [
-     "3",
-     "1",
-     "6",
-     "9"
-    ],
-    "c": 0
-   },
-   {
-    "t": "Una estudiante obtuvo un puntaje en el percentil 80. Esto significa que:",
-    "o": [
-     "respondió bien el 80 % de las preguntas",
-     "el 80 % obtuvo un puntaje mayor que el suyo",
-     "el 80 % de los evaluados obtuvo un puntaje menor o igual que el suyo",
-     "su puntaje fue exactamente 80 puntos"
-    ],
-    "c": 2
-   },
-   {
-    "t": "En un diagrama de cajón, la línea dentro de la caja representa:",
-    "o": [
-     "el promedio",
-     "la moda",
-     "la mediana",
-     "el rango"
-    ],
-    "c": 2
-   },
-   {
-    "t": "Si en un conjunto de datos Q₁ = 12 y Q₃ = 20, ¿cuánto vale el rango intercuartil?",
-    "o": [
-     "8",
-     "4",
-     "16",
-     "32"
-    ],
-    "c": 0
-   },
-   {
-    "t": "Para mostrar cómo cambió la temperatura de una ciudad cada hora durante un día, el gráfico más adecuado es el:",
-    "o": [
-     "circular",
-     "pictograma",
-     "diagrama de cajón",
-     "de líneas"
-    ],
-    "c": 3
-   },
-   {
-    "t": "Se lanza un dado común. ¿Cuál es la probabilidad de obtener un número mayor que 4?",
-    "o": [
-     "1/6",
-     "1/3",
-     "1/2",
-     "2/3"
-    ],
-    "c": 1
-   },
-   {
-    "t": "En una bolsa hay 4 fichas rojas, 3 azules y 5 verdes. Si se extrae una al azar, ¿cuál es la probabilidad de que NO sea azul?",
-    "o": [
-     "1/4",
-     "5/12",
-     "1/3",
-     "3/4"
-    ],
-    "c": 3
-   },
-   {
-    "t": "Se lanza un dado común. ¿Cuál es la probabilidad de obtener un número par o un múltiplo de 3?",
-    "o": [
-     "1/2",
-     "2/3",
-     "5/6",
-     "1/3"
-    ],
-    "c": 1
-   },
-   {
-    "t": "Se lanzan dos monedas. ¿Cuál es la probabilidad de obtener dos caras?",
-    "o": [
-     "1/2",
-     "1/3",
-     "1/4",
-     "3/4"
-    ],
-    "c": 2
-   },
-   {
-    "t": "La probabilidad de que llueva el sábado es 0,3 y la de que llueva el domingo es 0,5, de forma independiente. ¿Cuál es la probabilidad de que llueva ambos días?",
-    "o": [
-     "0,15",
-     "0,2",
-     "0,5",
-     "0,8"
-    ],
-    "c": 0
-   },
-   {
-    "t": "Una urna tiene 3 bolitas blancas y 2 negras. Se extraen 2 sin reponer. ¿Cuál es la probabilidad de que ambas sean blancas?",
-    "o": [
-     "3/10",
-     "9/25",
-     "3/5",
-     "1/5"
-    ],
-    "c": 0
-   },
-   {
-    "t": "Si P(A) = 0,4, P(B) = 0,5 y A y B son mutuamente excluyentes, ¿cuál es P(A o B)?",
-    "o": [
-     "0,2",
-     "0,7",
-     "0,9",
-     "1,0"
-    ],
-    "c": 2
-   },
-   {
-    "t": "En una tabla de frecuencias, un dato tiene frecuencia absoluta 15 y el total de datos es 50. ¿Cuál es su frecuencia relativa porcentual?",
-    "o": [
-     "15 %",
-     "30 %",
-     "3,33 %",
-     "35 %"
-    ],
-    "c": 1
-   }
-  ]
- }
-];
+  <!-- Vinculación directa con el archivo bancopreguntas.js -->
+  <script src="bancopreguntas.js"></script>
+  <script>
+    const BANCO = Array.isArray(window.BANCO_PAES) ? window.BANCO_PAES : [];
+    const EJES_LISTA = ["Números", "Álgebra y funciones", "Geometría", "Probabilidad y estadística"];
+    const HABILIDADES_LISTA = ["Resolver problemas", "Modelar", "Representar", "Argumentar"];
+    const LETRAS = ["A", "B", "C", "D", "E"];
 
-  const state = EJES.map(() => ({ answers: {}, done: false, correct: 0 }));
-  let cur = 0;
+    let targetCount = 65;
+    let targetMinutes = 140;
+    let currentQuestions = [];
+    let userAnswers = {};
+    let isSubmitted = false;
+    let timerInterval = null;
+    let remainingSeconds = 0;
 
-  const tabsEl = document.getElementById("tabs");
-  const container = document.getElementById("quiz-container");
-  const submitArea = document.getElementById("submit-area");
-  const resultsBox = document.getElementById("results-box");
-  const letters = ["A", "B", "C", "D"];
+    function typesetMath(el) {
+      if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+        window.MathJax.typesetPromise(el ? [el] : undefined).catch(() => {});
+      }
+    }
 
-  function answeredCount(i) { return Object.keys(state[i].answers).length; }
-
-  function buildTabs() {
-    tabsEl.innerHTML = "";
-    EJES.forEach((e, i) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "tab";
-      b.setAttribute("role", "tab");
-      const n = document.createElement("span");
-      n.className = "tab-name";
-      n.textContent = e.name;
-      const c = document.createElement("span");
-      c.className = "tab-cnt";
-      b.append(n, c);
-      b.addEventListener("click", () => switchEje(i));
-      tabsEl.appendChild(b);
+    // --- Barra lateral ---
+    function toggleDesktopSidebar() {
+      document.getElementById("sidebar").classList.toggle("collapsed");
+    }
+    function closeMobileDrawer() {
+      document.getElementById("sidebar").classList.remove("mobile-open");
+      document.getElementById("drawer-backdrop").classList.remove("show");
+    }
+    document.getElementById("toggle-sidebar-btn").addEventListener("click", () => {
+      if (window.innerWidth <= 860) {
+        document.getElementById("sidebar").classList.toggle("mobile-open");
+        document.getElementById("drawer-backdrop").classList.toggle("show");
+      } else {
+        toggleDesktopSidebar();
+      }
     });
-    updateTabs();
-  }
+    function toggleSubmenu(id, btn) {
+      document.getElementById(id).classList.toggle("open");
+    }
+    function toggleAccordion(id) {
+      document.getElementById(id).classList.toggle("open");
+    }
 
-  function updateTabs() {
-    Array.from(tabsEl.children).forEach((b, i) => {
-      b.classList.toggle("on", i === cur);
-      b.setAttribute("aria-selected", i === cur ? "true" : "false");
-      const total = EJES[i].q.length;
-      b.querySelector(".tab-cnt").textContent = state[i].done
-        ? "✓ " + state[i].correct + " de " + total + " correctas"
-        : answeredCount(i) + " de " + total + " respondidas";
-    });
-  }
+    // --- Construir filtros de Ejes, Contenidos y Habilidades ---
+    function buildFiltersUI() {
+      const ejesContainer = document.getElementById("acc-ejes");
+      ejesContainer.innerHTML = "";
 
-  function updateProgress() {
-    const total = EJES[cur].q.length;
-    document.getElementById("progress").textContent = "Respondidas: " + answeredCount(cur) + " de " + total;
-  }
+      EJES_LISTA.forEach(eje => {
+        const temasEje = [...new Set(BANCO.filter(q => q.eje === eje).map(q => q.tema))];
+        const row = document.createElement("div");
+        row.className = "eje-row";
 
-  function renderEje() {
-    const e = EJES[cur], st = state[cur];
-    document.getElementById("eje-name").textContent = e.name;
-    document.getElementById("eje-info").textContent = e.q.length + " preguntas";
-    container.innerHTML = "";
+        const top = document.createElement("div");
+        top.className = "eje-top";
 
-    e.q.forEach((q, qi) => {
-      const card = document.createElement("div");
-      card.className = "question-card";
+        const chkLabel = document.createElement("label");
+        chkLabel.className = "check-label";
+        const chk = document.createElement("input");
+        chk.type = "checkbox";
+        chk.className = "eje-checkbox";
+        chk.dataset.eje = eje;
+        chk.checked = true;
+        chk.onchange = () => {
+          row.querySelectorAll(".tema-checkbox").forEach(tc => tc.checked = chk.checked);
+          onConfigChange();
+        };
+        chkLabel.append(chk, document.createTextNode(eje));
 
-      const num = document.createElement("div");
-      num.className = "q-number";
-      num.textContent = "PREGUNTA " + (qi + 1) + " DE " + e.q.length;
+        const toggleTemasBtn = document.createElement("button");
+        toggleTemasBtn.type = "button";
+        toggleTemasBtn.className = "sub-link";
+        toggleTemasBtn.textContent = `Contenidos (${temasEje.length}) ▾`;
 
-      const text = document.createElement("div");
-      text.className = "q-text";
-      text.textContent = q.t;
+        const temasBox = document.createElement("div");
+        temasBox.className = "temas-box";
+        toggleTemasBtn.onclick = () => temasBox.classList.toggle("open");
 
-      const optionsDiv = document.createElement("div");
-      optionsDiv.className = "options";
+        temasEje.forEach(tema => {
+          const tChip = document.createElement("label");
+          tChip.className = "tema-chip";
+          const tChk = document.createElement("input");
+          tChk.type = "checkbox";
+          tChk.className = "tema-checkbox";
+          tChk.dataset.eje = eje;
+          tChk.dataset.tema = tema;
+          tChk.checked = true;
+          tChk.onchange = () => {
+            const anyTema = [...row.querySelectorAll(".tema-checkbox")].some(c => c.checked);
+            chk.checked = anyTema;
+            onConfigChange();
+          };
+          tChip.append(tChk, document.createTextNode(tema));
+          temasBox.appendChild(tChip);
+        });
 
-      q.o.forEach((opt, oi) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "option-btn";
-        const l = document.createElement("span");
-        l.className = "letter";
-        l.textContent = letters[oi] + ")";
-        const tx = document.createElement("span");
-        tx.textContent = opt;
-        btn.append(l, tx);
-
-        if (st.done) {
-          btn.disabled = true;
-          if (oi === q.c) btn.classList.add("correct");
-          else if (oi === st.answers[qi]) btn.classList.add("incorrect");
-        } else {
-          if (st.answers[qi] === oi) btn.classList.add("sel");
-          btn.addEventListener("click", () => selectOption(qi, oi, optionsDiv));
-        }
-        optionsDiv.appendChild(btn);
+        top.append(chkLabel, toggleTemasBtn);
+        row.append(top, temasBox);
+        ejesContainer.appendChild(row);
       });
 
-      card.append(num, text, optionsDiv);
-      container.appendChild(card);
-    });
+      const habContainer = document.getElementById("habilidades-container");
+      habContainer.innerHTML = "";
+      HABILIDADES_LISTA.forEach(hab => {
+        const lbl = document.createElement("label");
+        lbl.className = "check-label";
+        lbl.style.fontWeight = "500";
+        const chk = document.createElement("input");
+        chk.type = "checkbox";
+        chk.className = "hab-checkbox";
+        chk.value = hab;
+        chk.checked = true;
+        chk.onchange = onConfigChange;
+        lbl.append(chk, document.createTextNode(hab));
+        habContainer.appendChild(lbl);
+      });
 
-    if (st.done) {
-      submitArea.style.display = "none";
-      showResults();
-    } else {
-      submitArea.style.display = "block";
-      resultsBox.style.display = "none";
-      updateProgress();
+      onConfigChange();
     }
-    updateTabs();
-  }
 
-  function selectOption(qi, oi, optionsDiv) {
-    const st = state[cur];
-    if (st.done) return;
-    st.answers[qi] = oi;
-    optionsDiv.querySelectorAll(".option-btn").forEach((b, i) => b.classList.toggle("sel", i === oi));
-    updateProgress();
-    updateTabs();
-  }
-
-  function showResults() {
-    const total = EJES[cur].q.length, c = state[cur].correct;
-    // Puntaje referencial: 0 correctas = 150 pts, todas correctas = 1000 pts
-    const score = Math.round(150 + (c / total) * 850);
-    document.getElementById("score-text").textContent = "Eje " + EJES[cur].name + ": obtuviste " + c + " respuestas correctas de " + total + ".";
-    document.getElementById("score-number").textContent = score + " puntos";
-    resultsBox.style.display = "block";
-  }
-
-  function evaluateEje() {
-    const e = EJES[cur], st = state[cur];
-    const faltan = [];
-    e.q.forEach((q, qi) => { if (st.answers[qi] === undefined) faltan.push(qi); });
-    if (faltan.length > 0) {
-      alert("Te faltan " + faltan.length + " pregunta(s) por responder en este eje. Te llevaré a la primera que falta.");
-      container.children[faltan[0]].scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
+    function selectPreset(el, qCount, mins) {
+      document.querySelectorAll(".preset-option").forEach(p => p.classList.remove("selected"));
+      el.classList.add("selected");
+      el.querySelector("input[type='radio']").checked = true;
+      document.getElementById("custom-inputs").style.display = "none";
+      targetCount = qCount;
+      targetMinutes = mins;
+      onConfigChange();
     }
-    let correct = 0;
-    e.q.forEach((q, qi) => { if (st.answers[qi] === q.c) correct++; });
-    st.correct = correct;
-    st.done = true;
-    renderEje();
-    window.scrollTo({ top: resultsBox.offsetTop - 50, behavior: "smooth" });
-  }
 
-  function resetEje() {
-    state[cur] = { answers: {}, done: false, correct: 0 };
-    renderEje();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+    function selectCustomPreset(el) {
+      document.querySelectorAll(".preset-option").forEach(p => p.classList.remove("selected"));
+      el.classList.add("selected");
+      document.getElementById("radio-custom").checked = true;
+      document.getElementById("custom-inputs").style.display = "grid";
+      onConfigChange();
+    }
 
-  function switchEje(i) {
-    cur = i;
-    renderEje();
-    window.scrollTo({ top: tabsEl.offsetTop - 12, behavior: "smooth" });
-  }
+    function getFilteredPool() {
+      const nivel = document.getElementById("nivel-select").value;
+      const selectedTemas = [...document.querySelectorAll(".tema-checkbox:checked")].map(c => c.dataset.tema);
+      const selectedHabs = [...document.querySelectorAll(".hab-checkbox:checked")].map(c => c.value);
 
-  function nextEje() { switchEje((cur + 1) % EJES.length); }
+      return BANCO.filter(q => {
+        const matchNivel = (nivel === "AMBAS") || (q.nivel === nivel);
+        const matchTema = selectedTemas.includes(q.tema);
+        const matchHab = selectedHabs.includes(q.habilidad);
+        return matchNivel && matchTema && matchHab;
+      });
+    }
 
-  buildTabs();
-  renderEje();
-</script>
+    function onConfigChange() {
+      const isCustom = document.getElementById("radio-custom").checked;
+      if (isCustom) {
+        targetCount = Math.max(1, parseInt(document.getElementById("custom-q").value || "10", 10));
+        targetMinutes = Math.max(1, parseInt(document.getElementById("custom-t").value || "20", 10));
+      }
+      const pool = getFilteredPool();
+      const usar = Math.min(targetCount, pool.length);
+      document.getElementById("pool-summary").innerHTML =
+        `Disponibles en <code>bancopreguntas.js</code>: <strong>${pool.length}</strong> preguntas · Se generarán <strong>${usar}</strong> en <strong>${targetMinutes} min</strong>.`;
+    }
 
+    // --- Accesos rápidos desde barra lateral ---
+    function focusBuilder() {
+      clearInterval(timerInterval);
+      document.getElementById("exam-runner").style.display = "none";
+      document.getElementById("builder-section").style.display = "block";
+      closeMobileDrawer();
+    }
+
+    function quickExam(nivel, count, mins) {
+      document.getElementById("nivel-select").value = nivel;
+      document.querySelectorAll(".eje-checkbox, .tema-checkbox, .hab-checkbox").forEach(c => c.checked = true);
+      targetCount = count;
+      targetMinutes = mins;
+      launchExam(getFilteredPool(), `Ensayo PAES ${nivel}`, `${nivel} · ${mins} min`);
+      closeMobileDrawer();
+    }
+
+    function quickEje(ejeNombre) {
+      document.querySelectorAll(".eje-checkbox, .tema-checkbox").forEach(c => {
+        c.checked = (c.dataset.eje === ejeNombre);
+      });
+      document.querySelectorAll(".hab-checkbox").forEach(c => c.checked = true);
+      onConfigChange();
+      launchExam(getFilteredPool(), `Práctica: ${ejeNombre}`, `Eje PAES · ${targetMinutes} min`);
+      closeMobileDrawer();
+    }
+
+    function quickHabilidad(habNombre) {
+      document.querySelectorAll(".eje-checkbox, .tema-checkbox").forEach(c => c.checked = true);
+      document.querySelectorAll(".hab-checkbox").forEach(c => {
+        c.checked = (c.value === habNombre);
+      });
+      onConfigChange();
+      launchExam(getFilteredPool(), `Habilidad: ${habNombre}`, `Habilidad PAES · ${targetMinutes} min`);
+      closeMobileDrawer();
+    }
+
+    function startCustomExam() {
+      const pool = getFilteredPool();
+      const nivel = document.getElementById("nivel-select").value;
+      launchExam(pool, `Ensayo Personalizado (${nivel})`, `${targetMinutes} min configurados`);
+    }
+
+    // --- Ejecución del ensayo ---
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function launchExam(pool, title, metaText) {
+      if (!pool.length) {
+        alert("No hay preguntas en bancopreguntas.js que coincidan con los filtros seleccionados.");
+        return;
+      }
+      const cantidad = Math.min(targetCount, pool.length);
+      currentQuestions = shuffleArray(pool).slice(0, cantidad);
+      userAnswers = {};
+      isSubmitted = false;
+
+      document.getElementById("builder-section").style.display = "none";
+      document.getElementById("exam-runner").style.display = "block";
+      document.getElementById("results-box").style.display = "none";
+      document.getElementById("submit-area").style.display = "block";
+      document.getElementById("runner-title").textContent = title;
+      document.getElementById("runner-meta").textContent = `${metaText} · ${cantidad} preguntas`;
+
+      startTimer(targetMinutes * 60);
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startTimer(seconds) {
+      clearInterval(timerInterval);
+      remainingSeconds = seconds;
+      updateTimerLabel();
+      timerInterval = setInterval(() => {
+        if (isSubmitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        remainingSeconds--;
+        updateTimerLabel();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          evaluateExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerLabel() {
+      const m = Math.floor(Math.max(0, remainingSeconds) / 60);
+      const s = Math.max(0, remainingSeconds) % 60;
+      document.getElementById("timer-display").textContent =
+        `⏱ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+
+      currentQuestions.forEach((q, qi) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `q-card-${qi}`;
+
+        const meta = document.createElement("div");
+        meta.className = "q-meta";
+
+        const num = document.createElement("span");
+        num.className = "q-number";
+        num.textContent = `PREGUNTA ${qi + 1} DE ${currentQuestions.length}`;
+
+        const bNivel = document.createElement("span");
+        bNivel.className = "q-badge";
+        bNivel.textContent = q.nivel;
+
+        const bEje = document.createElement("span");
+        bEje.className = "q-badge";
+        bEje.textContent = q.eje;
+
+        const bTema = document.createElement("span");
+        bTema.className = "q-badge";
+        bTema.textContent = q.tema;
+
+        const bHab = document.createElement("span");
+        bHab.className = "q-badge";
+        bHab.textContent = q.habilidad;
+
+        meta.append(num, bNivel, bEje, bTema, bHab);
+
+        const text = document.createElement("div");
+        text.className = "q-text";
+        text.innerHTML = q.t;
+
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
+
+        q.o.forEach((opt, oi) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+
+          const l = document.createElement("span");
+          l.className = "letter";
+          l.textContent = `${LETRAS[oi]})`;
+
+          const tx = document.createElement("span");
+          tx.innerHTML = opt;
+
+          btn.append(l, tx);
+
+          if (isSubmitted) {
+            btn.disabled = true;
+            if (oi === q.c) btn.classList.add("correct");
+            else if (oi === userAnswers[qi]) btn.classList.add("incorrect");
+          } else {
+            if (userAnswers[qi] === oi) btn.classList.add("sel");
+            btn.onclick = () => {
+              userAnswers[qi] = oi;
+              optionsDiv.querySelectorAll(".option-btn").forEach((b, idx) => b.classList.toggle("sel", idx === oi));
+              updateProgressLabel();
+            };
+          }
+          optionsDiv.appendChild(btn);
+        });
+
+        const expBox = document.createElement("div");
+        expBox.className = "q-exp" + (isSubmitted ? " show" : "");
+        expBox.innerHTML = `<strong>Resolución:</strong> ${q.exp || ""}`;
+
+        card.append(meta, text, optionsDiv, expBox);
+        container.appendChild(card);
+      });
+
+      updateProgressLabel();
+      typesetMath(container);
+    }
+
+    function updateProgressLabel() {
+      const answered = Object.keys(userAnswers).length;
+      document.getElementById("progress").textContent =
+        `Respondidas: ${answered} de ${currentQuestions.length}`;
+    }
+
+    function evaluateExam(force = false) {
+      if (!force) {
+        const faltan = [];
+        currentQuestions.forEach((_, qi) => {
+          if (userAnswers[qi] === undefined) faltan.push(qi);
+        });
+        if (faltan.length > 0) {
+          alert(`Te faltan ${faltan.length} pregunta(s) por responder. Te llevaré a la primera pendiente.`);
+          document.getElementById(`q-card-${faltan[0]}`).scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+      }
+
+      clearInterval(timerInterval);
+      isSubmitted = true;
+      let correct = 0;
+      currentQuestions.forEach((q, qi) => {
+        if (userAnswers[qi] === q.c) correct++;
+      });
+
+      renderQuestions();
+
+      const total = currentQuestions.length;
+      const score = Math.round(100 + (correct / total) * 900);
+      document.getElementById("submit-area").style.display = "none";
+      document.getElementById("score-text").textContent =
+        `Obtuviste ${correct} respuestas correctas de ${total}.`;
+      document.getElementById("score-number").textContent = `${score} puntos`;
+      const resBox = document.getElementById("results-box");
+      resBox.style.display = "block";
+      typesetMath(resBox);
+      resBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function retryCurrentExam() {
+      launchExam(currentQuestions, document.getElementById("runner-title").textContent, `${targetMinutes} min`);
+    }
+
+    function backToBuilder() {
+      clearInterval(timerInterval);
+      document.getElementById("exam-runner").style.display = "none";
+      document.getElementById("builder-section").style.display = "block";
+    }
+
+    buildFiltersUI();
+    typesetMath(document.body);
+  </script>
 </body>
 </html>
