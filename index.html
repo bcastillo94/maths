@@ -378,9 +378,10 @@ summary small{display:block;font:400 14px var(--display);color:var(--gris);lette
 .fb-retro.ok{color:#39FF14}
 .fb-retro.err{color:var(--pac-fantasma)}
 .acciones-retro{
-  display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:8px;
+  display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:8px;
 }
 .btn-sec-retro{
+  display:inline-flex;align-items:center;gap:8px;
   border:2px solid #ffffff44;border-radius:6px;background:#14142b;color:#fff;
   padding:9px 13px;font-family:'Press Start 2P', monospace;font-size:10px;transition:.2s;
 }
@@ -390,13 +391,14 @@ summary small{display:block;font:400 14px var(--display);color:var(--gris);lette
   0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}
 }
 
-/* 2. JUEGO NÚMERO PI Y BARRA DE DECIMALES (INGRESO CONSECUTIVO SIN COMPROBAR) */
+/* 2. JUEGO NÚMERO PI Y BARRA DE DECIMALES (HASTA 100 DECIMALES + AYUDAMEMORIA FANTASMA MUERTO) */
 .pi-display{
   font-family:'Press Start 2P', monospace;
-  font-size:clamp(18px, 3vw, 26px);
+  font-size:clamp(15px, 2.5vw, 21px);
   color:var(--pac-amarillo);
-  margin:10px 0 14px;
+  margin:10px 0 12px;
   word-break:break-word;
+  line-height:1.5;
 }
 .barra-pi{
   display:flex;
@@ -411,13 +413,13 @@ summary small{display:block;font:400 14px var(--display);color:var(--gris);lette
   min-height:66px;
 }
 .celda-pi{
-  width:38px;
-  height:42px;
+  width:36px;
+  height:40px;
   display:grid;
   place-items:center;
   border-radius:8px;
   font-family:'Press Start 2P', monospace;
-  font-size:14px;
+  font-size:13px;
   background:#151530;
   color:#7c82b8;
   border:2px solid #282854;
@@ -442,17 +444,62 @@ summary small{display:block;font:400 14px var(--display);color:var(--gris);lette
   box-shadow:0 0 12px rgba(255, 204, 0, .25);
 }
 .input-pi-continuo{
-  width:min(360px, 100%);
-  letter-spacing:6px;
+  width:min(380px, 100%);
+  letter-spacing:5px;
+}
+.ayudamemoria-pi{
+  display:none;
+  margin-top:16px;
+  padding:16px;
+  border-radius:12px;
+  background:#090d22;
+  border:2px solid #38bdf888;
+  text-align:left;
+}
+.ayudamemoria-pi.visible{display:block}
+.ayudamemoria-cabecera{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:'Press Start 2P', monospace;
+  font-size:10px;
+  color:#7dd3fc;
+  margin-bottom:12px;
+  line-height:1.5;
+}
+.fantasma-muerto-svg{
+  width:24px;
+  height:24px;
+  flex:none;
+}
+.grilla-100-pi{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));
+  gap:8px;
+  font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size:13px;
+}
+.bloque-pi{
+  background:#0e1533;
+  border:1px solid #253366;
+  border-radius:8px;
+  padding:8px 10px;
+  color:#e2e8f0;
+}
+.bloque-pi span{
+  display:block;
+  font-size:10px;
+  color:#94a3b8;
+  margin-bottom:3px;
 }
 
-/* 3. PATO MULTIPLICADOR (SIN LÍMITE DE TIEMPO) */
+/* 3. PATO MULTIPLICADOR ANIMADO MIRANDO A LA DERECHA (SIN LÍMITE DE TIEMPO) */
 .pista-pato{
   position:relative;
-  background:linear-gradient(180deg, #0b2342 0%, #091629 70%, #123a24 70%, #0d291a 100%);
+  background:linear-gradient(180deg, #0c2b4e 0%, #091a30 68%, #16482b 68%, #0e2e1c 100%);
   border:2px solid #38bdf866;
   border-radius:12px;
-  padding:16px 14px;
+  padding:16px 14px 12px;
   margin-bottom:18px;
   overflow:hidden;
 }
@@ -460,7 +507,7 @@ summary small{display:block;font:400 14px var(--display);color:var(--gris);lette
   display:grid;
   grid-template-columns:repeat(7, 1fr);
   align-items:end;
-  height:56px;
+  height:68px;
   position:relative;
 }
 .pato-meta{
@@ -475,16 +522,58 @@ summary small{display:block;font:400 14px var(--display);color:var(--gris);lette
   left:0;
   bottom:0;
   width:calc(100% / 7);
-  font-size:28px;
-  line-height:1;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
   transform:translateX(calc(var(--paso-pato, 0) * 100%));
-  transition:transform .35s cubic-bezier(.22, 1.25, .36, 1);
-  filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));
+  transition:transform .38s cubic-bezier(.22, 1.25, .36, 1);
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.55));
+}
+.pato-donald-svg{
+  width:56px;
+  height:56px;
+  animation:patoCaminar .9s ease-in-out infinite;
+}
+.pato-actor.celebrando .pato-donald-svg{
+  animation:patoSalto .55s ease-in-out 2;
+}
+.pato-pata-izq{
+  transform-origin:22px 44px;
+  animation:pataMoverA .45s ease-in-out infinite alternate;
+}
+.pato-pata-der{
+  transform-origin:32px 44px;
+  animation:pataMoverB .45s ease-in-out infinite alternate;
+}
+.pato-ala{
+  transform-origin:24px 31px;
+  animation:alaAleteo .6s ease-in-out infinite alternate;
+}
+@keyframes patoCaminar{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-3px) rotate(1.5deg)}
+}
+@keyframes patoSalto{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-11px) scale(1.08)}
+}
+@keyframes pataMoverA{
+  0%{transform:rotate(-16deg)}
+  100%{transform:rotate(18deg)}
+}
+@keyframes pataMoverB{
+  0%{transform:rotate(18deg)}
+  100%{transform:rotate(-16deg)}
+}
+@keyframes alaAleteo{
+  0%{transform:rotate(-8deg)}
+  100%{transform:rotate(12deg)}
 }
 .meta-bandera{
   grid-column:7;
   justify-self:center;
-  font-size:26px;
+  font-size:28px;
+  line-height:1;
 }
 .selector-tabla{
   display:flex;
@@ -506,6 +595,30 @@ summary small{display:block;font:400 14px var(--display);color:var(--gris);lette
   background:var(--pac-amarillo);
   color:#000;
   border-color:#fff;
+}
+.operacion-clara{
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  padding:10px 22px;
+  border-radius:12px;
+  background:#0b1124;
+  border:2px solid #38bdf855;
+}
+.factor-chip{
+  color:#7dd3fc;
+}
+.signo-por{
+  color:var(--pac-amarillo);
+}
+.incognita-caja{
+  display:inline-block;
+  min-width:56px;
+  padding:4px 10px;
+  border-radius:8px;
+  background:#172554;
+  border:2px dashed var(--pac-amarillo);
+  color:#fde047;
 }
 
 /* 4. JUEGO 2048 CON MOVIMIENTO FLUIDO POR TRANSFORM */
@@ -707,12 +820,12 @@ footer{text-align:center;padding:28px 16px;color:var(--gris);font-size:14px}
         </button>
         <button type="button" class="pestana-juego" data-abrir-juego="pi">
           <strong>2. Número π</strong>
-          <span>Ingresa los decimales de Pi de corrido con barra verde/roja.</span>
+          <span>Ingresa hasta 100 decimales de Pi de corrido con ayudamemoria.</span>
           <small>Jugar en pantalla completa →</small>
         </button>
         <button type="button" class="pestana-juego" data-abrir-juego="pato">
           <strong>3. Pato Multiplicador</strong>
-          <span>Resuelve multiplicaciones sin límite de tiempo.</span>
+          <span>Pato animado mirando a la derecha con multiplicaciones claras.</span>
           <small>Jugar en pantalla completa →</small>
         </button>
         <button type="button" class="pestana-juego" data-abrir-juego="juego2048">
@@ -790,21 +903,21 @@ footer{text-align:center;padding:28px 16px;color:var(--gris);font-size:14px}
     </div>
   </div>
 
-  <!-- JUEGO 2: NÚMERO PI Y SUS DECIMALES CON INGRESO CONSECUTIVO SIN COMPROBAR -->
+  <!-- JUEGO 2: NÚMERO PI (HASTA 100 DECIMALES + AYUDAMEMORIA CON FANTASMA MUERTO) -->
   <div class="escena-juego" id="escena-pi">
     <div class="cabina" id="cabina-pi">
       <div class="hud">
         <div class="hud-item">ACIERTOS: <span id="pi-ok">0</span></div>
         <div class="hud-item">ERRORES: <span id="pi-err">0</span></div>
-        <div class="hud-item">DECIMAL #<span id="pi-idx">1</span></div>
+        <div class="hud-item">PROGRESO: <span id="pi-progreso">0/100</span></div>
       </div>
 
       <div class="pi-display">π = 3 , <span id="pi-preview">_</span></div>
-      <p class="sub-retro" style="margin-bottom:10px">ESCRIBE LOS DECIMALES SEGUIDOS (SIN NECESIDAD DE COMPROBAR)</p>
+      <p class="sub-retro" style="margin-bottom:10px">ESCRIBE HASTA 100 DECIMALES SEGUIDOS (SIN NECESIDAD DE COMPROBAR)</p>
       <div class="barra-pi" id="barra-pi" aria-label="Barra de verificación de decimales de Pi"></div>
 
       <div class="form-retro">
-        <input class="input-retro input-pi-continuo" id="pi-input" type="text" inputmode="numeric" placeholder="14159..." aria-label="Ingresa los decimales de Pi de manera consecutiva">
+        <input class="input-retro input-pi-continuo" id="pi-input" type="text" inputmode="numeric" maxlength="100" placeholder="1415926535..." aria-label="Ingresa hasta 100 decimales de Pi de manera consecutiva">
       </div>
 
       <p class="fb-retro" id="pi-fb" role="status"></p>
@@ -812,12 +925,32 @@ footer{text-align:center;padding:28px 16px;color:var(--gris);font-size:14px}
       <div class="acciones-retro">
         <button type="button" class="btn-sec-retro" id="pi-borrar">⌫ BORRAR ÚLTIMO</button>
         <button type="button" class="btn-sec-retro" id="pi-pista">💡 PISTA</button>
+        <button type="button" class="btn-sec-retro" id="pi-ayuda" aria-expanded="false">
+          <svg class="fantasma-muerto-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#2563eb" stroke="#93c5fd" stroke-width="1.5" d="M4 21v-9a8 8 0 0 1 16 0v9l-3-2.5-2.5 2.5L12 18.5 9.5 21 7 18.5z"/>
+            <path stroke="#fde047" stroke-width="1.8" stroke-linecap="round" d="M7.5 9.5l3 3m0-3l-3 3M13.5 9.5l3 3m0-3l-3 3"/>
+            <path stroke="#fde047" stroke-width="1.6" stroke-linecap="round" d="M8.5 15.5q1.7-1.4 3.5 0t3.5 0"/>
+          </svg>
+          <span>AYUDAMEMORIA (100)</span>
+        </button>
         <button type="button" class="btn-sec-retro" id="pi-reiniciar">🔄 REINICIAR π</button>
+      </div>
+
+      <div class="ayudamemoria-pi" id="ayudamemoria-pi" aria-label="Primeros 100 decimales de Pi">
+        <div class="ayudamemoria-cabecera">
+          <svg class="fantasma-muerto-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#1d4ed8" stroke="#bfdbfe" stroke-width="1.5" d="M4 21v-9a8 8 0 0 1 16 0v9l-3-2.5-2.5 2.5L12 18.5 9.5 21 7 18.5z"/>
+            <path stroke="#f87171" stroke-width="2" stroke-linecap="round" d="M7.5 9.5l3 3m0-3l-3 3M13.5 9.5l3 3m0-3l-3 3"/>
+            <path stroke="#fde047" stroke-width="1.6" stroke-linecap="round" d="M8.5 15.5q1.7-1.4 3.5 0t3.5 0"/>
+          </svg>
+          <span>FANTASMA ELIMINADO • PRIMEROS 100 DECIMALES DE π</span>
+        </div>
+        <div class="grilla-100-pi" id="grilla-100-pi"></div>
       </div>
     </div>
   </div>
 
-  <!-- JUEGO 3: PATO MULTIPLICADOR (SIN LÍMITE DE TIEMPO) -->
+  <!-- JUEGO 3: PATO MULTIPLICADOR ANIMADO MIRANDO A LA DERECHA (SIN LÍMITE DE TIEMPO) -->
   <div class="escena-juego" id="escena-pato">
     <div class="cabina" id="cabina-pato">
       <div class="hud">
@@ -830,17 +963,47 @@ footer{text-align:center;padding:28px 16px;color:var(--gris);font-size:14px}
 
       <div class="pista-pato" aria-hidden="true">
         <div class="pato-pasos">
-          <div class="pato-actor" id="pato-actor" style="--paso-pato:0">🦆</div>
+          <div class="pato-actor" id="pato-actor" style="--paso-pato:0">
+            <!-- Pato estilo Donald animado mirando hacia la derecha -->
+            <svg class="pato-donald-svg" viewBox="0 0 64 64">
+              <!-- Patas -->
+              <g class="pato-pata-izq">
+                <path d="M22 44 L20 55 M15 55 L25 55" stroke="#f97316" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g class="pato-pata-der">
+                <path d="M33 44 L35 55 M30 55 L41 55" stroke="#fb923c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <!-- Cuerpo blanco -->
+              <ellipse cx="28" cy="36" rx="14" ry="11" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <!-- Camiseta marinera azul -->
+              <path d="M16 39 Q28 47 40 39 Q39 46 28 47 Q17 46 16 39 Z" fill="#1d4ed8" stroke="#1e293b" stroke-width="1.6"/>
+              <!-- Ala animada -->
+              <g class="pato-ala">
+                <path d="M19 32 Q12 36 16 42 Q22 41 25 36 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="1.8"/>
+              </g>
+              <!-- Cabeza mirando a la derecha -->
+              <circle cx="36" cy="22" r="11" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <!-- Gorro marinero azul -->
+              <path d="M26 15 L45 15 L43 10 L29 10 Z" fill="#2563eb" stroke="#1e293b" stroke-width="1.7"/>
+              <path d="M25 15 Q36 18 46 15" fill="none" stroke="#93c5fd" stroke-width="2"/>
+              <!-- Ojo mirando a la derecha -->
+              <ellipse cx="40" cy="20" rx="3.2" ry="4.4" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+              <circle cx="41.4" cy="20.4" r="1.8" fill="#0f172a"/>
+              <!-- Pico ancho amarillo apuntando a la derecha -->
+              <path d="M43 24 Q55 23 56 27 Q55 30 43 29 Z" fill="#facc15" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M44 27 L54 27" stroke="#ca8a04" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
           <div class="meta-bandera">🏁</div>
         </div>
-        <div class="pato-meta">¡AYUDA AL PATO A LLEGAR A LA META SIN PRISA!</div>
+        <div class="pato-meta">¡AYUDA AL PATO A AVANZAR A LA META SIN APURO!</div>
       </div>
 
       <div class="pregunta-retro" id="pato-q"></div>
 
       <form class="form-retro" id="pato-form" autocomplete="off">
         <input class="input-retro" id="pato-resp" inputmode="numeric" placeholder="RESULTADO" aria-label="Resultado de la multiplicación">
-        <button type="submit" class="btn-retro">RESPONDER</button>
+        <button type="submit" class="btn-retro">COMPROBAR</button>
       </form>
 
       <p class="fb-retro" id="pato-fb" role="status"></p>
@@ -1030,21 +1193,37 @@ $('mm-form').onsubmit = e => {
 };
 
 /* ==========================================
-2. JUEGO NÚMERO PI (INGRESO CONSECUTIVO SIN COMPROBAR)
+2. JUEGO NÚMERO PI (HASTA 100 DECIMALES + AYUDAMEMORIA)
    ========================================== */
-const DECIMALES_PI = '14159265358979323846264338327950288419716939937510';
-const LONGITUD_BARRA_PI = 16;
+const DECIMALES_PI = '1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679';
+const LONGITUD_BARRA_PI = 20;
 let estadoPi = [];
 let piOk = 0, piErr = 0;
 
+function construirAyudamemoria100() {
+  let html = '';
+  for (let i = 0; i < DECIMALES_PI.length; i += 10) {
+    const tramo = DECIMALES_PI.slice(i, i + 10);
+    html += `<div class="bloque-pi"><span>#${i + 1}–${i + tramo.length}</span>${tramo}</div>`;
+  }
+  $('grilla-100-pi').innerHTML = html;
+}
+
 function renderizarBarraPi() {
   const actualIdx = estadoPi.length;
-  $('pi-idx').textContent = Math.min(actualIdx + 1, DECIMALES_PI.length);
+  $('pi-progreso').textContent = `${actualIdx}/${DECIMALES_PI.length}`;
   $('pi-ok').textContent = piOk;
   $('pi-err').textContent = piErr;
 
   const ingresados = estadoPi.map(x => x.digit).join('');
-  $('pi-preview').textContent = actualIdx < DECIMALES_PI.length ? (ingresados + '_') : ingresados;
+  if (actualIdx === 0) {
+    $('pi-preview').textContent = '_';
+  } else if (actualIdx <= 24) {
+    $('pi-preview').textContent = ingresados + (actualIdx < DECIMALES_PI.length ? '_' : '');
+  } else {
+    const ultimos = ingresados.slice(-20);
+    $('pi-preview').textContent = `...${ultimos}` + (actualIdx < DECIMALES_PI.length ? '_' : '');
+  }
 
   const inicioVentana = Math.max(0, Math.min(actualIdx - LONGITUD_BARRA_PI + 1, DECIMALES_PI.length - LONGITUD_BARRA_PI));
   let html = '';
@@ -1077,7 +1256,7 @@ function procesarDigitosConsecutivosPi(texto) {
   for (const d of digitos) {
     const idx = estadoPi.length;
     if (idx >= DECIMALES_PI.length) {
-      ultimoMensaje = '¡COMPLETASTE TODOS LOS DECIMALES DE ESTA RONDA!';
+      ultimoMensaje = '¡COMPLETASTE LOS 100 DECIMALES DE π!';
       ultimoTipo = 'ok';
       break;
     }
@@ -1088,7 +1267,9 @@ function procesarDigitosConsecutivosPi(texto) {
     if (esCorrecto) {
       piOk++;
       ultimoTipo = 'ok';
-      ultimoMensaje = `✓ DECIMAL #${idx + 1} (${esperado}) CORRECTO • SIGUE ESCRIBIENDO`;
+      ultimoMensaje = estadoPi.length === DECIMALES_PI.length
+        ? '¡INCREÍBLE! LLEGASTE A LOS 100 DECIMALES DE π'
+        : `✓ DECIMAL #${idx + 1} (${esperado}) CORRECTO • SIGUE ESCRIBIENDO`;
     } else {
       piErr++;
       huboError = true;
@@ -1126,12 +1307,18 @@ $('pi-borrar').onclick = () => {
   $('pi-input').focus();
 };
 
+$('pi-ayuda').onclick = () => {
+  const panel = $('ayudamemoria-pi');
+  const abierto = panel.classList.toggle('visible');
+  $('pi-ayuda').setAttribute('aria-expanded', abierto ? 'true' : 'false');
+};
+
 function reiniciarPi() {
   estadoPi = [];
   piOk = 0;
   piErr = 0;
   $('pi-fb').className = 'fb-retro';
-  $('pi-fb').textContent = 'ESCRIBE LOS DECIMALES SEGUIDOS DE π (3,14159...)';
+  $('pi-fb').textContent = 'ESCRIBE HASTA 100 DECIMALES SEGUIDOS DE π (3,14159...)';
   $('pi-input').value = '';
   renderizarBarraPi();
 }
@@ -1147,7 +1334,7 @@ $('pi-pista').onclick = () => {
 };
 
 /* ==========================================
-3. PATO MULTIPLICADOR (SIN LÍMITE DE TIEMPO)
+3. PATO MULTIPLICADOR ANIMADO A LA DERECHA (SIN LÍMITE DE TIEMPO)
    ========================================== */
 let tablaElegida = 'mixta';
 let patoActual, patoPts = 0, patoPaso = 0;
@@ -1171,7 +1358,15 @@ function nuevaMultiplicacion() {
   const a = tablaElegida === 'mixta' ? R(2, 12) : Number(tablaElegida);
   const b = R(2, 12);
   patoActual = { a, b, res: a * b };
-  $('pato-q').textContent = `${a} × ${b} = ?`;
+  $('pato-q').innerHTML = `
+    <div class="operacion-clara" aria-label="${a} por ${b}, ¿cuánto es?">
+      <span class="factor-chip">${a}</span>
+      <span class="signo-por">×</span>
+      <span class="factor-chip">${b}</span>
+      <span>=</span>
+      <span class="incognita-caja">?</span>
+    </div>
+  `;
   $('pato-resp').value = '';
   $('pato-fb').textContent = '';
   $('pato-fb').className = 'fb-retro';
@@ -1189,8 +1384,10 @@ $('pato-tablas').onclick = e => {
 
 $('pato-otro').onclick = () => { nuevaMultiplicacion(); $('pato-resp').focus(); };
 $('pato-pista').onclick = () => {
+  const { a, b, res } = patoActual;
+  const suma = Array(a).fill(b).join(' + ');
   $('pato-fb').className = 'fb-retro';
-  $('pato-fb').textContent = `AYUDA: SUMA ${patoActual.a} VECES EL NÚMERO ${patoActual.b} (O ${patoActual.b} VECES ${patoActual.a}).`;
+  $('pato-fb').textContent = `AYUDA: ${a} × ${b} = ${suma} = ${res}.`;
 };
 
 $('pato-form').onsubmit = e => {
@@ -1198,23 +1395,28 @@ $('pato-form').onsubmit = e => {
   const val = parseInt($('pato-resp').value.trim(), 10);
   if (isNaN(val)) {
     $('pato-fb').className = 'fb-retro err';
-    $('pato-fb').textContent = 'ESCRIBE EL RESULTADO DE LA MULTIPLICACIÓN.';
+    $('pato-fb').textContent = 'ESCRIBE UN NÚMERO ENTERO COMO RESULTADO.';
     return;
   }
 
-  if (val === patoActual.res) {
+  const { a, b, res } = patoActual;
+  if (val === res) {
     patoPts += 50;
     patoPaso++;
+    $('pato-actor').classList.remove('celebrando');
+    void $('pato-actor').offsetWidth;
+    $('pato-actor').classList.add('celebrando');
+
     if (patoPaso >= META_PATO) {
       patoPts += 150;
       $('pato-fb').className = 'fb-retro ok';
-      $('pato-fb').textContent = '¡CUAC-CUAC! ¡EL PATO LLEGÓ A LA META! +200 PTS';
+      $('pato-fb').textContent = `¡CUAC-CUAC! ${a} × ${b} = ${res}. ¡META ALCANZADA! +200 PTS`;
       renderizarPato();
-      setTimeout(() => { patoPaso = 0; renderizarPato(); nuevaMultiplicacion(); }, 800);
+      setTimeout(() => { patoPaso = 0; renderizarPato(); nuevaMultiplicacion(); }, 850);
     } else {
       renderizarPato();
       $('pato-fb').className = 'fb-retro ok';
-      $('pato-fb').textContent = `¡MUY BIEN! EL PATO AVANZA (${patoPaso}/${META_PATO}).`;
+      $('pato-fb').textContent = `¡CORRECTO! ${a} × ${b} = ${res}. EL PATO AVANZA (${patoPaso}/${META_PATO}).`;
       nuevaMultiplicacion();
     }
     $('pato-resp').focus();
@@ -1223,7 +1425,7 @@ $('pato-form').onsubmit = e => {
     void $('cabina-pato').offsetWidth;
     $('cabina-pato').classList.add('sacudir');
     $('pato-fb').className = 'fb-retro err';
-    $('pato-fb').textContent = 'CASI, SIN APURO: REVISA BIEN LA TABLA E INTÉNTALO DE NUEVO.';
+    $('pato-fb').textContent = `REVISA ${a} × ${b}: INGRESASTE ${val}, INTÉNTALO DE NUEVO SIN APURO.`;
   }
 };
 
@@ -1465,6 +1667,7 @@ if (!quieto) {
 
 $('year').textContent = new Date().getFullYear();
 construirGrillaFondo2048();
+construirAyudamemoria100();
 renderizarPistaMM();
 nuevoMM();
 reiniciarPi();
