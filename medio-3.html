@@ -34,7 +34,8 @@ window.MathJax = {
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.65 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
-button,summary{font:inherit;color:inherit;cursor:pointer}
+button,summary,input,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer}
 :focus-visible{outline:3px solid var(--violeta);outline-offset:2px}
 h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;letter-spacing:-.025em;margin:0}
 
@@ -221,6 +222,87 @@ nav div a:hover{background:#EEEDEA;color:var(--tinta)}
 .box-dato{background:#FFFBEB;border:1px solid #FDE68A}
 .box-dato .lab{color:#B45309}
 
+/* Calculadora de promedios */
+.trim-tabs{
+  display:flex;flex-wrap:wrap;gap:8px;
+  margin:18px 0 16px;
+}
+.trim-tab{
+  padding:9px 16px;border-radius:99px;
+  border:1px solid var(--borde);background:var(--fondo);
+  font-size:14px;font-weight:600;color:var(--gris);
+  transition:.2s;
+}
+.trim-tab.active{
+  background:var(--violeta);color:#fff;border-color:var(--violeta);
+}
+.trim-panel{
+  display:none;
+  background:var(--fondo);
+  border:1px solid var(--borde);
+  border-radius:20px;
+  padding:20px;
+  margin-bottom:18px;
+}
+.trim-panel.active{display:block}
+.carga-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+}
+.campo-col label{
+  display:block;font-size:13px;font-weight:700;color:var(--cielo);
+  margin-bottom:6px;
+}
+.campo-col textarea{
+  width:100%;min-height:220px;padding:12px;
+  border-radius:14px;border:1px solid var(--borde);
+  background:#fff;font-size:14px;line-height:1.45;
+  resize:vertical;
+}
+.acciones-barra{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  margin-top:14px;
+}
+.btn-accion{
+  padding:10px 18px;border-radius:99px;
+  border:1px solid var(--borde);background:#fff;
+  font-size:14px;font-weight:600;transition:.2s;
+}
+.btn-accion:hover{border-color:var(--violeta);color:var(--violeta)}
+.btn-principal{
+  background:var(--violeta);color:#fff;border-color:var(--violeta);
+}
+.btn-principal:hover{background:#4010d4;color:#fff}
+.estado-carga{font-size:13px;color:var(--gris);margin-top:8px}
+
+.tabla-wrap{
+  margin-top:20px;overflow-x:auto;
+  border:1px solid var(--borde);border-radius:18px;background:#fff;
+}
+table.notas-tbl{width:100%;border-collapse:collapse;font-size:14px}
+table.notas-tbl th,table.notas-tbl td{
+  padding:9px 11px;border-bottom:1px solid var(--borde);text-align:left;
+}
+table.notas-tbl th{background:#F5F7FF;color:var(--cielo);font-weight:700;font-size:12px;text-transform:uppercase}
+table.notas-tbl input.nota-in{
+  width:72px;padding:5px 7px;border-radius:8px;
+  border:1px solid var(--borde);text-align:center;font-weight:600;
+}
+
+.mensajes-box{
+  margin-top:24px;
+  background:#F5F7FF;border:1px solid #DCE3FF;border-radius:20px;
+  padding:20px;
+}
+.mensajes-lista{
+  margin:12px 0 0;padding:0;list-style:none;
+  display:grid;gap:6px;font-size:15px;
+}
+.mensajes-lista li{
+  padding:8px 12px;background:#fff;border-radius:10px;border:1px solid #E5E9FF;
+}
+
 /* Navegación anterior / siguiente */
 .nav-lecciones{
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
@@ -319,6 +401,16 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
       <div class="unidad-lista">
         <a class="sl" href="#L8"><i></i><span>Probabilidad condicional y regla del producto</span></a>
         <a class="sl" href="#L9"><i></i><span>Medidas de dispersión y toma de decisiones</span></a>
+      </div>
+    </details>
+
+    <details class="unidad-grupo" data-unidad="calc">
+      <summary class="unidad-summary">
+        <span class="unidad-izq"><span class="un">★</span><span>Calculadora de promedios</span></span>
+        <span class="unidad-flecha">▼</span>
+      </summary>
+      <div class="unidad-lista">
+        <a class="sl" href="#calc-promedios"><i></i><span>Calculadora de promedios</span></a>
       </div>
     </details>
   </aside>
@@ -561,7 +653,92 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
       </div></div>
       <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Al elegir entre dos proveedores de insumos o comparar el desempeño de dos equipos, no basta con revisar el tiempo o puntaje promedio: evaluar la desviación estándar y el coeficiente de variación permite saber si los resultados son confiables y estables o si presentan fluctuaciones extremas.</div>
       <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">La desviación estándar nunca puede ser negativa; vale cero únicamente cuando todos los datos del conjunto son idénticos entre sí.</span><span class="fa" hidden>Sumar una constante $k$ a todos los datos desplaza la media en $k$, pero deja intactas la varianza y la desviación estándar, porque las distancias entre los datos no cambian.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L8">← Probabilidad condicional y regla del producto</a><span></span></div>
+      <div class="nav-lecciones"><a class="nv" href="#L8">← Probabilidad condicional y regla del producto</a><a class="nv" href="#calc-promedios">Calculadora de promedios →</a></div>
+    </article>
+
+    <!-- CALCULADORA DE PROMEDIOS -->
+    <article class="lesson" id="calc-promedios" data-unidad="calc" hidden>
+      <div class="meta-bar"><span>Herramienta docente · 3° medio</span><span>40 alumnos · 3 trimestres</span></div>
+      <h1>Calculadora de promedios</h1>
+      <p class="intro">Ingresa un listado de 40 alumnos con sus notas del <strong>1° trimestre</strong>, luego inserta las del <strong>2° trimestre</strong> y finalmente las del <strong>3° trimestre</strong> para generar el promedio final de cada estudiante en el formato solicitado.</p>
+
+      <div class="trim-tabs" role="tablist">
+        <button class="trim-tab active" type="button" data-tab="t1" onclick="cambiarPestanaTrim('t1')">1. Nómina + 1° Trimestre</button>
+        <button class="trim-tab" type="button" data-tab="t2" onclick="cambiarPestanaTrim('t2')">2. 2° Trimestre</button>
+        <button class="trim-tab" type="button" data-tab="t3" onclick="cambiarPestanaTrim('t3')">3. 3° Trimestre</button>
+      </div>
+
+      <!-- Pestaña 1: 40 alumnos + notas 1er trimestre -->
+      <div class="trim-panel active" id="panel-t1">
+        <div class="carga-grid">
+          <div class="campo-col">
+            <label for="txt-alumnos">40 alumnos (uno por línea)</label>
+            <textarea id="txt-alumnos" placeholder="Ej:&#10;Ana Pérez&#10;Bruno Soto&#10;... (hasta 40 estudiantes)"></textarea>
+          </div>
+          <div class="campo-col">
+            <label for="txt-n1">40 notas 1° trimestre (una por línea)</label>
+            <textarea id="txt-n1" placeholder="Ej:&#10;6.2&#10;5.8&#10;... (una nota por línea)"></textarea>
+          </div>
+        </div>
+        <div class="acciones-barra">
+          <button class="btn-accion btn-principal" type="button" onclick="cargarTrimestre(1)">Guardar nómina y 1° trimestre →</button>
+          <button class="btn-accion" type="button" onclick="cargarEjemplo40()">Cargar ejemplo de 40 alumnos</button>
+          <button class="btn-accion" type="button" onclick="limpiarTodo()">Limpiar todo</button>
+        </div>
+        <div class="estado-carga" id="estado-t1">Esperando ingreso de los 40 alumnos y notas del 1° trimestre.</div>
+      </div>
+
+      <!-- Pestaña 2: notas 2do trimestre -->
+      <div class="trim-panel" id="panel-t2">
+        <div class="campo-col">
+          <label for="txt-n2">Notas 2° trimestre (una por línea, en el mismo orden de la lista)</label>
+          <textarea id="txt-n2" placeholder="Pega aquí las notas del 2° trimestre, una por línea..."></textarea>
+        </div>
+        <div class="acciones-barra">
+          <button class="btn-accion btn-principal" type="button" onclick="cargarTrimestre(2)">Guardar 2° trimestre →</button>
+        </div>
+        <div class="estado-carga" id="estado-t2">Puedes pegar las notas del 2° trimestre y guardar.</div>
+      </div>
+
+      <!-- Pestaña 3: notas 3er trimestre -->
+      <div class="trim-panel" id="panel-t3">
+        <div class="campo-col">
+          <label for="txt-n3">Notas 3° trimestre (una por línea, en el mismo orden de la lista)</label>
+          <textarea id="txt-n3" placeholder="Pega aquí las notas del 3° trimestre, una por línea..."></textarea>
+        </div>
+        <div class="acciones-barra">
+          <button class="btn-accion btn-principal" type="button" onclick="cargarTrimestre(3)">Guardar 3° trimestre y calcular</button>
+        </div>
+        <div class="estado-carga" id="estado-t3">Al guardar el 3° trimestre se actualizan los promedios finales 2026.</div>
+      </div>
+
+      <!-- Tabla editable de 40 filas -->
+      <div class="tabla-wrap">
+        <table class="notas-tbl" aria-label="Tabla de promedios trimestrales">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Alumno/a</th>
+              <th>1° Trim.</th>
+              <th>2° Trim.</th>
+              <th>3° Trim.</th>
+              <th>Promedio 2026</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-promedios"></tbody>
+        </table>
+      </div>
+
+      <!-- Mensajes finales solicitados -->
+      <div class="mensajes-box">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <h2 style="font-size:22px;margin:0;">Mensajes finales 2026</h2>
+          <button class="btn-accion" type="button" onclick="copiarMensajes()">Copiar todos los mensajes</button>
+        </div>
+        <ul class="mensajes-lista" id="lista-mensajes"></ul>
+      </div>
+
+      <div class="nav-lecciones"><a class="nv" href="#L9">← Medidas de dispersión y toma de decisiones</a><span></span></div>
     </article>
 
   </main>
@@ -570,7 +747,162 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
 <footer>© <span id="year"></span> Mr. Boris · Matemática y computación</footer>
 
 <script>
-// Muestra solo la lección elegida (por ejemplo medio-3.html#L1), despliega su unidad y marca su viñeta
+const TOTAL_ALUMNOS = 40;
+let cursoDatos = Array.from({ length: TOTAL_ALUMNOS }, (_, i) => ({
+  nombre: `Alumno ${i + 1}`,
+  n1: "",
+  n2: "",
+  n3: ""
+}));
+
+function parsearNota(valor){
+  if(valor === undefined || valor === null) return null;
+  const limpio = String(valor).trim().replace(",", ".");
+  if(limpio === "") return null;
+  const num = Number(limpio);
+  return Number.isFinite(num) ? num : null;
+}
+
+function cambiarPestanaTrim(tabId){
+  document.querySelectorAll(".trim-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+  document.querySelectorAll(".trim-panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tabId));
+}
+
+function leerLineas(id){
+  return document.getElementById(id).value
+    .split(/\r?\n/)
+    .map(s => s.trim())
+    .filter(s => s.length > 0);
+}
+
+function cargarTrimestre(numTrim){
+  if(numTrim === 1){
+    const nombres = leerLineas("txt-alumnos");
+    const notas1 = leerLineas("txt-n1");
+    for(let i = 0; i < TOTAL_ALUMNOS; i++){
+      if(nombres[i]) cursoDatos[i].nombre = nombres[i];
+      else if(!document.getElementById("txt-alumnos").value.trim()) cursoDatos[i].nombre = `Alumno ${i + 1}`;
+      cursoDatos[i].n1 = notas1[i] !== undefined ? notas1[i] : "";
+    }
+    document.getElementById("estado-t1").textContent =
+      `Guardados ${Math.min(nombres.length, TOTAL_ALUMNOS)} nombres y ${Math.min(notas1.length, TOTAL_ALUMNOS)} notas del 1° trimestre (cupo: ${TOTAL_ALUMNOS} alumnos).`;
+    renderizarTablaPromedios();
+    cambiarPestanaTrim("t2");
+  } else if(numTrim === 2){
+    const notas2 = leerLineas("txt-n2");
+    for(let i = 0; i < TOTAL_ALUMNOS; i++){
+      cursoDatos[i].n2 = notas2[i] !== undefined ? notas2[i] : "";
+    }
+    document.getElementById("estado-t2").textContent =
+      `Guardadas ${Math.min(notas2.length, TOTAL_ALUMNOS)} notas del 2° trimestre.`;
+    renderizarTablaPromedios();
+    cambiarPestanaTrim("t3");
+  } else if(numTrim === 3){
+    const notas3 = leerLineas("txt-n3");
+    for(let i = 0; i < TOTAL_ALUMNOS; i++){
+      cursoDatos[i].n3 = notas3[i] !== undefined ? notas3[i] : "";
+    }
+    document.getElementById("estado-t3").textContent =
+      `Guardadas ${Math.min(notas3.length, TOTAL_ALUMNOS)} notas del 3° trimestre. Promedios actualizados.`;
+    renderizarTablaPromedios();
+  }
+}
+
+function cargarEjemplo40(){
+  const nombresEjemplo = [
+    "Agustín Araneda","Amanda Bascuñán","Benjamín Carrasco","Camila Contreras","Catalina Díaz",
+    "Cristóbal Escobar","Daniela Espinoza","Diego Figueroa","Emilia Flores","Felipe Fuentes",
+    "Fernanda Gajardo","Francisca Garrido","Gabriel González","Ignacio Gutiérrez","Isidora Herrera",
+    "Javiera Ibáñez","Joaquín Jara","Josefa Lagos","Juan Lagos","Laura Leiva",
+    "Lucas Lobos","Martina Mardones","Matías Medina","Maximiliano Méndez","Millaray Mora",
+    "Nicolás Muñoz","Paloma Navarrete","Pascal Nova","Patricio Orellana","Paz Ortega",
+    "Rafael Palma","Renata Paredes","Rocío Quilodrán","Sebastián Ramírez","Sofía Riquelme",
+    "Tomás Rocha","Valentina Salazar","Vicente Sandoval","Victoria Sepúlveda","Ximena Urrutia"
+  ];
+  const n1Ex = [], n2Ex = [], n3Ex = [];
+  for(let i = 0; i < TOTAL_ALUMNOS; i++){
+    const a = (4.5 + ((i * 7) % 24) * 0.1).toFixed(1);
+    const b = (4.2 + ((i * 11) % 27) * 0.1).toFixed(1);
+    const c = (4.8 + ((i * 5) % 22) * 0.1).toFixed(1);
+    n1Ex.push(a); n2Ex.push(b); n3Ex.push(c);
+  }
+  document.getElementById("txt-alumnos").value = nombresEjemplo.join("\n");
+  document.getElementById("txt-n1").value = n1Ex.join("\n");
+  document.getElementById("txt-n2").value = n2Ex.join("\n");
+  document.getElementById("txt-n3").value = n3Ex.join("\n");
+
+  for(let i = 0; i < TOTAL_ALUMNOS; i++){
+    cursoDatos[i] = { nombre: nombresEjemplo[i], n1: n1Ex[i], n2: n2Ex[i], n3: n3Ex[i] };
+  }
+  document.getElementById("estado-t1").textContent = "Ejemplo de 40 alumnos cargado en todos los trimestres.";
+  renderizarTablaPromedios();
+}
+
+function limpiarTodo(){
+  ["txt-alumnos","txt-n1","txt-n2","txt-n3"].forEach(id => document.getElementById(id).value = "");
+  cursoDatos = Array.from({ length: TOTAL_ALUMNOS }, (_, i) => ({
+    nombre: `Alumno ${i + 1}`,
+    n1: "",
+    n2: "",
+    n3: ""
+  }));
+  renderizarTablaPromedios();
+}
+
+function calcularPromedioFila(fila){
+  const v1 = parsearNota(fila.n1);
+  const v2 = parsearNota(fila.n2);
+  const v3 = parsearNota(fila.n3);
+  if(v1 === null || v2 === null || v3 === null) return null;
+  return ((v1 + v2 + v3) / 3).toFixed(1);
+}
+
+function renderizarTablaPromedios(){
+  const tbody = document.getElementById("tbody-promedios");
+  const ulMensajes = document.getElementById("lista-mensajes");
+  tbody.innerHTML = "";
+  ulMensajes.innerHTML = "";
+
+  cursoDatos.forEach((fila, idx) => {
+    const prom = calcularPromedioFila(fila);
+    const tr = document.createElement("tr");
+
+    tr.innerHTML = `
+      <td>${idx + 1}</td>
+      <td><strong>${escapeHtml(fila.nombre)}</strong></td>
+      <td><input class="nota-in" type="text" value="${escapeHtml(fila.n1)}" onchange="actualizarCelda(${idx},'n1',this.value)"></td>
+      <td><input class="nota-in" type="text" value="${escapeHtml(fila.n2)}" onchange="actualizarCelda(${idx},'n2',this.value)"></td>
+      <td><input class="nota-in" type="text" value="${escapeHtml(fila.n3)}" onchange="actualizarCelda(${idx},'n3',this.value)"></td>
+      <td><strong>${prom !== null ? prom : "—"}</strong></td>
+    `;
+    tbody.appendChild(tr);
+
+    const li = document.createElement("li");
+    const notaTexto = prom !== null ? prom : "____";
+    li.textContent = `${fila.nombre}, tu promedio este 2026 es: ${notaTexto} nota.`;
+    ulMensajes.appendChild(li);
+  });
+}
+
+function actualizarCelda(idx, campo, valor){
+  cursoDatos[idx][campo] = valor;
+  renderizarTablaPromedios();
+}
+
+function escapeHtml(str){
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function copiarMensajes(){
+  const lineas = [...document.querySelectorAll("#lista-mensajes li")].map(li => li.textContent);
+  navigator.clipboard?.writeText(lineas.join("\n"));
+}
+
+// Muestra solo la lección o sección elegida, despliega su bloque y marca su viñeta
 function mostrar(scroll){
   var id = location.hash.slice(1);
   var arts = document.querySelectorAll(".lesson"), act = null;
@@ -590,6 +922,10 @@ function mostrar(scroll){
     l.classList.toggle("on", l.getAttribute("href") === "#" + id);
   });
 
+  if(id === "calc-promedios"){
+    renderizarTablaPromedios();
+  }
+
   if(window.MathJax && typeof window.MathJax.typesetPromise === "function"){
     window.MathJax.typesetPromise();
   }
@@ -598,6 +934,7 @@ function mostrar(scroll){
 }
 window.addEventListener("hashchange", function(){ mostrar(true); });
 document.getElementById("year").textContent = new Date().getFullYear();
+renderizarTablaPromedios();
 mostrar(false);
 </script>
 </body>
