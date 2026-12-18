@@ -4,22 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Contenidos, ejemplos y recursos de Matemática para 1° medio: Números, Álgebra y funciones, Geometría y Probabilidad y estadística.">
-<title>Mr. Boris | Matemática 1° medio</title>
+<title>Profe Boris | Matemática 1° medio</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
 window.MathJax = {
-  tex: {
-    inlineMath: [['$', '$'], ['\\(', '\\)']],
-    displayMath: [['$$', '$$'], ['\\[', '\\]']],
-    processEscapes: true
-  },
-  options: {
-    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-  }
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
 };
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <style>
+
 :root{
   --cielo:#1262B0;
   --azul:#4B5BFF;
@@ -40,7 +35,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;letter-spac
 
 .wrap{width:min(1140px,100% - 32px);margin:auto}
 
-/* Barra superior */
+/* Barra superior estilo index.html */
 header{position:fixed;inset:12px 0 auto;z-index:30}
 nav{
   display:flex;align-items:center;gap:4px;
@@ -71,7 +66,7 @@ nav div a:hover{background:#EEEDEA;color:var(--tinta)}
 }
 .migas a:hover{text-decoration:underline}
 .curso-hero h1{font-size:clamp(36px,6vw,64px);margin-bottom:10px}
-.curso-hero p{font-size:18px;max-width:58ch;margin:0;color:#ffffffeb}
+.curso-hero p{font-size:18px;max-width:56ch;margin:0;color:#ffffffeb}
 
 /* Estructura principal: Sidebar + Contenido */
 .layout{
@@ -94,14 +89,14 @@ nav div a:hover{background:#EEEDEA;color:var(--tinta)}
   .side{position:sticky;top:88px;max-height:calc(100vh - 108px);overflow-y:auto}
 }
 
-/* Unidades agrupadas y desplegables */
-.unidad-grupo{
+/* Ejes agrupados y desplegables */
+.u-grupo{
   border:1px solid var(--borde);
   border-radius:18px;
   background:var(--fondo);
   overflow:hidden;
 }
-.unidad-summary{
+.u-summary{
   list-style:none;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:12px 14px;
@@ -109,17 +104,17 @@ nav div a:hover{background:#EEEDEA;color:var(--tinta)}
   color:var(--cielo);font-weight:700;
   user-select:none;
 }
-.unidad-summary::-webkit-details-marker{display:none}
-.unidad-izq{display:flex;align-items:center;gap:9px}
-.un{
+.u-summary::-webkit-details-marker{display:none}
+.u-izq{display:flex;align-items:center;gap:9px}
+.u-num{
   width:22px;height:22px;border-radius:50%;
   background:var(--azul);color:#fff;
   display:inline-flex;align-items:center;justify-content:center;
   font-size:11px;font-weight:700;flex:none;
 }
-.unidad-flecha{font-size:11px;color:var(--gris);transition:transform .2s}
-.unidad-grupo[open] .unidad-flecha{transform:rotate(180deg);color:var(--violeta)}
-.unidad-lista{
+.u-flecha{font-size:11px;color:var(--gris);transition:transform .2s}
+.u-grupo[open] .u-flecha{transform:rotate(180deg);color:var(--violeta)}
+.u-lista{
   padding:4px 8px 10px;
   display:grid;
   gap:4px;
@@ -160,57 +155,50 @@ nav div a:hover{background:#EEEDEA;color:var(--tinta)}
 }
 .meta-bar span:last-child{color:var(--gris);font-weight:600}
 
-.lesson h1{font-size:clamp(30px,4.2vw,44px);margin:20px 0 12px;color:var(--tinta)}
+.lesson h1{font-size:clamp(30px,4.2vw,46px);margin:20px 0 12px;color:var(--tinta)}
 .intro{font-size:17px;color:#383740;margin:0 0 22px}
 
-/* Imágenes hechas solo con números y símbolos */
-.arte-simbolos{
-  margin:22px 0 26px;
-  padding:16px 18px;
-  border-radius:18px;
-  background:#0D1021;
-  border:1px solid #27305C;
-  color:#A5F3FC;
-  overflow-x:auto;
-}
-.arte-cabecera{
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:.09em;
-  text-transform:uppercase;
-  color:#FDE047;
-  margin-bottom:10px;
-}
-.arte-pre{
-  margin:0;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:13px;
-  line-height:1.25;
-  white-space:pre;
+/* Chips de subtemas */
+.subtemas-wrap{margin-bottom:26px}
+.subtemas-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gris);margin-bottom:8px}
+.subtemas-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  padding:6px 13px;border-radius:99px;
+  background:var(--fondo);border:1px solid var(--borde);
+  font-size:13px;font-weight:500;color:var(--tinta);
 }
 
 .lesson h2{font-size:26px;margin:28px 0 14px;color:var(--tinta)}
 
-.conceptos{margin:0;padding:0;list-style:none;display:grid;gap:12px}
-.conceptos li{
-  padding:14px 18px;border-radius:16px;
-  background:var(--fondo);border:1px solid var(--borde);
+/* Sección de recursos por tema (Guías, Presentaciones, Videos) */
+.recursos-tema{
+  margin-top:32px;padding-top:26px;
+  border-top:2px dashed var(--borde);
 }
-.conceptos li b{color:var(--cielo)}
-
-/* Cajas de ejemplos, vida diaria y dato curioso */
-.box{border-radius:18px;padding:18px 20px;margin-top:18px}
-.lab{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
-.box-ejemplos{background:#F5F7FF;border:1px solid #DCE3FF}
-.box-ejemplos .lab{color:var(--azul)}
-.ej-grid{display:grid;gap:8px;font-size:15px}
-.ej-item{padding:8px 12px;background:#fff;border-radius:10px;border:1px solid #E5E9FF}
-
-.box-vida{background:#F0FDF4;border:1px solid #BBF7D0}
-.box-vida .lab{color:#15803D}
-
-.box-dato{background:#FFFBEB;border:1px solid #FDE68A}
-.box-dato .lab{color:#B45309}
+.recursos-tema h3{font-size:24px;margin-bottom:6px}
+.recursos-tema p.rec-desc{margin:0 0 16px;font-size:14px;color:var(--gris)}
+.rec-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.rec-card{
+  display:flex;flex-direction:column;gap:6px;
+  padding:16px;border-radius:18px;
+  background:var(--fondo);border:1px solid var(--borde);
+  transition:.2s;
+}
+.rec-card.disponible{background:#fff;border-color:#C7D2FE}
+.rec-card.disponible:hover{transform:translateY(-3px);box-shadow:0 10px 24px #4B5BFF22;border-color:var(--violeta)}
+.rec-badge{
+  align-self:flex-start;
+  padding:3px 10px;border-radius:99px;
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  background:#E2E8F0;color:#475569;
+}
+.rec-card.disponible .rec-badge{background:#EEF2FF;color:var(--violeta)}
+.rec-card strong{font-size:16px;color:var(--tinta)}
+.rec-card span{font-size:13px;color:var(--gris);line-height:1.45}
 
 /* Navegación anterior / siguiente */
 .nav-lecciones{
@@ -232,577 +220,698 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
   .layout{grid-template-columns:1fr}
 }
 @media(max-width:680px){
+  .rec-grid{grid-template-columns:1fr}
   nav .marca span{display:none}
   nav div a{padding:7px 9px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== Estructura de clase: definiciones, ejemplos, ponte a prueba ===== */
+.indice-lec{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.indice-lec a{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 14px;border-radius:99px;font-size:13px;font-weight:600;
+  background:#fff;border:1px solid var(--borde);color:var(--gris);transition:.2s;
+}
+.indice-lec a b{font-family:var(--display);color:var(--violeta)}
+.indice-lec a:hover{border-color:var(--violeta);color:var(--violeta)}
+
+.sec{margin-top:34px}
+.sec-cab{display:flex;align-items:baseline;gap:14px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--borde)}
+.sec-num{font-family:var(--display);font-size:34px;font-weight:700;line-height:1;color:transparent;
+  -webkit-text-stroke:1.5px var(--violeta);letter-spacing:-.03em}
+.sec-cab h2{font-size:24px;margin:0}
+.sec-cab small{margin-left:auto;font-size:13px;color:var(--gris);font-weight:500}
+
+.def-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.def{padding:16px 18px;border-radius:18px;background:var(--fondo);border:1px solid var(--borde);font-size:15px}
+.def dt{font-weight:700;color:var(--cielo);margin-bottom:4px;font-size:15px}
+.def dd{margin:0;color:#2b2a31}
+.def.ancha{grid-column:1/-1}
+
+.ej{border:1px solid #DCE3FF;background:#F7F8FF;border-radius:20px;padding:18px 20px;margin-bottom:14px}
+.ej-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--azul);background:#fff;border:1px solid #DCE3FF;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.ej-enun{font-size:15.5px;margin:0 0 10px}
+.pasos{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:6px}
+.pasos li{counter-increment:p;position:relative;padding:8px 12px 8px 44px;background:#fff;border-radius:12px;border:1px solid #E5E9FF;font-size:15px}
+.pasos li::before{content:counter(p);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;
+  background:var(--azul);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ej-res{margin-top:10px;padding:9px 14px;border-radius:12px;background:#EEF2FF;font-size:15px}
+.ej-res b{color:var(--violeta)}
+
+.pp-barra{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.pp-score{font-size:14px;font-weight:600;color:var(--gris)}
+.pp-score b{color:var(--violeta)}
+.pp-meter{flex:1;min-width:120px;height:8px;border-radius:99px;background:#ECEAF6;overflow:hidden}
+.pp-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--azul),var(--violeta));transition:width .3s}
+.btn-mini{border:1px solid var(--borde);background:#fff;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600}
+.btn-mini:hover{border-color:var(--violeta);color:var(--violeta)}
+.pq{border:1px solid var(--borde);border-radius:18px;padding:16px 18px;margin-bottom:12px;background:#fff}
+.pq-q{display:flex;gap:10px;font-size:15.5px;margin-bottom:10px}
+.pq-q > b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--fondo);border:1px solid var(--borde);
+  display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--violeta)}
+.pq-ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.pq-ops{grid-template-columns:1fr}}
+.pq-ops button{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 12px;border-radius:12px;
+  border:1px solid var(--borde);background:var(--fondo);font-size:15px;transition:.15s}
+.pq-ops button span{flex:none;width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid var(--borde);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gris)}
+.pq-ops button:hover:not([disabled]){border-color:var(--violeta)}
+.pq-ops button[disabled]{cursor:default}
+.pq-ops button.ok{background:#ECFDF5;border-color:#34D399}
+.pq-ops button.ok span{background:#10B981;border-color:#10B981;color:#fff}
+.pq-ops button.mal{background:#FEF2F2;border-color:#FCA5A5}
+.pq-ops button.mal span{background:#EF4444;border-color:#EF4444;color:#fff}
+.pq-sol{margin-top:10px;padding:10px 14px;border-radius:12px;font-size:14.5px;background:#F5F7FF;border:1px solid #DCE3FF}
+.pq-sol b.v{color:#047857}.pq-sol b.x{color:#B91C1C}
+
+.dato{margin-top:26px;padding:12px 16px;border-radius:14px;background:#FFFBEB;border:1px solid #FDE68A;font-size:14px;color:#5b4a1d}
+.dato b{color:#B45309}
+.rec-mini{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--gris)}
+.rec-mini a{padding:7px 14px;border-radius:99px;background:#EEF2FF;color:var(--violeta);font-weight:600}
+.rec-mini a:hover{background:var(--violeta);color:#fff}
+.rec-mini span.pr{padding:6px 12px;border-radius:99px;border:1px dashed var(--borde)}
+.cta-paes{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;
+  padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#EEF2FF,#F3EEFF);border:1px solid #DDD8FF;font-size:14px}
+.cta-paes a{padding:8px 16px;border-radius:99px;background:var(--violeta);color:#fff;font-weight:600;white-space:nowrap}
+.tabla{border-collapse:collapse;margin:8px 0;font-size:14px;background:#fff}
+.tabla th,.tabla td{border:1px solid var(--borde);padding:5px 10px;text-align:center}
+.tabla th{background:#F5F7FF;color:var(--cielo)}
+svg.fig{display:block;max-width:100%;height:auto;margin:8px auto}
+@media print{header,.side,.nav-lecciones,.indice-lec{display:none}.layout{display:block}.lesson{box-shadow:none;border:0}}
+
 </style>
 </head>
 <body>
 
 <header>
   <nav aria-label="Principal">
-    <a class="marca" href="index.html"><img src="./alm.png" alt="Escudo del colegio"><span>Mr. Boris</span></a>
+    <a class="marca" href="index.html"><img src="./alm.png" alt="Escudo del colegio"><span>Profe Boris</span></a>
     <div>
       <a href="index.html#niveles">Niveles</a>
+      <a href="paes00.html">PAES</a>
       <a href="index.html#juegos">Juegos</a>
-      <a href="index.html#profe">Mr. Boris</a>
+      <a href="index.html#profe">El profe</a>
     </div>
   </nav>
 </header>
 
 <section class="curso-hero">
   <div class="wrap">
-    <div class="migas">
-      <a href="index.html">Inicio</a>
-      <span>/</span>
-      <a href="index.html#niveles">Enseñanza media</a>
-      <span>/</span>
-      <span>1° medio</span>
-    </div>
+    <div class="migas"><a href="index.html">Inicio</a><span>/</span><a href="index.html#niveles">Enseñanza media</a><span>/</span><span>1° medio</span></div>
     <h1>Matemática 1° medio</h1>
-    <p>Explora las 4 unidades del programa escolar: Números, Álgebra y funciones, Geometría y Probabilidad y estadística, con ejemplos resueltos y datos curiosos.</p>
+    <p>Cada clase trae definiciones, ejemplos resueltos paso a paso y una sección «Ponte a prueba» con corrección inmediata. Al final de cada tema encontrarás su conexión con la PAES.</p>
   </div>
 </section>
 
 <div class="wrap layout">
-  <aside class="side" aria-label="Contenidos de 1° medio">
-    <details class="unidad-grupo" data-unidad="1">
-      <summary class="unidad-summary">
-        <span class="unidad-izq"><span class="un">1</span><span>Unidad 1 · Números</span></span>
-        <span class="unidad-flecha">▼</span>
-      </summary>
-      <div class="unidad-lista">
-        <a class="sl" href="#L1"><i></i><span>Números racionales: conjunto, adición y sustracción</span></a>
-        <a class="sl" href="#L2"><i></i><span>Multiplicación, división y operaciones combinadas</span></a>
-        <a class="sl" href="#L3"><i></i><span>Potencias de base y exponente entero</span></a>
-        <a class="sl" href="#L4"><i></i><span>Multiplicación y división de potencias</span></a>
-        <a class="sl" href="#L5"><i></i><span>Crecimiento y decrecimiento exponencial</span></a>
-      </div>
-    </details>
-
-    <details class="unidad-grupo" data-unidad="2">
-      <summary class="unidad-summary">
-        <span class="unidad-izq"><span class="un">2</span><span>Unidad 2 · Álgebra y funciones</span></span>
-        <span class="unidad-flecha">▼</span>
-      </summary>
-      <div class="unidad-lista">
-        <a class="sl" href="#L6"><i></i><span>Cuadrado y cubo de un binomio</span></a>
-        <a class="sl" href="#L7"><i></i><span>Suma por diferencia y producto de binomios con un término común</span></a>
-        <a class="sl" href="#L8"><i></i><span>Ecuación lineal con dos incógnitas y sistemas: método gráfico</span></a>
-        <a class="sl" href="#L9"><i></i><span>Sistemas de ecuaciones: igualación y sustitución</span></a>
-        <a class="sl" href="#L10"><i></i><span>Sistemas de ecuaciones: método de reducción</span></a>
-      </div>
-    </details>
-
-    <details class="unidad-grupo" data-unidad="3">
-      <summary class="unidad-summary">
-        <span class="unidad-izq"><span class="un">3</span><span>Unidad 3 · Geometría</span></span>
-        <span class="unidad-flecha">▼</span>
-      </summary>
-      <div class="unidad-lista">
-        <a class="sl" href="#L11"><i></i><span>Homotecia: concepto, propiedades y teorema de Tales</span></a>
-        <a class="sl" href="#L12"><i></i><span>Homotecia vectorial</span></a>
-        <a class="sl" href="#L13"><i></i><span>Semejanza de figuras y criterios de semejanza de triángulos</span></a>
-        <a class="sl" href="#L14"><i></i><span>Teorema de Euclides</span></a>
-      </div>
-    </details>
-
-    <details class="unidad-grupo" data-unidad="4">
-      <summary class="unidad-summary">
-        <span class="unidad-izq"><span class="un">4</span><span>Unidad 4 · Probabilidad y estadística</span></span>
-        <span class="unidad-flecha">▼</span>
-      </summary>
-      <div class="unidad-lista">
-        <a class="sl" href="#L15"><i></i><span>Registro de distribuciones: tablas de doble entrada y nube de puntos</span></a>
-        <a class="sl" href="#L16"><i></i><span>Comparación de dos poblaciones</span></a>
-        <a class="sl" href="#L17"><i></i><span>Unión e intersección de eventos y regla aditiva</span></a>
-        <a class="sl" href="#L18"><i></i><span>Regla multiplicativa de la probabilidad</span></a>
-      </div>
-    </details>
-  </aside>
-
-  <main id="contenido">
-
-    <article class="lesson" id="L1" data-unidad="1" hidden>
-      <div class="meta-bar"><span>Unidad 1 · Números</span><span>Tema 1 de 18 · OA 1</span></div>
-      <h1>Números racionales: conjunto, adición y sustracción</h1>
-      <p class="intro">Los números racionales ($\mathbb{Q}$) son los que se pueden escribir como fracción $\frac{a}{b}$, con $a$ y $b$ enteros y $b \neq 0$. Incluyen a los enteros, a las fracciones y a los decimales finitos o periódicos.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">Representación simbólica · Densidad en Q</div><pre class="arte-pre">---(-1/2)---(-1/4)---(0)---(1/4)---(1/2)---(3/4)---(1)---&gt;
-             ^         ^         ^
-         entre -1/2 y 0  |    entre 1/2 y 1</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Conjunto $\mathbb{Q}$.</b> $$\mathbb{Q} = \left\{\frac{a}{b} : a, b \in \mathbb{Z},\; b \neq 0\right\}$$ Se ubican en la recta numérica y se comparan por su posición.</li>
-        <li><b>Orden y comparación.</b> Para comparar $\frac{a}{b}$ y $\frac{c}{d}$, con $b$ y $d$ positivos, se amplifica a igual denominador o se comparan $a \cdot d$ y $b \cdot c$.</li>
-        <li><b>Adición y sustracción.</b> Con igual denominador: $\frac{a}{c} \pm \frac{b}{c} = \frac{a \pm b}{c}$. Con distinto denominador se amplifica a un denominador común, por ejemplo el m.c.m.</li>
-        <li><b>Decimales.</b> Los decimales finitos y periódicos se pueden escribir como fracción: $0,75 = \frac{3}{4}$ y $0,\overline{3} = \frac{1}{3}$.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">$\frac{1}{2} + \frac{3}{4} = \frac{2}{4} + \frac{3}{4} = \frac{5}{4}$</div>
-        <div class="ej-item">$-\frac{2}{3} - \frac{1}{6} = -\frac{4}{6} - \frac{1}{6} = -\frac{5}{6}$</div>
-        <div class="ej-item">$\frac{2}{5} &lt; \frac{3}{7}$, porque $2 \cdot 7 = 14 &lt; 15 = 3 \cdot 5$</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Una receta usa $\frac{1}{3}$ de taza de azúcar y otra usa $\frac{1}{4}$ de taza. En total se necesitan $\frac{1}{3} + \frac{1}{4} = \frac{7}{12}$ de taza.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Entre dos números racionales cualesquiera siempre hay otro racional, así que hay infinitos entre ellos.</span><span class="fa" hidden>El número $0,\overline{9}$ (con nueves infinitos) es exactamente igual a $1$.</span></div>
-      <div class="nav-lecciones"><span></span><a class="nv" href="#L2">Multiplicación, división y operaciones combinadas →</a></div>
-    </article>
-
-    <article class="lesson" id="L2" data-unidad="1" hidden>
-      <div class="meta-bar"><span>Unidad 1 · Números</span><span>Tema 2 de 18 · OA 1</span></div>
-      <h1>Multiplicación, división y operaciones combinadas</h1>
-      <p class="intro">La multiplicación y la división de racionales se hacen con fracciones. Al combinar varias operaciones hay que respetar su prioridad.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">Representación simbólica · Inverso multiplicativo</div><pre class="arte-pre">(a/b) / (c/d)  ===  (a/b) * (d/c)
-               \___ invierte ___/</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Multiplicación.</b> $\frac{a}{b} \cdot \frac{c}{d} = \frac{a \cdot c}{b \cdot d}$. Conviene simplificar antes de multiplicar. La regla de los signos es la misma que en los enteros.</li>
-        <li><b>División.</b> $\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \cdot \frac{d}{c}$, con $c \neq 0$. Se multiplica por el inverso de la segunda fracción.</li>
-        <li><b>Operaciones combinadas.</b> Primero los paréntesis, luego las potencias, después las multiplicaciones y divisiones de izquierda a derecha, y al final las sumas y restas.</li>
-        <li><b>Decimales.</b> Se pueden convertir a fracción o se puede operar con ellos ubicando bien la coma.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">$\left(-\frac{3}{4}\right) \cdot \left(\frac{2}{9}\right) = -\frac{6}{36} = -\frac{1}{6}$</div>
-        <div class="ej-item">$\frac{5}{6} \div \frac{10}{3} = \frac{5}{6} \cdot \frac{3}{10} = \frac{1}{4}$</div>
-        <div class="ej-item">$\frac{1}{2} + \frac{1}{3} \cdot \frac{3}{4} = \frac{1}{2} + \frac{1}{4} = \frac{3}{4}$</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Un trozo de cinta de $\frac{3}{4}\text{ m}$ se corta en $3$ partes iguales. Cada parte mide $\frac{3}{4} \div 3 = \frac{1}{4}\text{ m}$.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Dividir por $\frac{1}{2}$ es lo mismo que multiplicar por $2$: por eso en $1$ caben dos mitades.</span><span class="fa" hidden>La barra de fracción se difundió en Europa en el siglo XIII gracias al libro <em>Liber Abaci</em>, de Fibonacci.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L1">← Números racionales: conjunto, adición y sustracción</a><a class="nv" href="#L3">Potencias de base y exponente entero →</a></div>
-    </article>
-
-    <article class="lesson" id="L3" data-unidad="1" hidden>
-      <div class="meta-bar"><span>Unidad 1 · Números</span><span>Tema 3 de 18 · OA 2</span></div>
-      <h1>Potencias de base y exponente entero</h1>
-      <p class="intro">Una potencia es una multiplicación repetida. Cuando el exponente es un número entero, incluso cero o negativo, la definición se amplía y la base puede ser un entero o un racional.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">Representación simbólica · Exponente negativo</div><pre class="arte-pre">2^-3  ===  1 / (2^3)  ===  1 / 8
-(a/b)^-n  ===  (b/a)^n</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Exponente natural.</b> $a^n = \underbrace{a \cdot a \cdot \dots \cdot a}_{n\text{ factores}}$, y $a^1 = a$.</li>
-        <li><b>Exponente cero.</b> $a^0 = 1$, si $a \neq 0$.</li>
-        <li><b>Exponente negativo.</b> $a^{-n} = \frac{1}{a^n}$, con $a \neq 0$. Por ejemplo, $2^{-3} = \frac{1}{8}$.</li>
-        <li><b>Base racional.</b> $\left(\frac{a}{b}\right)^n = \frac{a^n}{b^n}$ y $\left(\frac{a}{b}\right)^{-n} = \left(\frac{b}{a}\right)^n$.</li>
-        <li><b>Signo.</b> Una base negativa con exponente par da un resultado positivo, y con exponente impar, uno negativo.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">$5^0 = 1$</div>
-        <div class="ej-item">$2^{-3} = \frac{1}{8}$</div>
-        <div class="ej-item">$\left(\frac{2}{3}\right)^{-2} = \left(\frac{3}{2}\right)^2 = \frac{9}{4}$</div>
-        <div class="ej-item">$(-2)^3 = -8$ y $(-2)^4 = 16$</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Un virus se duplica cada hora. Después de $5$ horas hay $2^5 = 32$ veces la cantidad inicial.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Un número distinto de $0$ elevado a $0$ vale $1$, porque es la única definición con la que siguen valiendo las propiedades de las potencias.</span><span class="fa" hidden>Un milímetro mide $10^{-3}\text{ m}$ y un nanómetro mide $10^{-9}\text{ m}$.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L2">← Multiplicación, división y operaciones combinadas</a><a class="nv" href="#L4">Multiplicación y división de potencias →</a></div>
-    </article>
-
-    <article class="lesson" id="L4" data-unidad="1" hidden>
-      <div class="meta-bar"><span>Unidad 1 · Números</span><span>Tema 4 de 18 · OA 2</span></div>
-      <h1>Multiplicación y división de potencias</h1>
-      <p class="intro">Las propiedades de la multiplicación y la división de potencias, que ya conoces con exponentes naturales, siguen valiendo cuando los exponentes son enteros.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">Representación simbólica · Operaciones con exponentes</div><pre class="arte-pre">a^m * a^n = a^(m+n)     |     a^m / a^n = a^(m-n)
-(a^m)^n   = a^(m*n)     |     a^n * b^n = (a*b)^n</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Igual base.</b> $a^m \cdot a^n = a^{m+n}$ y $a^m \div a^n = a^{m-n}$.</li>
-        <li><b>Igual exponente.</b> $a^n \cdot b^n = (a \cdot b)^n$ y $a^n \div b^n = (a \div b)^n$.</li>
-        <li><b>Potencia de una potencia.</b> $(a^m)^n = a^{m \cdot n}$.</li>
-        <li><b>Validez.</b> Las propiedades valen para bases racionales distintas de $0$ cuando hay divisiones o exponentes negativos.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">$2^5 \cdot 2^{-2} = 2^3 = 8$</div>
-        <div class="ej-item">$3^4 \div 3^6 = 3^{-2} = \frac{1}{9}$</div>
-        <div class="ej-item">$(2^3)^2 = 2^6 = 64$</div>
-        <div class="ej-item">$2^3 \cdot 5^3 = 10^3 = 1.000$</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Un computador procesa $10^6$ datos por segundo. En $10^3$ segundos procesa $10^6 \cdot 10^3 = 10^9$ datos.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">En informática, un gibibyte tiene $2^{30}$ bytes, más de mil millones.</span><span class="fa" hidden>Sumar exponentes al multiplicar potencias inspiró los logaritmos, que usaban los científicos para multiplicar antes de las calculadoras.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L3">← Potencias de base y exponente entero</a><a class="nv" href="#L5">Crecimiento y decrecimiento exponencial →</a></div>
-    </article>
-
-    <article class="lesson" id="L5" data-unidad="1" hidden>
-      <div class="meta-bar"><span>Unidad 1 · Números</span><span>Tema 5 de 18 · OA 2</span></div>
-      <h1>Crecimiento y decrecimiento exponencial</h1>
-      <p class="intro">Muchas cantidades cambian multiplicándose por un mismo factor en cada período, como las poblaciones, el dinero con interés o las sustancias que se desintegran.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">Representación simbólica · C = C0 * r^n</div><pre class="arte-pre">CRECIMIENTO (r &gt; 1)            DECRECIMIENTO (0 &lt; r &lt; 1)
-  ^          ..                   ^
-  |        ..                     | ..
-  |      ..                       |   ..
-  |    ..                         |     ....
-  |  ..                           |         .........
-  +------------&gt; n                +--------------------&gt; n</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Modelo.</b> Si una cantidad inicial $C_0$ se multiplica por un factor $r$ en cada período, después de $n$ períodos vale: $$C = C_0 \cdot r^n$$</li>
-        <li><b>Crecimiento.</b> Si $r &gt; 1$ la cantidad crece. Con un aumento de $p\%$ por período, $r = 1 + \frac{p}{100}$.</li>
-        <li><b>Decrecimiento.</b> Si $0 &lt; r &lt; 1$ la cantidad decrece. Con una disminución de $p\%$ por período, $r = 1 - \frac{p}{100}$.</li>
-        <li><b>Comparación.</b> A la larga, el crecimiento exponencial supera con mucho al lineal.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">Capital de $\$100.000$ con $5\%$ anual durante $2$ años: $100.000 \cdot 1,05^2 = \$110.250$</div>
-        <div class="ej-item">Una sustancia de $80\text{ g}$ que se reduce a la mitad cada día: $80 \cdot \left(\frac{1}{2}\right)^n\text{ g}$ después de $n$ días</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Un cultivo de $500$ bacterias se triplica cada hora. A las $3$ horas hay $500 \cdot 3^3 = 13.500$ bacterias.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Si un nenúfar duplica su superficie cada día y cubre un lago en $30$ días, el día $29$ lo cubría hasta la mitad.</span><span class="fa" hidden>En el decrecimiento radiactivo, el tiempo que tarda una muestra en reducirse a la mitad se llama período de semidesintegración.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L4">← Multiplicación y división de potencias</a><a class="nv" href="#L6">Cuadrado y cubo de un binomio →</a></div>
-    </article>
-
-    <article class="lesson" id="L6" data-unidad="2" hidden>
-      <div class="meta-bar"><span>Unidad 2 · Álgebra y funciones</span><span>Tema 6 de 18 · OA 3</span></div>
-      <h1>Cuadrado y cubo de un binomio</h1>
-      <p class="intro">Los productos notables son multiplicaciones de expresiones algebraicas que siguen un patrón y se pueden desarrollar sin multiplicar término a término.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">Representación simbólica · (a + b)^2 = a^2 + 2ab + b^2</div><pre class="arte-pre">         a           b
-    +---------+---------+
-  a |   a^2   |   a*b   |
-    +---------+---------+
-  b |   a*b   |   b^2   |
-    +---------+---------+</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Cuadrado de binomio.</b> $(a + b)^2 = a^2 + 2ab + b^2$ y $(a - b)^2 = a^2 - 2ab + b^2$.</li>
-        <li><b>Cubo de binomio.</b> $(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$ y $(a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3$.</li>
-        <li><b>Interpretación geométrica.</b> $(a + b)^2$ es el área de un cuadrado de lado $a + b$, formado por dos cuadrados ($a^2$ y $b^2$) y dos rectángulos de área $ab$.</li>
-        <li><b>Completar el cuadrado.</b> $x^2 + 2bx = (x + b)^2 - b^2$.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">$(x + 3)^2 = x^2 + 6x + 9$</div>
-        <div class="ej-item">$(2a - 1)^2 = 4a^2 - 4a + 1$</div>
-        <div class="ej-item">$(x + 2)^3 = x^3 + 6x^2 + 12x + 8$</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Un jardín cuadrado de lado $x$ metros se agranda $2$ metros por cada lado. Su nueva área es $(x + 2)^2 = x^2 + 4x + 4$.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Los griegos demostraban que $(a + b)^2 = a^2 + 2ab + b^2$ dibujando cuadrados, mucho antes de usar letras para las incógnitas.</span><span class="fa" hidden>Los coeficientes de $(a + b)^n$ forman el triángulo de Pascal. Para $n = 3$ son $1$, $3$, $3$ y $1$.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L5">← Crecimiento y decrecimiento exponencial</a><a class="nv" href="#L7">Suma por diferencia y producto de binomios con un término común →</a></div>
-    </article>
-
-    <article class="lesson" id="L7" data-unidad="2" hidden>
-      <div class="meta-bar"><span>Unidad 2 · Álgebra y funciones</span><span>Tema 7 de 18 · OA 3</span></div>
-      <h1>Suma por diferencia y producto de binomios con un término común</h1>
-      <p class="intro">Otros dos productos notables permiten desarrollar y factorizar expresiones con mucha rapidez.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">Representación simbólica · (a + b)(a - b) = a^2 - b^2</div><pre class="arte-pre">(a + b) * (a - b)  ===  a^2 - b^2
-(x + a) * (x + b)  ===  x^2 + (a + b)x + a*b</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Suma por diferencia.</b> $(a + b)(a - b) = a^2 - b^2$.</li>
-        <li><b>Término común.</b> $(x + a)(x + b) = x^2 + (a + b)x + ab$.</li>
-        <li><b>Factorización.</b> Se pueden leer al revés: $a^2 - b^2 = (a + b)(a - b)$ y $x^2 + (a + b)x + ab = (x + a)(x + b)$.</li>
-        <li><b>Cálculo mental.</b> $51 \cdot 49 = (50 + 1)(50 - 1) = 2.500 - 1 = 2.499$.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">$(x + 4)(x - 4) = x^2 - 16$</div>
-        <div class="ej-item">$(x + 2)(x + 5) = x^2 + 7x + 10$</div>
-        <div class="ej-item">$x^2 - 9 = (x + 3)(x - 3)$</div>
-        <div class="ej-item">$x^2 - 5x + 6 = (x - 2)(x - 3)$</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Un rectángulo mide $(x + 3)$ de largo y $(x - 3)$ de ancho. Su área es $(x + 3)(x - 3) = x^2 - 9$.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Con la suma por diferencia se puede calcular $99 \cdot 101 = 100^2 - 1 = 9.999$ sin calculadora.</span><span class="fa" hidden>Los griegos estudiaban estos productos con figuras geométricas, en el libro II de <em>Los Elementos</em> de Euclides.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L6">← Cuadrado y cubo de un binomio</a><a class="nv" href="#L8">Ecuación lineal con dos incógnitas y sistemas: método gráfico →</a></div>
-    </article>
-
-    <article class="lesson" id="L8" data-unidad="2" hidden>
-      <div class="meta-bar"><span>Unidad 2 · Álgebra y funciones</span><span>Tema 8 de 18 · OA 4 · OA 5</span></div>
-      <h1>Ecuación lineal con dos incógnitas y sistemas: método gráfico</h1>
-      <p class="intro">Una ecuación lineal con dos incógnitas tiene infinitas soluciones, y cada una es un punto de una recta. Un sistema reúne dos de estas ecuaciones y busca la solución común.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">Representación simbólica · Intersección de dos rectas</div><pre class="arte-pre">  Y ^        /   recta 1
-    |       /  / recta 2
-    |      /  /
-    |     *  /  &lt;-- (x, y) solucion comun
-    |    /  /
-  0 +---/--/-------&gt; X</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Ecuación lineal.</b> $ax + by = c$, con $a$ y $b$ no ambos nulos. Cada par $(x, y)$ que la cumple es una solución, y todas ellas forman una recta en el plano.</li>
-        <li><b>Sistema $2 \times 2$.</b> Son dos ecuaciones lineales con las mismas incógnitas. Su solución es el par $(x, y)$ que cumple ambas.</li>
-        <li><b>Método gráfico.</b> Se grafica cada recta y se lee el punto donde se cortan.</li>
-        <li><b>Número de soluciones.</b> Si las rectas se cortan, hay una solución. Si son paralelas, no hay solución. Si coinciden, hay infinitas soluciones.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">$x + y = 5$ tiene como soluciones $(0, 5)$, $(1, 4)$ y $(2, 3)$</div>
-        <div class="ej-item">$x + y = 5$ y $x - y = 1$ se cortan en $(3, 2)$</div>
-        <div class="ej-item">$x + y = 2$ y $x + y = 5$ son paralelas: no hay solución</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Entre manzanas y peras compras $5$ frutas. Si $x$ son manzanas e $y$ son peras, $x + y = 5$. Con otra condición se encuentra la combinación exacta.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">El plano cartesiano se llama así por René Descartes, que unió el álgebra con la geometría.</span><span class="fa" hidden>Dos rectas con la misma pendiente y distinto intercepto con el eje $Y$ nunca se cortan.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L7">← Suma por diferencia y producto de binomios con un término común</a><a class="nv" href="#L9">Sistemas de ecuaciones: igualación y sustitución →</a></div>
-    </article>
-
-    <article class="lesson" id="L9" data-unidad="2" hidden>
-      <div class="meta-bar"><span>Unidad 2 · Álgebra y funciones</span><span>Tema 9 de 18 · OA 4</span></div>
-      <h1>Sistemas de ecuaciones: igualación y sustitución</h1>
-      <p class="intro">Los métodos algebraicos permiten resolver un sistema sin graficarlo y con resultados exactos.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">Representación simbólica · Igualar o sustituir</div><pre class="arte-pre">y = A(x)  \
-           ===&gt;  A(x) = B(x)  ===&gt;  halla x
-y = B(x)  /</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Igualación.</b> Se despeja la misma incógnita en las dos ecuaciones, se igualan las expresiones y se resuelve la ecuación que queda.</li>
-        <li><b>Sustitución.</b> Se despeja una incógnita de una ecuación y se reemplaza en la otra.</li>
-        <li><b>Comprobación.</b> La solución se reemplaza en las dos ecuaciones para verificarla.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">$y = 2x$ y $y = x + 3$: $2x = x + 3$, entonces $x = 3$ e $y = 6$</div>
-        <div class="ej-item">$x + y = 7$ y $y = x - 1$: $x + (x - 1) = 7$, entonces $x = 4$ e $y = 3$</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Una entrada de cine cuesta el doble que una de museo y juntas suman $\$9.000$. Con $x$ el precio del museo, $2x + x = 9.000$, así que $x = 3.000$ y el cine cuesta $\$6.000$.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Los chinos resolvían sistemas de ecuaciones hace unos $2.000$ años, en el libro <em>Los nueve capítulos sobre el arte matemático</em>.</span><span class="fa" hidden>Hoy los computadores resuelven sistemas con miles de ecuaciones usando los mismos principios.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L8">← Ecuación lineal con dos incógnitas y sistemas: método gráfico</a><a class="nv" href="#L10">Sistemas de ecuaciones: método de reducción →</a></div>
-    </article>
-
-    <article class="lesson" id="L10" data-unidad="2" hidden>
-      <div class="meta-bar"><span>Unidad 2 · Álgebra y funciones</span><span>Tema 10 de 18 · OA 4</span></div>
-      <h1>Sistemas de ecuaciones: método de reducción</h1>
-      <p class="intro">El método de reducción elimina una incógnita sumando o restando las ecuaciones.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">Representación simbólica · Eliminar una incógnita</div><pre class="arte-pre">  x + y = 10
-+ x - y =  2
-------------
- 2x     = 12  ===&gt;  x = 6</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Idea.</b> Se suman o restan las dos ecuaciones, multiplicadas antes por números convenientes, para eliminar una incógnita.</li>
-        <li><b>Pasos.</b> $1$) Igualar, en valor absoluto, los coeficientes de una incógnita. $2$) Sumar o restar las ecuaciones. $3$) Resolver la ecuación obtenida. $4$) Reemplazar para hallar la otra incógnita.</li>
-        <li><b>Cuándo conviene.</b> Cuando las ecuaciones están escritas en la forma $ax + by = c$.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">$x + y = 10$ y $x - y = 2$: sumando, $2x = 12$, así que $x = 6$ e $y = 4$</div>
-        <div class="ej-item">$2x + y = 7$ y $x + y = 4$: restando, $x = 3$, y entonces $y = 1$</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>En una feria, $2$ jugos y $1$ sándwich cuestan $\$3.500$, y $1$ jugo y $1$ sándwich cuestan $\$2.500$. Al restar, un jugo cuesta $\$1.000$ y un sándwich $\$1.500$.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">La eliminación de Gauss, que se enseña en la universidad, es una versión sistemática de este método.</span><span class="fa" hidden>Con tres incógnitas el método es el mismo: se eliminan incógnitas paso a paso.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L9">← Sistemas de ecuaciones: igualación y sustitución</a><a class="nv" href="#L11">Homotecia: concepto, propiedades y teorema de Tales →</a></div>
-    </article>
-
-    <article class="lesson" id="L11" data-unidad="3" hidden>
-      <div class="meta-bar"><span>Unidad 3 · Geometría</span><span>Tema 11 de 18 · OA 8 · OA 9</span></div>
-      <h1>Homotecia: concepto, propiedades y teorema de Tales</h1>
-      <p class="intro">La homotecia agranda o reduce una figura sin cambiar su forma, como hace una fotocopiadora o un proyector.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">Representación simbólica · Homotecia desde centro O</div><pre class="arte-pre">     O *-----------* P-----------* P'
-       |&lt;--- OP ---&gt;|&lt;-- k*OP --&gt;|</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Definición.</b> Una homotecia de centro $O$ y razón $k$ transforma cada punto $P$ en un punto $P'$ alineado con $O$ y $P$, con $OP' = k \cdot OP$.</li>
-        <li><b>Razón.</b> Si $|k| &gt; 1$ la figura se amplía y si $|k| &lt; 1$ se reduce. Con $k &gt; 0$ la imagen queda al mismo lado de $O$ y con $k &lt; 0$, al lado opuesto.</li>
-        <li><b>Propiedades.</b> La imagen es semejante a la figura original: los ángulos se conservan, los lados correspondientes son paralelos y sus longitudes quedan multiplicadas por $|k|$. El área queda multiplicada por $k^2$.</li>
-        <li><b>Teorema de Tales.</b> Si dos rectas son cortadas por rectas paralelas, los segmentos que se determinan en ellas son proporcionales.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">Con centro $O$ y $k = 2$, un segmento de $3\text{ cm}$ se transforma en uno de $6\text{ cm}$</div>
-        <div class="ej-item">Un cuadrado de lado $4\text{ cm}$ con $k = \frac{1}{2}$ da uno de lado $2\text{ cm}$</div>
-        <div class="ej-item">Con $k = 3$, un área de $5\text{ cm}^2$ pasa a $45\text{ cm}^2$</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Un proyector amplía una diapositiva con $k = 20$. Un segmento de $2\text{ cm}$ en la diapositiva mide $40\text{ cm}$ en la pantalla.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Se cuenta que Tales de Mileto midió la altura de una pirámide comparando su sombra con la de una vara.</span><span class="fa" hidden>Una cámara fotográfica forma imágenes reducidas e invertidas, algo parecido a una homotecia de razón negativa.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L10">← Sistemas de ecuaciones: método de reducción</a><a class="nv" href="#L12">Homotecia vectorial →</a></div>
-    </article>
-
-    <article class="lesson" id="L12" data-unidad="3" hidden>
-      <div class="meta-bar"><span>Unidad 3 · Geometría</span><span>Tema 12 de 18 · OA 11</span></div>
-      <h1>Homotecia vectorial</h1>
-      <p class="intro">La homotecia se puede describir con vectores: multiplicar un vector por un número cambia su tamaño y, si el número es negativo, también su sentido.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">Representación simbólica · k * v = (k*a, k*b)</div><pre class="arte-pre">v = (2, 1)      ---&gt;   2*v = (4, 2)   (mismo sentido)
-v = (2, 1)      ---&gt;  -1*v = (-2,-1)  (sentido opuesto)</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Producto por un escalar.</b> Si $\vec{v} = (a, b)$ y $k$ es un número, $k \cdot \vec{v} = (ka, kb)$. Su longitud es $|k|$ veces la de $\vec{v}$.</li>
-        <li><b>Centro en el origen.</b> El punto $P(x, y)$ pasa a $P'(kx, ky)$.</li>
-        <li><b>Otro centro.</b> Con centro $C$, $P' = C + k \cdot (P - C)$.</li>
-        <li><b>Sentido.</b> Si $k &gt; 0$ el vector mantiene su sentido y si $k &lt; 0$ lo invierte.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">$3 \cdot (2, -1) = (6, -3)$</div>
-        <div class="ej-item">Con centro el origen y $k = 2$: $A(1, 3)$ pasa a $A'(2, 6)$</div>
-        <div class="ej-item">Con centro $C(1, 1)$ y $k = 2$: $P(3, 2)$ pasa a $P'(5, 3)$</div>
-        <div class="ej-item">Con $k = -1$: $(4, -2)$ pasa a $(-4, 2)$</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>En un mapa cuadriculado una persona se desplaza con el vector $(2, 1)$. Si duplica su desplazamiento, el nuevo vector es $2 \cdot (2, 1) = (4, 2)$.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">La palabra «escalar» viene de «escala»: un escalar cambia la escala de un vector.</span><span class="fa" hidden>Los videojuegos usan productos de vectores por escalares para agrandar o reducir los dibujos en pantalla.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L11">← Homotecia: concepto, propiedades y teorema de Tales</a><a class="nv" href="#L13">Semejanza de figuras y criterios de semejanza de triángulos →</a></div>
-    </article>
-
-    <article class="lesson" id="L13" data-unidad="3" hidden>
-      <div class="meta-bar"><span>Unidad 3 · Geometría</span><span>Tema 13 de 18 · OA 10</span></div>
-      <h1>Semejanza de figuras y criterios de semejanza de triángulos</h1>
-      <p class="intro">Dos figuras son semejantes si tienen la misma forma, aunque distinto tamaño. Los planos y los modelos a escala son ejemplos de semejanza.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">Representación simbólica · Semejanza con razón k</div><pre class="arte-pre">   /\                    /\
-  /  \    k = 2         /  \
- /____\  =======&gt;    /______\
-  3,4,5              6,8,10</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Semejanza.</b> Dos figuras son semejantes si sus ángulos correspondientes son iguales y sus lados correspondientes son proporcionales. La razón de semejanza es $k = \frac{\text{lado de una}}{\text{lado correspondiente de la otra}}$.</li>
-        <li><b>Perímetros y áreas.</b> Los perímetros están en razón $k$ y las áreas están en razón $k^2$.</li>
-        <li><b>Criterio AA.</b> Dos triángulos con dos ángulos iguales son semejantes.</li>
-        <li><b>Criterio LAL.</b> Dos triángulos con dos lados proporcionales y el ángulo entre ellos igual son semejantes.</li>
-        <li><b>Criterio LLL.</b> Dos triángulos con los tres lados proporcionales son semejantes.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">Triángulos de lados $3, 4, 5$ y $6, 8, 10$: semejantes por LLL, con $k = 2$</div>
-        <div class="ej-item">Con $k = 3$, el perímetro se triplica y el área se multiplica por $9$</div>
-        <div class="ej-item">Escala $1 : 50$: $4\text{ cm}$ en el plano son $200\text{ cm}$ en la realidad</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Un edificio proyecta una sombra de $30\text{ m}$ y, a la misma hora, un poste de $2\text{ m}$ proyecta una sombra de $3\text{ m}$. Por semejanza, el edificio mide $30 \cdot \frac{2}{3} = 20\text{ m}$.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Eratóstenes calculó el tamaño de la Tierra, hace más de $2.000$ años, usando sombras y semejanza de triángulos.</span><span class="fa" hidden>Dos círculos cualesquiera son semejantes, y la razón entre sus perímetros es la razón entre sus radios.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L12">← Homotecia vectorial</a><a class="nv" href="#L14">Teorema de Euclides →</a></div>
-    </article>
-
-    <article class="lesson" id="L14" data-unidad="3" hidden>
-      <div class="meta-bar"><span>Unidad 3 · Geometría</span><span>Tema 14 de 18 · OA 10</span></div>
-      <h1>Teorema de Euclides</h1>
-      <p class="intro">En un triángulo rectángulo, la altura sobre la hipotenusa lo divide en dos triángulos semejantes al original. De esa semejanza se obtienen los teoremas de Euclides.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">Representación simbólica · h^2 = p * q  y  a^2 = p * c</div><pre class="arte-pre">        |\
-        | \
-   a    |  \  b
-        |h  \
-        +----+-------
-        | p  |   q   |
-        |&lt;--- c ----&gt;|</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Elementos.</b> En un triángulo rectángulo de catetos $a$ y $b$ e hipotenusa $c$, la altura $h$ sobre la hipotenusa la divide en $p$ (junto al cateto $a$) y $q$ (junto al cateto $b$), con $p + q = c$.</li>
-        <li><b>Teorema de la altura.</b> $$h^2 = p \cdot q$$</li>
-        <li><b>Teorema del cateto.</b> $$a^2 = p \cdot c \quad \text{y} \quad b^2 = q \cdot c$$</li>
-        <li><b>Relación con Pitágoras.</b> Al sumar los dos teoremas del cateto se obtiene $a^2 + b^2 = c \cdot (p + q) = c^2$.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">Si $p = 4$ y $q = 9$: $h^2 = 36$, así que $h = 6$</div>
-        <div class="ej-item">Con $c = 10$ y $p = 4$: $a^2 = 4 \cdot 10 = 40$, así que $a = \sqrt{40}$</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>En un letrero con forma de triángulo rectángulo, la altura sobre la hipotenusa la divide en $4\text{ dm}$ y $9\text{ dm}$. La altura mide $\sqrt{4 \cdot 9} = 6\text{ dm}$.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Euclides escribió <em>Los Elementos</em>, un libro de geometría que se usó como texto de estudio durante más de $2.000$ años.</span><span class="fa" hidden>La altura sobre la hipotenusa es la media geométrica de los dos segmentos en que la divide.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L13">← Semejanza de figuras y criterios de semejanza de triángulos</a><a class="nv" href="#L15">Registro de distribuciones: tablas de doble entrada y nube de puntos →</a></div>
-    </article>
-
-    <article class="lesson" id="L15" data-unidad="4" hidden>
-      <div class="meta-bar"><span>Unidad 4 · Probabilidad y estadística</span><span>Tema 15 de 18 · OA 12</span></div>
-      <h1>Registro de distribuciones: tablas de doble entrada y nube de puntos</h1>
-      <p class="intro">Cuando se estudian dos características de una misma población, como la estatura y el peso, los datos se organizan en tablas de doble entrada o en una nube de puntos.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">Representación simbólica · Nube de puntos (x, y)</div><pre class="arte-pre">  Y ^              *
-    |            *
-    |          *
-    |        *
-    |      *
-  0 +--------------&gt; X</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Tabla de doble entrada.</b> Muestra la frecuencia de cada combinación de las dos características. Los totales de cada fila y de cada columna se llaman frecuencias marginales.</li>
-        <li><b>Nube de puntos.</b> Cada dato se dibuja como un punto $(x, y)$ del plano cartesiano, con $x$ e $y$ las dos características.</li>
-        <li><b>Lectura.</b> Si los puntos suben de izquierda a derecha, al aumentar una característica tiende a aumentar la otra. Si bajan, tiende a disminuir.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">De $40$ estudiantes, $12$ son mujeres que viajan en bus: su frecuencia relativa es $\frac{12}{40} = 0,3$</div>
-        <div class="ej-item">Los puntos $(1, 2)$, $(2, 4)$ y $(3, 6)$ suben de izquierda a derecha</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Un profesor anota las horas de estudio y la nota de cada estudiante. En la nube de puntos, la mayoría de los puntos sube, así que con más horas de estudio la nota tiende a ser mayor.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Que dos variables vayan juntas no significa que una cause la otra: el consumo de helados y los ahogamientos suben en verano, pero ninguno causa al otro.</span><span class="fa" hidden>Francis Galton usó nubes de puntos en el siglo XIX para estudiar la estatura de padres e hijos.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L14">← Teorema de Euclides</a><a class="nv" href="#L16">Comparación de dos poblaciones →</a></div>
-    </article>
-
-    <article class="lesson" id="L16" data-unidad="4" hidden>
-      <div class="meta-bar"><span>Unidad 4 · Probabilidad y estadística</span><span>Tema 16 de 18 · OA 13</span></div>
-      <h1>Comparación de dos poblaciones</h1>
-      <p class="intro">Para comparar dos poblaciones se dibujan sus datos en un mismo plano, con un color distinto para cada una.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">Representación simbólica · Separación de dos grupos</div><pre class="arte-pre">  Y ^         /    # #
-    |        /    #   #
-    |       /    # #
-    |  o o /
-    | o   /
-  0 +----/-------------&gt; X
-      grupo "o"   grupo "#"</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Nube en dos colores.</b> Cada población se dibuja con un color y se observan juntas las dos características.</li>
-        <li><b>Recta separadora.</b> Se traza una recta, de manera intuitiva, que separe lo mejor posible las dos nubes.</li>
-        <li><b>Interpretación.</b> Si las nubes se separan bien, las poblaciones se diferencian en esas características. Si se mezclan, se parecen.</li>
-        <li><b>Cuidado.</b> Una recta no siempre separa sin errores: pueden quedar algunos puntos del lado equivocado.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">Dos especies de flores graficadas por largo y ancho del pétalo forman dos nubes que una recta puede separar</div>
-        <div class="ej-item">Si las nubes de dos grupos se superponen casi por completo, los grupos se parecen</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Un entrenador grafica la estatura y el peso de jugadores de básquetbol y de gimnastas. Las dos nubes quedan en zonas distintas y una recta las separa.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Los programas que reconocen correos no deseados usan la idea de separar dos nubes de puntos con una recta u otra curva.</span><span class="fa" hidden>Un famoso conjunto de datos de flores, llamado iris, lo usó el estadístico Ronald Fisher en 1936 para distinguir tres especies.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L15">← Registro de distribuciones: tablas de doble entrada y nube de puntos</a><a class="nv" href="#L17">Unión e intersección de eventos y regla aditiva →</a></div>
-    </article>
-
-    <article class="lesson" id="L17" data-unidad="4" hidden>
-      <div class="meta-bar"><span>Unidad 4 · Probabilidad y estadística</span><span>Tema 17 de 18 · OA 14</span></div>
-      <h1>Unión e intersección de eventos y regla aditiva</h1>
-      <p class="intro">Un evento es un conjunto de resultados posibles de un experimento. Los eventos se pueden combinar para estudiar cuándo ocurre uno u otro, o ambos a la vez.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">Representación simbólica · Unión e intersección</div><pre class="arte-pre">    (   A   ) (   B   )
-   (     ( A n B )     )   A u B = todo lo cubierto
-    (       ) (       )    A n B = centro comun</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Unión.</b> $A \cup B$ es el evento «ocurre $A$ o $B$ (o ambos)».</li>
-        <li><b>Intersección.</b> $A \cap B$ es el evento «ocurren $A$ y $B$ a la vez».</li>
-        <li><b>Regla aditiva.</b> $$P(A \cup B) = P(A) + P(B) - P(A \cap B)$$</li>
-        <li><b>Eventos mutuamente excluyentes.</b> Si $A$ y $B$ no pueden ocurrir a la vez, $P(A \cap B) = 0$ y $P(A \cup B) = P(A) + P(B)$.</li>
-        <li><b>Complemento.</b> $P(\text{no } A) = 1 - P(A)$.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">Dado: $A = \text{par}$ y $B = \text{múltiplo de } 3$. $P(A \cup B) = \frac{3}{6} + \frac{2}{6} - \frac{1}{6} = \frac{4}{6} = \frac{2}{3}$</div>
-        <div class="ej-item">Con $P(A) = 0,3$ y $P(B) = 0,5$ excluyentes: $P(A \cup B) = 0,8$</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>En un curso, el $60\%$ practica fútbol, el $30\%$ practica vóleibol y el $10\%$ practica ambos. Practica alguno de los dos el $60 + 30 - 10 = 80\%$.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">La regla aditiva resta la intersección porque, si no, se contaría dos veces lo que está en los dos eventos.</span><span class="fa" hidden>La teoría de la probabilidad nació en el siglo XVII, cuando Pascal y Fermat estudiaron juegos de azar.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L16">← Comparación de dos poblaciones</a><a class="nv" href="#L18">Regla multiplicativa de la probabilidad →</a></div>
-    </article>
-
-    <article class="lesson" id="L18" data-unidad="4" hidden>
-      <div class="meta-bar"><span>Unidad 4 · Probabilidad y estadística</span><span>Tema 18 de 18 · OA 14</span></div>
-      <h1>Regla multiplicativa de la probabilidad</h1>
-      <p class="intro">La regla multiplicativa calcula la probabilidad de que ocurran dos eventos, uno después del otro.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">Representación simbólica · Ramas sucesivas</div><pre class="arte-pre">Paso 1: P(A)  ---&gt;  Paso 2: P(B | A)
-P(A n B) = P(A) * P(B | A)</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Eventos independientes.</b> El resultado de uno no afecta al otro: $P(A \cap B) = P(A) \cdot P(B)$.</li>
-        <li><b>Eventos dependientes.</b> $P(A \cap B) = P(A) \cdot P(B \mid A)$, donde $P(B \mid A)$ es la probabilidad de $B$ sabiendo que ya ocurrió $A$.</li>
-        <li><b>Sin reposición.</b> Al sacar objetos sin devolverlos, los eventos son dependientes.</li>
-        <li><b>Combinación de reglas.</b> Cuando hay varios caminos, se multiplica a lo largo de cada camino y se suma entre los caminos.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos</div><div class="ej-grid">
-        <div class="ej-item">Dos monedas: $P(\text{cara y cara}) = \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$</div>
-        <div class="ej-item">Urna con $3$ bolitas blancas y $2$ negras, sin reposición: $P(\text{blanca y blanca}) = \frac{3}{5} \cdot \frac{2}{4} = \frac{3}{10}$</div>
-        <div class="ej-item">Con reposición: $P(\text{blanca y blanca}) = \frac{3}{5} \cdot \frac{3}{5} = \frac{9}{25}$</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>La probabilidad de que llueva el sábado es $0,3$ y la de que llueva el domingo es $0,5$, de forma independiente. Llueve ambos días con probabilidad $0,3 \cdot 0,5 = 0,15$.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">En un grupo de $23$ personas, la probabilidad de que dos cumplan años el mismo día supera el $50\%$. Es la paradoja del cumpleaños.</span><span class="fa" hidden>Obtener $10$ caras seguidas al lanzar una moneda tiene probabilidad $\frac{1}{1.024}$.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L17">← Unión e intersección de eventos y regla aditiva</a><span></span></div>
-    </article>
-
-  </main>
+<aside class="side" aria-label="Contenidos de 1° medio">
+<details class="u-grupo" data-u="1"><summary class="u-summary"><span class="u-izq"><span class="u-num">1</span><span>Unidad 1 · Números</span></span><span class="u-flecha">▼</span></summary><div class="u-lista">
+<a class="sl" href="#L1"><i></i><span>Números racionales: conjunto, adición y sustracción</span></a>
+<a class="sl" href="#L2"><i></i><span>Multiplicación, división y operaciones combinadas</span></a>
+<a class="sl" href="#L3"><i></i><span>Potencias de base y exponente entero</span></a>
+<a class="sl" href="#L4"><i></i><span>Multiplicación y división de potencias</span></a>
+<a class="sl" href="#L5"><i></i><span>Crecimiento y decrecimiento exponencial</span></a>
+</div></details>
+<details class="u-grupo" data-u="2"><summary class="u-summary"><span class="u-izq"><span class="u-num">2</span><span>Unidad 2 · Álgebra y funciones</span></span><span class="u-flecha">▼</span></summary><div class="u-lista">
+<a class="sl" href="#L6"><i></i><span>Cuadrado y cubo de un binomio</span></a>
+<a class="sl" href="#L7"><i></i><span>Suma por diferencia y producto de binomios con un término común</span></a>
+<a class="sl" href="#L8"><i></i><span>Ecuación lineal con dos incógnitas y sistemas: método gráfico</span></a>
+<a class="sl" href="#L9"><i></i><span>Sistemas de ecuaciones: igualación y sustitución</span></a>
+<a class="sl" href="#L10"><i></i><span>Sistemas de ecuaciones: método de reducción</span></a>
+</div></details>
+<details class="u-grupo" data-u="3"><summary class="u-summary"><span class="u-izq"><span class="u-num">3</span><span>Unidad 3 · Geometría</span></span><span class="u-flecha">▼</span></summary><div class="u-lista">
+<a class="sl" href="#L11"><i></i><span>Homotecia: concepto, propiedades y teorema de Tales</span></a>
+<a class="sl" href="#L12"><i></i><span>Homotecia vectorial</span></a>
+<a class="sl" href="#L13"><i></i><span>Semejanza de figuras y criterios de semejanza de triángulos</span></a>
+<a class="sl" href="#L14"><i></i><span>Teorema de Euclides</span></a>
+</div></details>
+<details class="u-grupo" data-u="4"><summary class="u-summary"><span class="u-izq"><span class="u-num">4</span><span>Unidad 4 · Probabilidad y estadística</span></span><span class="u-flecha">▼</span></summary><div class="u-lista">
+<a class="sl" href="#L15"><i></i><span>Registro de distribuciones: tablas de doble entrada y nube de puntos</span></a>
+<a class="sl" href="#L16"><i></i><span>Comparación de dos poblaciones</span></a>
+<a class="sl" href="#L17"><i></i><span>Unión e intersección de eventos y regla aditiva</span></a>
+<a class="sl" href="#L18"><i></i><span>Regla multiplicativa de la probabilidad</span></a>
+</div></details>
+</aside>
+<main id="contenido">
+<article class="lesson" id="L1" data-u="1" hidden>
+<div class="meta-bar"><span>Unidad 1 · Números</span><span>Tema 1 de 18 · OA 1</span></div>
+<h1>Números racionales: conjunto, adición y sustracción</h1>
+<p class="intro">Los números racionales ($\mathbb{Q}$) son los que se pueden escribir como fracción $\frac{a}{b}$, con $a$ y $b$ enteros y $b \neq 0$. Incluyen a los enteros, a las fracciones y a los decimales finitos o periódicos.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Conjunto $\mathbb{Q}$</span><span class="chip">Densidad</span><span class="chip">Comparación</span><span class="chip">Adición y sustracción</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L1-def" data-sec><b>01</b>Definiciones</a><a href="#L1-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L1-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L1-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Conjunto $\mathbb{Q}$</dt><dd>$\mathbb{Q}=\left\{\frac{a}{b}: a, b\in\mathbb{Z},\ b\neq0\right\}$. Contiene a $\mathbb{N}$ y a $\mathbb{Z}$.</dd></div>
+<div class="def"><dt>Densidad</dt><dd>Entre dos racionales siempre hay otro: por ejemplo, su promedio $\frac{p+q}{2}$.</dd></div>
+<div class="def"><dt>Comparación</dt><dd>Con $b, d\gt 0$: $\frac{a}{b}\lt \frac{c}{d}\iff a\cdot d\lt b\cdot c$.</dd></div>
+<div class="def"><dt>Adición y sustracción</dt><dd>$\frac{a}{b}\pm\frac{c}{d}=\frac{ad\pm bc}{bd}$, o usando el m.c.m. de los denominadores.</dd></div>
+</dl></section>
+<section class="sec" id="L1-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Ordena de menor a mayor: $\frac{3}{5}$, $\frac{5}{8}$, $0{,}58$.</p><ol class="pasos"><li>Decimales: $\frac{3}{5}=0{,}6$; $\frac{5}{8}=0{,}625$.</li><li>$0{,}58\lt 0{,}6\lt 0{,}625$.</li></ol><div class="ej-res"><b>Respuesta:</b> $0{,}58\lt \frac{3}{5}\lt \frac{5}{8}$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Calcula $-\frac{7}{12}+\frac{5}{8}-\frac{1}{6}$.</p><ol class="pasos"><li>m.c.m.$(12, 8, 6)=24$.</li><li>$-\frac{14}{24}+\frac{15}{24}-\frac{4}{24}=-\frac{3}{24}$.</li><li>$=-\frac{1}{8}$.</li></ol><div class="ej-res"><b>Respuesta:</b> $-\frac{1}{8}$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">Encuentra un racional entre $\frac{2}{3}$ y $\frac{3}{4}$.</p><ol class="pasos"><li>Promedio: $\frac{1}{2}\left(\frac{8}{12}+\frac{9}{12}\right)=\frac{17}{24}$.</li><li>Verificación: $\frac{16}{24}\lt \frac{17}{24}\lt \frac{18}{24}$.</li></ol><div class="ej-res"><b>Respuesta:</b> $\frac{17}{24}$ (hay infinitos)</div></div>
+</section>
+<section class="sec pp" id="L1-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>1</b><div>¿Cuál es mayor?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\frac{4}{7}$</div></button><button type="button"><span>B</span><div>$\frac{5}{9}$</div></button><button type="button"><span>C</span><div>$\frac{1}{2}$</div></button><button type="button"><span>D</span><div>$0{,}55$</div></button></div><div class="pq-sol" hidden>$\frac{4}{7}\approx0{,}571$; $\frac{5}{9}\approx0{,}556$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>2</b><div>$\frac{3}{4}-\frac{5}{6}=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$-\frac{1}{12}$</div></button><button type="button"><span>B</span><div>$\frac{1}{12}$</div></button><button type="button"><span>C</span><div>$-\frac{2}{2}$</div></button><button type="button"><span>D</span><div>$-\frac{1}{6}$</div></button></div><div class="pq-sol" hidden>$\frac{9}{12}-\frac{10}{12}=-\frac{1}{12}$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>3</b><div>¿Qué número está entre $\frac{1}{3}$ y $\frac{1}{2}$?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\frac{1}{4}$</div></button><button type="button"><span>B</span><div>$\frac{2}{5}$</div></button><button type="button"><span>C</span><div>$\frac{3}{5}$</div></button><button type="button"><span>D</span><div>$\frac{1}{6}$</div></button></div><div class="pq-sol" hidden>$0{,}333\lt 0{,}4\lt 0{,}5$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>4</b><div>$2-\left(\frac{1}{2}-\frac{1}{3}\right)=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\frac{11}{6}$</div></button><button type="button"><span>B</span><div>$\frac{13}{6}$</div></button><button type="button"><span>C</span><div>$\frac{7}{6}$</div></button><button type="button"><span>D</span><div>$\frac{5}{6}$</div></button></div><div class="pq-sol" hidden>$\frac{1}{2}-\frac{1}{3}=\frac{1}{6}$; $2-\frac{1}{6}=\frac{11}{6}$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>5</b><div>Juan leyó $\frac{2}{5}$ de un libro el lunes y $\frac{1}{3}$ el martes. ¿Qué fracción le falta?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\frac{11}{15}$</div></button><button type="button"><span>B</span><div>$\frac{4}{15}$</div></button><button type="button"><span>C</span><div>$\frac{3}{8}$</div></button><button type="button"><span>D</span><div>$\frac{1}{5}$</div></button></div><div class="pq-sol" hidden>Leyó $\frac{6}{15}+\frac{5}{15}=\frac{11}{15}$; falta $\frac{4}{15}$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> Entre dos números racionales cualesquiera siempre hay otro racional, así que hay infinitos entre ellos.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> ordenar y operar racionales es contenido base del eje Números de la PAES M1.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><span></span><a class="nv" href="#L2">Multiplicación, división y operaciones combinadas →</a></div></article>
+<article class="lesson" id="L2" data-u="1" hidden>
+<div class="meta-bar"><span>Unidad 1 · Números</span><span>Tema 2 de 18 · OA 1</span></div>
+<h1>Multiplicación, división y operaciones combinadas</h1>
+<p class="intro">La multiplicación y la división de racionales se hacen con fracciones. Al combinar varias operaciones hay que respetar su prioridad.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Multiplicación</span><span class="chip">Inverso multiplicativo</span><span class="chip">División</span><span class="chip">Operaciones combinadas</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L2-def" data-sec><b>01</b>Definiciones</a><a href="#L2-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L2-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L2-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Multiplicación</dt><dd>$\frac{a}{b}\cdot\frac{c}{d}=\frac{a\cdot c}{b\cdot d}$. Conviene simplificar en cruz antes de multiplicar.</dd></div>
+<div class="def"><dt>Inverso multiplicativo</dt><dd>El inverso de $\frac{a}{b}$ (con $a\neq0$) es $\frac{b}{a}$, porque su producto es $1$.</dd></div>
+<div class="def"><dt>División</dt><dd>$\frac{a}{b}:\frac{c}{d}=\frac{a}{b}\cdot\frac{d}{c}$.</dd></div>
+<div class="def"><dt>Operaciones combinadas</dt><dd>Paréntesis $\to$ potencias $\to$ multiplicación/división $\to$ adición/sustracción.</dd></div>
+</dl></section>
+<section class="sec" id="L2-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Calcula $\frac{14}{15}\cdot\frac{25}{21}$.</p><ol class="pasos"><li>Simplificamos en cruz: $14$ con $21$ (÷7) y $25$ con $15$ (÷5).</li><li>$\frac{2}{3}\cdot\frac{5}{3}=\frac{10}{9}$.</li></ol><div class="ej-res"><b>Respuesta:</b> $\frac{10}{9}$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Calcula $\left(\frac{1}{2}+\frac{1}{3}\right):\left(1-\frac{1}{6}\right)$.</p><ol class="pasos"><li>$\frac{1}{2}+\frac{1}{3}=\frac{5}{6}$.</li><li>$1-\frac{1}{6}=\frac{5}{6}$.</li><li>$\frac{5}{6}:\frac{5}{6}=1$.</li></ol><div class="ej-res"><b>Respuesta:</b> $1$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">¿Cuántas botellas de $\frac{3}{4}$ L se llenan con $12$ L de jugo?</p><ol class="pasos"><li>$12:\frac{3}{4}=12\cdot\frac{4}{3}$.</li><li>$=16$.</li></ol><div class="ej-res"><b>Respuesta:</b> $16$ botellas</div></div>
+</section>
+<section class="sec pp" id="L2-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>1</b><div>$-\frac{6}{7}\cdot\frac{14}{9}=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$-\frac{4}{3}$</div></button><button type="button"><span>B</span><div>$\frac{4}{3}$</div></button><button type="button"><span>C</span><div>$-\frac{12}{7}$</div></button><button type="button"><span>D</span><div>$-\frac{3}{4}$</div></button></div><div class="pq-sol" hidden>$-\frac{6\cdot14}{7\cdot9}=-\frac{84}{63}=-\frac{4}{3}$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>2</b><div>El inverso multiplicativo de $-\frac{2}{5}$ es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\frac{2}{5}$</div></button><button type="button"><span>B</span><div>$-\frac{5}{2}$</div></button><button type="button"><span>C</span><div>$\frac{5}{2}$</div></button><button type="button"><span>D</span><div>$-\frac{2}{5}$</div></button></div><div class="pq-sol" hidden>$-\frac{2}{5}\cdot\left(-\frac{5}{2}\right)=1$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>3</b><div>$\frac{3}{8}:\frac{9}{4}=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\frac{27}{32}$</div></button><button type="button"><span>B</span><div>$\frac{1}{6}$</div></button><button type="button"><span>C</span><div>$6$</div></button><button type="button"><span>D</span><div>$\frac{2}{3}$</div></button></div><div class="pq-sol" hidden>$\frac{3}{8}\cdot\frac{4}{9}=\frac{12}{72}=\frac{1}{6}$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>4</b><div>$\frac{1}{2}+\frac{1}{2}\cdot\frac{1}{2}=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\frac{1}{2}$</div></button><button type="button"><span>B</span><div>$\frac{3}{4}$</div></button><button type="button"><span>C</span><div>$1$</div></button><button type="button"><span>D</span><div>$\frac{1}{4}$</div></button></div><div class="pq-sol" hidden>Primero el producto: $\frac{1}{2}+\frac{1}{4}=\frac{3}{4}$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>5</b><div>Una cinta de $\frac{9}{2}$ m se corta en trozos de $\frac{3}{8}$ m. ¿Cuántos trozos salen?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$12$</div></button><button type="button"><span>B</span><div>$27$</div></button><button type="button"><span>C</span><div>$16$</div></button><button type="button"><span>D</span><div>$6$</div></button></div><div class="pq-sol" hidden>$\frac{9}{2}\cdot\frac{8}{3}=12$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> Dividir por $\frac{1}{2}$ es lo mismo que multiplicar por $2$: por eso en $1$ caben dos mitades.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> las operaciones combinadas con fracciones son frecuentes en las primeras preguntas de la PAES M1.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L1">← Números racionales: conjunto, adición y sustracción</a><a class="nv" href="#L3">Potencias de base y exponente entero →</a></div></article>
+<article class="lesson" id="L3" data-u="1" hidden>
+<div class="meta-bar"><span>Unidad 1 · Números</span><span>Tema 3 de 18 · OA 2</span></div>
+<h1>Potencias de base y exponente entero</h1>
+<p class="intro">Una potencia es una multiplicación repetida. Cuando el exponente es un número entero, incluso cero o negativo, la definición se amplía y la base puede ser un entero o un racional.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Exponente negativo</span><span class="chip">Exponente cero</span><span class="chip">Base racional</span><span class="chip">Notación científica</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L3-def" data-sec><b>01</b>Definiciones</a><a href="#L3-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L3-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L3-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Exponente negativo</dt><dd>$a^{-n}=\frac{1}{a^n}$ y $\left(\frac{a}{b}\right)^{-n}=\left(\frac{b}{a}\right)^n$, con $a, b\neq0$.</dd></div>
+<div class="def"><dt>Exponente cero</dt><dd>$a^0=1$ para todo $a\neq0$.</dd></div>
+<div class="def"><dt>Base racional</dt><dd>$\left(\frac{a}{b}\right)^n=\frac{a^n}{b^n}$.</dd></div>
+<div class="def"><dt>Notación científica</dt><dd>$a\cdot10^n$ con $1\le|a|\lt 10$ y $n\in\mathbb{Z}$: $0{,}00052=5{,}2\cdot10^{-4}$.</dd></div>
+</dl></section>
+<section class="sec" id="L3-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Calcula $2^{-3}+\left(\frac{2}{3}\right)^{-2}$.</p><ol class="pasos"><li>$2^{-3}=\frac{1}{8}$.</li><li>$\left(\frac{2}{3}\right)^{-2}=\left(\frac{3}{2}\right)^2=\frac{9}{4}$.</li><li>$\frac{1}{8}+\frac{18}{8}=\frac{19}{8}$.</li></ol><div class="ej-res"><b>Respuesta:</b> $\frac{19}{8}$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Escribe en notación científica $0{,}000037$ y $45.000.000$.</p><ol class="pasos"><li>$0{,}000037=3{,}7\cdot10^{-5}$ (la coma se mueve 5 lugares a la derecha).</li><li>$45.000.000=4{,}5\cdot10^{7}$.</li></ol><div class="ej-res"><b>Respuesta:</b> $3{,}7\cdot10^{-5}$ y $4{,}5\cdot10^{7}$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">Calcula $\left(-\frac{1}{2}\right)^{-3}$.</p><ol class="pasos"><li>$\left(-\frac{1}{2}\right)^{-3}=(-2)^3$.</li><li>$=-8$.</li></ol><div class="ej-res"><b>Respuesta:</b> $-8$</div></div>
+</section>
+<section class="sec pp" id="L3-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>1</b><div>$5^{-2}=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$-25$</div></button><button type="button"><span>B</span><div>$-10$</div></button><button type="button"><span>C</span><div>$\frac{1}{25}$</div></button><button type="button"><span>D</span><div>$\frac{1}{10}$</div></button></div><div class="pq-sol" hidden>$\frac{1}{5^2}=\frac{1}{25}$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>2</b><div>$\left(\frac{3}{4}\right)^{-1}+4^0=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\frac{7}{4}$</div></button><button type="button"><span>B</span><div>$\frac{7}{3}$</div></button><button type="button"><span>C</span><div>$\frac{4}{3}$</div></button><button type="button"><span>D</span><div>$\frac{3}{4}$</div></button></div><div class="pq-sol" hidden>$\frac{4}{3}+1=\frac{7}{3}$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>3</b><div>$0{,}0081$ en notación científica es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$81\cdot10^{-4}$</div></button><button type="button"><span>B</span><div>$8{,}1\cdot10^{-3}$</div></button><button type="button"><span>C</span><div>$8{,}1\cdot10^{3}$</div></button><button type="button"><span>D</span><div>$0{,}81\cdot10^{-2}$</div></button></div><div class="pq-sol" hidden>$1\le8{,}1\lt 10$ y la coma se mueve 3 lugares.</div></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>4</b><div>$(-3)^{-2}=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$9$</div></button><button type="button"><span>B</span><div>$-9$</div></button><button type="button"><span>C</span><div>$\frac{1}{9}$</div></button><button type="button"><span>D</span><div>$-\frac{1}{9}$</div></button></div><div class="pq-sol" hidden>$\frac{1}{(-3)^2}=\frac{1}{9}$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>5</b><div>$(2\cdot10^{3})\cdot(4\cdot10^{-5})=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$8\cdot10^{-2}$</div></button><button type="button"><span>B</span><div>$8\cdot10^{-15}$</div></button><button type="button"><span>C</span><div>$6\cdot10^{-2}$</div></button><button type="button"><span>D</span><div>$8\cdot10^{8}$</div></button></div><div class="pq-sol" hidden>$8\cdot10^{3-5}=8\cdot10^{-2}$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> Un número distinto de $0$ elevado a $0$ vale $1$, porque es la única definición con la que siguen valiendo las propiedades de las potencias.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> la PAES M1 incluye potencias de exponente negativo y notación científica en contextos reales.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L2">← Multiplicación, división y operaciones combinadas</a><a class="nv" href="#L4">Multiplicación y división de potencias →</a></div></article>
+<article class="lesson" id="L4" data-u="1" hidden>
+<div class="meta-bar"><span>Unidad 1 · Números</span><span>Tema 4 de 18 · OA 2</span></div>
+<h1>Multiplicación y división de potencias</h1>
+<p class="intro">Las propiedades de la multiplicación y la división de potencias, que ya conoces con exponentes naturales, siguen valiendo cuando los exponentes son enteros.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Igual base</span><span class="chip">Igual exponente</span><span class="chip">Potencia de potencia</span><span class="chip">Cuidado</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L4-def" data-sec><b>01</b>Definiciones</a><a href="#L4-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L4-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L4-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Igual base</dt><dd>$a^m\cdot a^n=a^{m+n}$ y $a^m:a^n=a^{m-n}$.</dd></div>
+<div class="def"><dt>Igual exponente</dt><dd>$a^n\cdot b^n=(ab)^n$ y $a^n:b^n=\left(\frac{a}{b}\right)^n$.</dd></div>
+<div class="def"><dt>Potencia de potencia</dt><dd>$(a^m)^n=a^{m\cdot n}$.</dd></div>
+<div class="def"><dt>Cuidado</dt><dd>$a^m+a^n$ NO se simplifica sumando exponentes: $2^3+2^3=2\cdot2^3=2^4$.</dd></div>
+</dl></section>
+<section class="sec" id="L4-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Reduce $\dfrac{a^5\cdot a^{-2}}{(a^2)^3}$.</p><ol class="pasos"><li>Numerador: $a^{5-2}=a^3$.</li><li>Denominador: $a^6$.</li><li>$a^{3-6}=a^{-3}=\frac{1}{a^3}$.</li></ol><div class="ej-res"><b>Respuesta:</b> $a^{-3}$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Calcula $4^5\cdot25^5:10^9$.</p><ol class="pasos"><li>Igual exponente: $(4\cdot25)^5=100^5=10^{10}$.</li><li>$10^{10}:10^9=10$.</li></ol><div class="ej-res"><b>Respuesta:</b> $10$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">Simplifica $\dfrac{3^{n+2}-3^n}{8\cdot3^n}$.</p><ol class="pasos"><li>Factor común: $3^n(3^2-1)=8\cdot3^n$.</li><li>$\frac{8\cdot3^n}{8\cdot3^n}=1$.</li></ol><div class="ej-res"><b>Respuesta:</b> $1$</div></div>
+</section>
+<section class="sec pp" id="L4-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>1</b><div>$x^7\cdot x^{-3}:x^2=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$x^2$</div></button><button type="button"><span>B</span><div>$x^{-2}$</div></button><button type="button"><span>C</span><div>$x^{8}$</div></button><button type="button"><span>D</span><div>$x^{12}$</div></button></div><div class="pq-sol" hidden>$x^{7-3-2}=x^2$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>2</b><div>$(2^{-2})^{3}=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$2^{-5}$</div></button><button type="button"><span>B</span><div>$2^{-6}$</div></button><button type="button"><span>C</span><div>$2^{1}$</div></button><button type="button"><span>D</span><div>$2^{6}$</div></button></div><div class="pq-sol" hidden>$2^{-2\cdot3}$.</div></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>3</b><div>$5^4\cdot2^4=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$10^8$</div></button><button type="button"><span>B</span><div>$7^4$</div></button><button type="button"><span>C</span><div>$10^4$</div></button><button type="button"><span>D</span><div>$10^{16}$</div></button></div><div class="pq-sol" hidden>$(5\cdot2)^4=10^4$.</div></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>4</b><div>$2^{10}+2^{10}=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$2^{20}$</div></button><button type="button"><span>B</span><div>$4^{10}$</div></button><button type="button"><span>C</span><div>$2^{11}$</div></button><button type="button"><span>D</span><div>$4^{20}$</div></button></div><div class="pq-sol" hidden>$2\cdot2^{10}=2^{11}$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>5</b><div>$\dfrac{6^3}{2^3}=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$3$</div></button><button type="button"><span>B</span><div>$27$</div></button><button type="button"><span>C</span><div>$4^3$</div></button><button type="button"><span>D</span><div>$3^6$</div></button></div><div class="pq-sol" hidden>$\left(\frac{6}{2}\right)^3=3^3=27$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> En informática, un gibibyte tiene $2^{30}$ bytes, más de mil millones.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> las propiedades de potencias aparecen en la PAES M1 en ítems de reducción y comparación de expresiones.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L3">← Potencias de base y exponente entero</a><a class="nv" href="#L5">Crecimiento y decrecimiento exponencial →</a></div></article>
+<article class="lesson" id="L5" data-u="1" hidden>
+<div class="meta-bar"><span>Unidad 1 · Números</span><span>Tema 5 de 18 · OA 2</span></div>
+<h1>Crecimiento y decrecimiento exponencial</h1>
+<p class="intro">Muchas cantidades cambian multiplicándose por un mismo factor en cada período, como las poblaciones, el dinero con interés o las sustancias que se desintegran.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Crecimiento exponencial</span><span class="chip">Decrecimiento exponencial</span><span class="chip">Porcentaje y factor</span><span class="chip">Interés compuesto</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L5-def" data-sec><b>01</b>Definiciones</a><a href="#L5-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L5-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L5-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Crecimiento exponencial</dt><dd>Una cantidad que se multiplica por un factor $a\gt 1$ en cada período: $C(t)=C_0\cdot a^t$.</dd></div>
+<div class="def"><dt>Decrecimiento exponencial</dt><dd>Factor $0\lt a\lt 1$: $C(t)=C_0\cdot a^t$. Ejemplo: reducirse a la mitad, $a=\frac{1}{2}$.</dd></div>
+<div class="def"><dt>Porcentaje y factor</dt><dd>Aumento de $p\%$ por período: $a=1+\frac{p}{100}$. Disminución de $p\%$: $a=1-\frac{p}{100}$.</dd></div>
+<div class="def"><dt>Interés compuesto</dt><dd>$C_f=C_0(1+i)^n$, con $i$ la tasa por período y $n$ los períodos.</dd></div>
+</dl></section>
+<section class="sec" id="L5-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Una colonia de bacterias se triplica cada hora. Si hay $200$ al inicio, ¿cuántas hay a las $4$ horas?</p><ol class="pasos"><li>$C(t)=200\cdot3^t$.</li><li>$C(4)=200\cdot81=16.200$.</li></ol><div class="ej-res"><b>Respuesta:</b> $16.200$ bacterias</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Un auto de $\$10.000.000$ pierde el $20\%$ de su valor cada año. ¿Cuánto vale a los $2$ años?</p><ol class="pasos"><li>Factor $a=0,8$.</li><li>$10.000.000\cdot0,8^2=10.000.000\cdot0,64$.</li><li>$=6.400.000$.</li></ol><div class="ej-res"><b>Respuesta:</b> $\$6.400.000$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">Se depositan $\$500.000$ al $2\%$ mensual compuesto. ¿Cuánto hay a los $3$ meses?</p><ol class="pasos"><li>$C_f=500.000\cdot1,02^3$.</li><li>$1,02^3=1,061208$.</li><li>$C_f=530.604$.</li></ol><div class="ej-res"><b>Respuesta:</b> $\$530.604$</div></div>
+</section>
+<section class="sec pp" id="L5-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>1</b><div>¿Cuál expresión modela una cantidad inicial $50$ que se duplica cada día?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$50+2t$</div></button><button type="button"><span>B</span><div>$50\cdot2^t$</div></button><button type="button"><span>C</span><div>$2\cdot50^t$</div></button><button type="button"><span>D</span><div>$50\cdot t^2$</div></button></div><div class="pq-sol" hidden>Factor $2$ por período.</div></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>2</b><div>Un medicamento se reduce a la mitad cada $6$ horas. Si se tomaron $400$ mg, ¿cuántos quedan a las $18$ horas?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$200$ mg</div></button><button type="button"><span>B</span><div>$100$ mg</div></button><button type="button"><span>C</span><div>$50$ mg</div></button><button type="button"><span>D</span><div>$25$ mg</div></button></div><div class="pq-sol" hidden>$3$ períodos: $400\cdot\left(\frac{1}{2}\right)^3=50$.</div></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>3</b><div>El factor de un aumento del $5\%$ por período es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$0{,}05$</div></button><button type="button"><span>B</span><div>$1{,}5$</div></button><button type="button"><span>C</span><div>$1{,}05$</div></button><button type="button"><span>D</span><div>$0{,}95$</div></button></div><div class="pq-sol" hidden>$1+0{,}05$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>4</b><div>¿Cuál representa un decrecimiento?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$f(t)=3\cdot1{,}2^t$</div></button><button type="button"><span>B</span><div>$f(t)=100\cdot0{,}9^t$</div></button><button type="button"><span>C</span><div>$f(t)=2^t$</div></button><button type="button"><span>D</span><div>$f(t)=5\cdot\left(\frac{3}{2}\right)^t$</div></button></div><div class="pq-sol" hidden>Factor $0{,}9\lt 1$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>5</b><div>Una población de $1.000$ crece un $10\%$ anual. A los $2$ años es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$1.200$</div></button><button type="button"><span>B</span><div>$1.210$</div></button><button type="button"><span>C</span><div>$1.100$</div></button><button type="button"><span>D</span><div>$1.020$</div></button></div><div class="pq-sol" hidden>$1.000\cdot1{,}1^2=1.210$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> Si un nenúfar duplica su superficie cada día y cubre un lago en $30$ días, el día $29$ lo cubría hasta la mitad.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> el crecimiento exponencial aparece en la PAES M1 como potencias en contexto y en M2 como función exponencial.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L4">← Multiplicación y división de potencias</a><a class="nv" href="#L6">Cuadrado y cubo de un binomio →</a></div></article>
+<article class="lesson" id="L6" data-u="2" hidden>
+<div class="meta-bar"><span>Unidad 2 · Álgebra y funciones</span><span>Tema 6 de 18 · OA 3</span></div>
+<h1>Cuadrado y cubo de un binomio</h1>
+<p class="intro">Los productos notables son multiplicaciones de expresiones algebraicas que siguen un patrón y se pueden desarrollar sin multiplicar término a término.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Cuadrado de binomio</span><span class="chip">Cubo de binomio</span><span class="chip">Interpretación geométrica</span><span class="chip">Error frecuente</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L6-def" data-sec><b>01</b>Definiciones</a><a href="#L6-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L6-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L6-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Cuadrado de binomio</dt><dd>$(a\pm b)^2=a^2\pm2ab+b^2$.</dd></div>
+<div class="def"><dt>Cubo de binomio</dt><dd>$(a\pm b)^3=a^3\pm3a^2b+3ab^2\pm b^3$.</dd></div>
+<div class="def"><dt>Interpretación geométrica</dt><dd>$(a+b)^2$ es el área de un cuadrado de lado $a+b$: dos cuadrados ($a^2$, $b^2$) y dos rectángulos ($ab$).</dd></div>
+<div class="def"><dt>Error frecuente</dt><dd>$(a+b)^2\neq a^2+b^2$: falta el doble producto $2ab$.</dd></div>
+</dl></section>
+<section class="sec" id="L6-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Desarrolla $(3x-5)^2$.</p><ol class="pasos"><li>$(3x)^2-2\cdot3x\cdot5+5^2$.</li><li>$9x^2-30x+25$.</li></ol><div class="ej-res"><b>Respuesta:</b> $9x^2-30x+25$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Desarrolla $(x+2)^3$.</p><ol class="pasos"><li>$x^3+3\cdot x^2\cdot2+3\cdot x\cdot2^2+2^3$.</li><li>$x^3+6x^2+12x+8$.</li></ol><div class="ej-res"><b>Respuesta:</b> $x^3+6x^2+12x+8$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">Calcula $103^2$ mentalmente usando cuadrado de binomio.</p><ol class="pasos"><li>$103^2=(100+3)^2$.</li><li>$=10.000+600+9=10.609$.</li></ol><div class="ej-res"><b>Respuesta:</b> $10.609$</div></div>
+</section>
+<section class="sec pp" id="L6-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>1</b><div>$(x+7)^2=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$x^2+49$</div></button><button type="button"><span>B</span><div>$x^2+7x+49$</div></button><button type="button"><span>C</span><div>$x^2+14x+49$</div></button><button type="button"><span>D</span><div>$x^2+14x+14$</div></button></div><div class="pq-sol" hidden>$x^2+2\cdot7x+49$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>2</b><div>$(2a-b)^2=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$4a^2-b^2$</div></button><button type="button"><span>B</span><div>$4a^2-4ab+b^2$</div></button><button type="button"><span>C</span><div>$2a^2-4ab+b^2$</div></button><button type="button"><span>D</span><div>$4a^2-2ab+b^2$</div></button></div><div class="pq-sol" hidden>$(2a)^2-2(2a)(b)+b^2$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>3</b><div>$(a-1)^3=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$a^3-1$</div></button><button type="button"><span>B</span><div>$a^3-3a^2+3a-1$</div></button><button type="button"><span>C</span><div>$a^3+3a^2-3a-1$</div></button><button type="button"><span>D</span><div>$a^3-3a+1$</div></button></div><div class="pq-sol" hidden>Fórmula del cubo con signos alternados.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>4</b><div>Si $x+y=8$ y $xy=15$, entonces $x^2+y^2=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$34$</div></button><button type="button"><span>B</span><div>$64$</div></button><button type="button"><span>C</span><div>$49$</div></button><button type="button"><span>D</span><div>$94$</div></button></div><div class="pq-sol" hidden>$(x+y)^2=x^2+y^2+2xy\Rightarrow64=x^2+y^2+30$.</div></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>5</b><div>¿Qué término falta para que $x^2+10x+\square$ sea un cuadrado de binomio?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$10$</div></button><button type="button"><span>B</span><div>$20$</div></button><button type="button"><span>C</span><div>$25$</div></button><button type="button"><span>D</span><div>$100$</div></button></div><div class="pq-sol" hidden>$2\cdot x\cdot5=10x$, entonces falta $5^2=25$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> Los griegos demostraban que $(a + b)^2 = a^2 + 2ab + b^2$ dibujando cuadrados, mucho antes de usar letras para las incógnitas.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> los productos notables son una de las herramientas algebraicas más usadas en la PAES M1.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L5">← Crecimiento y decrecimiento exponencial</a><a class="nv" href="#L7">Suma por diferencia y producto de binomios con un término común →</a></div></article>
+<article class="lesson" id="L7" data-u="2" hidden>
+<div class="meta-bar"><span>Unidad 2 · Álgebra y funciones</span><span>Tema 7 de 18 · OA 3</span></div>
+<h1>Suma por diferencia y producto de binomios con un término común</h1>
+<p class="intro">Otros dos productos notables permiten desarrollar y factorizar expresiones con mucha rapidez.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Suma por diferencia</span><span class="chip">Binomios con término común</span><span class="chip">Factorización</span><span class="chip">Uso numérico</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L7-def" data-sec><b>01</b>Definiciones</a><a href="#L7-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L7-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L7-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Suma por diferencia</dt><dd>$(a+b)(a-b)=a^2-b^2$.</dd></div>
+<div class="def"><dt>Binomios con término común</dt><dd>$(x+a)(x+b)=x^2+(a+b)x+ab$.</dd></div>
+<div class="def"><dt>Factorización</dt><dd>Las fórmulas se leen al revés: $x^2-9=(x+3)(x-3)$ y $x^2+5x+6=(x+2)(x+3)$.</dd></div>
+<div class="def"><dt>Uso numérico</dt><dd>$49\cdot51=(50-1)(50+1)=2.500-1=2.499$.</dd></div>
+</dl></section>
+<section class="sec" id="L7-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Desarrolla $(4x+3)(4x-3)$.</p><ol class="pasos"><li>Suma por diferencia: $(4x)^2-3^2$.</li><li>$16x^2-9$.</li></ol><div class="ej-res"><b>Respuesta:</b> $16x^2-9$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Desarrolla $(x-6)(x+2)$.</p><ol class="pasos"><li>$a+b=-6+2=-4$; $ab=-12$.</li><li>$x^2-4x-12$.</li></ol><div class="ej-res"><b>Respuesta:</b> $x^2-4x-12$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">Factoriza $x^2-x-20$.</p><ol class="pasos"><li>Buscamos dos números que sumen $-1$ y multipliquen $-20$: $-5$ y $4$.</li><li>$(x-5)(x+4)$.</li></ol><div class="ej-res"><b>Respuesta:</b> $(x-5)(x+4)$</div></div>
+</section>
+<section class="sec pp" id="L7-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>1</b><div>$(m-5)(m+5)=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$m^2-10$</div></button><button type="button"><span>B</span><div>$m^2-25$</div></button><button type="button"><span>C</span><div>$m^2+25$</div></button><button type="button"><span>D</span><div>$m^2-10m-25$</div></button></div><div class="pq-sol" hidden>$m^2-5^2$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>2</b><div>$(x+4)(x+3)=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$x^2+7x+12$</div></button><button type="button"><span>B</span><div>$x^2+12x+7$</div></button><button type="button"><span>C</span><div>$x^2+12$</div></button><button type="button"><span>D</span><div>$x^2+7x+7$</div></button></div><div class="pq-sol" hidden>$4+3=7$; $4\cdot3=12$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>3</b><div>Al factorizar $x^2-49$ se obtiene:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$(x-7)^2$</div></button><button type="button"><span>B</span><div>$(x+7)(x-7)$</div></button><button type="button"><span>C</span><div>$(x-49)(x+1)$</div></button><button type="button"><span>D</span><div>$x(x-49)$</div></button></div><div class="pq-sol" hidden>Diferencia de cuadrados.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>4</b><div>Al factorizar $x^2+2x-15$ se obtiene:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$(x+5)(x-3)$</div></button><button type="button"><span>B</span><div>$(x-5)(x+3)$</div></button><button type="button"><span>C</span><div>$(x+15)(x-1)$</div></button><button type="button"><span>D</span><div>$(x+3)(x+5)$</div></button></div><div class="pq-sol" hidden>$5+(-3)=2$; $5\cdot(-3)=-15$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>5</b><div>$98\cdot102=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$9.996$</div></button><button type="button"><span>B</span><div>$10.004$</div></button><button type="button"><span>C</span><div>$9.604$</div></button><button type="button"><span>D</span><div>$10.000$</div></button></div><div class="pq-sol" hidden>$(100-2)(100+2)=10.000-4$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> Con la suma por diferencia se puede calcular $99 \cdot 101 = 100^2 - 1 = 9.999$ sin calculadora.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> factorizar con suma por diferencia y trinomios es clave para simplificar expresiones en la PAES M1.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L6">← Cuadrado y cubo de un binomio</a><a class="nv" href="#L8">Ecuación lineal con dos incógnitas y sistemas: método gráfico →</a></div></article>
+<article class="lesson" id="L8" data-u="2" hidden>
+<div class="meta-bar"><span>Unidad 2 · Álgebra y funciones</span><span>Tema 8 de 18 · OA 4 · OA 5</span></div>
+<h1>Ecuación lineal con dos incógnitas y sistemas: método gráfico</h1>
+<p class="intro">Una ecuación lineal con dos incógnitas tiene infinitas soluciones, y cada una es un punto de una recta. Un sistema reúne dos de estas ecuaciones y busca la solución común.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Ecuación lineal con dos incógnitas</span><span class="chip">Sistema de ecuaciones</span><span class="chip">Método gráfico</span><span class="chip">Tipos de solución</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L8-def" data-sec><b>01</b>Definiciones</a><a href="#L8-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L8-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L8-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Ecuación lineal con dos incógnitas</dt><dd>$ax+by=c$. Tiene infinitas soluciones $(x, y)$, que forman una recta en el plano.</dd></div>
+<div class="def"><dt>Sistema de ecuaciones</dt><dd>Dos ecuaciones que deben cumplirse a la vez. Su solución es el punto común a ambas rectas.</dd></div>
+<div class="def"><dt>Método gráfico</dt><dd>Se grafican ambas rectas y se lee el punto de intersección.</dd></div>
+<div class="def"><dt>Tipos de solución</dt><dd>Rectas secantes: solución única. Paralelas: sin solución. Coincidentes: infinitas soluciones.</dd></div>
+</dl></section>
+<section class="sec" id="L8-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Resuelve gráficamente: $x+y=5$ y $x-y=1$.</p><ol class="pasos"><li>Recta 1 pasa por $(0, 5)$ y $(5, 0)$.</li><li>Recta 2 pasa por $(0, -1)$ y $(1, 0)$.</li><li>Se cortan en $(3, 2)$. Verificación: $3+2=5$ y $3-2=1$ ✓.</li></ol><div class="ej-res"><b>Respuesta:</b> $(3, 2)$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">¿Cuántas soluciones tiene el sistema $y=2x+1$, $y=2x-3$?</p><ol class="pasos"><li>Ambas rectas tienen pendiente $2$ y distinto coeficiente de posición.</li><li>Son paralelas: no se cortan.</li></ol><div class="ej-res"><b>Respuesta:</b> No tiene solución.</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">¿Para qué valor de $k$ el sistema $2x+y=4$, $kx+3y=12$ tiene infinitas soluciones?</p><ol class="pasos"><li>Las ecuaciones deben ser proporcionales: $(kx+3y=12)=3\cdot(2x+y=4)$.</li><li>$k=6$.</li></ol><div class="ej-res"><b>Respuesta:</b> $k=6$</div></div>
+</section>
+<section class="sec pp" id="L8-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>1</b><div>¿Cuál par es solución de $2x+3y=12$?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$(3, 2)$</div></button><button type="button"><span>B</span><div>$(2, 3)$</div></button><button type="button"><span>C</span><div>$(6, 1)$</div></button><button type="button"><span>D</span><div>$(1, 4)$</div></button></div><div class="pq-sol" hidden>$6+6=12$ ✓.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>2</b><div>Las rectas $y=3x+2$ e $y=3x-1$ son:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>secantes</div></button><button type="button"><span>B</span><div>paralelas</div></button><button type="button"><span>C</span><div>coincidentes</div></button><button type="button"><span>D</span><div>perpendiculares</div></button></div><div class="pq-sol" hidden>Igual pendiente y distinto coeficiente de posición.</div></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>3</b><div>El sistema $x+y=6$, $2x+2y=12$ tiene:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>una solución</div></button><button type="button"><span>B</span><div>ninguna solución</div></button><button type="button"><span>C</span><div>infinitas soluciones</div></button><button type="button"><span>D</span><div>dos soluciones</div></button></div><div class="pq-sol" hidden>La segunda es el doble de la primera.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>4</b><div>Las rectas $y=x+1$ e $y=-x+5$ se intersectan en:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$(2, 3)$</div></button><button type="button"><span>B</span><div>$(3, 2)$</div></button><button type="button"><span>C</span><div>$(1, 2)$</div></button><button type="button"><span>D</span><div>$(4, 1)$</div></button></div><div class="pq-sol" hidden>$x+1=-x+5\Rightarrow x=2, y=3$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>5</b><div>¿Cuántas soluciones tiene un sistema cuyas rectas tienen distinta pendiente?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>ninguna</div></button><button type="button"><span>B</span><div>exactamente una</div></button><button type="button"><span>C</span><div>dos</div></button><button type="button"><span>D</span><div>infinitas</div></button></div><div class="pq-sol" hidden>Rectas secantes: un único punto común.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> El plano cartesiano se llama así por René Descartes, que unió el álgebra con la geometría.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> la PAES M1 pregunta por la cantidad de soluciones de un sistema y su interpretación gráfica.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L7">← Suma por diferencia y producto de binomios con un término común</a><a class="nv" href="#L9">Sistemas de ecuaciones: igualación y sustitución →</a></div></article>
+<article class="lesson" id="L9" data-u="2" hidden>
+<div class="meta-bar"><span>Unidad 2 · Álgebra y funciones</span><span>Tema 9 de 18 · OA 4</span></div>
+<h1>Sistemas de ecuaciones: igualación y sustitución</h1>
+<p class="intro">Los métodos algebraicos permiten resolver un sistema sin graficarlo y con resultados exactos.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Método de igualación</span><span class="chip">Método de sustitución</span><span class="chip">Comprobación</span><span class="chip">Planteamiento</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L9-def" data-sec><b>01</b>Definiciones</a><a href="#L9-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L9-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L9-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Método de igualación</dt><dd>Se despeja la misma incógnita en ambas ecuaciones y se igualan las expresiones.</dd></div>
+<div class="def"><dt>Método de sustitución</dt><dd>Se despeja una incógnita en una ecuación y se reemplaza en la otra.</dd></div>
+<div class="def"><dt>Comprobación</dt><dd>La solución debe cumplir ambas ecuaciones del sistema.</dd></div>
+<div class="def"><dt>Planteamiento</dt><dd>Identificar las dos incógnitas, escribir dos ecuaciones con los datos y resolver.</dd></div>
+</dl></section>
+<section class="sec" id="L9-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Resuelve por igualación: $y=2x-1$ y $y=-x+8$.</p><ol class="pasos"><li>$2x-1=-x+8$.</li><li>$3x=9\Rightarrow x=3$.</li><li>$y=2\cdot3-1=5$.</li></ol><div class="ej-res"><b>Respuesta:</b> $(3, 5)$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Resuelve por sustitución: $x+2y=7$ y $3x-y=7$.</p><ol class="pasos"><li>De la primera: $x=7-2y$.</li><li>$3(7-2y)-y=7\Rightarrow21-7y=7\Rightarrow y=2$.</li><li>$x=7-4=3$.</li></ol><div class="ej-res"><b>Respuesta:</b> $(3, 2)$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">En una granja hay gallinas y conejos: $20$ cabezas y $56$ patas. ¿Cuántos hay de cada uno?</p><ol class="pasos"><li>$g+c=20$ y $2g+4c=56$.</li><li>$g=20-c\Rightarrow2(20-c)+4c=56\Rightarrow2c=16\Rightarrow c=8$.</li><li>$g=12$.</li></ol><div class="ej-res"><b>Respuesta:</b> $12$ gallinas y $8$ conejos</div></div>
+</section>
+<section class="sec pp" id="L9-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>1</b><div>La solución de $y=x+4$, $y=3x$ es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$(2, 6)$</div></button><button type="button"><span>B</span><div>$(4, 8)$</div></button><button type="button"><span>C</span><div>$(1, 3)$</div></button><button type="button"><span>D</span><div>$(6, 2)$</div></button></div><div class="pq-sol" hidden>$x+4=3x\Rightarrow x=2$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>2</b><div>La solución de $x-y=1$, $x+y=9$ es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$(5, 4)$</div></button><button type="button"><span>B</span><div>$(4, 5)$</div></button><button type="button"><span>C</span><div>$(6, 3)$</div></button><button type="button"><span>D</span><div>$(8, 1)$</div></button></div><div class="pq-sol" hidden>Sumando: $2x=10$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>3</b><div>Si $2x+y=10$ e $y=x+1$, entonces $x=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$1$</div></button><button type="button"><span>B</span><div>$3$</div></button><button type="button"><span>C</span><div>$4$</div></button><button type="button"><span>D</span><div>$9$</div></button></div><div class="pq-sol" hidden>$2x+x+1=10\Rightarrow x=3$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>4</b><div>Dos números suman $45$ y su diferencia es $11$. El mayor es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$17$</div></button><button type="button"><span>B</span><div>$28$</div></button><button type="button"><span>C</span><div>$34$</div></button><button type="button"><span>D</span><div>$23$</div></button></div><div class="pq-sol" hidden>$2x=56\Rightarrow x=28$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>5</b><div>$3$ cuadernos y $2$ lápices cuestan $\$5.100$; $1$ cuaderno y $2$ lápices cuestan $\$2.300$. Un cuaderno cuesta:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\$1.400$</div></button><button type="button"><span>B</span><div>$\$1.200$</div></button><button type="button"><span>C</span><div>$\$900$</div></button><button type="button"><span>D</span><div>$\$1.000$</div></button></div><div class="pq-sol" hidden>Restando: $2c=2.800\Rightarrow c=1.400$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> Los chinos resolvían sistemas de ecuaciones hace unos $2.000$ años, en el libro <em>Los nueve capítulos sobre el arte matemático</em>.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> plantear sistemas a partir de enunciados es un tipo de ítem muy frecuente en la PAES M1.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L8">← Ecuación lineal con dos incógnitas y sistemas: método gráfico</a><a class="nv" href="#L10">Sistemas de ecuaciones: método de reducción →</a></div></article>
+<article class="lesson" id="L10" data-u="2" hidden>
+<div class="meta-bar"><span>Unidad 2 · Álgebra y funciones</span><span>Tema 10 de 18 · OA 4</span></div>
+<h1>Sistemas de ecuaciones: método de reducción</h1>
+<p class="intro">El método de reducción elimina una incógnita sumando o restando las ecuaciones.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Método de reducción</span><span class="chip">Amplificar una ecuación</span><span class="chip">Elección del método</span><span class="chip">Sistemas sin solución</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L10-def" data-sec><b>01</b>Definiciones</a><a href="#L10-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L10-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L10-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Método de reducción</dt><dd>Se amplifican las ecuaciones para que una incógnita tenga coeficientes opuestos y se suman para eliminarla.</dd></div>
+<div class="def"><dt>Amplificar una ecuación</dt><dd>Multiplicar ambos lados por un mismo número no cambia sus soluciones.</dd></div>
+<div class="def"><dt>Elección del método</dt><dd>Reducción conviene cuando ninguna incógnita está despejada y los coeficientes son enteros.</dd></div>
+<div class="def"><dt>Sistemas sin solución</dt><dd>Si al reducir se obtiene algo como $0=5$, el sistema es incompatible; si se obtiene $0=0$, tiene infinitas soluciones.</dd></div>
+</dl></section>
+<section class="sec" id="L10-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Resuelve: $3x+2y=16$ y $5x-2y=0$.</p><ol class="pasos"><li>Sumamos: $8x=16\Rightarrow x=2$.</li><li>$3\cdot2+2y=16\Rightarrow y=5$.</li></ol><div class="ej-res"><b>Respuesta:</b> $(2, 5)$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Resuelve: $2x+3y=8$ y $3x+4y=11$.</p><ol class="pasos"><li>Multiplicamos la 1.ª por $3$ y la 2.ª por $-2$: $6x+9y=24$ y $-6x-8y=-22$.</li><li>Sumamos: $y=2$.</li><li>$2x+6=8\Rightarrow x=1$.</li></ol><div class="ej-res"><b>Respuesta:</b> $(1, 2)$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">Analiza el sistema $x-2y=3$ y $-2x+4y=1$.</p><ol class="pasos"><li>Multiplicamos la 1.ª por $2$: $2x-4y=6$.</li><li>Sumamos con la 2.ª: $0=7$, imposible.</li></ol><div class="ej-res"><b>Respuesta:</b> No tiene solución (rectas paralelas).</div></div>
+</section>
+<section class="sec pp" id="L10-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>1</b><div>La solución de $x+y=10$, $x-y=4$ es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$(7, 3)$</div></button><button type="button"><span>B</span><div>$(3, 7)$</div></button><button type="button"><span>C</span><div>$(6, 4)$</div></button><button type="button"><span>D</span><div>$(5, 5)$</div></button></div><div class="pq-sol" hidden>$2x=14$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>2</b><div>En $4x+3y=10$ y $2x-3y=2$, el valor de $x$ es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$1$</div></button><button type="button"><span>B</span><div>$2$</div></button><button type="button"><span>C</span><div>$3$</div></button><button type="button"><span>D</span><div>$4$</div></button></div><div class="pq-sol" hidden>Sumando: $6x=12$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>3</b><div>En $2x+5y=1$ y $3x+2y=7$, el valor de $y$ es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$-1$</div></button><button type="button"><span>B</span><div>$1$</div></button><button type="button"><span>C</span><div>$3$</div></button><button type="button"><span>D</span><div>$-3$</div></button></div><div class="pq-sol" hidden>$6x+15y=3$ y $6x+4y=14$: $11y=-11$.</div></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>4</b><div>Si al reducir un sistema se obtiene $0=0$, el sistema:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>no tiene solución</div></button><button type="button"><span>B</span><div>tiene solución única</div></button><button type="button"><span>C</span><div>tiene infinitas soluciones</div></button><button type="button"><span>D</span><div>tiene dos soluciones</div></button></div><div class="pq-sol" hidden>Las ecuaciones son equivalentes.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>5</b><div>Entradas: $2$ adultos y $3$ niños pagan $\$13.000$; $3$ adultos y $2$ niños pagan $\$14.500$. La entrada de niño cuesta:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\$2.000$</div></button><button type="button"><span>B</span><div>$\$2.500$</div></button><button type="button"><span>C</span><div>$\$3.500$</div></button><button type="button"><span>D</span><div>$\$3.000$</div></button></div><div class="pq-sol" hidden>$6a+9n=39.000$ y $6a+4n=29.000$; restando, $5n=10.000\Rightarrow n=2.000$ (y el adulto paga $\$3.500$).</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> La eliminación de Gauss, que se enseña en la universidad, es una versión sistemática de este método.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> los sistemas 2×2 aparecen todos los años en la PAES M1.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L9">← Sistemas de ecuaciones: igualación y sustitución</a><a class="nv" href="#L11">Homotecia: concepto, propiedades y teorema de Tales →</a></div></article>
+<article class="lesson" id="L11" data-u="3" hidden>
+<div class="meta-bar"><span>Unidad 3 · Geometría</span><span>Tema 11 de 18 · OA 8 · OA 9</span></div>
+<h1>Homotecia: concepto, propiedades y teorema de Tales</h1>
+<p class="intro">La homotecia agranda o reduce una figura sin cambiar su forma, como hace una fotocopiadora o un proyector.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Homotecia</span><span class="chip">Razón de homotecia</span><span class="chip">Propiedades</span><span class="chip">Teorema de Tales</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L11-def" data-sec><b>01</b>Definiciones</a><a href="#L11-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L11-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L11-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Homotecia</dt><dd>Transformación con centro $O$ y razón $k$: cada punto $P$ se envía a $P'$ en la recta $OP$ con $OP'=|k|\cdot OP$.</dd></div>
+<div class="def"><dt>Razón de homotecia</dt><dd>$|k|\gt 1$: ampliación; $|k|\lt 1$: reducción; $k\lt 0$: la imagen queda al otro lado del centro e invertida.</dd></div>
+<div class="def"><dt>Propiedades</dt><dd>Conserva ángulos y paralelismo; las longitudes se multiplican por $|k|$ y las áreas por $k^2$.</dd></div>
+<div class="def"><dt>Teorema de Tales</dt><dd>Si rectas paralelas cortan a dos transversales, los segmentos determinados son proporcionales: $\frac{OA}{AB}=\frac{OC}{CD}$.</dd></div>
+</dl></section>
+<section class="sec" id="L11-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Un triángulo de perímetro $15$ cm y área $10$ cm$^2$ se transforma con $k=3$. Calcula el perímetro y el área de la imagen.</p><ol class="pasos"><li>Perímetro: $15\cdot3=45$ cm.</li><li>Área: $10\cdot3^2=90$ cm$^2$.</li></ol><div class="ej-res"><b>Respuesta:</b> $45$ cm y $90$ cm$^2$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Dos paralelas cortan a dos rectas que se cruzan en $O$: $OA=4$, $AB=6$, $OC=5$. Calcula $CD$.</p><ol class="pasos"><li>Tales: $\frac{OA}{AB}=\frac{OC}{CD}$.</li><li>$\frac{4}{6}=\frac{5}{CD}\Rightarrow CD=7{,}5$.</li></ol><div class="ej-res"><b>Respuesta:</b> $CD=7{,}5$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">Un poste de $3$ m proyecta una sombra de $2$ m. A la misma hora, un edificio proyecta $24$ m de sombra. ¿Cuál es su altura?</p><ol class="pasos"><li>Los rayos son paralelos: $\frac{h}{24}=\frac{3}{2}$.</li><li>$h=36$ m.</li></ol><div class="ej-res"><b>Respuesta:</b> $36$ m</div></div>
+</section>
+<section class="sec pp" id="L11-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>1</b><div>Si $k=\frac{1}{2}$, la figura imagen es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>una ampliación</div></button><button type="button"><span>B</span><div>una reducción</div></button><button type="button"><span>C</span><div>congruente</div></button><button type="button"><span>D</span><div>una reflexión</div></button></div><div class="pq-sol" hidden>$|k|\lt 1$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>2</b><div>Un cuadrado de área $9$ se transforma con $k=2$. El área de la imagen es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$18$</div></button><button type="button"><span>B</span><div>$36$</div></button><button type="button"><span>C</span><div>$81$</div></button><button type="button"><span>D</span><div>$12$</div></button></div><div class="pq-sol" hidden>$9\cdot2^2=36$.</div></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>3</b><div>Con $k=-1$ y centro $O$, la homotecia equivale a:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>traslación</div></button><button type="button"><span>B</span><div>reflexión axial</div></button><button type="button"><span>C</span><div>simetría central</div></button><button type="button"><span>D</span><div>ampliación</div></button></div><div class="pq-sol" hidden>Cada punto va al opuesto respecto de $O$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>4</b><div>Por Tales, si $\frac{x}{6}=\frac{8}{12}$, entonces $x=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$3$</div></button><button type="button"><span>B</span><div>$4$</div></button><button type="button"><span>C</span><div>$9$</div></button><button type="button"><span>D</span><div>$16$</div></button></div><div class="pq-sol" hidden>$x=\frac{6\cdot8}{12}=4$.</div></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>5</b><div>Un árbol proyecta $9$ m de sombra y una persona de $1{,}8$ m proyecta $1{,}2$ m. La altura del árbol es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$6$ m</div></button><button type="button"><span>B</span><div>$12$ m</div></button><button type="button"><span>C</span><div>$13{,}5$ m</div></button><button type="button"><span>D</span><div>$10{,}8$ m</div></button></div><div class="pq-sol" hidden>$\frac{h}{9}=\frac{1{,}8}{1{,}2}=1{,}5\Rightarrow h=13{,}5$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> Se cuenta que Tales de Mileto midió la altura de una pirámide comparando su sombra con la de una vara.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> la homotecia es contenido de la PAES M2 (Geometría); Tales es la herramienta para resolverla.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L10">← Sistemas de ecuaciones: método de reducción</a><a class="nv" href="#L12">Homotecia vectorial →</a></div></article>
+<article class="lesson" id="L12" data-u="3" hidden>
+<div class="meta-bar"><span>Unidad 3 · Geometría</span><span>Tema 12 de 18 · OA 11</span></div>
+<h1>Homotecia vectorial</h1>
+<p class="intro">La homotecia se puede describir con vectores: multiplicar un vector por un número cambia su tamaño y, si el número es negativo, también su sentido.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Homotecia vectorial</span><span class="chip">Centro distinto del origen</span><span class="chip">Ponderación de vectores</span><span class="chip">Coordenadas de la imagen</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L12-def" data-sec><b>01</b>Definiciones</a><a href="#L12-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L12-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L12-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Homotecia vectorial</dt><dd>Con centro en el origen y razón $k$: $\vec{v}=(x, y)\to k\vec{v}=(kx, ky)$.</dd></div>
+<div class="def"><dt>Centro distinto del origen</dt><dd>Con centro $C$: $P'=C+k(P-C)$.</dd></div>
+<div class="def"><dt>Ponderación de vectores</dt><dd>Multiplicar un vector por un escalar cambia su módulo (por $|k|$) y, si $k\lt 0$, invierte su sentido.</dd></div>
+<div class="def"><dt>Coordenadas de la imagen</dt><dd>Cada coordenada del vector posición se multiplica por $k$.</dd></div>
+</dl></section>
+<section class="sec" id="L12-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Aplica una homotecia de centro $O(0, 0)$ y $k=3$ al punto $A(2, -1)$.</p><ol class="pasos"><li>$A'=3\cdot(2, -1)$.</li><li>$A'=(6, -3)$.</li></ol><div class="ej-res"><b>Respuesta:</b> $A'(6, -3)$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Aplica una homotecia de centro $C(1, 1)$ y $k=2$ a $P(3, 4)$.</p><ol class="pasos"><li>$P-C=(2, 3)$.</li><li>$k(P-C)=(4, 6)$.</li><li>$P'=C+(4, 6)=(5, 7)$.</li></ol><div class="ej-res"><b>Respuesta:</b> $P'(5, 7)$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">El punto $B(4, 8)$ es imagen de $A$ con centro en el origen y $k=-\frac{1}{2}$. Encuentra $A$.</p><ol class="pasos"><li>$B=kA\Rightarrow A=\frac{B}{k}$.</li><li>$A=(4, 8)\cdot(-2)=(-8, -16)$.</li></ol><div class="ej-res"><b>Respuesta:</b> $A(-8, -16)$</div></div>
+</section>
+<section class="sec pp" id="L12-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>1</b><div>Con centro en el origen y $k=2$, la imagen de $(-3, 5)$ es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$(-1, 7)$</div></button><button type="button"><span>B</span><div>$(-6, 10)$</div></button><button type="button"><span>C</span><div>$(6, -10)$</div></button><button type="button"><span>D</span><div>$(-5, 3)$</div></button></div><div class="pq-sol" hidden>$2\cdot(-3, 5)$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>2</b><div>Con centro en el origen y $k=-1$, la imagen de $(4, -2)$ es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$(4, 2)$</div></button><button type="button"><span>B</span><div>$(-4, 2)$</div></button><button type="button"><span>C</span><div>$(-4, -2)$</div></button><button type="button"><span>D</span><div>$(2, -4)$</div></button></div><div class="pq-sol" hidden>$-1\cdot(4, -2)$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>3</b><div>Si $A(6, 9)$ tiene imagen $A'(2, 3)$ con centro en el origen, $k$ vale:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$3$</div></button><button type="button"><span>B</span><div>$\frac{1}{3}$</div></button><button type="button"><span>C</span><div>$-3$</div></button><button type="button"><span>D</span><div>$\frac{2}{3}$</div></button></div><div class="pq-sol" hidden>$(2, 3)=\frac{1}{3}(6, 9)$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>4</b><div>Con centro $C(2, 0)$ y $k=3$, la imagen de $P(3, 1)$ es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$(9, 3)$</div></button><button type="button"><span>B</span><div>$(5, 3)$</div></button><button type="button"><span>C</span><div>$(3, 3)$</div></button><button type="button"><span>D</span><div>$(6, 1)$</div></button></div><div class="pq-sol" hidden>$C+3(1, 1)=(5, 3)$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>5</b><div>Si $|\vec{v}|=5$, entonces $|-2\vec{v}|=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$-10$</div></button><button type="button"><span>B</span><div>$10$</div></button><button type="button"><span>C</span><div>$3$</div></button><button type="button"><span>D</span><div>$7$</div></button></div><div class="pq-sol" hidden>$|-2|\cdot5=10$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> La palabra «escalar» viene de «escala»: un escalar cambia la escala de un vector.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> la homotecia en el plano cartesiano es contenido de la PAES M2.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L11">← Homotecia: concepto, propiedades y teorema de Tales</a><a class="nv" href="#L13">Semejanza de figuras y criterios de semejanza de triángulos →</a></div></article>
+<article class="lesson" id="L13" data-u="3" hidden>
+<div class="meta-bar"><span>Unidad 3 · Geometría</span><span>Tema 13 de 18 · OA 10</span></div>
+<h1>Semejanza de figuras y criterios de semejanza de triángulos</h1>
+<p class="intro">Dos figuras son semejantes si tienen la misma forma, aunque distinto tamaño. Los planos y los modelos a escala son ejemplos de semejanza.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Figuras semejantes</span><span class="chip">Razón de semejanza</span><span class="chip">Criterio AA</span><span class="chip">Criterios LLL y LAL</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L13-def" data-sec><b>01</b>Definiciones</a><a href="#L13-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L13-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L13-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Figuras semejantes</dt><dd>Tienen la misma forma: ángulos correspondientes iguales y lados proporcionales. Se escribe $\triangle ABC\sim\triangle DEF$.</dd></div>
+<div class="def"><dt>Razón de semejanza</dt><dd>$k=\frac{\text{lado de la imagen}}{\text{lado original}}$. Los perímetros están en razón $k$ y las áreas en razón $k^2$.</dd></div>
+<div class="def"><dt>Criterio AA</dt><dd>Dos ángulos respectivamente iguales.</dd></div>
+<div class="def"><dt>Criterios LLL y LAL</dt><dd>LLL: los tres lados proporcionales. LAL: dos lados proporcionales y el ángulo comprendido igual.</dd></div>
+</dl></section>
+<section class="sec" id="L13-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">$\triangle ABC\sim\triangle DEF$ con $AB=4$, $BC=6$, $DE=10$. Calcula $EF$.</p><ol class="pasos"><li>$k=\frac{DE}{AB}=\frac{10}{4}=2{,}5$.</li><li>$EF=6\cdot2{,}5=15$.</li></ol><div class="ej-res"><b>Respuesta:</b> $EF=15$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Dos triángulos semejantes tienen razón de semejanza $\frac{2}{3}$. Si el área del mayor es $45$ cm$^2$, ¿cuál es el área del menor?</p><ol class="pasos"><li>Razón de áreas: $\left(\frac{2}{3}\right)^2=\frac{4}{9}$.</li><li>$45\cdot\frac{4}{9}=20$ cm$^2$.</li></ol><div class="ej-res"><b>Respuesta:</b> $20$ cm$^2$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">¿Son semejantes dos triángulos de lados $3, 4, 6$ y $4{,}5;\ 6;\ 9$?</p><ol class="pasos"><li>Razones: $\frac{4{,}5}{3}=1{,}5$; $\frac{6}{4}=1{,}5$; $\frac{9}{6}=1{,}5$.</li><li>Todas iguales: criterio LLL.</li></ol><div class="ej-res"><b>Respuesta:</b> Sí, con $k=1{,}5$.</div></div>
+</section>
+<section class="sec pp" id="L13-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>1</b><div>Si dos triángulos tienen dos ángulos de $50^\circ$ y $70^\circ$, son semejantes por:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>LLL</div></button><button type="button"><span>B</span><div>LAL</div></button><button type="button"><span>C</span><div>AA</div></button><button type="button"><span>D</span><div>no son semejantes</div></button></div><div class="pq-sol" hidden>Dos ángulos iguales bastan.</div></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>2</b><div>Si la razón de semejanza es $3$, la razón entre las áreas es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$3$</div></button><button type="button"><span>B</span><div>$6$</div></button><button type="button"><span>C</span><div>$9$</div></button><button type="button"><span>D</span><div>$\sqrt{3}$</div></button></div><div class="pq-sol" hidden>$k^2=9$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>3</b><div>Un mapa a escala $1:50.000$ muestra $4$ cm entre dos ciudades. La distancia real es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$2$ km</div></button><button type="button"><span>B</span><div>$20$ km</div></button><button type="button"><span>C</span><div>$200$ m</div></button><button type="button"><span>D</span><div>$12{,}5$ km</div></button></div><div class="pq-sol" hidden>$4\cdot50.000=200.000$ cm $=2$ km.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>4</b><div>$\triangle ABC\sim\triangle PQR$ con $AB=8$, $PQ=12$ y $QR=9$. Entonces $BC=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$6$</div></button><button type="button"><span>B</span><div>$13{,}5$</div></button><button type="button"><span>C</span><div>$5$</div></button><button type="button"><span>D</span><div>$4$</div></button></div><div class="pq-sol" hidden>$k=\frac{8}{12}=\frac{2}{3}$; $BC=9\cdot\frac{2}{3}=6$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>5</b><div>Dos cuadrados tienen áreas $16$ y $36$. La razón entre sus lados es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\frac{4}{9}$</div></button><button type="button"><span>B</span><div>$\frac{2}{3}$</div></button><button type="button"><span>C</span><div>$\frac{16}{36}$</div></button><button type="button"><span>D</span><div>$\frac{3}{4}$</div></button></div><div class="pq-sol" hidden>$\sqrt{\frac{16}{36}}=\frac{4}{6}=\frac{2}{3}$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> Eratóstenes calculó el tamaño de la Tierra, hace más de $2.000$ años, usando sombras y semejanza de triángulos.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> la semejanza es la base de los problemas de homotecia de la PAES M2 y de escalas en M1.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L12">← Homotecia vectorial</a><a class="nv" href="#L14">Teorema de Euclides →</a></div></article>
+<article class="lesson" id="L14" data-u="3" hidden>
+<div class="meta-bar"><span>Unidad 3 · Geometría</span><span>Tema 14 de 18 · OA 10</span></div>
+<h1>Teorema de Euclides</h1>
+<p class="intro">En un triángulo rectángulo, la altura sobre la hipotenusa lo divide en dos triángulos semejantes al original. De esa semejanza se obtienen los teoremas de Euclides.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Elementos</span><span class="chip">Teorema de la altura</span><span class="chip">Teorema de los catetos</span><span class="chip">Altura y lados</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L14-def" data-sec><b>01</b>Definiciones</a><a href="#L14-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L14-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L14-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Elementos</dt><dd>En un triángulo rectángulo en $C$, la altura $h_c$ divide la hipotenusa $c$ en las proyecciones $p$ (de $a$) y $q$ (de $b$), con $p+q=c$.</dd></div>
+<div class="def"><dt>Teorema de la altura</dt><dd>$h_c^2=p\cdot q$.</dd></div>
+<div class="def"><dt>Teorema de los catetos</dt><dd>$a^2=c\cdot p$ y $b^2=c\cdot q$.</dd></div>
+<div class="def"><dt>Altura y lados</dt><dd>$h_c=\frac{a\cdot b}{c}$ (dos expresiones del área del triángulo).</dd></div>
+</dl></section>
+<section class="sec" id="L14-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Las proyecciones de los catetos sobre la hipotenusa miden $4$ y $9$. Calcula la altura.</p><ol class="pasos"><li>$h^2=p\cdot q=4\cdot9=36$.</li><li>$h=6$.</li></ol><div class="ej-res"><b>Respuesta:</b> $h=6$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">La hipotenusa mide $25$ y la proyección de $a$ mide $16$. Calcula $a$ y $b$.</p><ol class="pasos"><li>$a^2=25\cdot16=400\Rightarrow a=20$.</li><li>$q=25-16=9$; $b^2=25\cdot9=225\Rightarrow b=15$.</li></ol><div class="ej-res"><b>Respuesta:</b> $a=20$ y $b=15$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">Los catetos miden $6$ y $8$. Calcula la altura sobre la hipotenusa.</p><ol class="pasos"><li>$c=\sqrt{36+64}=10$.</li><li>$h=\frac{6\cdot8}{10}=4{,}8$.</li></ol><div class="ej-res"><b>Respuesta:</b> $h=4{,}8$</div></div>
+</section>
+<section class="sec pp" id="L14-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>1</b><div>Si $p=2$ y $q=8$, la altura $h_c$ mide:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$4$</div></button><button type="button"><span>B</span><div>$10$</div></button><button type="button"><span>C</span><div>$16$</div></button><button type="button"><span>D</span><div>$5$</div></button></div><div class="pq-sol" hidden>$h^2=16$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>2</b><div>Si $c=10$ y $p=3{,}6$, el cateto $a$ mide:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$6$</div></button><button type="button"><span>B</span><div>$8$</div></button><button type="button"><span>C</span><div>$36$</div></button><button type="button"><span>D</span><div>$4$</div></button></div><div class="pq-sol" hidden>$a^2=10\cdot3{,}6=36$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>3</b><div>Si $h_c=12$ y $p=9$, entonces $q=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$16$</div></button><button type="button"><span>B</span><div>$3$</div></button><button type="button"><span>C</span><div>$21$</div></button><button type="button"><span>D</span><div>$15$</div></button></div><div class="pq-sol" hidden>$144=9q$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>4</b><div>Catetos $9$ y $12$. La altura sobre la hipotenusa es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$7{,}2$</div></button><button type="button"><span>B</span><div>$10{,}8$</div></button><button type="button"><span>C</span><div>$6$</div></button><button type="button"><span>D</span><div>$15$</div></button></div><div class="pq-sol" hidden>$c=15$; $h=\frac{108}{15}=7{,}2$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>5</b><div>Si $a=10$ y $c=20$, la proyección $p$ mide:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$2$</div></button><button type="button"><span>B</span><div>$5$</div></button><button type="button"><span>C</span><div>$10$</div></button><button type="button"><span>D</span><div>$15$</div></button></div><div class="pq-sol" hidden>$100=20p$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> Euclides escribió <em>Los Elementos</em>, un libro de geometría que se usó como texto de estudio durante más de $2.000$ años.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> Euclides se apoya en Pitágoras, contenido central de Geometría en la PAES M1.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L13">← Semejanza de figuras y criterios de semejanza de triángulos</a><a class="nv" href="#L15">Registro de distribuciones: tablas de doble entrada y nube de puntos →</a></div></article>
+<article class="lesson" id="L15" data-u="4" hidden>
+<div class="meta-bar"><span>Unidad 4 · Probabilidad y estadística</span><span>Tema 15 de 18 · OA 12</span></div>
+<h1>Registro de distribuciones: tablas de doble entrada y nube de puntos</h1>
+<p class="intro">Cuando se estudian dos características de una misma población, como la estatura y el peso, los datos se organizan en tablas de doble entrada o en una nube de puntos.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Tabla de doble entrada</span><span class="chip">Frecuencia conjunta y marginal</span><span class="chip">Nube de puntos</span><span class="chip">Tipos de relación</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L15-def" data-sec><b>01</b>Definiciones</a><a href="#L15-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L15-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L15-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Tabla de doble entrada</dt><dd>Organiza datos según dos variables categóricas: filas para una, columnas para la otra, con totales marginales.</dd></div>
+<div class="def"><dt>Frecuencia conjunta y marginal</dt><dd>Conjunta: casillas interiores (cumplen ambas condiciones). Marginal: totales de cada fila o columna.</dd></div>
+<div class="def"><dt>Nube de puntos</dt><dd>Gráfico de pares $(x, y)$ de dos variables cuantitativas para observar si existe relación entre ellas.</dd></div>
+<div class="def"><dt>Tipos de relación</dt><dd>Positiva (ambas crecen), negativa (una crece y la otra decrece) o sin relación aparente.</dd></div>
+</dl></section>
+<section class="sec" id="L15-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">En una encuesta a $80$ estudiantes: $25$ mujeres y $15$ hombres hacen deporte; $22$ mujeres y $18$ hombres no hacen deporte. ¿Qué porcentaje del total son hombres que hacen deporte?</p><ol class="pasos"><li>Frecuencia conjunta: $15$.</li><li>$\frac{15}{80}=0{,}1875=18{,}75\%$.</li></ol><div class="ej-res"><b>Respuesta:</b> $18{,}75\%$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Con los datos anteriores, ¿qué porcentaje de las mujeres hace deporte?</p><ol class="pasos"><li>Total de mujeres (marginal): $25+22=47$.</li><li>$\frac{25}{47}\approx0{,}532=53{,}2\%$.</li></ol><div class="ej-res"><b>Respuesta:</b> $\approx53{,}2\%$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">En una nube de puntos de «horas de estudio» vs. «nota», los puntos suben de izquierda a derecha. ¿Qué se concluye?</p><ol class="pasos"><li>Al aumentar $x$ tiende a aumentar $y$.</li><li>Hay relación positiva (no prueba causalidad).</li></ol><div class="ej-res"><b>Respuesta:</b> Relación positiva entre horas de estudio y nota</div></div>
+</section>
+<section class="sec pp" id="L15-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>1</b><div>En una tabla de doble entrada, los totales de cada fila se llaman frecuencias:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>conjuntas</div></button><button type="button"><span>B</span><div>marginales</div></button><button type="button"><span>C</span><div>acumuladas</div></button><button type="button"><span>D</span><div>relativas</div></button></div><div class="pq-sol" hidden>Están en el margen.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>2</b><div>De $200$ personas, $60$ son fumadores, y de ellos $45$ son hombres. ¿Qué fracción de los fumadores son mujeres?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\frac{15}{200}$</div></button><button type="button"><span>B</span><div>$\frac{1}{4}$</div></button><button type="button"><span>C</span><div>$\frac{3}{4}$</div></button><button type="button"><span>D</span><div>$\frac{15}{45}$</div></button></div><div class="pq-sol" hidden>$\frac{60-45}{60}=\frac{15}{60}=\frac{1}{4}$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>3</b><div>Una nube de puntos con puntos que bajan de izquierda a derecha indica relación:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>positiva</div></button><button type="button"><span>B</span><div>negativa</div></button><button type="button"><span>C</span><div>nula</div></button><button type="button"><span>D</span><div>perfecta</div></button></div><div class="pq-sol" hidden>Al aumentar $x$, $y$ disminuye.</div></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>4</b><div>¿Cuál gráfico usar para estudiar si la altura se relaciona con el peso?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>circular</div></button><button type="button"><span>B</span><div>barras</div></button><button type="button"><span>C</span><div>nube de puntos</div></button><button type="button"><span>D</span><div>cajón</div></button></div><div class="pq-sol" hidden>Son dos variables cuantitativas.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>5</b><div>Tabla: $30$ de $50$ estudiantes de 1.° A y $20$ de $40$ de 1.° B aprobaron. ¿Qué curso tiene mayor porcentaje de aprobación?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>1.° A</div></button><button type="button"><span>B</span><div>1.° B</div></button><button type="button"><span>C</span><div>Igual</div></button><button type="button"><span>D</span><div>No se puede saber</div></button></div><div class="pq-sol" hidden>A: $60\%$; B: $50\%$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> Que dos variables vayan juntas no significa que una cause la otra: el consumo de helados y los ahogamientos suben en verano, pero ninguno causa al otro.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> la PAES M1 usa tablas de doble entrada en muchas preguntas de probabilidad y datos.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L14">← Teorema de Euclides</a><a class="nv" href="#L16">Comparación de dos poblaciones →</a></div></article>
+<article class="lesson" id="L16" data-u="4" hidden>
+<div class="meta-bar"><span>Unidad 4 · Probabilidad y estadística</span><span>Tema 16 de 18 · OA 13</span></div>
+<h1>Comparación de dos poblaciones</h1>
+<p class="intro">Para comparar dos poblaciones se dibujan sus datos en un mismo plano, con un color distinto para cada una.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Comparar poblaciones</span><span class="chip">Media aritmética</span><span class="chip">Mediana</span><span class="chip">Gráficos comparativos</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L16-def" data-sec><b>01</b>Definiciones</a><a href="#L16-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L16-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L16-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Comparar poblaciones</dt><dd>Se analizan centro (media, mediana) y dispersión (rango, RIC) de cada grupo, no solo un dato aislado.</dd></div>
+<div class="def"><dt>Media aritmética</dt><dd>$\bar{x}=\frac{\sum x_i}{n}$. Es sensible a valores extremos.</dd></div>
+<div class="def"><dt>Mediana</dt><dd>Dato central de los datos ordenados. Es resistente a valores extremos.</dd></div>
+<div class="def"><dt>Gráficos comparativos</dt><dd>Diagramas de cajón paralelos o histogramas en la misma escala permiten comparar distribuciones.</dd></div>
+</dl></section>
+<section class="sec" id="L16-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Curso A: $4, 5, 5, 6, 7$. Curso B: $2, 5, 6, 6, 7$. Compara media y mediana.</p><ol class="pasos"><li>Media A $=\frac{27}{5}=5{,}4$; media B $=\frac{26}{5}=5{,}2$.</li><li>Mediana A $=5$; mediana B $=6$.</li><li>B tiene mejor mediana, pero el $2$ baja su media.</li></ol><div class="ej-res"><b>Respuesta:</b> A: $\bar{x}=5{,}4$, $Me=5$; B: $\bar{x}=5{,}2$, $Me=6$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Sueldos de una empresa: $500, 520, 540, 560, 3.000$ (miles). ¿Qué medida representa mejor el sueldo típico?</p><ol class="pasos"><li>Media $=\frac{5.120}{5}=1.024$.</li><li>Mediana $=540$.</li><li>El $3.000$ es atípico y distorsiona la media.</li></ol><div class="ej-res"><b>Respuesta:</b> La mediana ($540$ mil)</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">Dos cajones: A tiene $Q_1=50$, $Q_3=70$; B tiene $Q_1=58$, $Q_3=62$, ambos con mediana $60$. ¿Cuál es más homogéneo?</p><ol class="pasos"><li>$RIC_A=20$; $RIC_B=4$.</li><li>Igual centro, menor dispersión en B.</li></ol><div class="ej-res"><b>Respuesta:</b> B es más homogéneo.</div></div>
+</section>
+<section class="sec pp" id="L16-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>1</b><div>La medida de tendencia central más afectada por valores extremos es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>mediana</div></button><button type="button"><span>B</span><div>moda</div></button><button type="button"><span>C</span><div>media</div></button><button type="button"><span>D</span><div>cuartil</div></button></div><div class="pq-sol" hidden>La media usa todos los valores.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>2</b><div>La media de $3, 7, 8, 10, 12$ es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$7$</div></button><button type="button"><span>B</span><div>$8$</div></button><button type="button"><span>C</span><div>$9$</div></button><button type="button"><span>D</span><div>$10$</div></button></div><div class="pq-sol" hidden>$\frac{40}{5}=8$.</div></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>3</b><div>Grupo A: media $5{,}5$, rango $1$. Grupo B: media $5{,}5$, rango $4$. Es correcto que:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>A es más disperso</div></button><button type="button"><span>B</span><div>B es más homogéneo</div></button><button type="button"><span>C</span><div>A es más homogéneo</div></button><button type="button"><span>D</span><div>tienen igual dispersión</div></button></div><div class="pq-sol" hidden>Menor rango en A.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>4</b><div>La mediana de $8, 2, 9, 4, 6, 10$ es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$6$</div></button><button type="button"><span>B</span><div>$7$</div></button><button type="button"><span>C</span><div>$6{,}5$</div></button><button type="button"><span>D</span><div>$9$</div></button></div><div class="pq-sol" hidden>Ordenado: $2, 4, 6, 8, 9, 10$; $\frac{6+8}{2}=7$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>5</b><div>Si a todos los datos se les suma $2$, la media:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>no cambia</div></button><button type="button"><span>B</span><div>aumenta en $2$</div></button><button type="button"><span>C</span><div>se duplica</div></button><button type="button"><span>D</span><div>aumenta en $4$</div></button></div><div class="pq-sol" hidden>Cada dato sube $2$, la media también.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> Los programas que reconocen correos no deseados usan la idea de separar dos nubes de puntos con una recta u otra curva.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> comparar grupos con media, mediana y gráficos es un tipo de pregunta habitual en la PAES M1.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L15">← Registro de distribuciones: tablas de doble entrada y nube de puntos</a><a class="nv" href="#L17">Unión e intersección de eventos y regla aditiva →</a></div></article>
+<article class="lesson" id="L17" data-u="4" hidden>
+<div class="meta-bar"><span>Unidad 4 · Probabilidad y estadística</span><span>Tema 17 de 18 · OA 14</span></div>
+<h1>Unión e intersección de eventos y regla aditiva</h1>
+<p class="intro">Un evento es un conjunto de resultados posibles de un experimento. Los eventos se pueden combinar para estudiar cuándo ocurre uno u otro, o ambos a la vez.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Unión $A\cup B$</span><span class="chip">Intersección $A\cap B$</span><span class="chip">Regla aditiva</span><span class="chip">Complemento</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L17-def" data-sec><b>01</b>Definiciones</a><a href="#L17-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L17-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L17-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Unión $A\cup B$</dt><dd>Ocurre $A$ o $B$ (o ambos).</dd></div>
+<div class="def"><dt>Intersección $A\cap B$</dt><dd>Ocurren $A$ y $B$ a la vez. Si $A\cap B=\varnothing$, los eventos son mutuamente excluyentes.</dd></div>
+<div class="def"><dt>Regla aditiva</dt><dd>$P(A\cup B)=P(A)+P(B)-P(A\cap B)$. Si son excluyentes: $P(A\cup B)=P(A)+P(B)$.</dd></div>
+<div class="def"><dt>Complemento</dt><dd>$P(A^c)=1-P(A)$.</dd></div>
+</dl></section>
+<section class="sec" id="L17-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Se lanza un dado. Calcula la probabilidad de obtener un número par o mayor que $3$.</p><ol class="pasos"><li>$A=\{2, 4, 6\}$, $B=\{4, 5, 6\}$, $A\cap B=\{4, 6\}$.</li><li>$P=\frac{3}{6}+\frac{3}{6}-\frac{2}{6}=\frac{4}{6}$.</li><li>$=\frac{2}{3}$.</li></ol><div class="ej-res"><b>Respuesta:</b> $\frac{2}{3}$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Se extrae una carta de un naipe inglés ($52$ cartas). ¿Probabilidad de que sea corazón o figura (J, Q, K)?</p><ol class="pasos"><li>$P(\heartsuit)=\frac{13}{52}$, $P(\text{figura})=\frac{12}{52}$, $P(\text{ambos})=\frac{3}{52}$.</li><li>$P=\frac{13+12-3}{52}=\frac{22}{52}=\frac{11}{26}$.</li></ol><div class="ej-res"><b>Respuesta:</b> $\frac{11}{26}$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">En un curso, el $60\%$ practica fútbol, el $30\%$ básquetbol y el $20\%$ ambos. ¿Qué porcentaje no practica ninguno?</p><ol class="pasos"><li>$P(F\cup B)=0{,}6+0{,}3-0{,}2=0{,}7$.</li><li>Ninguno: $1-0{,}7=0{,}3$.</li></ol><div class="ej-res"><b>Respuesta:</b> $30\%$</div></div>
+</section>
+<section class="sec pp" id="L17-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>1</b><div>Si $A$ y $B$ son excluyentes, $P(A)=0{,}3$ y $P(B)=0{,}45$, entonces $P(A\cup B)=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$0{,}135$</div></button><button type="button"><span>B</span><div>$0{,}75$</div></button><button type="button"><span>C</span><div>$0{,}15$</div></button><button type="button"><span>D</span><div>$0{,}6$</div></button></div><div class="pq-sol" hidden>$0{,}3+0{,}45$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>2</b><div>$P(A)=0{,}5$, $P(B)=0{,}4$ y $P(A\cap B)=0{,}2$. Entonces $P(A\cup B)=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$0{,}9$</div></button><button type="button"><span>B</span><div>$0{,}7$</div></button><button type="button"><span>C</span><div>$0{,}2$</div></button><button type="button"><span>D</span><div>$0{,}1$</div></button></div><div class="pq-sol" hidden>$0{,}5+0{,}4-0{,}2$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>3</b><div>Se lanza un dado. $P(\text{primo o par})=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$1$</div></button><button type="button"><span>B</span><div>$\frac{5}{6}$</div></button><button type="button"><span>C</span><div>$\frac{2}{3}$</div></button><button type="button"><span>D</span><div>$\frac{1}{2}$</div></button></div><div class="pq-sol" hidden>Primos $\{2, 3, 5\}$, pares $\{2, 4, 6\}$; unión $\{2, 3, 4, 5, 6\}$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>4</b><div>Si $P(A)=\frac{2}{7}$, entonces $P(A^c)=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\frac{2}{7}$</div></button><button type="button"><span>B</span><div>$\frac{5}{7}$</div></button><button type="button"><span>C</span><div>$\frac{7}{2}$</div></button><button type="button"><span>D</span><div>$1$</div></button></div><div class="pq-sol" hidden>$1-\frac{2}{7}$.</div></div>
+<div class="pq" data-k="3"><div class="pq-q"><b>5</b><div>¿Cuáles eventos son mutuamente excluyentes al lanzar un dado?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>par y mayor que 4</div></button><button type="button"><span>B</span><div>impar y menor que 3</div></button><button type="button"><span>C</span><div>par y múltiplo de 3</div></button><button type="button"><span>D</span><div>obtener 1 y obtener 6</div></button></div><div class="pq-sol" hidden>No pueden ocurrir a la vez.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> La regla aditiva resta la intersección porque, si no, se contaría dos veces lo que está en los dos eventos.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> la regla aditiva aparece cada año en la PAES M1, a menudo con tablas o diagramas de Venn.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L16">← Comparación de dos poblaciones</a><a class="nv" href="#L18">Regla multiplicativa de la probabilidad →</a></div></article>
+<article class="lesson" id="L18" data-u="4" hidden>
+<div class="meta-bar"><span>Unidad 4 · Probabilidad y estadística</span><span>Tema 18 de 18 · OA 14</span></div>
+<h1>Regla multiplicativa de la probabilidad</h1>
+<p class="intro">La regla multiplicativa calcula la probabilidad de que ocurran dos eventos, uno después del otro.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Regla multiplicativa</span><span class="chip">Eventos independientes</span><span class="chip">Con y sin reposición</span><span class="chip">Diagrama de árbol</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L18-def" data-sec><b>01</b>Definiciones</a><a href="#L18-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L18-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L18-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Regla multiplicativa</dt><dd>$P(A\cap B)=P(A)\cdot P(B\mid A)$.</dd></div>
+<div class="def"><dt>Eventos independientes</dt><dd>Si la ocurrencia de $A$ no cambia la de $B$: $P(A\cap B)=P(A)\cdot P(B)$.</dd></div>
+<div class="def"><dt>Con y sin reposición</dt><dd>Con reposición los eventos son independientes; sin reposición cambian los casos posibles en la segunda extracción.</dd></div>
+<div class="def"><dt>Diagrama de árbol</dt><dd>Se multiplican las probabilidades a lo largo de una rama y se suman las ramas que cumplen el evento.</dd></div>
+</dl></section>
+<section class="sec" id="L18-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Una urna tiene $4$ bolitas rojas y $6$ azules. Se extraen $2$ sin reposición. ¿Probabilidad de que ambas sean rojas?</p><ol class="pasos"><li>$P(R_1)=\frac{4}{10}$.</li><li>$P(R_2\mid R_1)=\frac{3}{9}$.</li><li>$P=\frac{4}{10}\cdot\frac{3}{9}=\frac{12}{90}=\frac{2}{15}$.</li></ol><div class="ej-res"><b>Respuesta:</b> $\frac{2}{15}$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Misma urna, pero con reposición. ¿Probabilidad de que ambas sean rojas?</p><ol class="pasos"><li>Independientes: $\frac{4}{10}\cdot\frac{4}{10}$.</li><li>$=\frac{16}{100}=\frac{4}{25}$.</li></ol><div class="ej-res"><b>Respuesta:</b> $\frac{4}{25}$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">Misma urna sin reposición. ¿Probabilidad de sacar una de cada color?</p><ol class="pasos"><li>Rama RA: $\frac{4}{10}\cdot\frac{6}{9}=\frac{24}{90}$.</li><li>Rama AR: $\frac{6}{10}\cdot\frac{4}{9}=\frac{24}{90}$.</li><li>Suma: $\frac{48}{90}=\frac{8}{15}$.</li></ol><div class="ej-res"><b>Respuesta:</b> $\frac{8}{15}$</div></div>
+</section>
+<section class="sec pp" id="L18-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>1</b><div>Se lanza una moneda $3$ veces. $P(\text{tres sellos})=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\frac{1}{3}$</div></button><button type="button"><span>B</span><div>$\frac{1}{6}$</div></button><button type="button"><span>C</span><div>$\frac{1}{8}$</div></button><button type="button"><span>D</span><div>$\frac{3}{8}$</div></button></div><div class="pq-sol" hidden>$\left(\frac{1}{2}\right)^3$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>2</b><div>Una caja tiene $5$ ampolletas, $2$ defectuosas. Se sacan $2$ sin reposición. $P(\text{ambas defectuosas})=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\frac{4}{25}$</div></button><button type="button"><span>B</span><div>$\frac{1}{10}$</div></button><button type="button"><span>C</span><div>$\frac{2}{5}$</div></button><button type="button"><span>D</span><div>$\frac{1}{5}$</div></button></div><div class="pq-sol" hidden>$\frac{2}{5}\cdot\frac{1}{4}=\frac{1}{10}$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>3</b><div>$P(A)=0{,}6$ y $P(B)=0{,}5$, independientes. $P(A\cap B)=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$1{,}1$</div></button><button type="button"><span>B</span><div>$0{,}3$</div></button><button type="button"><span>C</span><div>$0{,}1$</div></button><button type="button"><span>D</span><div>$0{,}5$</div></button></div><div class="pq-sol" hidden>$0{,}6\cdot0{,}5$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>4</b><div>Un tirador acierta con probabilidad $0{,}8$. Si dispara $2$ veces (independientes), $P(\text{falla ambas})=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$0{,}04$</div></button><button type="button"><span>B</span><div>$0{,}4$</div></button><button type="button"><span>C</span><div>$0{,}16$</div></button><button type="button"><span>D</span><div>$0{,}2$</div></button></div><div class="pq-sol" hidden>$0{,}2\cdot0{,}2$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>5</b><div>Se extraen $2$ cartas sin reposición de $52$. $P(\text{dos ases})=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\frac{1}{169}$</div></button><button type="button"><span>B</span><div>$\frac{1}{221}$</div></button><button type="button"><span>C</span><div>$\frac{4}{52}$</div></button><button type="button"><span>D</span><div>$\frac{1}{26}$</div></button></div><div class="pq-sol" hidden>$\frac{4}{52}\cdot\frac{3}{51}=\frac{12}{2.652}=\frac{1}{221}$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> En un grupo de $23$ personas, la probabilidad de que dos cumplan años el mismo día supera el $50\%$. Es la paradoja del cumpleaños.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> la regla multiplicativa (con y sin reposición) es de las preguntas más exigentes de probabilidad en la PAES M1.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L17">← Unión e intersección de eventos y regla aditiva</a><span></span></div></article>
+</main>
 </div>
 
-<footer>© <span id="year"></span> Mr. Boris · Matemática y computación</footer>
+<footer>© <span id="year"></span> Profe Boris · Matemática y computación</footer>
 
 <script>
-// Muestra solo la lección elegida (por ejemplo medio-1.html#L3), despliega su unidad y marca su viñeta
 function mostrar(scroll){
-  var id = location.hash.slice(1);
-  var arts = document.querySelectorAll(".lesson"), act = null;
-  arts.forEach(function(a){ if(a.id === id){ act = a; } });
-  if(!act){ id = "L1"; act = document.getElementById("L1"); }
+  var h = location.hash.slice(1), id = h.split('-')[0] === 'calc' ? h : h.replace(/-(def|ej|pp)$/, '');
+  var arts = document.querySelectorAll('.lesson'), act = document.getElementById(id);
+  if(!act || !act.classList.contains('lesson')){ id = 'L1'; act = document.getElementById('L1'); }
   arts.forEach(function(a){ a.hidden = (a.id !== id); });
-
-  var unidadId = act ? act.dataset.unidad : "1";
-  document.querySelectorAll(".unidad-grupo").forEach(function(grp){
-    grp.open = (grp.dataset.unidad === unidadId);
-  });
-
-  var fs = act.querySelectorAll(".fa"), r = Math.floor(Math.random() * fs.length);
-  fs.forEach(function(f, j){ f.hidden = (j !== r); });
-
-  document.querySelectorAll(".side a.sl").forEach(function(l){
-    l.classList.toggle("on", l.getAttribute("href") === "#" + id);
-  });
-
-  if(window.MathJax && typeof window.MathJax.typesetPromise === "function"){
-    window.MathJax.typesetPromise();
+  document.querySelectorAll('.u-grupo').forEach(function(g){ g.open = (g.dataset.u === act.dataset.u); });
+  document.querySelectorAll('.side a.sl').forEach(function(l){ l.classList.toggle('on', l.getAttribute('href') === '#' + id); });
+  if(typeof alMostrar === 'function') alMostrar(id);
+  if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([act]).catch(function(){});
+  if(scroll){
+    var dest = (h !== id && document.getElementById(h)) || document.getElementById('contenido');
+    dest.scrollIntoView({behavior:'smooth'});
   }
-
-  if(scroll){ document.getElementById("contenido").scrollIntoView({ behavior: "smooth" }); }
 }
-window.addEventListener("hashchange", function(){ mostrar(true); });
-document.getElementById("year").textContent = new Date().getFullYear();
+function puntaje(sec){
+  var t = sec.querySelectorAll('.pq').length, ok = sec.querySelectorAll('.pq.bien').length;
+  sec.querySelector('.pp-score b').textContent = ok;
+  sec.querySelector('.pp-meter i').style.width = (100 * ok / t) + '%';
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.pq-ops button');
+  if(b && !b.disabled){
+    var pq = b.closest('.pq'), bs = [].slice.call(pq.querySelectorAll('.pq-ops button'));
+    var k = +pq.dataset.k, j = bs.indexOf(b);
+    bs.forEach(function(x){ x.disabled = true; });
+    bs[k].classList.add('ok');
+    if(j !== k) b.classList.add('mal'); else pq.classList.add('bien');
+    var s = pq.querySelector('.pq-sol');
+    if(!s.dataset.pre){ s.dataset.pre = 1; s.innerHTML = (j === k ? '<b class="v">¡Correcto!</b> ' : '<b class="x">La respuesta correcta es ' + 'ABCDE'[k] + '.</b> ') + s.innerHTML; }
+    else { s.querySelector('b').outerHTML = (j === k ? '<b class="v">¡Correcto!</b>' : '<b class="x">La respuesta correcta es ' + 'ABCDE'[k] + '.</b>'); }
+    s.hidden = false;
+    if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([s]).catch(function(){});
+    puntaje(pq.closest('.pp'));
+    return;
+  }
+  var r = e.target.closest('[data-reset]');
+  if(r){
+    var sec = r.closest('.pp');
+    sec.querySelectorAll('.pq').forEach(function(pq){
+      pq.classList.remove('bien'); pq.querySelector('.pq-sol').hidden = true;
+      pq.querySelectorAll('button').forEach(function(x){ x.disabled = false; x.classList.remove('ok','mal'); });
+    });
+    puntaje(sec);
+  }
+});
+window.addEventListener('hashchange', function(){ mostrar(true); });
+document.getElementById('year').textContent = new Date().getFullYear();
 mostrar(false);
 </script>
 </body>
