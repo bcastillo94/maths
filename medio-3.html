@@ -4,22 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Contenidos, ejemplos y recursos de Matemática para 3° medio: números complejos, función cuadrática y sistemas de ecuaciones, función exponencial y logarítmica, circunferencia, probabilidad condicional y medidas de dispersión.">
-<title>Mr. Boris | Matemática 3° medio</title>
+<title>Profe Boris | Matemática 3° medio</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
 window.MathJax = {
-  tex: {
-    inlineMath: [['$', '$'], ['\\(', '\\)']],
-    displayMath: [['$$', '$$'], ['\\[', '\\]']],
-    processEscapes: true
-  },
-  options: {
-    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-  }
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
 };
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <style>
+
 :root{
   --cielo:#1262B0;
   --azul:#4B5BFF;
@@ -34,14 +29,13 @@ window.MathJax = {
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.65 -apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
-button,summary,input,textarea{font:inherit;color:inherit}
-button,summary{cursor:pointer}
+button,summary{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--violeta);outline-offset:2px}
 h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;letter-spacing:-.025em;margin:0}
 
 .wrap{width:min(1140px,100% - 32px);margin:auto}
 
-/* Barra superior */
+/* Barra superior estilo index.html */
 header{position:fixed;inset:12px 0 auto;z-index:30}
 nav{
   display:flex;align-items:center;gap:4px;
@@ -72,7 +66,7 @@ nav div a:hover{background:#EEEDEA;color:var(--tinta)}
 }
 .migas a:hover{text-decoration:underline}
 .curso-hero h1{font-size:clamp(36px,6vw,64px);margin-bottom:10px}
-.curso-hero p{font-size:18px;max-width:60ch;margin:0;color:#ffffffeb}
+.curso-hero p{font-size:18px;max-width:56ch;margin:0;color:#ffffffeb}
 
 /* Estructura principal: Sidebar + Contenido */
 .layout{
@@ -95,14 +89,14 @@ nav div a:hover{background:#EEEDEA;color:var(--tinta)}
   .side{position:sticky;top:88px;max-height:calc(100vh - 108px);overflow-y:auto}
 }
 
-/* Unidades agrupadas y desplegables */
-.unidad-grupo{
+/* Ejes agrupados y desplegables */
+.u-grupo{
   border:1px solid var(--borde);
   border-radius:18px;
   background:var(--fondo);
   overflow:hidden;
 }
-.unidad-summary{
+.u-summary{
   list-style:none;
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:12px 14px;
@@ -110,17 +104,17 @@ nav div a:hover{background:#EEEDEA;color:var(--tinta)}
   color:var(--cielo);font-weight:700;
   user-select:none;
 }
-.unidad-summary::-webkit-details-marker{display:none}
-.unidad-izq{display:flex;align-items:center;gap:9px}
-.un{
+.u-summary::-webkit-details-marker{display:none}
+.u-izq{display:flex;align-items:center;gap:9px}
+.u-num{
   width:22px;height:22px;border-radius:50%;
   background:var(--azul);color:#fff;
   display:inline-flex;align-items:center;justify-content:center;
   font-size:11px;font-weight:700;flex:none;
 }
-.unidad-flecha{font-size:11px;color:var(--gris);transition:transform .2s}
-.unidad-grupo[open] .unidad-flecha{transform:rotate(180deg);color:var(--violeta)}
-.unidad-lista{
+.u-flecha{font-size:11px;color:var(--gris);transition:transform .2s}
+.u-grupo[open] .u-flecha{transform:rotate(180deg);color:var(--violeta)}
+.u-lista{
   padding:4px 8px 10px;
   display:grid;
   gap:4px;
@@ -161,67 +155,151 @@ nav div a:hover{background:#EEEDEA;color:var(--tinta)}
 }
 .meta-bar span:last-child{color:var(--gris);font-weight:600}
 
-.lesson h1{font-size:clamp(30px,4.2vw,44px);margin:20px 0 12px;color:var(--tinta)}
+.lesson h1{font-size:clamp(30px,4.2vw,46px);margin:20px 0 12px;color:var(--tinta)}
 .intro{font-size:17px;color:#383740;margin:0 0 22px}
 
-/* Gráficas simbólicas estilo consola Matrix */
-.arte-simbolos{
-  margin:24px 0 28px;
-  padding:20px 22px;
-  border-radius:20px;
-  background:#070D0A;
-  border:1px solid #166534;
-  box-shadow:0 12px 28px #071A0E33,inset 0 0 24px #22C55E14;
-  color:#4ADE80;
-  text-shadow:0 0 8px #22C55E55;
-  overflow-x:auto;
-  animation:pulsoMatrix 3.6s ease-in-out infinite;
-}
-@keyframes pulsoMatrix{
-  0%,100%{border-color:#166534}
-  50%{border-color:#22C55E}
-}
-.arte-cabecera{
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  color:#86EFAC;
-  margin-bottom:12px;
-}
-.arte-pre{
-  margin:0;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:14.5px;
-  line-height:1.34;
-  white-space:pre;
+/* Chips de subtemas */
+.subtemas-wrap{margin-bottom:26px}
+.subtemas-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gris);margin-bottom:8px}
+.subtemas-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  padding:6px 13px;border-radius:99px;
+  background:var(--fondo);border:1px solid var(--borde);
+  font-size:13px;font-weight:500;color:var(--tinta);
 }
 
 .lesson h2{font-size:26px;margin:28px 0 14px;color:var(--tinta)}
 
-.conceptos{margin:0;padding:0;list-style:none;display:grid;gap:12px}
-.conceptos li{
-  padding:14px 18px;border-radius:16px;
+/* Sección de recursos por tema (Guías, Presentaciones, Videos) */
+.recursos-tema{
+  margin-top:32px;padding-top:26px;
+  border-top:2px dashed var(--borde);
+}
+.recursos-tema h3{font-size:24px;margin-bottom:6px}
+.recursos-tema p.rec-desc{margin:0 0 16px;font-size:14px;color:var(--gris)}
+.rec-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.rec-card{
+  display:flex;flex-direction:column;gap:6px;
+  padding:16px;border-radius:18px;
   background:var(--fondo);border:1px solid var(--borde);
   transition:.2s;
 }
-.conceptos li:hover{border-color:#CBD5E1}
-.conceptos li b{color:var(--cielo)}
+.rec-card.disponible{background:#fff;border-color:#C7D2FE}
+.rec-card.disponible:hover{transform:translateY(-3px);box-shadow:0 10px 24px #4B5BFF22;border-color:var(--violeta)}
+.rec-badge{
+  align-self:flex-start;
+  padding:3px 10px;border-radius:99px;
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  background:#E2E8F0;color:#475569;
+}
+.rec-card.disponible .rec-badge{background:#EEF2FF;color:var(--violeta)}
+.rec-card strong{font-size:16px;color:var(--tinta)}
+.rec-card span{font-size:13px;color:var(--gris);line-height:1.45}
 
-/* Cajas de ejemplos, vida diaria y dato curioso */
-.box{border-radius:18px;padding:18px 20px;margin-top:18px}
-.lab{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
-.box-ejemplos{background:#F5F7FF;border:1px solid #DCE3FF}
-.box-ejemplos .lab{color:var(--azul)}
-.ej-grid{display:grid;gap:8px;font-size:15px}
-.ej-item{padding:9px 13px;background:#fff;border-radius:10px;border:1px solid #E5E9FF}
+/* Navegación anterior / siguiente */
+.nav-lecciones{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
+  margin-top:30px;padding-top:20px;border-top:1px solid var(--borde);
+}
+.nv{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--borde);background:#fff;
+  border-radius:99px;padding:11px 20px;
+  font-weight:600;font-size:14px;color:var(--tinta);
+  transition:.2s;
+}
+.nv:hover{background:var(--violeta);color:#fff;border-color:var(--violeta)}
 
-.box-vida{background:#F0FDF4;border:1px solid #BBF7D0}
-.box-vida .lab{color:#15803D}
+footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;border-top:1px solid var(--borde)}
 
-.box-dato{background:#FFFBEB;border:1px solid #FDE68A}
-.box-dato .lab{color:#B45309}
+@media(max-width:920px){
+  .layout{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .rec-grid{grid-template-columns:1fr}
+  nav .marca span{display:none}
+  nav div a{padding:7px 9px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
+/* ===== Estructura de clase: definiciones, ejemplos, ponte a prueba ===== */
+.indice-lec{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.indice-lec a{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 14px;border-radius:99px;font-size:13px;font-weight:600;
+  background:#fff;border:1px solid var(--borde);color:var(--gris);transition:.2s;
+}
+.indice-lec a b{font-family:var(--display);color:var(--violeta)}
+.indice-lec a:hover{border-color:var(--violeta);color:var(--violeta)}
+
+.sec{margin-top:34px}
+.sec-cab{display:flex;align-items:baseline;gap:14px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--borde)}
+.sec-num{font-family:var(--display);font-size:34px;font-weight:700;line-height:1;color:transparent;
+  -webkit-text-stroke:1.5px var(--violeta);letter-spacing:-.03em}
+.sec-cab h2{font-size:24px;margin:0}
+.sec-cab small{margin-left:auto;font-size:13px;color:var(--gris);font-weight:500}
+
+.def-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.def{padding:16px 18px;border-radius:18px;background:var(--fondo);border:1px solid var(--borde);font-size:15px}
+.def dt{font-weight:700;color:var(--cielo);margin-bottom:4px;font-size:15px}
+.def dd{margin:0;color:#2b2a31}
+.def.ancha{grid-column:1/-1}
+
+.ej{border:1px solid #DCE3FF;background:#F7F8FF;border-radius:20px;padding:18px 20px;margin-bottom:14px}
+.ej-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--azul);background:#fff;border:1px solid #DCE3FF;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.ej-enun{font-size:15.5px;margin:0 0 10px}
+.pasos{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:6px}
+.pasos li{counter-increment:p;position:relative;padding:8px 12px 8px 44px;background:#fff;border-radius:12px;border:1px solid #E5E9FF;font-size:15px}
+.pasos li::before{content:counter(p);position:absolute;left:12px;top:8px;width:22px;height:22px;border-radius:50%;
+  background:var(--azul);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ej-res{margin-top:10px;padding:9px 14px;border-radius:12px;background:#EEF2FF;font-size:15px}
+.ej-res b{color:var(--violeta)}
+
+.pp-barra{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.pp-score{font-size:14px;font-weight:600;color:var(--gris)}
+.pp-score b{color:var(--violeta)}
+.pp-meter{flex:1;min-width:120px;height:8px;border-radius:99px;background:#ECEAF6;overflow:hidden}
+.pp-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--azul),var(--violeta));transition:width .3s}
+.btn-mini{border:1px solid var(--borde);background:#fff;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600}
+.btn-mini:hover{border-color:var(--violeta);color:var(--violeta)}
+.pq{border:1px solid var(--borde);border-radius:18px;padding:16px 18px;margin-bottom:12px;background:#fff}
+.pq-q{display:flex;gap:10px;font-size:15.5px;margin-bottom:10px}
+.pq-q > b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--fondo);border:1px solid var(--borde);
+  display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--violeta)}
+.pq-ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.pq-ops{grid-template-columns:1fr}}
+.pq-ops button{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 12px;border-radius:12px;
+  border:1px solid var(--borde);background:var(--fondo);font-size:15px;transition:.15s}
+.pq-ops button span{flex:none;width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid var(--borde);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gris)}
+.pq-ops button:hover:not([disabled]){border-color:var(--violeta)}
+.pq-ops button[disabled]{cursor:default}
+.pq-ops button.ok{background:#ECFDF5;border-color:#34D399}
+.pq-ops button.ok span{background:#10B981;border-color:#10B981;color:#fff}
+.pq-ops button.mal{background:#FEF2F2;border-color:#FCA5A5}
+.pq-ops button.mal span{background:#EF4444;border-color:#EF4444;color:#fff}
+.pq-sol{margin-top:10px;padding:10px 14px;border-radius:12px;font-size:14.5px;background:#F5F7FF;border:1px solid #DCE3FF}
+.pq-sol b.v{color:#047857}.pq-sol b.x{color:#B91C1C}
+
+.dato{margin-top:26px;padding:12px 16px;border-radius:14px;background:#FFFBEB;border:1px solid #FDE68A;font-size:14px;color:#5b4a1d}
+.dato b{color:#B45309}
+.rec-mini{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--gris)}
+.rec-mini a{padding:7px 14px;border-radius:99px;background:#EEF2FF;color:var(--violeta);font-weight:600}
+.rec-mini a:hover{background:var(--violeta);color:#fff}
+.rec-mini span.pr{padding:6px 12px;border-radius:99px;border:1px dashed var(--borde)}
+.cta-paes{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;
+  padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#EEF2FF,#F3EEFF);border:1px solid #DDD8FF;font-size:14px}
+.cta-paes a{padding:8px 16px;border-radius:99px;background:var(--violeta);color:#fff;font-weight:600;white-space:nowrap}
+.tabla{border-collapse:collapse;margin:8px 0;font-size:14px;background:#fff}
+.tabla th,.tabla td{border:1px solid var(--borde);padding:5px 10px;text-align:center}
+.tabla th{background:#F5F7FF;color:var(--cielo)}
+svg.fig{display:block;max-width:100%;height:auto;margin:8px auto}
+@media print{header,.side,.nav-lecciones,.indice-lec{display:none}.layout{display:block}.lesson{box-shadow:none;border:0}}
 /* Calculadora de promedios */
 .trim-tabs{
   display:flex;flex-wrap:wrap;gap:8px;
@@ -303,361 +381,310 @@ table.notas-tbl input.nota-in{
   padding:8px 12px;background:#fff;border-radius:10px;border:1px solid #E5E9FF;
 }
 
-/* Navegación anterior / siguiente */
-.nav-lecciones{
-  display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
-  margin-top:30px;padding-top:20px;border-top:1px solid var(--borde);
-}
-.nv{
-  display:inline-flex;align-items:center;gap:8px;
-  border:1px solid var(--borde);background:#fff;
-  border-radius:99px;padding:11px 20px;
-  font-weight:600;font-size:14px;color:var(--tinta);
-  transition:.2s;
-}
-.nv:hover{background:var(--violeta);color:#fff;border-color:var(--violeta);transform:translateY(-1px)}
 
-footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;border-top:1px solid var(--borde)}
-
-@media(max-width:920px){
-  .layout{grid-template-columns:1fr}
-}
-@media(max-width:680px){
-  nav .marca span{display:none}
-  nav div a{padding:7px 9px;font-size:13px}
-  .arte-pre{font-size:13px}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <header>
   <nav aria-label="Principal">
-    <a class="marca" href="index.html"><img src="./alm.png" alt="Escudo del colegio"><span>Mr. Boris</span></a>
+    <a class="marca" href="index.html"><img src="./alm.png" alt="Escudo del colegio"><span>Profe Boris</span></a>
     <div>
       <a href="index.html#niveles">Niveles</a>
+      <a href="paes00.html">PAES</a>
       <a href="index.html#juegos">Juegos</a>
-      <a href="index.html#profe">Mr. Boris</a>
+      <a href="index.html#profe">El profe</a>
     </div>
   </nav>
 </header>
 
 <section class="curso-hero">
   <div class="wrap">
-    <div class="migas">
-      <a href="index.html">Inicio</a>
-      <span>/</span>
-      <a href="index.html#niveles">Enseñanza media</a>
-      <span>/</span>
-      <span>3° medio</span>
-    </div>
+    <div class="migas"><a href="index.html">Inicio</a><span>/</span><a href="index.html#niveles">Enseñanza media</a><span>/</span><span>3° medio</span></div>
     <h1>Matemática 3° medio</h1>
-    <p>Estudia las 4 unidades del curso: Números complejos, Álgebra y funciones, Geometría y Probabilidad y estadística, con definiciones completas, procedimientos paso a paso, gráficas simbólicas y aplicaciones reales.</p>
+    <p>Cada clase trae definiciones, ejemplos resueltos paso a paso y una sección «Ponte a prueba» con corrección inmediata. Al final de cada tema encontrarás su conexión con la PAES.</p>
   </div>
 </section>
 
 <div class="wrap layout">
-  <aside class="side" aria-label="Contenidos de 3° medio">
-    <details class="unidad-grupo" data-unidad="1">
-      <summary class="unidad-summary">
-        <span class="unidad-izq"><span class="un">1</span><span>Unidad 1 · Números complejos</span></span>
-        <span class="unidad-flecha">▼</span>
-      </summary>
-      <div class="unidad-lista">
-        <a class="sl" href="#L1"><i></i><span>Unidad imaginaria y números complejos</span></a>
-        <a class="sl" href="#L2"><i></i><span>Operaciones, conjugado y módulo</span></a>
-      </div>
-    </details>
-
-    <details class="unidad-grupo" data-unidad="2">
-      <summary class="unidad-summary">
-        <span class="unidad-izq"><span class="un">2</span><span>Unidad 2 · Álgebra y funciones</span></span>
-        <span class="unidad-flecha">▼</span>
-      </summary>
-      <div class="unidad-lista">
-        <a class="sl" href="#L3"><i></i><span>Función cuadrática y raíces complejas</span></a>
-        <a class="sl" href="#L4"><i></i><span>Sistemas de ecuaciones lineales y no lineales</span></a>
-        <a class="sl" href="#L5"><i></i><span>Función exponencial y logarítmica</span></a>
-      </div>
-    </details>
-
-    <details class="unidad-grupo" data-unidad="3">
-      <summary class="unidad-summary">
-        <span class="unidad-izq"><span class="un">3</span><span>Unidad 3 · Geometría</span></span>
-        <span class="unidad-flecha">▼</span>
-      </summary>
-      <div class="unidad-lista">
-        <a class="sl" href="#L6"><i></i><span>Ángulos y arcos en la circunferencia</span></a>
-        <a class="sl" href="#L7"><i></i><span>Proporcionalidad de trazos en la circunferencia</span></a>
-      </div>
-    </details>
-
-    <details class="unidad-grupo" data-unidad="4">
-      <summary class="unidad-summary">
-        <span class="unidad-izq"><span class="un">4</span><span>Unidad 4 · Probabilidad y estadística</span></span>
-        <span class="unidad-flecha">▼</span>
-      </summary>
-      <div class="unidad-lista">
-        <a class="sl" href="#L8"><i></i><span>Probabilidad condicional y regla del producto</span></a>
-        <a class="sl" href="#L9"><i></i><span>Medidas de dispersión y toma de decisiones</span></a>
-      </div>
-    </details>
-
-    <details class="unidad-grupo" data-unidad="calc">
-      <summary class="unidad-summary">
-        <span class="unidad-izq"><span class="un">★</span><span>Calculadora de promedios</span></span>
-        <span class="unidad-flecha">▼</span>
-      </summary>
-      <div class="unidad-lista">
-        <a class="sl" href="#calc-promedios"><i></i><span>Calculadora de promedios</span></a>
-      </div>
-    </details>
-  </aside>
-
-  <main id="contenido">
-
-    <!-- UNIDAD 1: NÚMEROS COMPLEJOS -->
-    <article class="lesson" id="L1" data-unidad="1" hidden>
-      <div class="meta-bar"><span>Unidad 1 · Números complejos</span><span>Tema 1 de 9 · OA 1</span></div>
-      <h1>Unidad imaginaria y números complejos</h1>
-      <p class="intro">En el conjunto de los números reales ($\mathbb{R}$) el cuadrado de cualquier número es mayor o igual que cero, por lo que ecuaciones como $x^2 + 1 = 0$ no tienen solución real. Ampliar los números a los complejos ($\mathbb{C}$) permite resolver estas ecuaciones y representar magnitudes bidimensionales en el plano complejo.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // UNIDAD IMAGINARIA Y PLANO COMPLEJO</div><pre class="arte-pre">  Im(z) ^
-        |        . z = a + bi
-      b +-------*  |z| = sqrt(a^2 + b^2)
-        |       |
-  ------+-------+-----------&gt; Re(z)
-        0       a
-  i^2 = -1 ;  i^1 = i , i^2 = -1 , i^3 = -i , i^4 = 1</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Unidad imaginaria ($i$).</b> Se define como un número cuyo cuadrado es $-1$, es decir, $i^2 = -1$, o bien $i = \sqrt{-1}$ en el sentido extendido. Permite expresar la raíz cuadrada de un número real negativo $c &lt; 0$ como $\sqrt{c} = \sqrt{|c|}\cdot i$.</li>
-        <li><b>Potencias cíclicas de $i$.</b> Los valores de $i^n$ se repiten cada $4$ potencias: $i^1 = i$, $i^2 = -1$, $i^3 = -i$ y $i^4 = 1$. Para calcular $i^n$ con $n \ge 1$, basta dividir $n$ por $4$ y evaluar $i^r$, donde $r$ es el resto de la división (si el resto es $0$, corresponde a $i^4 = 1$).</li>
-        <li><b>Número complejo ($z$).</b> Es todo número de la forma canónica o binómica $z = a + bi$, donde $a, b \in \mathbb{R}$. Se llama <b>parte real</b> a $\operatorname{Re}(z) = a$ y <b>parte imaginaria</b> a $\operatorname{Im}(z) = b$ (ojo: la parte imaginaria es el número real $b$, no $bi$).</li>
-        <li><b>Números reales e imaginarios puros.</b> Todo número real $a$ es un complejo con parte imaginaria nula ($a + 0i$), por lo que $\mathbb{R} \subset \mathbb{C}$. Si $a = 0$ y $b \neq 0$, $z = bi$ se denomina <b>imaginario puro</b>.</li>
-        <li><b>Igualdad de números complejos y plano de Argand.</b> Dos complejos son iguales si y solo si tienen igual parte real e igual parte imaginaria: $a + bi = c + di \iff a = c \text{ y } b = d$. En el plano complejo, $z = a + bi$ se asocia al punto $(a, b)$ o al vector posición desde el origen.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos resueltos</div><div class="ej-grid">
-        <div class="ej-item"><b>Raíz negativa:</b> $\sqrt{-36} = \sqrt{36 \cdot (-1)} = \sqrt{36}\cdot i = 6i$. En cambio, $-\sqrt{36} = -6$ (es real, no imaginario).</div>
-        <div class="ej-item"><b>Potencia alta de $i$:</b> Para calcular $i^{27}$, dividimos $27 : 4 = 6$ con resto $3$, luego $i^{27} = i^3 = -i$.</div>
-        <div class="ej-item"><b>Igualdad de complejos:</b> Si $(2x - 1) + 3i = 5 + (y + 2)i$, igualamos partes reales ($2x - 1 = 5 \Rightarrow x = 3$) e imaginarias ($3 = y + 2 \Rightarrow y = 1$).</div>
-        <div class="ej-item"><b>Partes de un complejo:</b> En $z = -4 + 7i$, $\operatorname{Re}(z) = -4$ e $\operatorname{Im}(z) = 7$.</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>En ingeniería eléctrica y telecomunicaciones, las señales de corriente alterna y las impedancias combinan dos componentes desfasadas en $90^\circ$ (resistencia y reactancia). Representarlas como números complejos $Z = R + jX$ facilita sumar y analizar circuitos sin recurrir a largas identidades trigonométricas cada vez.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Aunque el término «imaginario» fue acuñado por René Descartes en el siglo XVII con tono despectivo, los números complejos resultaron indispensables para demostrar el Teorema Fundamental del Álgebra y resolver problemas de física e ingeniería.</span><span class="fa" hidden>Rafael Bombelli, en 1572, ya operaba con expresiones que incluían $\sqrt{-1}$ para hallar soluciones reales de ecuaciones cúbicas cuando los métodos reales quedaban entrampados.</span></div>
-      <div class="nav-lecciones"><span></span><a class="nv" href="#L2">Operaciones, conjugado y módulo →</a></div>
-    </article>
-
-    <article class="lesson" id="L2" data-unidad="1" hidden>
-      <div class="meta-bar"><span>Unidad 1 · Números complejos</span><span>Tema 2 de 9 · OA 1</span></div>
-      <h1>Operaciones, conjugado y módulo</h1>
-      <p class="intro">Los números complejos se suman, restan, multiplican y dividen extendiendo las reglas del álgebra y aplicando $i^2 = -1$. Además, el conjugado y el módulo entregan herramientas fundamentales para dividir complejos y medir su distancia al origen.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // CONJUGADO, MODULO Y DIVISION</div><pre class="arte-pre">  z = a + bi   ===&gt;   z_barra = a - bi   (conjugado)
-  |z| = sqrt(a^2 + b^2)                (modulo)
-  z * z_barra = a^2 + b^2 = |z|^2      (real no negativo)
-  z1 / z2 = (z1 * z2_barra) / |z2|^2</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Adición y sustracción.</b> Se operan por separado las partes reales entre sí y las partes imaginarias entre sí: $(a + bi) + (c + di) = (a + c) + (b + d)i$, y $(a + bi) - (c + di) = (a - c) + (b - d)i$.</li>
-        <li><b>Multiplicación de complejos.</b> Se aplica propiedad distributiva (como en binomios) y se reemplaza $i^2 = -1$: $(a + bi)(c + di) = (ac - bd) + (ad + bc)i$.</li>
-        <li><b>Conjugado ($\bar{z}$).</b> Dado $z = a + bi$, su conjugado es $\bar{z} = a - bi$, que corresponde a la reflexión del punto $(a, b)$ respecto del eje real. Cumple que $z \cdot \bar{z} = a^2 + b^2$, un número real mayor o igual que cero.</li>
-        <li><b>Módulo o norma ($|z|$).</b> Es la distancia desde el origen $(0, 0)$ al afijo $(a, b)$ en el plano complejo, calculada mediante el teorema de Pitágoras: $|z| = \sqrt{a^2 + b^2}$. Siempre es un número real no negativo ($|z| \ge 0$).</li>
-        <li><b>División de complejos.</b> Para calcular $\frac{z_1}{z_2}$ (con $z_2 \neq 0$), se amplifica el numerador y el denominador por el conjugado del denominador ($\bar{z}_2$), transformando el divisor en el número real $|z_2|^2$.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos resueltos</div><div class="ej-grid">
-        <div class="ej-item"><b>Suma y resta:</b> Si $z_1 = 3 - 2i$ y $z_2 = -1 + 5i$, entonces $z_1 + z_2 = 2 + 3i$ y $z_1 - z_2 = 4 - 7i$.</div>
-        <div class="ej-item"><b>Producto:</b> $(2 + 3i)(4 - i) = 8 - 2i + 12i - 3i^2 = 8 + 10i - 3(-1) = 11 + 10i$.</div>
-        <div class="ej-item"><b>Módulo y conjugado:</b> Para $z = -3 + 4i$, su conjugado es $\bar{z} = -3 - 4i$ y su módulo es $|z| = \sqrt{(-3)^2 + 4^2} = \sqrt{25} = 5$.</div>
-        <div class="ej-item"><b>División:</b> $\frac{5 + 5i}{1 + 2i} = \frac{(5 + 5i)(1 - 2i)}{(1 + 2i)(1 - 2i)} = \frac{5 - 10i + 5i - 10i^2}{1 - 4i^2} = \frac{15 - 5i}{5} = 3 - i$.</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>En navegación y robótica, un desplazamiento en el plano puede pensarse como un número complejo $z = x + yi$: su módulo $|z|$ entrega la distancia en línea recta desde el punto de partida, mientras que multiplicar por $i$ gira el vector $90^\circ$ en sentido antihorario.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Multiplicar un número complejo por $i$ equivale geométricamente a rotarlo $90^\circ$ en sentido antihorario alrededor del origen en el plano complejo.</span><span class="fa" hidden>El conjugado de una suma es la suma de los conjugados ($\overline{z_1 + z_2} = \bar{z}_1 + \bar{z}_2$), y el módulo de un producto es el producto de los módulos ($|z_1 \cdot z_2| = |z_1| \cdot |z_2|$).</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L1">← Unidad imaginaria y números complejos</a><a class="nv" href="#L3">Función cuadrática y raíces complejas →</a></div>
-    </article>
-
-    <!-- UNIDAD 2: ÁLGEBRA Y FUNCIONES -->
-    <article class="lesson" id="L3" data-unidad="2" hidden>
-      <div class="meta-bar"><span>Unidad 2 · Álgebra y funciones</span><span>Tema 3 de 9 · OA 2 / OA 3</span></div>
-      <h1>Función cuadrática y raíces complejas</h1>
-      <p class="intro">La función cuadrática $f(x) = ax^2 + bx + c$ ($a \neq 0$) modela comportamientos parabólicos y permite conectar el análisis gráfico con la resolución de ecuaciones cuadráticas, incluyendo el caso en que el discriminante es negativo y las soluciones pertenecen a $\mathbb{C}$.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // VERTICE, EJE Y DISCRIMINANTE</div><pre class="arte-pre">  f(x) = ax^2 + bx + c = a(x - h)^2 + k
-  x_v = -b / (2a) ,   y_v = f(x_v)
-  Delta = b^2 - 4ac:
-    Delta &gt; 0 : 2 cortes en eje X (soluciones reales distintas)
-    Delta = 0 : 1 corte en eje X (raiz real doble)
-    Delta &lt; 0 : 0 cortes en eje X (2 raices complejas conjugadas)</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Elementos de la parábola.</b> El signo de $a$ determina la concavidad ($a &gt; 0$ abre hacia arriba con mínimo en el vértice; $a &lt; 0$ abre hacia abajo con máximo en el vértice). El eje de simetría es $x = -\frac{b}{2a}$ y el vértice es $V\left(-\frac{b}{2a}, f\left(-\frac{b}{2a}\right)\right)$.</li>
-        <li><b>Forma canónica y factorizada.</b> La forma canónica $f(x) = a(x - x_v)^2 + y_v$ evidencia traslaciones respecto de $y = ax^2$ y el vértice $(x_v, y_v)$. Si la ecuación $ax^2 + bx + c = 0$ tiene raíces $x_1, x_2$, se puede escribir como $a(x - x_1)(x - x_2)$.</li>
-        <li><b>Discriminante ($\Delta = b^2 - 4ac$).</b> Indica la naturaleza de las soluciones de $ax^2 + bx + c = 0$. Si $\Delta &lt; 0$, la parábola no intersecta al eje $X$ en $\mathbb{R}$, y la fórmula general entrega dos raíces complejas conjugadas: $x = \frac{-b \pm i\sqrt{|\Delta|}}{2a}$.</li>
-        <li><b>Dominio y recorrido.</b> En contextos puramente algebraicos, $\operatorname{Dom}(f) = \mathbb{R}$. Si $a &gt; 0$, $\operatorname{Rec}(f) = [y_v, +\infty[$; si $a &lt; 0$, $\operatorname{Rec}(f) = ]-\infty, y_v]$. En problemas aplicados, el dominio se restringe según el contexto (por ejemplo, tiempo $t \ge 0$).</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos resueltos</div><div class="ej-grid">
-        <div class="ej-item"><b>Vértice y recorrido:</b> En $f(x) = -2x^2 + 8x - 3$, $x_v = \frac{-8}{2(-2)} = 2$ e $y_v = -2(4) + 16 - 3 = 5$. Como $a = -2 &lt; 0$, tiene máximo $5$ en $x = 2$ y recorrido $]-\infty, 5]$.</div>
-        <div class="ej-item"><b>Raíces complejas:</b> Resolvamos $x^2 - 4x + 13 = 0$. El discriminante es $\Delta = (-4)^2 - 4(1)(13) = 16 - 52 = -36 &lt; 0$. Luego $x = \frac{4 \pm \sqrt{-36}}{2} = \frac{4 \pm 6i}{2} = 2 \pm 3i$.</div>
-        <div class="ej-item"><b>Forma canónica:</b> $x^2 + 6x + 5 = (x + 3)^2 - 9 + 5 = (x + 3)^2 - 4$, cuyo vértice es $(-3, -4)$ y sus ceros reales son $x = -1$ y $x = -5$.</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Si la altura en metros de un balón lanzado hacia arriba está dada por $h(t) = -5t^2 + 15t + 2$ ($t$ en segundos), el tiempo de altura máxima es $t = \frac{-15}{-10} = 1,5\text{ s}$ y la altura máxima es $h(1,5) = 13,25\text{ m}$.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Cuando una ecuación cuadrática con coeficientes reales tiene raíces complejas, estas siempre aparecen en pares conjugados ($p + qi$ y $p - qi$), reflejando la simetría de la parábola respecto de su eje vertical.</span><span class="fa" hidden>La trayectoria de un proyectil sin roce del aire es parabólica porque la aceleración de gravedad es constante hacia abajo mientras la velocidad horizontal se mantiene uniforme.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L2">← Operaciones, conjugado y módulo</a><a class="nv" href="#L4">Sistemas de ecuaciones lineales y no lineales →</a></div>
-    </article>
-
-    <article class="lesson" id="L4" data-unidad="2" hidden>
-      <div class="meta-bar"><span>Unidad 2 · Álgebra y funciones</span><span>Tema 4 de 9 · OA 3</span></div>
-      <h1>Sistemas de ecuaciones lineales y no lineales</h1>
-      <p class="intro">Resolver un sistema de ecuaciones consiste en encontrar los pares $(x, y)$ que satisfacen todas las ecuaciones simultáneamente. Geométricamente, corresponden a los puntos de intersección entre las curvas o rectas representadas en el plano cartesiano.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // INTERSECCION DE CURVAS Y RECTAS</div><pre class="arte-pre">  [1] Despejar una variable en una ecuacion (sustitucion)
-  [2] Reemplazar en la otra ecuacion -&gt; ecuacion en 1 incognita
-  [3] Resolver y hallar la otra coordenada -&gt; pares (x, y)</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Sistemas de ecuaciones lineales ($2 \times 2$).</b> Involucran dos rectas en el plano. Pueden tener <b>solución única</b> (rectas secantes, se intersectan en un punto), <b>infinitas soluciones</b> (rectas coincidentes, misma recta) o <b>ninguna solución</b> (rectas paralelas no coincidentes, sistema incompatible).</li>
-        <li><b>Sistemas con una ecuación lineal y una cuadrática.</b> Combinan una recta con una parábola. Al sustituir la variable lineal en la ecuación cuadrática se obtiene una ecuación de segundo grado cuyo discriminante indica si hay $2$, $1$ (recta tangente) o $0$ puntos de intersección reales.</li>
-        <li><b>Métodos algebraicos.</b> Los métodos de <b>sustitución</b>, <b>igualación</b> y <b>reducción</b> permiten resolver sistemas lineales; en sistemas no lineales, la <b>sustitución</b> suele ser la más directa para llevar el problema a una ecuación en una sola incógnita.</li>
-        <li><b>Interpretación en el contexto.</b> No toda solución algebraica sirve en un problema real: si una variable representa cantidad de unidades, tiempo o longitud, se deben descartar valores negativos o incompatibles con el enunciado.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos resueltos</div><div class="ej-grid">
-        <div class="ej-item"><b>Sistema lineal:</b> De $x + y = 7$ y $2x - y = 5$, sumamos ambas ecuaciones: $3x = 12 \Rightarrow x = 4$, y luego $y = 7 - 4 = 3$. Solución: $(4, 3)$.</div>
-        <div class="ej-item"><b>Recta y parábola:</b> Resolver $y = x + 1$ e $y = x^2 - 1$. Igualamos: $x^2 - 1 = x + 1 \Rightarrow x^2 - x - 2 = 0 \Rightarrow (x - 2)(x + 1) = 0$. Obtenemos $x_1 = 2 \Rightarrow y_1 = 3$ y $x_2 = -1 \Rightarrow y_2 = 0$. Puntos: $(2, 3)$ y $(-1, 0)$.</div>
-        <div class="ej-item"><b>Tangencia:</b> En $y = 2x + 1$ e $y = x^2 + 2$, igualamos: $x^2 - 2x + 1 = 0 \Rightarrow (x - 1)^2 = 0$, una única solución en $(1, 3)$.</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>En economía y gestión de un emprendimiento, encontrar el punto donde la función de ingresos corta a la función de costos (o donde dos planes de cobro coinciden) equivale a resolver un sistema de ecuaciones para determinar en qué nivel de producción o consumo convienen.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Un sistema formado por dos parábolas o una recta y una parábola puede tener más de una intersección, lo que en problemas de trayectoria o diseño significa que dos magnitudes coinciden en más de un instante o posición.</span><span class="fa" hidden>Verificar gráficamente los puntos de intersección en un software como GeoGebra permite comprobar rápidamente si las soluciones algebraicas coinciden con el dibujo.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L3">← Función cuadrática y raíces complejas</a><a class="nv" href="#L5">Función exponencial y logarítmica →</a></div>
-    </article>
-
-    <article class="lesson" id="L5" data-unidad="2" hidden>
-      <div class="meta-bar"><span>Unidad 2 · Álgebra y funciones</span><span>Tema 5 de 9 · OA 4</span></div>
-      <h1>Función exponencial y logarítmica</h1>
-      <p class="intro">Las funciones exponencial y logarítmica están estrechamente ligadas entre sí: una es la inversa de la otra. Son esenciales para modelar crecimientos o decrecimientos multiplicativos y para despejar incógnitas ubicadas en el exponente.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // RELACION EXPONENCIAL - LOGARITMICA</div><pre class="arte-pre">  f(x) = a^x   (a &gt; 0, a != 1)   &lt;===&gt;   f^-1(x) = log_a(x)
-  Dom(a^x) = R ,     Rec(a^x) = (0, +inf)
-  Dom(log_a) = (0, +inf) , Rec(log_a) = R
-  Simetricas respecto a la recta y = x</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Función exponencial.</b> De la forma $f(x) = k \cdot a^x$ (o $f(x) = a^x$ con $a &gt; 0$ y $a \neq 1$). Si $a &gt; 1$, es estrictamente creciente en $\mathbb{R}$; si $0 &lt; a &lt; 1$, es estrictamente decreciente en $\mathbb{R}$. Su gráfica corta al eje $Y$ en $(0, k)$ y tiene asíntota horizontal en $y = 0$.</li>
-        <li><b>Función logarítmica.</b> Definida como $g(x) = \log_a(x)$ para $x &gt; 0$, $a &gt; 0$ y $a \neq 1$. Cumple $\log_a(x) = y \iff a^y = x$. Para $a &gt; 1$ es creciente en $]0, +\infty[$, pasa por $(1, 0)$ y tiene asíntota vertical en $x = 0$.</li>
-        <li><b>Propiedades de los logaritmos.</b> Para $M, N &gt; 0$ y $r \in \mathbb{R}$: $\log_a(M \cdot N) = \log_a(M) + \log_a(N)$, $\log_a\left(\frac{M}{N}\right) = \log_a(M) - \log_a(N)$ y $\log_a(M^r) = r \cdot \log_a(M)$. Además, $\log_a(1) = 0$ y $\log_a(a) = 1$.</li>
-        <li><b>Simetría gráfica.</b> Los gráficos de $y = a^x$ y $y = \log_a(x)$ (con la misma base $a$) son simétricos respecto de la recta identidad $y = x$: si el punto $(u, v)$ pertenece a una, el punto $(v, u)$ pertenece a la otra.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos resueltos</div><div class="ej-grid">
-        <div class="ej-item"><b>Evaluación y simetría:</b> En $f(x) = 2^x$, $f(3) = 8$, por lo que $(3, 8)$ está en $f$. En su inversa $g(x) = \log_2(x)$, $g(8) = 3$, es decir, $(8, 3)$ está en $g$.</div>
-        <div class="ej-item"><b>Propiedades:</b> $\log_3(27) + \log_3(3) - \log_3(9) = 3 + 1 - 2 = 2$ (o bien $\log_3\left(\frac{27 \cdot 3}{9}\right) = \log_3(9) = 2$).</div>
-        <div class="ej-item"><b>Despejar exponente:</b> Si un capital inicial de $\$10.000$ se modela por $C(t) = 10.000 \cdot 2^t$ y alcanza $\$80.000$, entonces $2^t = 8 \Rightarrow t = 3$.</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>El crecimiento de una colonia bacteriana que se duplica cada cierto período o el decaimiento de una sustancia se describen con modelos exponenciales; cuando queremos saber cuánto tiempo tardará en alcanzarse cierto nivel, los logaritmos permiten despejar el tiempo.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">El logaritmo en base $10$ se llama logaritmo decimal y se escribe habitualmente $\log(x)$, mientras que el logaritmo en base $e \approx 2,71828\dots$ se llama logaritmo natural y se anota $\ln(x)$.</span><span class="fa" hidden>Ningún número real positivo elevado a una potencia da cero o un número negativo, razón por la cual la función exponencial estándar siempre toma valores positivos y el logaritmo exige argumentos mayores que cero.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L4">← Sistemas de ecuaciones lineales y no lineales</a><a class="nv" href="#L6">Ángulos y arcos en la circunferencia →</a></div>
-    </article>
-
-    <!-- UNIDAD 3: GEOMETRÍA -->
-    <article class="lesson" id="L6" data-unidad="3" hidden>
-      <div class="meta-bar"><span>Unidad 3 · Geometría</span><span>Tema 6 de 9 · OA 5</span></div>
-      <h1>Ángulos y arcos en la circunferencia</h1>
-      <p class="intro">En una circunferencia, la medida angular de un arco se vincula directamente con distintos ángulos determinados por radios, cuerdas, secantes y tangentes. Dominar estas relaciones permite calcular ángulos desconocidos y justificar propiedades geométricas con rigor.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // ANGULOS EN LA CIRCUNFERENCIA</div><pre class="arte-pre">  Angulo del centro = arco AB
-  Angulo inscrito   = (1/2) * arco AB
-  Semiinscrito      = (1/2) * arco AB  (cuerda y tangente)
-  Interior          = (arco AB + arco CD) / 2
-  Exterior          = |arco AB - arco CD| / 2</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Ángulo del centro y ángulo inscrito.</b> Un ángulo del centro tiene su vértice en el centro $O$ de la circunferencia y su medida angular es igual a la del arco que subtiende. Un ángulo inscrito tiene su vértice en la circunferencia y sus lados son cuerdas; mide la mitad del arco subtendido (y, por tanto, la mitad del ángulo del centro que subtiende el mismo arco).</li>
-        <li><b>Ángulos inscritos notables.</b> Todos los ángulos inscritos que subtienden un mismo arco son congruentes (tienen igual medida). Además, todo ángulo inscrito que subtiende una semicircunferencia (un diámetro) es un ángulo recto ($90^\circ$).</li>
-        <li><b>Ángulo semiinscrito.</b> Tiene su vértice en la circunferencia, un lado es una cuerda y el otro es una recta tangente a la circunferencia; su medida es igual a la mitad del arco comprendido entre sus lados.</li>
-        <li><b>Ángulos interiores y exteriores.</b> Un ángulo interior (formado por dos cuerdas que se cortan dentro de la circunferencia) mide el promedio de las medidas angulares de los arcos que subtienden él y su opuesto por el vértice. Un ángulo exterior (formado por secantes o tangentes que se cortan fuera) mide la semidiferencia positiva de los arcos interceptados.</li>
-        <li><b>Cuadriláteros inscritos.</b> En todo cuadrilátero inscrito en una circunferencia, los ángulos opuestos son suplementarios (suman $180^\circ$).</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos resueltos</div><div class="ej-grid">
-        <div class="ej-item"><b>Centro e inscrito:</b> Si el arco $\widehat{AB}$ mide $110^\circ$, el ángulo del centro $\angle AOB$ mide $110^\circ$ y cualquier ángulo inscrito $\angle ACB$ sobre ese arco mide $\frac{110^\circ}{2} = 55^\circ$.</div>
-        <div class="ej-item"><b>Ángulo en semicircunferencia:</b> Si $AB$ es diámetro y $C$ es un punto de la circunferencia distinto de $A$ y $B$, entonces $\angle ACB = 90^\circ$. Si $\angle CAB = 35^\circ$, entonces $\angle ABC = 55^\circ$.</div>
-        <div class="ej-item"><b>Ángulo exterior:</b> Dos secantes desde un punto exterior interceptan arcos de $94^\circ$ y $36^\circ$; el ángulo exterior mide $\frac{94^\circ - 36^\circ}{2} = \frac{58^\circ}{2} = 29^\circ$.</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>En arquitectura, ingeniería mecánica y diseño de estructuras curvas (como arcos, bóvedas o piezas giratorias), calcular con exactitud ángulos inscritos y centrales garantiza que los trazos encajen sin deformaciones ni errores angulares.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">El hecho de que un triángulo inscrito en una semicircunferencia siempre sea rectángulo se conoce como Teorema de Tales y es una de las propiedades clásicas más usadas para construir ángulos rectos con regla y compás.</span><span class="fa" hidden>La medida angular de un arco se expresa en grados (por ejemplo, $60^\circ$), lo cual no depende del radio de la circunferencia; su longitud en centímetros o metros, en cambio, sí depende del radio.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L5">← Función exponencial y logarítmica</a><a class="nv" href="#L7">Proporcionalidad de trazos en la circunferencia →</a></div>
-    </article>
-
-    <article class="lesson" id="L7" data-unidad="3" hidden>
-      <div class="meta-bar"><span>Unidad 3 · Geometría</span><span>Tema 7 de 9 · OA 6</span></div>
-      <h1>Proporcionalidad de trazos en la circunferencia</h1>
-      <p class="intro">Cuando dos cuerdas se intersectan dentro de una circunferencia, o cuando secantes y tangentes se trazan desde un punto exterior, se generan relaciones multiplicativas entre las longitudes de los segmentos que permiten hallar medidas desconocidas.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // TEOREMAS DE CUERDAS, SECANTES Y TANGENTE</div><pre class="arte-pre">  [1] Cuerdas (corte en P interior):  PA * PB = PC * PD
-  [2] Secantes (desde P exterior):     PA * PB = PC * PD
-  [3] Tangente y secante (desde P):    PT^2    = PA * PB</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Teorema de las cuerdas.</b> Si las cuerdas $AB$ y $CD$ se intersectan en un punto $P$ interior a la circunferencia, el producto de las longitudes de los segmentos de una cuerda es igual al producto de las longitudes de los segmentos de la otra: $PA \cdot PB = PC \cdot PD$.</li>
-        <li><b>Teorema de las secantes.</b> Si desde un punto exterior $P$ se trazan dos rectas secantes que cortan a la circunferencia en $A, B$ (con $A$ entre $P$ y $B$) y en $C, D$ (con $C$ entre $P$ y $D$), se cumple que $PA \cdot PB = PC \cdot PD$. ¡Cuidado: $PB$ es el segmento completo desde $P$ hasta el punto más lejano $B$, no solo $AB$!</li>
-        <li><b>Teorema de la tangente y la secante.</b> Si desde un punto exterior $P$ se traza una recta tangente que toca a la circunferencia en $T$ y una secante que la corta en $A$ y $B$ ($A$ entre $P$ y $B$), el cuadrado del segmento tangente es igual al producto del segmento secante exterior por el segmento secante total: $PT^2 = PA \cdot PB$.</li>
-        <li><b>Fundamento en semejanza de triángulos.</b> Todas estas relaciones provienen de identificar triángulos semejantes formados al trazar cuerdas auxiliares y usar ángulos inscritos que subtienden el mismo arco.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos resueltos</div><div class="ej-grid">
-        <div class="ej-item"><b>Teorema de las cuerdas:</b> Dos cuerdas se cortan en $P$. Una queda dividida en segmentos de $6\text{ cm}$ y $4\text{ cm}$, y la otra en $3\text{ cm}$ y $x$. Entonces $6 \cdot 4 = 3 \cdot x \Rightarrow 24 = 3x \Rightarrow x = 8\text{ cm}$.</div>
-        <div class="ej-item"><b>Teorema de las secantes:</b> Desde $P$ exterior, una secante tiene segmento exterior $PA = 4\text{ cm}$ y tramo interior $AB = 5\text{ cm}$ (por lo tanto $PB = 4 + 5 = 9\text{ cm}$). Otra secante tiene $PC = 3\text{ cm}$ y tramo interior $CD = x$. Planteamos $4 \cdot 9 = 3 \cdot (3 + x) \Rightarrow 36 = 9 + 3x \Rightarrow 3x = 27 \Rightarrow x = 9\text{ cm}$.</div>
-        <div class="ej-item"><b>Tangente y secante:</b> Desde $P$ exterior, la tangente mide $PT = 8\text{ cm}$ y una secante corta en $A$ y $B$ con $PA = 4\text{ cm}$. Entonces $8^2 = 4 \cdot PB \Rightarrow 64 = 4 \cdot PB \Rightarrow PB = 16\text{ cm}$ (y $AB = 12\text{ cm}$).</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Cuando se conoce el alcance o distancia de un punto de observación exterior a un tramo circular o cuando se miden partes de una estructura circular, estas proporciones permiten determinar longitudes difíciles de medir directamente.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">El teorema de la tangente y la secante puede verse como un caso límite del teorema de las secantes cuando los dos puntos de corte $A$ y $B$ se aproximan hasta coincidir en el punto de tangencia $T$.</span><span class="fa" hidden>El error más habitual en ejercicios de secantes es multiplicar $PA \cdot AB$ en lugar de $PA \cdot PB$; siempre conviene sumar los tramos desde el punto exterior $P$.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L6">← Ángulos y arcos en la circunferencia</a><a class="nv" href="#L8">Probabilidad condicional y regla del producto →</a></div>
-    </article>
-
-    <!-- UNIDAD 4: PROBABILIDAD Y ESTADÍSTICA -->
-    <article class="lesson" id="L8" data-unidad="4" hidden>
-      <div class="meta-bar"><span>Unidad 4 · Probabilidad y estadística</span><span>Tema 8 de 9 · OA 7 / OA 8</span></div>
-      <h1>Probabilidad condicional y regla del producto</h1>
-      <p class="intro">En muchas situaciones reales, la probabilidad de un suceso depende de si otro suceso ya ocurrió o de si las extracciones se realizan con o sin reposición. La probabilidad condicional y la regla multiplicativa permiten calcular y evaluar estos escenarios con precisión.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // CONDICIONAL, INTERSECCION E INDEPENDENCIA</div><pre class="arte-pre">  P(A | B) = P(A n B) / P(B) ,   con P(B) &gt; 0
-  Regla del producto:  P(A n B) = P(B) * P(A | B)
-  Independientes:      P(A | B) = P(A)  &lt;=&gt;  P(A n B) = P(A) * P(B)</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Probabilidad condicional $P(A \mid B)$.</b> Es la probabilidad de que ocurra el suceso $A$ sabiendo que el suceso $B$ ha ocurrido. Equivale a restringir el espacio muestral a los casos favorables a $B$: $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$, siempre que $P(B) &gt; 0$.</li>
-        <li><b>Regla del producto.</b> Permite calcular la probabilidad de que ocurran ambos sucesos ($A$ y $B$): $P(A \cap B) = P(B) \cdot P(A \mid B) = P(A) \cdot P(B \mid A)$. En diagramas de árbol, corresponde a multiplicar las probabilidades a lo largo de una misma rama.</li>
-        <li><b>Dependencia e independencia de sucesos.</b> Dos sucesos $A$ y $B$ son <b>independientes</b> si la ocurrencia de uno no altera la probabilidad del otro: $P(A \mid B) = P(A)$ y $P(B \mid A) = P(B)$, lo que equivale a $P(A \cap B) = P(A) \cdot P(B)$. Si no se cumple, son <b>dependientes</b>.</li>
-        <li><b>Extracciones con y sin reposición.</b> Extraer elementos <i>sin reposición</i> modifica la cantidad total y la composición del grupo en la siguiente etapa (sucesos dependientes); extraer <i>con reposición</i> mantiene las mismas condiciones en cada extracción (sucesos independientes).</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos resueltos</div><div class="ej-grid">
-        <div class="ej-item"><b>Cálculo directo:</b> En un grupo, el $40\%$ practica deporte ($P(D) = 0,40$) y el $25\%$ del total practica deporte y además asiste a taller de música ($P(D \cap M) = 0,25$). La probabilidad de que asista a música dado que practica deporte es $P(M \mid D) = \frac{0,25}{0,40} = 0,625$ ($62,5\%$).</div>
-        <div class="ej-item"><b>Sin reposición:</b> Una caja tiene $5$ fichas rojas y $3$ azules ($8$ en total). Se sacan $2$ fichas seguidas sin reponer. La probabilidad de que ambas sean rojas es $P(R_1 \cap R_2) = \frac{5}{8} \cdot \frac{4}{7} = \frac{20}{56} = \frac{5}{14}$.</div>
-        <div class="ej-item"><b>Verificación de independencia:</b> Si $P(A) = 0,5$, $P(B) = 0,4$ y $P(A \cap B) = 0,2$, como $0,5 \cdot 0,4 = 0,2$, $A$ y $B$ son independientes.</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Al evaluar la confiabilidad de un test médico, un control de calidad industrial o la probabilidad de lluvia tras ciertas condiciones atmosféricas, distinguir entre $P(\text{condición} \mid \text{resultado})$ y $P(\text{resultado} \mid \text{condición})$ evita confundir causas con consecuencias.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">Confundir $P(A \mid B)$ con $P(B \mid A)$ es una de las falacias probabilísticas más frecuentes en noticias y estadísticas cotidianas: por ejemplo, la mayoría de los accidentes ocurren a baja velocidad, pero eso no significa que ir despacio sea más peligroso que ir a exceso de velocidad.</span><span class="fa" hidden>No debe confundirse «sucesos mutuamente excluyentes» (que no pueden ocurrir juntos, $A \cap B = \emptyset$) con «sucesos independientes» (que no influyen en la probabilidad del otro).</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L7">← Proporcionalidad de trazos en la circunferencia</a><a class="nv" href="#L9">Medidas de dispersión y toma de decisiones →</a></div>
-    </article>
-
-    <article class="lesson" id="L9" data-unidad="4" hidden>
-      <div class="meta-bar"><span>Unidad 4 · Probabilidad y estadística</span><span>Tema 9 de 9 · OA 9 / OA 10</span></div>
-      <h1>Medidas de dispersión y toma de decisiones</h1>
-      <p class="intro">Las medidas de tendencia central (como la media o la mediana) resumen el centro de una distribución, pero no muestran qué tan dispersos están los datos. Las medidas de dispersión permiten cuantificar esa variabilidad y fundamentar decisiones críticas en distintos ámbitos.</p>
-      <div class="arte-simbolos"><div class="arte-cabecera">&gt;_ MATRIX.SYS // DISPERSION, VARIANZA Y COEFICIENTE DE VARIACION</div><pre class="arte-pre">  Rango = max - min
-  Desviacion media:   Dm = ( sum |x_i - x_barra| * f_i ) / n
-  Varianza (pobl.):   sigma^2 = ( sum (x_i - mu)^2 * f_i ) / N
-  Desviacion est.:    sigma = sqrt(sigma^2)
-  Coef. variacion:    CV = (s / x_barra)   [o en %: (s / x_barra)*100]</pre></div>
-      <h2>Conceptos clave</h2>
-      <ul class="conceptos">
-        <li><b>Rango y desviación media.</b> El <i>rango</i> es la diferencia entre el dato mayor y el menor (sensible a valores extremos). La <i>desviación media</i> es el promedio ponderado de las distancias absolutas de cada dato respecto de la media aritmética.</li>
-        <li><b>Varianza y desviación estándar.</b> La <i>varianza</i> promedia los cuadrados de las diferencias respecto a la media (su unidad queda al cuadrado). La <i>desviación estándar</i> es la raíz cuadrada positiva de la varianza y se expresa en la misma unidad de medida que la variable, por lo que es más directa de interpretar.</li>
-        <li><b>Datos agrupados en intervalos.</b> Cuando los datos están agrupados en intervalos de clase, se utiliza la <b>marca de clase</b> $c_i$ (promedio entre el límite inferior y el límite superior del intervalo) como representante de los datos de ese intervalo, ponderando por su frecuencia $f_i$.</li>
-        <li><b>Coeficiente de variación ($CV$).</b> Es el cociente entre la desviación estándar y la media ($CV = \frac{s}{\bar{x}}$ para $\bar{x} &gt; 0$, a menudo expresado en porcentaje). Permite comparar la dispersión relativa entre dos conjuntos de datos con distintas medias o distintas unidades.</li>
-        <li><b>Toma de decisiones informada.</b> Una menor dispersión (menor desviación estándar o menor $CV$) indica mayor homogeneidad o regularidad; sin embargo, según el contexto (por ejemplo, inversión financiera, rendimiento deportivo o control de procesos), mayor dispersión puede implicar mayor riesgo o mayor variabilidad operativa.</li>
-      </ul>
-      <div class="box box-ejemplos"><div class="lab">Ejemplos resueltos</div><div class="ej-grid">
-        <div class="ej-item"><b>Media y desviación estándar:</b> Sean los puntajes $\{8, 10, 12, 14\}$. La media es $\bar{x} = \frac{8 + 10 + 12 + 14}{4} = 11$. Las desviaciones respecto de $11$ son $-3, -1, 1, 3$, cuyos cuadrados son $9, 1, 1, 9$. La varianza poblacional es $\sigma^2 = \frac{20}{4} = 5$, y la desviación estándar es $\sigma = \sqrt{5} \approx 2,24$.</div>
-        <div class="ej-item"><b>Datos iguales (dispersión nula):</b> Si todos los datos de una muestra son iguales, por ejemplo $\{6, 6, 6, 6\}$, la media es $6$ y tanto la varianza como la desviación estándar y el rango valen $0$.</div>
-        <div class="ej-item"><b>Coeficiente de variación:</b> Un grupo A tiene $\bar{x}_A = 50\text{ kg}$ y $s_A = 5\text{ kg}$ ($CV_A = \frac{5}{50} = 0,10$ o $10\%$). Un grupo B tiene $\bar{x}_B = 20\text{ kg}$ y $s_B = 4\text{ kg}$ ($CV_B = \frac{4}{20} = 0,20$ o $20\%$). Aunque $s_A &gt; s_B$, el grupo B tiene mayor dispersión relativa respecto de su promedio.</div>
-      </div></div>
-      <div class="box box-vida"><div class="lab">Un ejemplo de la vida diaria</div>Al elegir entre dos proveedores de insumos o comparar el desempeño de dos equipos, no basta con revisar el tiempo o puntaje promedio: evaluar la desviación estándar y el coeficiente de variación permite saber si los resultados son confiables y estables o si presentan fluctuaciones extremas.</div>
-      <div class="box box-dato"><div class="lab">Dato curioso</div><span class="fa">La desviación estándar nunca puede ser negativa; vale cero únicamente cuando todos los datos del conjunto son idénticos entre sí.</span><span class="fa" hidden>Sumar una constante $k$ a todos los datos desplaza la media en $k$, pero deja intactas la varianza y la desviación estándar, porque las distancias entre los datos no cambian.</span></div>
-      <div class="nav-lecciones"><a class="nv" href="#L8">← Probabilidad condicional y regla del producto</a><a class="nv" href="#calc-promedios">Calculadora de promedios →</a></div>
-    </article>
-
-    <!-- CALCULADORA DE PROMEDIOS -->
-    <article class="lesson" id="calc-promedios" data-unidad="calc" hidden>
+<aside class="side" aria-label="Contenidos de 3° medio">
+<details class="u-grupo" data-u="1"><summary class="u-summary"><span class="u-izq"><span class="u-num">1</span><span>Unidad 1 · Números complejos</span></span><span class="u-flecha">▼</span></summary><div class="u-lista">
+<a class="sl" href="#L1"><i></i><span>Unidad imaginaria y números complejos</span></a>
+<a class="sl" href="#L2"><i></i><span>Operaciones, conjugado y módulo</span></a>
+</div></details>
+<details class="u-grupo" data-u="2"><summary class="u-summary"><span class="u-izq"><span class="u-num">2</span><span>Unidad 2 · Álgebra y funciones</span></span><span class="u-flecha">▼</span></summary><div class="u-lista">
+<a class="sl" href="#L3"><i></i><span>Función cuadrática y raíces complejas</span></a>
+<a class="sl" href="#L4"><i></i><span>Sistemas de ecuaciones lineales y no lineales</span></a>
+<a class="sl" href="#L5"><i></i><span>Función exponencial y logarítmica</span></a>
+</div></details>
+<details class="u-grupo" data-u="3"><summary class="u-summary"><span class="u-izq"><span class="u-num">3</span><span>Unidad 3 · Geometría</span></span><span class="u-flecha">▼</span></summary><div class="u-lista">
+<a class="sl" href="#L6"><i></i><span>Ángulos y arcos en la circunferencia</span></a>
+<a class="sl" href="#L7"><i></i><span>Proporcionalidad de trazos en la circunferencia</span></a>
+</div></details>
+<details class="u-grupo" data-u="4"><summary class="u-summary"><span class="u-izq"><span class="u-num">4</span><span>Unidad 4 · Probabilidad y estadística</span></span><span class="u-flecha">▼</span></summary><div class="u-lista">
+<a class="sl" href="#L8"><i></i><span>Probabilidad condicional y regla del producto</span></a>
+<a class="sl" href="#L9"><i></i><span>Medidas de dispersión y toma de decisiones</span></a>
+</div></details>
+<details class="u-grupo" data-u="calc"><summary class="u-summary"><span class="u-izq"><span class="u-num">★</span><span>Calculadora de promedios</span></span><span class="u-flecha">▼</span></summary><div class="u-lista">
+<a class="sl" href="#calc-promedios"><i></i><span>Calculadora de promedios</span></a>
+</div></details>
+</aside>
+<main id="contenido">
+<article class="lesson" id="L1" data-u="1" hidden>
+<div class="meta-bar"><span>Unidad 1 · Números complejos</span><span>Tema 1 de 9 · OA 1</span></div>
+<h1>Unidad imaginaria y números complejos</h1>
+<p class="intro">En el conjunto de los números reales ($\mathbb{R}$) el cuadrado de cualquier número es mayor o igual que cero, por lo que ecuaciones como $x^2 + 1 = 0$ no tienen solución real. Ampliar los números a los complejos ($\mathbb{C}$) permite resolver estas ecuaciones y representar magnitudes bidimensionales en el plano complejo.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Unidad imaginaria</span><span class="chip">Número complejo</span><span class="chip">Potencias de $i$</span><span class="chip">Plano de Argand</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L1-def" data-sec><b>01</b>Definiciones</a><a href="#L1-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L1-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L1-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Unidad imaginaria</dt><dd>$i=\sqrt{-1}$, es decir, $i^2=-1$. Permite resolver ecuaciones como $x^2+1=0$.</dd></div>
+<div class="def"><dt>Número complejo</dt><dd>$z=a+bi$, con $a=\operatorname{Re}(z)$ (parte real) y $b=\operatorname{Im}(z)$ (parte imaginaria). Si $a=0$ es imaginario puro.</dd></div>
+<div class="def"><dt>Potencias de $i$</dt><dd>Son cíclicas: $i^1=i$, $i^2=-1$, $i^3=-i$, $i^4=1$. Para $i^n$ se usa el resto de $n:4$.</dd></div>
+<div class="def"><dt>Plano de Argand</dt><dd>$z=a+bi$ se representa como el punto $(a, b)$: eje horizontal real y eje vertical imaginario.</dd></div>
+</dl></section>
+<section class="sec" id="L1-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Escribe $\sqrt{-49}+\sqrt{-12}$ en la forma $bi$.</p><ol class="pasos"><li>$\sqrt{-49}=7i$.</li><li>$\sqrt{-12}=\sqrt{4\cdot3}\,i=2\sqrt{3}\,i$.</li><li>Suma: $(7+2\sqrt{3})i$.</li></ol><div class="ej-res"><b>Respuesta:</b> $(7+2\sqrt{3})i$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Calcula $i^{43}$.</p><ol class="pasos"><li>$43=4\cdot10+3$: resto $3$.</li><li>$i^{43}=i^3=-i$.</li></ol><div class="ej-res"><b>Respuesta:</b> $-i$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">Resuelve $x^2+16=0$.</p><ol class="pasos"><li>$x^2=-16$.</li><li>$x=\pm\sqrt{-16}=\pm4i$.</li></ol><div class="ej-res"><b>Respuesta:</b> $x=4i$ o $x=-4i$</div></div>
+</section>
+<section class="sec pp" id="L1-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>1</b><div>$i^2+i^4=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$0$</div></button><button type="button"><span>B</span><div>$2$</div></button><button type="button"><span>C</span><div>$-2$</div></button><button type="button"><span>D</span><div>$2i$</div></button></div><div class="pq-sol" hidden>$-1+1$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>2</b><div>$\sqrt{-25}=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$-5$</div></button><button type="button"><span>B</span><div>$5i$</div></button><button type="button"><span>C</span><div>$\pm5$</div></button><button type="button"><span>D</span><div>no existe</div></button></div><div class="pq-sol" hidden>$\sqrt{25}\,i$.</div></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>3</b><div>La parte imaginaria de $z=3-7i$ es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$3$</div></button><button type="button"><span>B</span><div>$7$</div></button><button type="button"><span>C</span><div>$-7$</div></button><button type="button"><span>D</span><div>$-7i$</div></button></div><div class="pq-sol" hidden>$\operatorname{Im}(z)$ es el número real $-7$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>4</b><div>$i^{102}=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$1$</div></button><button type="button"><span>B</span><div>$-1$</div></button><button type="button"><span>C</span><div>$i$</div></button><button type="button"><span>D</span><div>$-i$</div></button></div><div class="pq-sol" hidden>$102=4\cdot25+2$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>5</b><div>El complejo $-2+5i$ se ubica en el plano de Argand en el cuadrante:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>I</div></button><button type="button"><span>B</span><div>II</div></button><button type="button"><span>C</span><div>III</div></button><button type="button"><span>D</span><div>IV</div></button></div><div class="pq-sol" hidden>Punto $(-2, 5)$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> Aunque el término «imaginario» fue acuñado por René Descartes en el siglo XVII con tono despectivo, los números complejos resultaron indispensables para demostrar el Teorema Fundamental del Álgebra y resolver problemas de física e ingeniería.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> los números complejos no están en el temario PAES, pero son contenido obligatorio de 3.° medio y base para la universidad.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><span></span><a class="nv" href="#L2">Operaciones, conjugado y módulo →</a></div></article>
+<article class="lesson" id="L2" data-u="1" hidden>
+<div class="meta-bar"><span>Unidad 1 · Números complejos</span><span>Tema 2 de 9 · OA 1</span></div>
+<h1>Operaciones, conjugado y módulo</h1>
+<p class="intro">Los números complejos se suman, restan, multiplican y dividen extendiendo las reglas del álgebra y aplicando $i^2 = -1$. Además, el conjugado y el módulo entregan herramientas fundamentales para dividir complejos y medir su distancia al origen.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Suma y resta</span><span class="chip">Multiplicación</span><span class="chip">Conjugado</span><span class="chip">Módulo y división</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L2-def" data-sec><b>01</b>Definiciones</a><a href="#L2-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L2-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L2-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Suma y resta</dt><dd>Se operan partes reales e imaginarias por separado: $(a+bi)\pm(c+di)=(a\pm c)+(b\pm d)i$.</dd></div>
+<div class="def"><dt>Multiplicación</dt><dd>Se distribuye y se usa $i^2=-1$: $(a+bi)(c+di)=(ac-bd)+(ad+bc)i$.</dd></div>
+<div class="def"><dt>Conjugado</dt><dd>$\bar{z}=a-bi$. Cumple $z\cdot\bar{z}=a^2+b^2$ (número real).</dd></div>
+<div class="def"><dt>Módulo y división</dt><dd>$|z|=\sqrt{a^2+b^2}$. Para dividir se amplifica por el conjugado del denominador: $\frac{z_1}{z_2}=\frac{z_1\bar{z_2}}{|z_2|^2}$.</dd></div>
+</dl></section>
+<section class="sec" id="L2-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Calcula $(3+2i)(1-4i)$.</p><ol class="pasos"><li>$3-12i+2i-8i^2$.</li><li>$=3-10i+8=11-10i$.</li></ol><div class="ej-res"><b>Respuesta:</b> $11-10i$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Calcula $\frac{5+i}{1+i}$.</p><ol class="pasos"><li>Amplificamos por $1-i$: $\frac{(5+i)(1-i)}{(1+i)(1-i)}$.</li><li>Numerador: $5-5i+i-i^2=6-4i$. Denominador: $2$.</li><li>$=3-2i$.</li></ol><div class="ej-res"><b>Respuesta:</b> $3-2i$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">Calcula el módulo de $z=-6+8i$ y $z\cdot\bar{z}$.</p><ol class="pasos"><li>$|z|=\sqrt{36+64}=10$.</li><li>$z\bar{z}=|z|^2=100$.</li></ol><div class="ej-res"><b>Respuesta:</b> $|z|=10$ y $z\bar{z}=100$</div></div>
+</section>
+<section class="sec pp" id="L2-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>1</b><div>$(4-3i)+(-1+5i)=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$3+2i$</div></button><button type="button"><span>B</span><div>$5-8i$</div></button><button type="button"><span>C</span><div>$3-8i$</div></button><button type="button"><span>D</span><div>$5+2i$</div></button></div><div class="pq-sol" hidden>$(4-1)+(-3+5)i$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>2</b><div>$(2+i)^2=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$4+i$</div></button><button type="button"><span>B</span><div>$3+4i$</div></button><button type="button"><span>C</span><div>$5+4i$</div></button><button type="button"><span>D</span><div>$4-1$</div></button></div><div class="pq-sol" hidden>$4+4i+i^2=3+4i$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>3</b><div>El conjugado de $-7+2i$ es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$7-2i$</div></button><button type="button"><span>B</span><div>$-7-2i$</div></button><button type="button"><span>C</span><div>$7+2i$</div></button><button type="button"><span>D</span><div>$2-7i$</div></button></div><div class="pq-sol" hidden>Cambia el signo de la parte imaginaria.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>4</b><div>$|3-4i|=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$7$</div></button><button type="button"><span>B</span><div>$5$</div></button><button type="button"><span>C</span><div>$-1$</div></button><button type="button"><span>D</span><div>$25$</div></button></div><div class="pq-sol" hidden>$\sqrt{9+16}$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>5</b><div>$\frac{2}{i}=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$2i$</div></button><button type="button"><span>B</span><div>$-2i$</div></button><button type="button"><span>C</span><div>$2$</div></button><button type="button"><span>D</span><div>$-2$</div></button></div><div class="pq-sol" hidden>$\frac{2\cdot(-i)}{i\cdot(-i)}=\frac{-2i}{1}$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> Multiplicar un número complejo por $i$ equivale geométricamente a rotarlo $90^\circ$ en sentido antihorario alrededor del origen en el plano complejo.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> los complejos no se evalúan en la PAES; sí lo hacen las operaciones algebraicas que practicas aquí.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L1">← Unidad imaginaria y números complejos</a><a class="nv" href="#L3">Función cuadrática y raíces complejas →</a></div></article>
+<article class="lesson" id="L3" data-u="2" hidden>
+<div class="meta-bar"><span>Unidad 2 · Álgebra y funciones</span><span>Tema 3 de 9 · OA 2 / OA 3</span></div>
+<h1>Función cuadrática y raíces complejas</h1>
+<p class="intro">La función cuadrática $f(x) = ax^2 + bx + c$ ($a \neq 0$) modela comportamientos parabólicos y permite conectar el análisis gráfico con la resolución de ecuaciones cuadráticas, incluyendo el caso en que el discriminante es negativo y las soluciones pertenecen a $\mathbb{C}$.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Discriminante negativo</span><span class="chip">Fórmula con complejos</span><span class="chip">Interpretación gráfica</span><span class="chip">Raíces conjugadas</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L3-def" data-sec><b>01</b>Definiciones</a><a href="#L3-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L3-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L3-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Discriminante negativo</dt><dd>Si $\Delta=b^2-4ac\lt 0$, la ecuación $ax^2+bx+c=0$ tiene dos soluciones complejas conjugadas.</dd></div>
+<div class="def"><dt>Fórmula con complejos</dt><dd>$x=\frac{-b\pm i\sqrt{|\Delta|}}{2a}$.</dd></div>
+<div class="def"><dt>Interpretación gráfica</dt><dd>Si las raíces son complejas, la parábola $y=ax^2+bx+c$ no corta al eje $X$.</dd></div>
+<div class="def"><dt>Raíces conjugadas</dt><dd>Si $z$ es raíz de una ecuación con coeficientes reales, $\bar{z}$ también lo es.</dd></div>
+</dl></section>
+<section class="sec" id="L3-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Resuelve $x^2-4x+13=0$.</p><ol class="pasos"><li>$\Delta=16-52=-36$.</li><li>$x=\frac{4\pm6i}{2}$.</li><li>$x=2\pm3i$.</li></ol><div class="ej-res"><b>Respuesta:</b> $x_1=2+3i$, $x_2=2-3i$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">¿La parábola $f(x)=2x^2+x+3$ corta al eje $X$?</p><ol class="pasos"><li>$\Delta=1-24=-23\lt 0$.</li><li>Raíces complejas: no hay cortes reales.</li></ol><div class="ej-res"><b>Respuesta:</b> No lo corta.</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">Encuentra la ecuación cuadrática con raíces $1+2i$ y $1-2i$.</p><ol class="pasos"><li>Suma: $2$; producto: $1+4=5$.</li><li>$x^2-(\text{suma})x+\text{producto}=0$.</li></ol><div class="ej-res"><b>Respuesta:</b> $x^2-2x+5=0$</div></div>
+</section>
+<section class="sec pp" id="L3-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>1</b><div>Las soluciones de $x^2+9=0$ son:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\pm3$</div></button><button type="button"><span>B</span><div>$\pm3i$</div></button><button type="button"><span>C</span><div>$\pm9i$</div></button><button type="button"><span>D</span><div>no tiene</div></button></div><div class="pq-sol" hidden>$x^2=-9$.</div></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>2</b><div>¿Cuál ecuación tiene raíces complejas no reales?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$x^2-5x+6=0$</div></button><button type="button"><span>B</span><div>$x^2+2x+1=0$</div></button><button type="button"><span>C</span><div>$x^2+x+1=0$</div></button><button type="button"><span>D</span><div>$x^2-9=0$</div></button></div><div class="pq-sol" hidden>$\Delta=1-4\lt 0$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>3</b><div>Las soluciones de $x^2+2x+5=0$ son:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$-1\pm2i$</div></button><button type="button"><span>B</span><div>$1\pm2i$</div></button><button type="button"><span>C</span><div>$-2\pm i$</div></button><button type="button"><span>D</span><div>$-1\pm4i$</div></button></div><div class="pq-sol" hidden>$\frac{-2\pm\sqrt{-16}}{2}=-1\pm2i$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>4</b><div>Si $3-i$ es raíz de una cuadrática con coeficientes reales, la otra raíz es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$-3+i$</div></button><button type="button"><span>B</span><div>$3+i$</div></button><button type="button"><span>C</span><div>$-3-i$</div></button><button type="button"><span>D</span><div>$i-3$</div></button></div><div class="pq-sol" hidden>El conjugado.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>5</b><div>Si la parábola $y=x^2+bx+4$ no corta al eje $X$, entonces:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$b^2\gt 16$</div></button><button type="button"><span>B</span><div>$b^2\lt 16$</div></button><button type="button"><span>C</span><div>$b=4$</div></button><button type="button"><span>D</span><div>$b^2=16$</div></button></div><div class="pq-sol" hidden>$\Delta=b^2-16\lt 0$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> Cuando una ecuación cuadrática con coeficientes reales tiene raíces complejas, estas siempre aparecen en pares conjugados ($p + qi$ y $p - qi$), reflejando la simetría de la parábola respecto de su eje vertical.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> el discriminante y la gráfica de la parábola son contenido de la PAES M1 (Función cuadrática).</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L2">← Operaciones, conjugado y módulo</a><a class="nv" href="#L4">Sistemas de ecuaciones lineales y no lineales →</a></div></article>
+<article class="lesson" id="L4" data-u="2" hidden>
+<div class="meta-bar"><span>Unidad 2 · Álgebra y funciones</span><span>Tema 4 de 9 · OA 3</span></div>
+<h1>Sistemas de ecuaciones lineales y no lineales</h1>
+<p class="intro">Resolver un sistema de ecuaciones consiste en encontrar los pares $(x, y)$ que satisfacen todas las ecuaciones simultáneamente. Geométricamente, corresponden a los puntos de intersección entre las curvas o rectas representadas en el plano cartesiano.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Sistema lineal $2\times2$</span><span class="chip">Sistema no lineal</span><span class="chip">Método de sustitución</span><span class="chip">Interpretación</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L4-def" data-sec><b>01</b>Definiciones</a><a href="#L4-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L4-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L4-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Sistema lineal $2\times2$</dt><dd>Dos ecuaciones de primer grado; su solución es la intersección de dos rectas.</dd></div>
+<div class="def"><dt>Sistema no lineal</dt><dd>Al menos una ecuación no es lineal (por ejemplo, una parábola y una recta). Puede tener $0$, $1$, $2$ o más soluciones.</dd></div>
+<div class="def"><dt>Método de sustitución</dt><dd>Se despeja una variable de la ecuación más simple y se reemplaza en la otra.</dd></div>
+<div class="def"><dt>Interpretación</dt><dd>Recta y parábola: si al sustituir resulta una cuadrática con $\Delta\gt 0$, se cortan en $2$ puntos; $\Delta=0$, son tangentes; $\Delta\lt 0$, no se cortan.</dd></div>
+</dl></section>
+<section class="sec" id="L4-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Resuelve $y=x^2-1$ e $y=x+1$.</p><ol class="pasos"><li>$x^2-1=x+1\Rightarrow x^2-x-2=0$.</li><li>$(x-2)(x+1)=0\Rightarrow x=2$ o $x=-1$.</li><li>$y=3$ o $y=0$.</li></ol><div class="ej-res"><b>Respuesta:</b> $(2, 3)$ y $(-1, 0)$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Resuelve $x+y=7$ y $xy=12$.</p><ol class="pasos"><li>$y=7-x\Rightarrow x(7-x)=12$.</li><li>$x^2-7x+12=0\Rightarrow x=3$ o $x=4$.</li><li>$y=4$ o $y=3$.</li></ol><div class="ej-res"><b>Respuesta:</b> $(3, 4)$ y $(4, 3)$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">¿Para qué $k$ la recta $y=k$ es tangente a $y=x^2+2x+3$?</p><ol class="pasos"><li>$x^2+2x+3-k=0$ debe tener $\Delta=0$.</li><li>$4-4(3-k)=0\Rightarrow k=2$.</li></ol><div class="ej-res"><b>Respuesta:</b> $k=2$ (el vértice está en $(-1, 2)$)</div></div>
+</section>
+<section class="sec pp" id="L4-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>1</b><div>La recta $y=4$ y la parábola $y=x^2$ se cortan en:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$(2, 4)$ solamente</div></button><button type="button"><span>B</span><div>$(2, 4)$ y $(-2, 4)$</div></button><button type="button"><span>C</span><div>$(4, 16)$</div></button><button type="button"><span>D</span><div>no se cortan</div></button></div><div class="pq-sol" hidden>$x^2=4$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>2</b><div>¿Cuántas soluciones tiene $y=x^2+1$, $y=0$?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$0$</div></button><button type="button"><span>B</span><div>$1$</div></button><button type="button"><span>C</span><div>$2$</div></button><button type="button"><span>D</span><div>infinitas</div></button></div><div class="pq-sol" hidden>$x^2=-1$ no tiene soluciones reales.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>3</b><div>Si $x^2+y^2=25$ e $y=3$, los valores de $x$ son:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\pm4$</div></button><button type="button"><span>B</span><div>$\pm3$</div></button><button type="button"><span>C</span><div>$\pm5$</div></button><button type="button"><span>D</span><div>$4$</div></button></div><div class="pq-sol" hidden>$x^2=16$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>4</b><div>Dos números suman $10$ y su producto es $21$. Los números son:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$3$ y $7$</div></button><button type="button"><span>B</span><div>$2$ y $8$</div></button><button type="button"><span>C</span><div>$4$ y $6$</div></button><button type="button"><span>D</span><div>$1$ y $21$</div></button></div><div class="pq-sol" hidden>$x^2-10x+21=0$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>5</b><div>Un rectángulo tiene perímetro $20$ y área $24$. Sus lados miden:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$4$ y $6$</div></button><button type="button"><span>B</span><div>$3$ y $8$</div></button><button type="button"><span>C</span><div>$2$ y $12$</div></button><button type="button"><span>D</span><div>$5$ y $5$</div></button></div><div class="pq-sol" hidden>$x+y=10$, $xy=24$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> Un sistema formado por dos parábolas o una recta y una parábola puede tener más de una intersección, lo que en problemas de trayectoria o diseño significa que dos magnitudes coinciden en más de un instante o posición.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> la PAES M2 evalúa sistemas con solución única, infinitas soluciones o sin solución.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L3">← Función cuadrática y raíces complejas</a><a class="nv" href="#L5">Función exponencial y logarítmica →</a></div></article>
+<article class="lesson" id="L5" data-u="2" hidden>
+<div class="meta-bar"><span>Unidad 2 · Álgebra y funciones</span><span>Tema 5 de 9 · OA 4</span></div>
+<h1>Función exponencial y logarítmica</h1>
+<p class="intro">Las funciones exponencial y logarítmica están estrechamente ligadas entre sí: una es la inversa de la otra. Son esenciales para modelar crecimientos o decrecimientos multiplicativos y para despejar incógnitas ubicadas en el exponente.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Función exponencial</span><span class="chip">Crecimiento o decrecimiento</span><span class="chip">Función logarítmica</span><span class="chip">Ecuaciones exponenciales</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L5-def" data-sec><b>01</b>Definiciones</a><a href="#L5-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L5-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L5-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Función exponencial</dt><dd>$f(x)=a^x$ con $a\gt 0$, $a\neq1$. Dominio $\mathbb{R}$, recorrido $]0, +\infty[$; pasa por $(0, 1)$.</dd></div>
+<div class="def"><dt>Crecimiento o decrecimiento</dt><dd>Si $a\gt 1$ es creciente; si $0\lt a\lt 1$ es decreciente. Tiene asíntota horizontal $y=0$.</dd></div>
+<div class="def"><dt>Función logarítmica</dt><dd>$g(x)=\log_a x$, inversa de $a^x$. Dominio $]0, +\infty[$, pasa por $(1, 0)$, asíntota vertical $x=0$.</dd></div>
+<div class="def"><dt>Ecuaciones exponenciales</dt><dd>Se igualan bases ($a^m=a^n\Rightarrow m=n$) o se aplica logaritmo a ambos lados.</dd></div>
+</dl></section>
+<section class="sec" id="L5-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Resuelve $2^{x+1}=32$.</p><ol class="pasos"><li>$32=2^5$.</li><li>$x+1=5\Rightarrow x=4$.</li></ol><div class="ej-res"><b>Respuesta:</b> $x=4$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Una población de $500$ bacterias se duplica cada $3$ horas: $P(t)=500\cdot2^{t/3}$. ¿Cuándo llega a $4.000$?</p><ol class="pasos"><li>$2^{t/3}=8=2^3$.</li><li>$\frac{t}{3}=3\Rightarrow t=9$ h.</li></ol><div class="ej-res"><b>Respuesta:</b> $9$ horas</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">Resuelve $\log_2(x-1)=3$.</p><ol class="pasos"><li>$x-1=2^3=8$.</li><li>$x=9$ (cumple $x-1\gt 0$).</li></ol><div class="ej-res"><b>Respuesta:</b> $x=9$</div></div>
+</section>
+<section class="sec pp" id="L5-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>1</b><div>¿Cuál función es decreciente?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$f(x)=3^x$</div></button><button type="button"><span>B</span><div>$f(x)=\left(\frac{2}{5}\right)^x$</div></button><button type="button"><span>C</span><div>$f(x)=\log_2 x$</div></button><button type="button"><span>D</span><div>$f(x)=1{,}5^x$</div></button></div><div class="pq-sol" hidden>Base entre $0$ y $1$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>2</b><div>La función $f(x)=5^x$ corta al eje $Y$ en:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$(0, 5)$</div></button><button type="button"><span>B</span><div>$(0, 1)$</div></button><button type="button"><span>C</span><div>$(1, 0)$</div></button><button type="button"><span>D</span><div>$(0, 0)$</div></button></div><div class="pq-sol" hidden>$5^0=1$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>3</b><div>La solución de $9^x=27$ es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\frac{3}{2}$</div></button><button type="button"><span>B</span><div>$\frac{2}{3}$</div></button><button type="button"><span>C</span><div>$3$</div></button><button type="button"><span>D</span><div>$18$</div></button></div><div class="pq-sol" hidden>$3^{2x}=3^3$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>4</b><div>El dominio de $g(x)=\log(x-4)$ es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$x\gt 0$</div></button><button type="button"><span>B</span><div>$x\gt 4$</div></button><button type="button"><span>C</span><div>$x\ge4$</div></button><button type="button"><span>D</span><div>$\mathbb{R}$</div></button></div><div class="pq-sol" hidden>$x-4\gt 0$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>5</b><div>Un auto se deprecia según $V(t)=12\cdot0{,}8^t$ millones. Su valor a los $2$ años es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$7{,}68$ millones</div></button><button type="button"><span>B</span><div>$9{,}6$ millones</div></button><button type="button"><span>C</span><div>$19{,}2$ millones</div></button><button type="button"><span>D</span><div>$8$ millones</div></button></div><div class="pq-sol" hidden>$12\cdot0{,}64$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> El logaritmo en base $10$ se llama logaritmo decimal y se escribe habitualmente $\log(x)$, mientras que el logaritmo en base $e \approx 2{,}71828\dots$ se llama logaritmo natural y se anota $\ln(x)$.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> las funciones exponencial y logarítmica son contenido de la PAES M2.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L4">← Sistemas de ecuaciones lineales y no lineales</a><a class="nv" href="#L6">Ángulos y arcos en la circunferencia →</a></div></article>
+<article class="lesson" id="L6" data-u="3" hidden>
+<div class="meta-bar"><span>Unidad 3 · Geometría</span><span>Tema 6 de 9 · OA 5</span></div>
+<h1>Ángulos y arcos en la circunferencia</h1>
+<p class="intro">En una circunferencia, la medida angular de un arco se vincula directamente con distintos ángulos determinados por radios, cuerdas, secantes y tangentes. Dominar estas relaciones permite calcular ángulos desconocidos y justificar propiedades geométricas con rigor.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Ángulo del centro</span><span class="chip">Ángulo inscrito</span><span class="chip">Consecuencias</span><span class="chip">Ángulos interiores y exteriores</span><span class="chip">Cuadrilátero inscrito</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L6-def" data-sec><b>01</b>Definiciones</a><a href="#L6-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L6-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L6-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Ángulo del centro</dt><dd>Su vértice está en el centro. Mide lo mismo que el arco que subtiende.</dd></div>
+<div class="def"><dt>Ángulo inscrito</dt><dd>Su vértice está en la circunferencia. Mide la mitad del arco que subtiende (o del ángulo del centro correspondiente).</dd></div>
+<div class="def"><dt>Consecuencias</dt><dd>Ángulos inscritos que subtienden el mismo arco son iguales. Todo ángulo inscrito en una semicircunferencia mide $90^\circ$.</dd></div>
+<div class="def"><dt>Ángulos interiores y exteriores</dt><dd>Interior: $\frac{\text{suma de arcos}}{2}$. Exterior: $\frac{\text{diferencia de arcos}}{2}$.</dd></div>
+<div class="def"><dt>Cuadrilátero inscrito</dt><dd>Sus ángulos opuestos son suplementarios: suman $180^\circ$.</dd></div>
+</dl></section>
+<section class="sec" id="L6-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Un ángulo del centro mide $110^\circ$. ¿Cuánto mide un ángulo inscrito que subtiende el mismo arco?</p><ol class="pasos"><li>Inscrito $=\frac{\text{centro}}{2}$.</li><li>$\frac{110^\circ}{2}=55^\circ$.</li></ol><div class="ej-res"><b>Respuesta:</b> $55^\circ$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Dos cuerdas se cortan dentro de una circunferencia y determinan arcos opuestos de $80^\circ$ y $40^\circ$. Calcula el ángulo que forman.</p><ol class="pasos"><li>Ángulo interior $=\frac{80^\circ+40^\circ}{2}$.</li><li>$=60^\circ$.</li></ol><div class="ej-res"><b>Respuesta:</b> $60^\circ$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">En un cuadrilátero inscrito $ABCD$, $\angle A=72^\circ$ y $\angle B=95^\circ$. Calcula $\angle C$ y $\angle D$.</p><ol class="pasos"><li>$\angle C=180^\circ-72^\circ=108^\circ$.</li><li>$\angle D=180^\circ-95^\circ=85^\circ$.</li></ol><div class="ej-res"><b>Respuesta:</b> $\angle C=108^\circ$, $\angle D=85^\circ$</div></div>
+</section>
+<section class="sec pp" id="L6-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>1</b><div>Un ángulo inscrito mide $35^\circ$. El arco que subtiende mide:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$35^\circ$</div></button><button type="button"><span>B</span><div>$70^\circ$</div></button><button type="button"><span>C</span><div>$17{,}5^\circ$</div></button><button type="button"><span>D</span><div>$145^\circ$</div></button></div><div class="pq-sol" hidden>Arco $=2\cdot35^\circ$.</div></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>2</b><div>Si $AB$ es diámetro y $C$ está en la circunferencia, $\angle ACB=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$45^\circ$</div></button><button type="button"><span>B</span><div>$60^\circ$</div></button><button type="button"><span>C</span><div>$90^\circ$</div></button><button type="button"><span>D</span><div>$180^\circ$</div></button></div><div class="pq-sol" hidden>Inscrito en semicircunferencia.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>3</b><div>Dos secantes desde un punto exterior determinan arcos de $130^\circ$ y $50^\circ$. El ángulo exterior mide:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$90^\circ$</div></button><button type="button"><span>B</span><div>$40^\circ$</div></button><button type="button"><span>C</span><div>$80^\circ$</div></button><button type="button"><span>D</span><div>$65^\circ$</div></button></div><div class="pq-sol" hidden>$\frac{130^\circ-50^\circ}{2}$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>4</b><div>En un cuadrilátero inscrito, un ángulo mide $64^\circ$. Su ángulo opuesto mide:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$64^\circ$</div></button><button type="button"><span>B</span><div>$116^\circ$</div></button><button type="button"><span>C</span><div>$26^\circ$</div></button><button type="button"><span>D</span><div>$128^\circ$</div></button></div><div class="pq-sol" hidden>Suplementarios.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>5</b><div>Un arco mide $3$ veces otro y juntos forman la circunferencia completa. El ángulo inscrito que subtiende el arco menor mide:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$90^\circ$</div></button><button type="button"><span>B</span><div>$45^\circ$</div></button><button type="button"><span>C</span><div>$30^\circ$</div></button><button type="button"><span>D</span><div>$60^\circ$</div></button></div><div class="pq-sol" hidden>Arcos: $90^\circ$ y $270^\circ$; inscrito $=\frac{90^\circ}{2}$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> El hecho de que un triángulo inscrito en una semicircunferencia siempre sea rectángulo se conoce como Teorema de Tales y es una de las propiedades clásicas más usadas para construir ángulos rectos con regla y compás.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> los ángulos y arcos en la circunferencia son contenido de la PAES M2.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L5">← Función exponencial y logarítmica</a><a class="nv" href="#L7">Proporcionalidad de trazos en la circunferencia →</a></div></article>
+<article class="lesson" id="L7" data-u="3" hidden>
+<div class="meta-bar"><span>Unidad 3 · Geometría</span><span>Tema 7 de 9 · OA 6</span></div>
+<h1>Proporcionalidad de trazos en la circunferencia</h1>
+<p class="intro">Cuando dos cuerdas se intersectan dentro de una circunferencia, o cuando secantes y tangentes se trazan desde un punto exterior, se generan relaciones multiplicativas entre las longitudes de los segmentos que permiten hallar medidas desconocidas.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Teorema de las cuerdas</span><span class="chip">Teorema de las secantes</span><span class="chip">Tangente y secante</span><span class="chip">Tangentes desde un punto</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L7-def" data-sec><b>01</b>Definiciones</a><a href="#L7-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L7-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L7-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Teorema de las cuerdas</dt><dd>Si dos cuerdas se cortan en $P$: $PA\cdot PB=PC\cdot PD$.</dd></div>
+<div class="def"><dt>Teorema de las secantes</dt><dd>Desde un punto exterior $P$: $PA\cdot PB=PC\cdot PD$ (cada producto: segmento externo por secante completa).</dd></div>
+<div class="def"><dt>Tangente y secante</dt><dd>Si $PT$ es tangente y $PAB$ secante: $PT^2=PA\cdot PB$.</dd></div>
+<div class="def"><dt>Tangentes desde un punto</dt><dd>Los dos segmentos tangentes trazados desde un punto exterior son iguales, y la tangente es perpendicular al radio.</dd></div>
+</dl></section>
+<section class="sec" id="L7-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Dos cuerdas se cortan en $P$: $PA=4$, $PB=9$ y $PC=6$. Calcula $PD$.</p><ol class="pasos"><li>$4\cdot9=6\cdot PD$.</li><li>$PD=6$.</li></ol><div class="ej-res"><b>Respuesta:</b> $PD=6$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Desde $P$ se trazan una tangente $PT$ y una secante con $PA=4$ (parte externa) y $PB=16$ (secante completa). Calcula $PT$.</p><ol class="pasos"><li>$PT^2=4\cdot16=64$.</li><li>$PT=8$.</li></ol><div class="ej-res"><b>Respuesta:</b> $PT=8$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">Desde $P$, una secante tiene parte externa $3$ y cuerda interior $9$; otra tiene parte externa $4$. ¿Cuánto mide la cuerda interior de la segunda?</p><ol class="pasos"><li>Primera secante completa: $3+9=12$; producto $3\cdot12=36$.</li><li>$4\cdot(4+x)=36\Rightarrow4+x=9$.</li><li>$x=5$.</li></ol><div class="ej-res"><b>Respuesta:</b> $5$</div></div>
+</section>
+<section class="sec pp" id="L7-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>1</b><div>Cuerdas: $PA=3$, $PB=8$, $PC=4$. Entonces $PD=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$6$</div></button><button type="button"><span>B</span><div>$5$</div></button><button type="button"><span>C</span><div>$\frac{32}{3}$</div></button><button type="button"><span>D</span><div>$7$</div></button></div><div class="pq-sol" hidden>$24=4\cdot PD$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>2</b><div>Tangente $PT$, secante con parte externa $2$ y total $18$. $PT=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$6$</div></button><button type="button"><span>B</span><div>$36$</div></button><button type="button"><span>C</span><div>$9$</div></button><button type="button"><span>D</span><div>$20$</div></button></div><div class="pq-sol" hidden>$PT^2=36$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>3</b><div>Desde un punto exterior se trazan dos tangentes. Si una mide $7$ cm, la otra mide:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$7$ cm</div></button><button type="button"><span>B</span><div>$14$ cm</div></button><button type="button"><span>C</span><div>$3{,}5$ cm</div></button><button type="button"><span>D</span><div>no se puede saber</div></button></div><div class="pq-sol" hidden>Tangentes iguales.</div></div>
+<div class="pq" data-k="2"><div class="pq-q"><b>4</b><div>Una tangente forma con el radio en el punto de tangencia un ángulo de:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$45^\circ$</div></button><button type="button"><span>B</span><div>$60^\circ$</div></button><button type="button"><span>C</span><div>$90^\circ$</div></button><button type="button"><span>D</span><div>$180^\circ$</div></button></div><div class="pq-sol" hidden>Son perpendiculares.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>5</b><div>Una cuerda de $16$ cm está a $6$ cm del centro. El radio mide:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$10$ cm</div></button><button type="button"><span>B</span><div>$8$ cm</div></button><button type="button"><span>C</span><div>$22$ cm</div></button><button type="button"><span>D</span><div>$\sqrt{28}$ cm</div></button></div><div class="pq-sol" hidden>Mitad de la cuerda $8$; $r=\sqrt{64+36}$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> El teorema de la tangente y la secante puede verse como un caso límite del teorema de las secantes cuando los dos puntos de corte $A$ y $B$ se aproximan hasta coincidir en el punto de tangencia $T$.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> cuerdas, secantes y tangentes son contenido de la PAES M2 (Relaciones métricas en la circunferencia).</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L6">← Ángulos y arcos en la circunferencia</a><a class="nv" href="#L8">Probabilidad condicional y regla del producto →</a></div></article>
+<article class="lesson" id="L8" data-u="4" hidden>
+<div class="meta-bar"><span>Unidad 4 · Probabilidad y estadística</span><span>Tema 8 de 9 · OA 7 / OA 8</span></div>
+<h1>Probabilidad condicional y regla del producto</h1>
+<p class="intro">En muchas situaciones reales, la probabilidad de un suceso depende de si otro suceso ya ocurrió o de si las extracciones se realizan con o sin reposición. La probabilidad condicional y la regla multiplicativa permiten calcular y evaluar estos escenarios con precisión.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Probabilidad condicional</span><span class="chip">Regla del producto</span><span class="chip">Independencia</span><span class="chip">Probabilidad total</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L8-def" data-sec><b>01</b>Definiciones</a><a href="#L8-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L8-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L8-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Probabilidad condicional</dt><dd>$P(A\mid B)=\frac{P(A\cap B)}{P(B)}$: probabilidad de $A$ sabiendo que ocurrió $B$.</dd></div>
+<div class="def"><dt>Regla del producto</dt><dd>$P(A\cap B)=P(B)\cdot P(A\mid B)=P(A)\cdot P(B\mid A)$.</dd></div>
+<div class="def"><dt>Independencia</dt><dd>$A$ y $B$ son independientes si $P(A\mid B)=P(A)$, o sea, $P(A\cap B)=P(A)P(B)$.</dd></div>
+<div class="def"><dt>Probabilidad total</dt><dd>Si $B_1, \dots, B_n$ particionan $\Omega$: $P(A)=\sum P(B_i)P(A\mid B_i)$.</dd></div>
+</dl></section>
+<section class="sec" id="L8-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">En un curso, $18$ de $30$ estudiantes juegan fútbol y $12$ de esos $18$ son hombres. Se elige alguien que juega fútbol, ¿probabilidad de que sea hombre?</p><ol class="pasos"><li>Se restringe al grupo que juega fútbol: $18$.</li><li>$P(H\mid F)=\frac{12}{18}=\frac{2}{3}$.</li></ol><div class="ej-res"><b>Respuesta:</b> $\frac{2}{3}$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">Una máquina A produce el $60\%$ de las piezas con $2\%$ defectuosas; la B el $40\%$ con $5\%$ defectuosas. ¿Probabilidad de que una pieza sea defectuosa?</p><ol class="pasos"><li>$P(D)=0{,}6\cdot0{,}02+0{,}4\cdot0{,}05$.</li><li>$=0{,}012+0{,}02=0{,}032$.</li></ol><div class="ej-res"><b>Respuesta:</b> $0{,}032$ ($3{,}2\%$)</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">Con los datos anteriores, si una pieza es defectuosa, ¿probabilidad de que venga de B?</p><ol class="pasos"><li>$P(B\mid D)=\frac{P(B\cap D)}{P(D)}=\frac{0{,}02}{0{,}032}$.</li><li>$=0{,}625$.</li></ol><div class="ej-res"><b>Respuesta:</b> $0{,}625$</div></div>
+</section>
+<section class="sec pp" id="L8-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>1</b><div>$P(A\cap B)=0{,}12$ y $P(B)=0{,}4$. Entonces $P(A\mid B)=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$0{,}048$</div></button><button type="button"><span>B</span><div>$0{,}3$</div></button><button type="button"><span>C</span><div>$0{,}52$</div></button><button type="button"><span>D</span><div>$3{,}33$</div></button></div><div class="pq-sol" hidden>$\frac{0{,}12}{0{,}4}$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>2</b><div>Se lanza un dado y sale par. ¿Probabilidad de que sea $6$?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\frac{1}{6}$</div></button><button type="button"><span>B</span><div>$\frac{1}{3}$</div></button><button type="button"><span>C</span><div>$\frac{1}{2}$</div></button><button type="button"><span>D</span><div>$\frac{2}{3}$</div></button></div><div class="pq-sol" hidden>$\{2, 4, 6\}$: $\frac{1}{3}$.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>3</b><div>$A$ y $B$ independientes con $P(A)=0{,}3$. Entonces $P(A\mid B)=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$0{,}3$</div></button><button type="button"><span>B</span><div>$0{,}7$</div></button><button type="button"><span>C</span><div>depende de $P(B)$</div></button><button type="button"><span>D</span><div>$0$</div></button></div><div class="pq-sol" hidden>Independencia.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>4</b><div>$P(B)=0{,}5$ y $P(A\mid B)=0{,}6$. $P(A\cap B)=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$1{,}1$</div></button><button type="button"><span>B</span><div>$0{,}3$</div></button><button type="button"><span>C</span><div>$0{,}83$</div></button><button type="button"><span>D</span><div>$0{,}1$</div></button></div><div class="pq-sol" hidden>$0{,}5\cdot0{,}6$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>5</b><div>El $70\%$ de los días llueve en invierno y el $10\%$ en verano. Si el $50\%$ de los días son de invierno (y el resto de verano), $P(\text{lluvia})=$</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$0{,}8$</div></button><button type="button"><span>B</span><div>$0{,}4$</div></button><button type="button"><span>C</span><div>$0{,}07$</div></button><button type="button"><span>D</span><div>$0{,}35$</div></button></div><div class="pq-sol" hidden>$0{,}5\cdot0{,}7+0{,}5\cdot0{,}1$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> Confundir $P(A \mid B)$ con $P(B \mid A)$ es una de las falacias probabilísticas más frecuentes en noticias y estadísticas cotidianas: por ejemplo, la mayoría de los accidentes ocurren a baja velocidad, pero eso no significa que ir despacio sea más peligroso que ir a exceso de velocidad.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> la probabilidad condicional es contenido de la PAES M2; la regla multiplicativa, de la M1.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L7">← Proporcionalidad de trazos en la circunferencia</a><a class="nv" href="#L9">Medidas de dispersión y toma de decisiones →</a></div></article>
+<article class="lesson" id="L9" data-u="4" hidden>
+<div class="meta-bar"><span>Unidad 4 · Probabilidad y estadística</span><span>Tema 9 de 9 · OA 9 / OA 10</span></div>
+<h1>Medidas de dispersión y toma de decisiones</h1>
+<p class="intro">Las medidas de tendencia central (como la media o la mediana) resumen el centro de una distribución, pero no muestran qué tan dispersos están los datos. Las medidas de dispersión permiten cuantificar esa variabilidad y fundamentar decisiones críticas en distintos ámbitos.</p>
+<div class="subtemas-wrap"><div class="subtemas-label">En esta clase</div><div class="subtemas-chips"><span class="chip">Rango</span><span class="chip">Varianza</span><span class="chip">Desviación estándar</span><span class="chip">Coeficiente de variación</span><span class="chip">Propiedades</span></div></div>
+<nav class="indice-lec" aria-label="Secciones de la clase"><a href="#L9-def" data-sec><b>01</b>Definiciones</a><a href="#L9-ej" data-sec><b>02</b>Ejemplos resueltos</a><a href="#L9-pp" data-sec><b>03</b>Ponte a prueba</a></nav>
+<section class="sec" id="L9-def"><div class="sec-cab"><span class="sec-num">01</span><h2>Definiciones</h2></div><dl class="def-grid">
+<div class="def"><dt>Rango</dt><dd>$R=x_{\max}-x_{\min}$.</dd></div>
+<div class="def"><dt>Varianza</dt><dd>$\sigma^2=\frac{\sum(x_i-\bar{x})^2}{n}$: promedio de los cuadrados de las desviaciones a la media.</dd></div>
+<div class="def"><dt>Desviación estándar</dt><dd>$\sigma=\sqrt{\sigma^2}$. Se mide en las mismas unidades que los datos.</dd></div>
+<div class="def"><dt>Coeficiente de variación</dt><dd>$CV=\frac{\sigma}{\bar{x}}\cdot100\%$. Permite comparar dispersiones de grupos con distinta media o unidad.</dd></div>
+<div class="def"><dt>Propiedades</dt><dd>Si a todos los datos se suma $k$, $\sigma$ no cambia. Si se multiplican por $k$, $\sigma$ queda multiplicada por $|k|$.</dd></div>
+</dl></section>
+<section class="sec" id="L9-ej"><div class="sec-cab"><span class="sec-num">02</span><h2>Ejemplos resueltos</h2><small>3 ejemplos paso a paso</small></div>
+<div class="ej"><span class="ej-tag">Ejemplo 1</span><p class="ej-enun">Calcula la varianza y la desviación estándar de $2, 4, 4, 6, 9$.</p><ol class="pasos"><li>$\bar{x}=\frac{25}{5}=5$.</li><li>Desviaciones al cuadrado: $9, 1, 1, 1, 16$; suma $28$.</li><li>$\sigma^2=\frac{28}{5}=5{,}6$; $\sigma=\sqrt{5{,}6}\approx2{,}37$.</li></ol><div class="ej-res"><b>Respuesta:</b> $\sigma^2=5{,}6$ y $\sigma\approx2{,}37$</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 2</span><p class="ej-enun">El curso A tiene media $5{,}5$ y $\sigma=0{,}5$; el B, media $5{,}5$ y $\sigma=1{,}2$. ¿Cuál es más homogéneo?</p><ol class="pasos"><li>Igual media.</li><li>Menor desviación estándar en A.</li></ol><div class="ej-res"><b>Respuesta:</b> El curso A</div></div>
+<div class="ej"><span class="ej-tag">Ejemplo 3</span><p class="ej-enun">Peso de recién nacidos: $\bar{x}=3{,}2$ kg, $\sigma=0{,}4$ kg. Estatura de adultos: $\bar{x}=170$ cm, $\sigma=8$ cm. ¿Qué grupo es relativamente más disperso?</p><ol class="pasos"><li>$CV_1=\frac{0{,}4}{3{,}2}=12{,}5\%$.</li><li>$CV_2=\frac{8}{170}\approx4{,}7\%$.</li></ol><div class="ej-res"><b>Respuesta:</b> Los recién nacidos</div></div>
+</section>
+<section class="sec pp" id="L9-pp"><div class="sec-cab"><span class="sec-num">03</span><h2>Ponte a prueba</h2><small>5 preguntas · revisa al instante</small></div>
+<div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 5</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>1</b><div>La desviación estándar de $5, 5, 5, 5$ es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$5$</div></button><button type="button"><span>B</span><div>$0$</div></button><button type="button"><span>C</span><div>$1$</div></button><button type="button"><span>D</span><div>$20$</div></button></div><div class="pq-sol" hidden>No hay variación.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>2</b><div>Si a todos los datos se les suma $3$, la desviación estándar:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>aumenta en $3$</div></button><button type="button"><span>B</span><div>no cambia</div></button><button type="button"><span>C</span><div>se triplica</div></button><button type="button"><span>D</span><div>aumenta en $9$</div></button></div><div class="pq-sol" hidden>Desplazar no cambia la dispersión.</div></div>
+<div class="pq" data-k="0"><div class="pq-q"><b>3</b><div>Si la varianza es $16$, la desviación estándar es:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$4$</div></button><button type="button"><span>B</span><div>$8$</div></button><button type="button"><span>C</span><div>$256$</div></button><button type="button"><span>D</span><div>$16$</div></button></div><div class="pq-sol" hidden>$\sqrt{16}$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>4</b><div>Si todos los datos se multiplican por $2$, la varianza:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>se duplica</div></button><button type="button"><span>B</span><div>se cuadruplica</div></button><button type="button"><span>C</span><div>no cambia</div></button><button type="button"><span>D</span><div>se reduce a la mitad</div></button></div><div class="pq-sol" hidden>$\sigma^2$ se multiplica por $2^2$.</div></div>
+<div class="pq" data-k="1"><div class="pq-q"><b>5</b><div>Grupo P: media $40$, $\sigma=4$. Grupo Q: media $80$, $\sigma=6$. Es correcto que:</div></div><div class="pq-ops"><button type="button"><span>A</span><div>Q es relativamente más disperso</div></button><button type="button"><span>B</span><div>P es relativamente más disperso</div></button><button type="button"><span>C</span><div>tienen igual $CV$</div></button><button type="button"><span>D</span><div>P es más homogéneo</div></button></div><div class="pq-sol" hidden>$CV_P=10\%$; $CV_Q=7{,}5\%$.</div></div>
+</section>
+<p class="dato"><b>¿Sabías que?</b> La desviación estándar nunca puede ser negativa; vale cero únicamente cuando todos los datos del conjunto son idénticos entre sí.</p>
+<div class="cta-paes"><span><b>Conexión PAES:</b> las medidas de dispersión son contenido de la PAES M2.</span><a href="paes00.html">Practicar PAES →</a></div>
+<div class="nav-lecciones"><a class="nv" href="#L8">← Probabilidad condicional y regla del producto</a><a class="nv" href="#calc-promedios">Calculadora de promedios →</a></div></article>
+<article class="lesson" id="calc-promedios" data-u="calc" hidden>
       <div class="meta-bar"><span>Herramienta docente · 3° medio</span><span>40 alumnos · 3 trimestres</span></div>
       <h1>Calculadora de promedios</h1>
       <p class="intro">Ingresa un listado de 40 alumnos con sus notas del <strong>1° trimestre</strong>, luego inserta las del <strong>2° trimestre</strong> y finalmente las del <strong>3° trimestre</strong> para generar el promedio final de cada estudiante en el formato solicitado.</p>
@@ -740,11 +767,10 @@ footer{text-align:center;padding:30px 16px;color:var(--gris);font-size:14px;bord
 
       <div class="nav-lecciones"><a class="nv" href="#L9">← Medidas de dispersión y toma de decisiones</a><span></span></div>
     </article>
-
-  </main>
+</main>
 </div>
 
-<footer>© <span id="year"></span> Mr. Boris · Matemática y computación</footer>
+<footer>© <span id="year"></span> Profe Boris · Matemática y computación</footer>
 
 <script>
 const TOTAL_ALUMNOS = 40;
@@ -902,39 +928,56 @@ function copiarMensajes(){
   navigator.clipboard?.writeText(lineas.join("\n"));
 }
 
-// Muestra solo la lección o sección elegida, despliega su bloque y marca su viñeta
+
+function alMostrar(id){ if(id === 'calc-promedios') renderizarTablaPromedios(); }
+
 function mostrar(scroll){
-  var id = location.hash.slice(1);
-  var arts = document.querySelectorAll(".lesson"), act = null;
-  arts.forEach(function(a){ if(a.id === id){ act = a; } });
-  if(!act){ id = "L1"; act = document.getElementById("L1"); }
+  var h = location.hash.slice(1), id = h.split('-')[0] === 'calc' ? h : h.replace(/-(def|ej|pp)$/, '');
+  var arts = document.querySelectorAll('.lesson'), act = document.getElementById(id);
+  if(!act || !act.classList.contains('lesson')){ id = 'L1'; act = document.getElementById('L1'); }
   arts.forEach(function(a){ a.hidden = (a.id !== id); });
-
-  var unidadId = act ? act.dataset.unidad : "1";
-  document.querySelectorAll(".unidad-grupo").forEach(function(grp){
-    grp.open = (grp.dataset.unidad === unidadId);
-  });
-
-  var fs = act.querySelectorAll(".fa"), r = Math.floor(Math.random() * fs.length);
-  fs.forEach(function(f, j){ f.hidden = (j !== r); });
-
-  document.querySelectorAll(".side a.sl").forEach(function(l){
-    l.classList.toggle("on", l.getAttribute("href") === "#" + id);
-  });
-
-  if(id === "calc-promedios"){
-    renderizarTablaPromedios();
+  document.querySelectorAll('.u-grupo').forEach(function(g){ g.open = (g.dataset.u === act.dataset.u); });
+  document.querySelectorAll('.side a.sl').forEach(function(l){ l.classList.toggle('on', l.getAttribute('href') === '#' + id); });
+  if(typeof alMostrar === 'function') alMostrar(id);
+  if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([act]).catch(function(){});
+  if(scroll){
+    var dest = (h !== id && document.getElementById(h)) || document.getElementById('contenido');
+    dest.scrollIntoView({behavior:'smooth'});
   }
-
-  if(window.MathJax && typeof window.MathJax.typesetPromise === "function"){
-    window.MathJax.typesetPromise();
-  }
-
-  if(scroll){ document.getElementById("contenido").scrollIntoView({ behavior: "smooth" }); }
 }
-window.addEventListener("hashchange", function(){ mostrar(true); });
-document.getElementById("year").textContent = new Date().getFullYear();
-renderizarTablaPromedios();
+function puntaje(sec){
+  var t = sec.querySelectorAll('.pq').length, ok = sec.querySelectorAll('.pq.bien').length;
+  sec.querySelector('.pp-score b').textContent = ok;
+  sec.querySelector('.pp-meter i').style.width = (100 * ok / t) + '%';
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.pq-ops button');
+  if(b && !b.disabled){
+    var pq = b.closest('.pq'), bs = [].slice.call(pq.querySelectorAll('.pq-ops button'));
+    var k = +pq.dataset.k, j = bs.indexOf(b);
+    bs.forEach(function(x){ x.disabled = true; });
+    bs[k].classList.add('ok');
+    if(j !== k) b.classList.add('mal'); else pq.classList.add('bien');
+    var s = pq.querySelector('.pq-sol');
+    if(!s.dataset.pre){ s.dataset.pre = 1; s.innerHTML = (j === k ? '<b class="v">¡Correcto!</b> ' : '<b class="x">La respuesta correcta es ' + 'ABCDE'[k] + '.</b> ') + s.innerHTML; }
+    else { s.querySelector('b').outerHTML = (j === k ? '<b class="v">¡Correcto!</b>' : '<b class="x">La respuesta correcta es ' + 'ABCDE'[k] + '.</b>'); }
+    s.hidden = false;
+    if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([s]).catch(function(){});
+    puntaje(pq.closest('.pp'));
+    return;
+  }
+  var r = e.target.closest('[data-reset]');
+  if(r){
+    var sec = r.closest('.pp');
+    sec.querySelectorAll('.pq').forEach(function(pq){
+      pq.classList.remove('bien'); pq.querySelector('.pq-sol').hidden = true;
+      pq.querySelectorAll('button').forEach(function(x){ x.disabled = false; x.classList.remove('ok','mal'); });
+    });
+    puntaje(sec);
+  }
+});
+window.addEventListener('hashchange', function(){ mostrar(true); });
+document.getElementById('year').textContent = new Date().getFullYear();
 mostrar(false);
 </script>
 </body>
