@@ -214,7 +214,8 @@ nav.principal.compacta{padding-block:5px}
 /* =========================================================
    NIVELES
    ========================================================= */
-.niveles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.niveles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start}
+@media(max-width:1180px) and (min-width:981px){.niveles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .nivel{padding:0;overflow:hidden;transition:transform .35s var(--curva)}
 .nivel summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:24px}
 .nivel summary::-webkit-details-marker{display:none}
@@ -246,7 +247,7 @@ nav.principal.compacta{padding-block:5px}
   grid-column:span 2;text-align:left;padding:22px;display:flex;flex-direction:column;gap:12px;min-height:250px;
   color:var(--texto);transition:transform .4s var(--curva),box-shadow .4s;transform-style:preserve-3d;
 }
-.tarjeta-juego:nth-child(4),.tarjeta-juego:nth-child(5){grid-column:span 3}
+.tarjeta-juego:nth-child(n){grid-column:span 3}
 .tarjeta-juego:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 30px 70px rgba(10,60,200,.45)}
 .ilustracion{height:110px;border-radius:20px;display:grid;place-items:center;overflow:hidden;position:relative;background:linear-gradient(135deg,rgba(var(--primario-rgb),.35),rgba(var(--acento-rgb),.15));border:1px solid rgba(255,255,255,.15)}
 .ilustracion svg{width:100%;height:100%}
@@ -473,11 +474,6 @@ body.arcade-listo main,body.arcade-listo header.barra,body.arcade-listo footer,b
 .potencias span{font:600 13px var(--juego);padding:4px 9px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
 .potencias span.logrado{background:rgba(var(--acento-rgb),.25);border-color:rgba(var(--acento-rgb),.6);color:#fff}
 
-/* ---------- 5. GACHA ---------- */
-.controles-gacha{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
-.btn-flecha{width:64px;height:58px;border-radius:20px;font-size:22px;user-select:none;-webkit-user-select:none;touch-action:none}
-.btn-soltar{min-width:190px;padding:16px 26px;font-size:16px;background:linear-gradient(135deg,#ff7ab6,#ff4d94 50%,#e11d74);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 10px 28px rgba(255,77,148,.45)}
-.btn-soltar:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 16px 34px rgba(255,77,148,.6)}
 .ayuda-teclas{color:var(--texto-2);font-size:13px;text-align:center;margin-top:10px}
 .ayuda-teclas kbd{font:600 12px var(--sans);padding:2px 7px;border-radius:7px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2)}
 
@@ -486,8 +482,7 @@ body.arcade-listo main,body.arcade-listo header.barra,body.arcade-listo footer,b
    ========================================================= */
 @media(max-width:980px){
   .grilla-juegos{grid-template-columns:repeat(2,1fr)}
-  .tarjeta-juego,.tarjeta-juego:nth-child(4),.tarjeta-juego:nth-child(5){grid-column:span 1}
-  .tarjeta-juego:nth-child(5){grid-column:1 / -1}
+  .tarjeta-juego:nth-child(n){grid-column:span 1}
   .niveles{grid-template-columns:1fr}
   .zona-2048{grid-template-columns:1fr;justify-items:center}
   .lado-2048{align-items:center;text-align:center}
@@ -503,7 +498,6 @@ body.arcade-listo main,body.arcade-listo header.barra,body.arcade-listo footer,b
 @media(max-width:600px){
   section{padding:72px 0}
   .grilla-juegos{grid-template-columns:1fr}
-  .tarjeta-juego:nth-child(5){grid-column:auto}
   .enlaces a{padding:7px 8px;font-size:12.5px}
   .marca img{width:30px;height:30px}
   .btn-nav-jugar{display:none}
@@ -765,11 +759,11 @@ body.en-vista #inicio,body.en-vista #niveles,body.en-vista #juegos,body.en-vista
 .vista .ilus svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}
 .vista .ilus figcaption{margin-top:8px;text-align:center;font-size:13.5px;color:var(--texto-2)}
 /* Banner del inicio: recursos con íconos (reemplaza los botones del hero) */
-.banner-iconos{list-style:none;margin:0;padding:12px 14px;border-radius:24px;display:grid;grid-template-columns:repeat(5,76px);gap:6px;max-width:max-content;animation:aparecer .9s var(--curva) .42s backwards}
+.banner-iconos{list-style:none;margin:0;padding:12px 14px;border-radius:24px;display:grid;grid-template-columns:repeat(6,76px);gap:6px;max-width:max-content;animation:aparecer .9s var(--curva) .42s backwards}
 .banner-iconos li{display:flex;flex-direction:column;align-items:center;gap:6px;width:76px;padding:8px 4px;border-radius:16px;font-size:12.5px;font-weight:600;color:var(--texto-2);transition:background .25s,color .25s,transform .25s var(--curva)}
 .banner-iconos li:hover{background:rgba(255,255,255,.08);color:#fff;transform:translateY(-2px)}
 .banner-iconos svg{width:26px;height:26px;fill:none;stroke:var(--cian);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--cian)}
-@media(max-width:600px){.banner-iconos{grid-template-columns:repeat(5,1fr);gap:2px;padding:10px 6px;max-width:none}.banner-iconos li{width:auto;font-size:11px;padding:8px 0}.banner-iconos svg{width:24px;height:24px}}
+@media(max-width:600px){.banner-iconos{grid-template-columns:repeat(6,1fr);gap:2px;padding:10px 6px;max-width:none}.banner-iconos li{width:auto;font-size:11px;padding:8px 0}.banner-iconos svg{width:24px;height:24px}}
 
 /* =========================================================
    MEJORAS: ejes de color, progreso, buscador, accesibilidad
@@ -1315,6 +1309,138 @@ dfn.k-glo:hover,dfn.k-glo:focus{background:rgba(var(--acento-rgb),.14);outline:n
 
 @media(max-width:640px){#k-app .k-card{padding:18px 16px}}
 
+
+/* ---------- Herramientas del profesor: app ---------- */
+#profe-app{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+#profe-app>*{min-width:0}
+#profe-app .profe-tabs{margin:0}
+#profe-app .pf-curso{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:16px 20px}
+.pf-curso-sel{display:flex;align-items:center;gap:10px}
+.pf-curso-sel label{font-weight:700;font-size:14px;color:var(--texto-2)}
+#profe-app select,#profe-app .pf-form input,.pf-anio{padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(var(--noche-rgb),.55);color:var(--texto);font:600 14.5px var(--sans)}
+#profe-app select option{background:var(--marino);color:var(--texto)}
+.pf-curso-sel select{min-width:220px;font-size:16px!important}
+.pf-curso-acc{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.pf-b{padding:9px 15px;font-size:14px}
+.pf-peligro{color:#fecdd3!important}
+.pf-peligro:hover{background:rgba(251,113,133,.18)!important;border-color:rgba(251,113,133,.5)!important}
+.pf-form{display:flex;flex-wrap:wrap;gap:8px;width:100%;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);animation:k-in .3s var(--curva)}
+.pf-form[hidden]{display:none}
+.pf-form input{flex:1;min-width:200px}
+.pf-guardado{width:100%;margin:0;font-size:12.5px;color:var(--texto-2)}
+.pf-guardado.ok{color:#b9f5dc}
+.pf-cont{display:inline-flex;align-items:center;gap:6px;padding:5px 6px 5px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);font-size:14px;font-weight:600}
+.pf-cont span{color:var(--texto-2);margin-right:4px}
+.pf-cont button{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);font-size:18px;line-height:1;transition:background .2s,transform .2s var(--curva)}
+.pf-cont button:hover{background:rgba(var(--acento-rgb),.25);transform:scale(1.08)}
+.pf-cont b{min-width:28px;text-align:center;font-size:17px}
+#profe-app .pf-panel{padding:clamp(18px,3vw,30px);display:grid;grid-template-columns:minmax(0,1fr);gap:16px;animation:k-in .45s var(--curva) both}
+.pf-cab h2{font-size:clamp(22px,2.6vw,30px);margin:4px 0 6px}
+.pf-cab p{margin:0;color:var(--texto-2);max-width:75ch}
+.pf-et{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cian)}
+.pf-ctrl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.pf-opc{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--texto-2)}
+.pf-check input{width:18px;height:18px;accent-color:var(--cian)}
+.pf-resumen{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.pf-kpi{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);display:grid;gap:2px}
+.pf-kpi span{font-size:12px;color:var(--texto-2);font-weight:600}
+.pf-kpi b{font-size:21px;letter-spacing:-.01em}
+.pf-kpi.ok b{color:#86efac}.pf-kpi.mal b{color:#fda4af}
+.pf-tabla-wrap{overflow:auto;max-height:72vh;border-radius:18px;border:1px solid rgba(255,255,255,.14);background:rgba(var(--noche-rgb),.35)}
+.pf-tabla{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+.pf-tabla th,.pf-tabla td{padding:4px 5px;border-bottom:1px solid rgba(255,255,255,.08);text-align:center;white-space:nowrap}
+.pf-tabla thead th{position:sticky;top:0;z-index:3;background:color-mix(in srgb,var(--marino) 96%,#fff 4%);color:var(--cian-claro);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:10px 6px}
+.pf-tabla tfoot td,.pf-tabla tfoot th{position:sticky;bottom:0;z-index:2;background:color-mix(in srgb,var(--marino) 96%,#fff 4%);font-weight:700;color:var(--texto-2);padding:9px 6px;border-top:1px solid rgba(255,255,255,.15)}
+.pf-tabla .pf-num{position:sticky;left:0;z-index:2;width:38px;color:var(--texto-2);font-size:12.5px;background:color-mix(in srgb,var(--noche) 95%,#fff 5%)}
+.pf-tabla .pf-nom{position:sticky;left:38px;z-index:2;text-align:left;min-width:190px;background:color-mix(in srgb,var(--noche) 95%,#fff 5%);box-shadow:6px 0 10px -6px rgba(0,0,0,.6)}
+.pf-tabla thead .pf-num,.pf-tabla thead .pf-nom,.pf-tabla tfoot .pf-nom{z-index:4;background:color-mix(in srgb,var(--marino) 96%,#fff 4%)}
+.pf-tabla tbody tr{transition:background .15s}
+.pf-tabla tbody tr:hover td{background-color:rgba(255,255,255,.04)}
+.pf-tabla tbody tr:focus-within td{background-color:rgba(var(--acento-rgb),.07)}
+.pf-tabla tbody tr:focus-within .pf-num,.pf-tabla tbody tr:focus-within .pf-nom{background:color-mix(in srgb,var(--noche) 88%,var(--cian) 12%)}
+.pf-in{width:58px;padding:7px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--texto);text-align:center;font:600 15px var(--sans);transition:border-color .15s,background .15s,box-shadow .15s}
+.pf-in:hover{border-color:rgba(255,255,255,.3)}
+.pf-in:focus{outline:none;border-color:var(--cian);background:rgba(var(--acento-rgb),.12);box-shadow:0 0 0 3px rgba(var(--acento-rgb),.22)}
+.pf-in-nom{width:100%;min-width:180px;text-align:left;padding:7px 10px;border-color:transparent;background:transparent;font-weight:600}
+.pf-in-nom:hover{border-color:rgba(255,255,255,.18)}
+.pf-in.roja{color:#fda4af}
+.pf-in.mala{border-color:var(--err);background:rgba(251,113,133,.18)}
+.pf-in-pt{width:40px;font-size:16px;font-weight:800}
+.pf-in-pt[data-v="4"]{background:rgba(52,211,153,.24);border-color:rgba(52,211,153,.55)}
+.pf-in-pt[data-v="3"]{background:rgba(61,139,255,.26);border-color:rgba(147,197,253,.55)}
+.pf-in-pt[data-v="2"]{background:rgba(251,191,36,.2);border-color:rgba(251,191,36,.5)}
+.pf-in-pt[data-v="1"]{background:rgba(251,146,60,.22);border-color:rgba(251,146,60,.55)}
+.pf-in-pt[data-v="0"]{background:rgba(251,113,133,.22);border-color:rgba(251,113,133,.55)}
+.pf-in-pt[data-v="A"]{background:rgba(148,163,184,.2);border-color:rgba(148,163,184,.5);color:#cbd5e1}
+.pf-in-pt[data-v="x"]{background:rgba(251,113,133,.3);border-color:var(--err)}
+.pf-prom{min-width:84px}
+.pf-prom small,.pf-pts small{display:block;font-size:11px;color:var(--texto-2);font-weight:600}
+.pf-n{display:inline-block;min-width:46px;padding:4px 8px;border-radius:10px;font-size:15.5px}
+.pf-n.roja{color:#fecdd3;background:rgba(251,113,133,.2)}
+.pf-n.azul{color:#dbeafe;background:rgba(61,139,255,.22)}
+.pf-n.alta{color:#d1fae5;background:rgba(52,211,153,.22)}
+.pf-chip{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.08);color:var(--texto-2)}
+.pf-chip.ok{background:rgba(52,211,153,.18);color:#bbf7d0}
+.pf-chip.mal{background:rgba(251,113,133,.18);color:#fecdd3}
+.pf-pts{font-weight:700}
+.pf-pct{color:var(--texto-2);font-weight:600}
+.pf-col{min-width:36px;padding:4px 6px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:inherit;font:inherit;letter-spacing:inherit;transition:background .2s}
+.pf-col:hover{background:rgba(var(--acento-rgb),.25)}
+.pf-ayuda{margin:0;font-size:13px;color:var(--texto-2)}
+.pf-ayuda kbd{font:600 11.5px var(--sans);padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.pf-acc{display:flex;flex-wrap:wrap;gap:8px}
+.pf-rubrica{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pf-rubrica li{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);font-size:13px;color:var(--texto-2)}
+.pf-rubrica b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px}
+.pf-rubrica li[data-v="4"] b{background:rgba(52,211,153,.55)}.pf-rubrica li[data-v="3"] b{background:rgba(61,139,255,.6)}.pf-rubrica li[data-v="2"] b{background:rgba(251,191,36,.55)}
+.pf-rubrica li[data-v="1"] b{background:rgba(251,146,60,.6)}.pf-rubrica li[data-v="0"] b{background:rgba(251,113,133,.6)}.pf-rubrica li[data-v="A"] b{background:rgba(148,163,184,.5)}
+.pf-mensajes,.pf-escala{border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12)}
+.pf-mensajes summary,.pf-escala summary{cursor:pointer;padding:12px 16px;font-weight:700}
+.pf-mensajes>div,.pf-escala>div{padding:0 16px 16px;display:grid;gap:10px}
+.pf-plantilla input{flex:1;min-width:0;width:100%}
+.pf-plantilla{display:flex;width:100%}
+.pf-anio{width:90px;padding:5px 8px!important}
+.pf-lista-msj{list-style:none;margin:0;padding:0;display:grid;gap:5px;max-height:320px;overflow:auto}
+.pf-lista-msj li{padding:7px 12px;border-radius:10px;background:rgba(var(--noche-rgb),.4);font-size:14px}
+.pf-escala-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.pf-escala-l li{display:flex;justify-content:space-between;gap:6px;padding:5px 9px;border-radius:9px;background:rgba(255,255,255,.05);font-size:13px}
+.pf-escala-l li span{color:var(--texto-2)}
+.pf-escala-l li.roja b{color:#fda4af}.pf-escala-l li.alta b{color:#86efac}
+.pf-menu{position:fixed;z-index:60;display:grid;gap:2px;padding:8px;border-radius:16px!important;min-width:210px;animation:k-pop .2s var(--curva)}
+.pf-menu[hidden]{display:none}
+.pf-menu p{margin:2px 8px 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cian)}
+.pf-menu button{text-align:left;padding:8px 10px;border:0;border-radius:10px;background:none;font-size:14px;font-weight:600}
+.pf-menu button:hover,.pf-menu button:focus{background:rgba(255,255,255,.1);outline:none}
+@media(max-width:640px){
+  #profe-app .pf-curso{padding:14px}
+  #profe-app .pf-panel{padding:16px}
+  .pf-curso-sel{width:100%}.pf-curso-sel select{flex:1;min-width:0}
+  .pf-curso-acc{margin-left:0}
+  .pf-tabla .pf-nom{min-width:140px}.pf-in-nom{min-width:130px}
+  .pf-tabla-wrap{max-height:65vh}
+}
+@media print{
+  body.en-vista #v-profe .vista-cab,#profe-app .profe-tabs,.pf-curso-acc,.pf-cont button,.pf-acc,.pf-ayuda,.pf-mensajes,.pf-rubrica,.pf-form,.pf-guardado,#k-flot,.tono{display:none!important}
+  #v-profe{padding-top:0!important}
+  .pf-panel,.pf-curso{box-shadow:none!important;background:#fff!important;color:#000!important;border:0!important;backdrop-filter:none!important}
+  .pf-tabla-wrap{max-height:none;overflow:visible;border:0;background:none}
+  .pf-tabla th,.pf-tabla td{position:static!important;background:#fff!important;color:#000!important;border-bottom:1px solid #ccc;box-shadow:none!important}
+  .pf-in{border:0!important;background:none!important;color:#000!important;width:auto}
+  .pf-n,.pf-chip,.pf-kpi b{color:#000!important;background:none!important}
+}
+
+.pf-opc select{max-width:100%;min-width:0}
+
+@media(min-width:981px){.niveles .nivel summary{padding:22px 16px 22px 18px;gap:12px}.niveles .nivel summary b{font-size:23px}.niveles .icono-nivel{width:50px;height:50px;font-size:21px}.niveles .nivel summary small{font-size:13px}}
+#profesor.profe-mini{padding:8px 0 40px}
+.profe-franja{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 16px;border-radius:999px!important;width:max-content;max-width:100%;margin-inline:auto}
+.profe-franja-ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:linear-gradient(140deg,rgba(var(--acento-rgb),.3),rgba(var(--primario-rgb),.25));border:1px solid rgba(255,255,255,.22)}
+.profe-franja-t{font-weight:700;font-size:15px;color:var(--texto)}
+.profe-franja-t:hover{color:#fff}
+.profe-franja-l{display:flex;flex-wrap:wrap;gap:6px}
+.profe-franja-l a{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--texto-2);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);transition:background .25s,color .25s}
+.profe-franja-l a:hover{background:rgba(255,255,255,.14);color:#fff}
+@media(max-width:600px){.profe-franja{border-radius:22px!important;justify-content:center;text-align:center}.profe-franja-l{justify-content:center}}
 </style>
 <script>
 /* Tono de la página: paletas y mezcla (se aplica antes de pintar) */
@@ -1407,7 +1533,7 @@ window.MathJax = {
           <span class="linea"><span class="texto-degradado">paso a paso</span></span>
         </h1>
         <p class="lead">Entiende cada tema, practica a tu ritmo y aprende jugando con desafíos que te hacen pensar.</p>
-        <div class="hero-acciones"><a class="btn" href="#niveles">Elegir mi nivel</a><a class="btn-vidrio" href="#paes-ensayo">Hacer un ensayo PAES</a><a class="btn-vidrio" id="btn-continuar" href="#niveles" hidden></a></div><ul class="banner-iconos glass" aria-label="Accesos rápidos"><li><a href="#niveles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 12h5"/></svg><span>Clases</span></a></li><li><a href="#paes-ensayo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span>Práctica</span></a></li><li><a href="#paes-ruta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg><span>PAES</span></a></li><li><a href="#paes-formulario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4H7l6 8-6 8h10"/></svg><span>Fórmulas</span></a></li><li><a href="#juegos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor"/><circle cx="18" cy="14" r="1" fill="currentColor"/></svg><span>Juegos</span></a></li></ul>
+        <div class="hero-acciones"><a class="btn" href="#niveles">Elegir mi nivel</a><a class="btn-vidrio" href="#paes-ensayo">Hacer un ensayo PAES</a><a class="btn-vidrio" id="btn-continuar" href="#niveles" hidden></a></div><ul class="banner-iconos glass" aria-label="Accesos rápidos"><li><a href="#niveles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 12h5"/></svg><span>Clases</span></a></li><li><a href="#paes-ensayo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span>Práctica</span></a></li><li><a href="#paes-ruta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg><span>PAES</span></a></li><li><a href="#paes-formulario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4H7l6 8-6 8h10"/></svg><span>Fórmulas</span></a></li><li><a href="#juegos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor"/><circle cx="18" cy="14" r="1" fill="currentColor"/></svg><span>Juegos</span></a></li><li><a href="#profesor"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7.5h8M8 11.5h8M8 15.5h5"/></svg><span>Docentes</span></a></li></ul>
       </div>
       <div class="marco-foto">
         <div class="orbita" aria-hidden="true">
@@ -1456,6 +1582,14 @@ window.MathJax = {
             <a href="#paes-ensayo">Practicar ensayo</a>
           </div>
         </details>
+        <details class="nivel glass" name="nivel" data-revelar data-tilt style="--retraso:.3s">
+          <summary><span class="icono-nivel">✎</span><span><b>Docentes</b><small>Herramientas del profesor</small></span><span class="chevron" aria-hidden="true">⌄</span></summary>
+          <div class="contenido">
+            <a href="#profe-promedios">Calculadora de promedios</a>
+            <a href="#profe-procesos">Registro de procesos</a>
+            <a href="#profesor">Ver todas las herramientas</a>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -1466,7 +1600,7 @@ window.MathJax = {
       <div class="cabecera-seccion" data-revelar>
         <span class="antetitulo">Arcade matemático</span>
         <h2>Aprende jugando</h2>
-        <p>Cinco juegos para practicar operatoria, tablas, potencias y memoria. Se abren en pantalla completa; presiona <strong>Esc</strong> para volver.</p>
+        <p>Cuatro juegos para practicar operatoria, tablas, potencias y memoria. Se abren en pantalla completa; presiona <strong>Esc</strong> para volver.</p>
       </div>
       <div class="grilla-juegos">
         <button type="button" class="tarjeta-juego glass" data-abrir-juego="mathman" data-revelar data-tilt>
@@ -1501,14 +1635,6 @@ window.MathJax = {
           <p>Desliza y combina potencias de 2 hasta formar 2<sup>11</sup> = 2048.</p>
           <div class="tarjeta-pie"><span class="chip">Potencias</span><span class="jugar">Jugar <i>→</i></span></div>
         </button>
-        <button type="button" class="tarjeta-juego glass" data-abrir-juego="goldminer" data-revelar data-tilt style="--retraso:.08s">
-          <div class="ilustracion" aria-hidden="true">
-            <svg viewBox="0 0 240 110"><rect x="40" y="8" width="160" height="4" rx="2" fill="#cde6ff"/><g class="flota"><line x1="120" y1="12" x2="120" y2="40" stroke="#cde6ff" stroke-width="2"/><rect x="112" y="38" width="16" height="8" rx="3" fill="#94a3b8"/><path d="M114 46q-10 10-2 20M126 46q10 10 2 20" stroke="#e2e8f0" stroke-width="4" fill="none" stroke-linecap="round"/></g><g><circle cx="70" cy="88" r="16" fill="#f472b6"/><rect x="54" y="88" width="32" height="16" fill="#fff" opacity=".85"/><circle cx="120" cy="90" r="16" fill="#38bdf8"/><circle cx="170" cy="88" r="16" fill="#fbbf24"/></g></svg>
-          </div>
-          <h3>Gold Miner Gacha</h3>
-          <p>Mueve la garra como en una máquina gacha japonesa y atrapa la cápsula con la respuesta correcta.</p>
-          <div class="tarjeta-pie"><span class="chip">Cálculo rápido</span><span class="jugar">Jugar <i>→</i></span></div>
-        </button>
       </div>
     </div>
   </section>
@@ -1541,28 +1667,12 @@ window.MathJax = {
   </section>
 
   <!-- HERRAMIENTAS DEL PROFESOR -->
-  <section id="profesor">
+  <section id="profesor" class="profe-mini">
     <div class="wrap">
-      <div class="cabecera-seccion" data-revelar>
-        <span class="antetitulo">Para docentes</span>
-        <h2>Herramientas del profesor</h2>
-        <p>Utilidades para ahorrar tiempo en la planificación y la evaluación. Funcionan en el navegador y no guardan datos en ningún servidor.</p>
-      </div>
-      <div class="profe-grid">
-        <a class="profe-card glass" href="#profe-promedios" data-revelar data-tilt>
-          <span class="profe-ic" aria-hidden="true">🧮</span>
-          <span class="profe-chip">Disponible</span>
-          <h3>Calculadora de promedios</h3>
-          <p>Pega la nómina y las notas de los tres trimestres de hasta 40 estudiantes y obtén el promedio anual con su mensaje final.</p>
-          <ul><li>Pega listas desde Excel o Sheets</li><li>Corrige notas en la tabla</li><li>Copia todos los mensajes con un clic</li></ul>
-          <span class="profe-ir">Abrir la calculadora <span aria-hidden="true">→</span></span>
-        </a>
-        <div class="profe-card glass pronto" data-revelar style="--retraso:.1s">
-          <span class="profe-ic" aria-hidden="true">🧰</span>
-          <span class="profe-chip">Próximamente</span>
-          <h3>Más herramientas</h3>
-          <p>Este espacio crecerá con nuevas utilidades para el aula.</p>
-        </div>
+      <div class="profe-franja glass">
+        <span class="profe-franja-ic" aria-hidden="true">✎</span>
+        <a class="profe-franja-t" href="#profe-promedios">Herramientas del profesor</a>
+        <nav class="profe-franja-l" aria-label="Herramientas del profesor"><a href="#profe-promedios">Calculadora de promedios</a><a href="#profe-procesos">Registro de procesos</a></nav>
       </div>
     </div>
   </section>
@@ -1570,88 +1680,8 @@ window.MathJax = {
 <!-- ============ CURSOS Y PAES ============ -->
 <div class="vista" id="v-cursos" data-vista="cursos" hidden><div class="wrap" id="k-app"></div></div>
 <div class="vista" id="v-profe" data-vista="profe" hidden>
-<div class="wrap vista-cab"><div class="migas-v glass"><a href="#inicio">Inicio</a><span>/</span><a href="#profesor">Para docentes</a><span>/</span><b>Herramientas del profesor</b></div><span class="antetitulo">Para docentes</span><h1>Herramientas del profesor</h1><p>Utilidades para el trabajo en el aula. Los datos que ingresas quedan solo en tu navegador: no se envían a ningún lugar.</p><nav class="profe-tabs" aria-label="Herramientas"><a class="on" href="#profe-promedios" aria-current="page">🧮 Calculadora de promedios</a><span>Próximamente: más herramientas</span></nav></div>
-<div class="wrap"><article class="lesson glass" id="profe-promedios">
-      <div class="meta-bar"><span>Herramienta docente · cualquier curso</span><span>40 alumnos · 3 trimestres</span></div>
-      <h2 class="lesson-h">Calculadora de promedios</h2>
-      <p class="intro">Ingresa un listado de 40 alumnos con sus notas del <strong>1° trimestre</strong>, luego inserta las del <strong>2° trimestre</strong> y finalmente las del <strong>3° trimestre</strong> para generar el promedio final de cada estudiante en el formato solicitado.</p>
-
-      <div class="trim-tabs" role="tablist">
-        <button class="trim-tab active" type="button" data-tab="t1" onclick="cambiarPestanaTrim('t1')">1. Nómina + 1° Trimestre</button>
-        <button class="trim-tab" type="button" data-tab="t2" onclick="cambiarPestanaTrim('t2')">2. 2° Trimestre</button>
-        <button class="trim-tab" type="button" data-tab="t3" onclick="cambiarPestanaTrim('t3')">3. 3° Trimestre</button>
-      </div>
-
-      <!-- Pestaña 1: 40 alumnos + notas 1er trimestre -->
-      <div class="trim-panel active" id="panel-t1">
-        <div class="carga-grid">
-          <div class="campo-col">
-            <label for="txt-alumnos">40 alumnos (uno por línea)</label>
-            <textarea id="txt-alumnos" placeholder="Ej:&#10;Ana Pérez&#10;Bruno Soto&#10;... (hasta 40 estudiantes)"></textarea>
-          </div>
-          <div class="campo-col">
-            <label for="txt-n1">40 notas 1° trimestre (una por línea)</label>
-            <textarea id="txt-n1" placeholder="Ej:&#10;6.2&#10;5.8&#10;... (una nota por línea)"></textarea>
-          </div>
-        </div>
-        <div class="acciones-barra">
-          <button class="btn-accion btn-principal" type="button" onclick="cargarTrimestre(1)">Guardar nómina y 1° trimestre →</button>
-          <button class="btn-accion" type="button" onclick="cargarEjemplo40()">Cargar ejemplo de 40 alumnos</button>
-          <button class="btn-accion" type="button" onclick="limpiarTodo()">Limpiar todo</button>
-        </div>
-        <div class="estado-carga" id="estado-t1">Esperando ingreso de los 40 alumnos y notas del 1° trimestre.</div>
-      </div>
-
-      <!-- Pestaña 2: notas 2do trimestre -->
-      <div class="trim-panel" id="panel-t2">
-        <div class="campo-col">
-          <label for="txt-n2">Notas 2° trimestre (una por línea, en el mismo orden de la lista)</label>
-          <textarea id="txt-n2" placeholder="Pega aquí las notas del 2° trimestre, una por línea..."></textarea>
-        </div>
-        <div class="acciones-barra">
-          <button class="btn-accion btn-principal" type="button" onclick="cargarTrimestre(2)">Guardar 2° trimestre →</button>
-        </div>
-        <div class="estado-carga" id="estado-t2">Puedes pegar las notas del 2° trimestre y guardar.</div>
-      </div>
-
-      <!-- Pestaña 3: notas 3er trimestre -->
-      <div class="trim-panel" id="panel-t3">
-        <div class="campo-col">
-          <label for="txt-n3">Notas 3° trimestre (una por línea, en el mismo orden de la lista)</label>
-          <textarea id="txt-n3" placeholder="Pega aquí las notas del 3° trimestre, una por línea..."></textarea>
-        </div>
-        <div class="acciones-barra">
-          <button class="btn-accion btn-principal" type="button" onclick="cargarTrimestre(3)">Guardar 3° trimestre y calcular</button>
-        </div>
-        <div class="estado-carga" id="estado-t3">Al guardar el 3° trimestre se actualizan los promedios finales 2026.</div>
-      </div>
-
-      <!-- Tabla editable de 40 filas -->
-      <div class="tabla-wrap">
-        <table class="notas-tbl" aria-label="Tabla de promedios trimestrales">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Alumno/a</th>
-              <th>1° Trim.</th>
-              <th>2° Trim.</th>
-              <th>3° Trim.</th>
-              <th>Promedio 2026</th>
-            </tr>
-          </thead>
-          <tbody id="tbody-promedios"></tbody>
-        </table>
-      </div>
-
-      <!-- Mensajes finales solicitados -->
-      <div class="mensajes-box">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-          <h2 style="font-size:22px;margin:0;">Mensajes finales 2026</h2>
-          <button class="btn-accion" type="button" onclick="copiarMensajes()">Copiar todos los mensajes</button>
-        </div>
-        <ul class="mensajes-lista" id="lista-mensajes"></ul>
-      </div>
-    </article></div>
+<div class="wrap vista-cab"><div class="migas-v glass"><a href="#inicio">Inicio</a><span>/</span><a href="#profesor">Para docentes</a><span>/</span><b>Herramientas del profesor</b></div><span class="antetitulo">Para docentes</span><h1>Herramientas del profesor</h1><p>Utilidades para el trabajo en el aula. Los datos que ingresas quedan solo en tu navegador: no se envían a ningún lugar.</p></div>
+<div class="wrap" id="profe-app"></div>
 </div>
 <div class="vista" id="v-paes" data-vista="paes" hidden><div class="wrap vista-cab"><div class="migas-v glass"><a href="#inicio">Inicio</a><span>/</span><a href="#niveles">Niveles</a><span>/</span><b>PAES</b></div><span class="antetitulo">Temario, estudio y práctica</span><h1>Preparación PAES M1 y M2</h1><p>Estudia el temario con las clases de cada curso, enfrenta preguntas oficiales exigentes y entrena con ensayos cronometrados que te dicen qué eje reforzar.</p><nav class="cursos-rapidos" aria-label="Cambiar de curso"><a href="#b7">7° básico</a><a href="#b8">8° básico</a><a href="#m1">1° medio</a><a href="#m2">2° medio</a><a href="#m3">3° medio</a><a href="#m4">4° medio</a><a href="#paes-ruta" class="on" aria-current="page">PAES</a></nav></div><div class="wrap layout-v"><aside class="side glass" aria-label="Secciones PAES"><details class="u-grupo" open><summary class="u-summary"><span class="u-izq"><span class="u-num">★</span><span>Preparación PAES</span></span><span class="u-flecha">▼</span></summary><div class="u-lista"><a class="sl" href="#paes-ruta"><i></i><span>Tu ruta PAES</span></a><a class="sl" href="#paes-temario"><i></i><span>Temario por eje</span></a><a class="sl" href="#paes-desafio"><i></i><span>Desafío PAES</span></a><a class="sl" href="#paes-ensayo"><i></i><span>Generador de ensayos</span></a><a class="sl" href="#paes-formulario"><i></i><span>Formulario esencial</span></a><a class="sl" href="#paes-consejos"><i></i><span>Estrategias para el día de la prueba</span></a></div></details></aside><div class="contenido-v" id="paes-contenido">
 <article class="lesson glass" id="paes-ruta" hidden><div class="meta-bar"><span>PAES M1 · M2</span><span>Inicio</span></div><h2 class="lesson-h">Tu ruta PAES</h2>
@@ -1828,7 +1858,6 @@ window.MathJax = {
     <button type="button" class="tab-juego" role="tab" data-modo="pi" aria-selected="false">Número π</button>
     <button type="button" class="tab-juego" role="tab" data-modo="pato" aria-selected="false">Pato Multiplicador</button>
     <button type="button" class="tab-juego" role="tab" data-modo="juego2048" aria-selected="false">2048</button>
-    <button type="button" class="tab-juego" role="tab" data-modo="goldminer" aria-selected="false">Gold Miner Gacha</button>
   </div>
 
   <!-- JUEGO 1: MATH-MAN -->
@@ -1979,37 +2008,6 @@ window.MathJax = {
     </div>
   </section>
 
-  <!-- JUEGO 5: GOLD MINER GACHA -->
-  <section class="escena" id="escena-goldminer" role="tabpanel" aria-label="Gold Miner Gacha">
-    <div class="consola glass" id="cabina-gacha">
-      <div class="juego-cab">
-        <div><h3>Gold Miner Gacha</h3><p>Mueve la garra de lado a lado, suéltala sobre la cápsula con la respuesta correcta y llévala a la salida. ¡Si la tomas de un borde se puede resbalar!</p></div>
-        <div class="hud">
-          <div class="chip-hud"><small>Oro</small><b id="gacha-oro">$0</b></div>
-          <div class="chip-hud"><small>Tiempo</small><b id="gacha-tiempo">60</b></div>
-          <div class="chip-hud"><small>Aciertos</small><b id="gacha-ok">0</b></div>
-        </div>
-      </div>
-      <div class="pregunta" id="gacha-q" aria-live="polite"></div>
-      <div class="lienzo-wrap">
-        <canvas id="gacha-canvas" width="1280" height="840" tabindex="0" aria-label="Máquina gacha: mueve la garra y atrapa la cápsula correcta"></canvas>
-        <div class="overlay" id="gacha-overlay">
-          <div class="overlay-card glass">
-            <h4 id="gacha-ov-titulo">Máquina gacha</h4>
-            <p id="gacha-ov-texto">Tienes 60 segundos. Cápsula correcta: +$150. Cápsula incorrecta: −$50.</p>
-            <button type="button" class="btn" id="gacha-ov-btn">Comenzar</button>
-          </div>
-        </div>
-      </div>
-      <div class="controles-gacha">
-        <button type="button" class="btn-vidrio btn-flecha" id="gacha-izq" aria-label="Mover garra a la izquierda">◀</button>
-        <button type="button" class="btn btn-soltar" id="gacha-soltar">⬇ Soltar garra</button>
-        <button type="button" class="btn-vidrio btn-flecha" id="gacha-der" aria-label="Mover garra a la derecha">▶</button>
-      </div>
-      <p class="fb" id="gacha-fb" role="status"></p>
-      <p class="ayuda-teclas">Mantén <kbd>←</kbd> <kbd>→</kbd> para mover y <kbd>Espacio</kbd> para soltar. En el celular, toca la máquina donde quieras que baje la garra.</p>
-    </div>
-  </section>
 </div>
 
 <script>
@@ -3065,342 +3063,6 @@ $('tablero-2048').addEventListener('touchend', e => {
 juegos.juego2048 = { entrar() {}, salir() {} };
 
 /* =========================================================
-   5. GOLD MINER GACHA (MÁQUINA DE GARRA)
-   ========================================================= */
-const gCv = $('gacha-canvas');
-const gctx = gCv.getContext('2d');
-const GW = 640, GH = 420, RIEL_Y = 44, PISO = 380, SALIDA_X = 74, MURO_X = 132, L_MIN = 26, X_MIN = SALIDA_X, X_MAX = 596;
-const COLORES_CAPSULA = ['#38bdf8', '#818cf8', '#f472b6', '#34d399', '#fbbf24', '#60a5fa', '#a78bfa'];
-const PILA = Array.from({ length: 34 }, (_, i) => ({ x: MURO_X + 18 + (i % 17) * 28 + (i > 16 ? 14 : 0), y: PISO - 10 - (i > 16 ? 18 : 0), r: 15, c: COLORES_CAPSULA[i % COLORES_CAPSULA.length] }));
-const alturaPila = x => (x < MURO_X ? 0 : 40);
-const G = {
-  oro: 0, ok: 0, tiempo: 60, activa: false, t: 0,
-  garra: { x: 330, L: L_MIN, ap: .2, estado: 'libre', agarre: null, debil: false, resbala: -1, objetivo: null, auto: false, tEstado: 0 },
-  caps: [], parts: [], textos: [], pregunta: null, izq: false, der: false
-};
-let gachaRaf = null, gachaUltimo = 0;
-
-function preguntaGacha() {
-  const tipo = R(0, 3);
-  let texto, c;
-  if (tipo === 0) { const a = R(3, 12), b = R(3, 12); texto = `${a} × ${b} = ?`; c = a * b; }
-  else if (tipo === 1) { const x = R(2, 12), a = R(2, 6), b = R(2, 15); texto = `${a}x + ${b} = ${a * x + b}  →  x = ?`; c = x; }
-  else if (tipo === 2) { const a = R(24, 89), b = R(12, 48); texto = `${a} + ${b} = ?`; c = a + b; }
-  else { const n = R(2, 12); texto = `${n}² = ?`; c = n * n; }
-  const ds = new Set();
-  let guarda = 0;
-  while (ds.size < 3 && guarda++ < 200) { const d = R(-8, 8); const v = c + d; if (d !== 0 && v >= 0) ds.add(v); }
-  return { texto, correcta: c, opciones: mezclar([c, ...ds]) };
-}
-function nuevaRondaGacha() {
-  G.caps.forEach(k => { if (k.estado === 'quieta' || k.estado === 'cayendo') { k.estado = 'saliendo'; k.vy = -60; } });
-  G.pregunta = preguntaGacha();
-  const q = $('gacha-q');
-  q.textContent = G.pregunta.texto;
-  reanimar(q, 'nueva');
-  const slots = mezclar([205, 312, 420, 530]);
-  G.pregunta.opciones.forEach((v, i) => {
-    const r = R(30, 34);
-    const x = slots[i] + R(-14, 14);
-    G.caps.push({ x, y: -40 - i * 60, vy: 0, r, valor: v, correcta: v === G.pregunta.correcta, color: COLORES_CAPSULA[R(0, COLORES_CAPSULA.length - 1)], estado: 'cayendo', reposo: PISO - alturaPila(x) - r + 8, giro: (Math.random() - .5) * .5, t: 0 });
-  });
-}
-function iniciarGacha() {
-  Object.assign(G, { oro: 0, ok: 0, tiempo: 60, activa: true, caps: [], parts: [], textos: [] });
-  Object.assign(G.garra, { x: 330, L: L_MIN, ap: .2, estado: 'libre', agarre: null, objetivo: null, auto: false });
-  $('gacha-overlay').hidden = true;
-  numero('gacha-oro', '$0'); numero('gacha-ok', 0); numero('gacha-tiempo', 60);
-  nuevaRondaGacha();
-  mensaje('gacha-fb', 'Ubica la garra sobre la cápsula correcta y suéltala.');
-  gCv.focus({ preventScroll: true });
-}
-function soltarGarra() {
-  const g = G.garra;
-  if (!G.activa || g.estado !== 'libre') return;
-  g.estado = 'bajando'; g.auto = false; g.objetivo = null;
-}
-function puntaGarra() { return RIEL_Y + 14 + G.garra.L + 46; }
-function particulasGacha(x, y, n, colores, f = 200) {
-  for (let i = 0; i < n; i++) {
-    const a = -Math.PI / 2 + (Math.random() - .5) * 2.4, v = f * (.4 + Math.random() * .8);
-    G.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, vida: .8 + Math.random() * .5, r: 3 + Math.random() * 3, c: colores[i % colores.length], moneda: colores[0] === '#fde047' });
-  }
-}
-function resolverCapsula(k) {
-  if (!G.activa) return;
-  const cx = SALIDA_X, cy = PISO + 8;
-  if (k.correcta) {
-    G.oro += 150; G.ok++;
-    particulasGacha(cx, cy - 20, 26, ['#fde047', '#fbbf24', '#f59e0b', '#fff'], 260);
-    G.textos.push({ x: cx + 40, y: cy - 60, txt: '+$150', c: '#fde047', t: 0 });
-    mensaje('gacha-fb', `¡Correcto! ${G.pregunta.texto.replace('?', k.valor)}  +$150`, 'ok');
-    numero('gacha-ok', G.ok);
-    setTimeout(() => { if (G.activa) nuevaRondaGacha(); }, 450);
-  } else {
-    G.oro = Math.max(0, G.oro - 50);
-    particulasGacha(cx, cy - 20, 16, ['#94a3b8', '#cbd5e1', '#64748b'], 140);
-    G.textos.push({ x: cx + 40, y: cy - 60, txt: '−$50', c: '#fca5a5', t: 0 });
-    reanimar($('cabina-gacha'), 'sacudir');
-    mensaje('gacha-fb', `${k.valor} no es la respuesta (−$50). ¡Prueba con otra cápsula!`, 'err');
-  }
-  numero('gacha-oro', '$' + G.oro);
-}
-function finGacha() {
-  G.activa = false;
-  $('gacha-ov-titulo').textContent = '¡Se acabó el tiempo!';
-  $('gacha-ov-texto').textContent = `Reuniste $${G.oro} en oro con ${G.ok} acierto${G.ok === 1 ? '' : 's'}.`;
-  $('gacha-ov-btn').textContent = 'Jugar de nuevo';
-  $('gacha-overlay').hidden = false;
-  mensaje('gacha-fb', `Tiempo terminado. Oro total: $${G.oro}.`);
-}
-function actualizarGacha(dt) {
-  G.t += dt;
-  const g = G.garra;
-  g.tEstado += dt;
-  if (G.activa) {
-    G.tiempo -= dt;
-    numero('gacha-tiempo', Math.max(0, Math.ceil(G.tiempo)));
-    if (G.tiempo <= 0) { G.tiempo = 0; finGacha(); }
-  }
-  const cambiar = e => { g.estado = e; g.tEstado = 0; };
-  if (g.estado === 'libre') {
-    g.ap += (.25 - g.ap) * Math.min(1, dt * 8);
-    const dir = (G.der ? 1 : 0) - (G.izq ? 1 : 0);
-    if (dir && G.activa) { g.objetivo = null; g.auto = false; g.x += dir * 210 * dt; }
-    else if (g.objetivo !== null && G.activa) {
-      const d = g.objetivo - g.x;
-      g.x += Math.sign(d) * Math.min(Math.abs(d), 260 * dt);
-      if (Math.abs(d) < 1) { g.objetivo = null; if (g.auto) soltarGarra(); }
-    }
-    g.x = limitar(g.x, MURO_X + 20, X_MAX);
-  } else if (g.estado === 'bajando') {
-    g.ap += (1 - g.ap) * Math.min(1, dt * 10);
-    g.L += 220 * dt;
-    const punta = puntaGarra();
-    const toca = G.caps.find(k => k.estado === 'quieta' && Math.abs(k.x - g.x) < k.r * .95 && punta >= k.y - k.r * .15);
-    if (toca || punta >= PISO - 4) {
-      g.candidata = null;
-      for (const k of G.caps) {
-        if (k.estado !== 'quieta') continue;
-        const dx = Math.abs(k.x - g.x);
-        if (dx < k.r * .95 && punta >= k.y - k.r * .6 && punta <= k.y + k.r * 1.2 && (!g.candidata || dx < Math.abs(g.candidata.x - g.x))) g.candidata = k;
-      }
-      cambiar('cerrando');
-    }
-  } else if (g.estado === 'cerrando') {
-    g.ap = Math.max(g.candidata ? .74 : 0, 1 - g.tEstado / .4);
-    if (g.tEstado >= .4) {
-      const mejor = g.candidata && g.candidata.estado === 'quieta' ? g.candidata : null;
-      g.candidata = null;
-      if (mejor) {
-        const dx = Math.abs(mejor.x - g.x);
-        mejor.estado = 'agarrada';
-        g.agarre = mejor;
-        g.debil = dx > mejor.r * .5;
-        g.resbala = g.debil && Math.random() < .55 ? L_MIN + Math.random() * (g.L - L_MIN) : -1;
-      }
-      cambiar('subiendo');
-    }
-  } else if (g.estado === 'subiendo') {
-    g.L -= (g.agarre ? 150 : 240) * dt;
-    if (g.agarre && g.resbala > 0 && g.L <= g.resbala) {
-      const k = g.agarre; k.estado = 'cayendo'; k.vy = 0; k.reposo = PISO - alturaPila(k.x) - k.r + 8;
-      g.agarre = null; g.resbala = -1; g.ap = .45;
-      mensaje('gacha-fb', '¡Uy! La cápsula se resbaló. Intenta tomarla más centrada.', 'err');
-    }
-    if (g.L <= L_MIN) { g.L = L_MIN; cambiar(g.agarre ? 'llevando' : 'libre'); }
-  } else if (g.estado === 'llevando') {
-    const d = SALIDA_X - g.x;
-    g.x += Math.sign(d) * Math.min(Math.abs(d), 230 * dt);
-    if (Math.abs(d) < 1) cambiar('abriendo');
-  } else if (g.estado === 'abriendo') {
-    g.ap = Math.min(1, .74 + g.tEstado);
-    if (g.agarre && g.tEstado > .12) { const k = g.agarre; k.estado = 'salida'; k.vy = 40; g.agarre = null; }
-    if (g.tEstado >= .5) cambiar('volviendo');
-  } else if (g.estado === 'volviendo') {
-    const d = (MURO_X + 60) - g.x;
-    g.x += Math.sign(d) * Math.min(Math.abs(d), 260 * dt);
-    if (Math.abs(d) < 1) cambiar('libre');
-  }
-  if (g.agarre) {
-    const k = g.agarre;
-    g.ap += (.74 - g.ap) * Math.min(1, dt * 10);
-    k.x = g.x + Math.sin(G.t * 7) * (g.debil ? 3 : 1);
-    k.y = RIEL_Y + 14 + g.L + 30 + k.r * .5;
-  }
-  for (const k of G.caps) {
-    k.t += dt;
-    if (k.estado === 'cayendo') {
-      k.vy += 900 * dt; k.y += k.vy * dt;
-      if (k.y >= k.reposo) { k.y = k.reposo; if (Math.abs(k.vy) > 120) { k.vy *= -.3; } else { k.vy = 0; k.estado = 'quieta'; } }
-    } else if (k.estado === 'salida') {
-      k.vy += 900 * dt; k.y += k.vy * dt;
-      if (k.y > GH + k.r) { k.estado = 'fin'; resolverCapsula(k); }
-    } else if (k.estado === 'saliendo') {
-      k.vy += 700 * dt; k.y += k.vy * dt; k.alfa = Math.max(0, (k.alfa ?? 1) - dt * 2.5);
-      if (k.alfa <= 0) k.estado = 'fin';
-    }
-  }
-  G.caps = G.caps.filter(k => k.estado !== 'fin');
-  for (const p of G.parts) { p.t += dt; p.vy += 600 * dt; p.x += p.vx * dt; p.y += p.vy * dt; }
-  G.parts = G.parts.filter(p => p.t < p.vida);
-  G.textos.forEach(t => { t.t += dt; t.y -= 40 * dt; }); G.textos = G.textos.filter(t => t.t < 1.2);
-}
-function dibujarCapsula(ctx, k) {
-  ctx.save();
-  ctx.globalAlpha = k.alfa ?? 1;
-  ctx.translate(k.x, k.y);
-  ctx.rotate(k.estado === 'agarrada' ? Math.sin(G.t * 7) * .05 : k.giro);
-  const r = k.r;
-  ctx.fillStyle = 'rgba(0,0,0,.25)';
-  if (k.estado === 'quieta') { ctx.beginPath(); ctx.ellipse(0, r - 2, r * .8, 5, 0, 0, Math.PI * 2); ctx.fill(); }
-  ctx.save();
-  ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.clip();
-  ctx.fillStyle = 'rgba(230,242,255,.78)'; ctx.fillRect(-r, -r, r * 2, r * 2);
-  const g = ctx.createLinearGradient(0, -r, 0, 0);
-  g.addColorStop(0, k.color); g.addColorStop(1, k.color + 'cc');
-  ctx.fillStyle = g; ctx.fillRect(-r, -r, r * 2, r);
-  ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(-r, r * .35, r * 2, r);
-  ctx.restore();
-  ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
-  ctx.strokeStyle = 'rgba(15,23,42,.25)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.stroke();
-  ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.beginPath(); ctx.ellipse(-r * .38, -r * .5, r * .25, r * .14, -.6, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, r * .62, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = k.color; ctx.lineWidth = 2; ctx.stroke();
-  ctx.rotate(-(k.estado === 'agarrada' ? Math.sin(G.t * 7) * .05 : k.giro));
-  ctx.fillStyle = '#0b2a5b'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const txt = String(k.valor);
-  ctx.font = `700 ${txt.length > 2 ? 16 : 20}px Fredoka, Inter, sans-serif`;
-  ctx.fillText(txt, 0, 1);
-  ctx.restore();
-}
-function dibujarGarra(ctx) {
-  const g = G.garra;
-  const hubY = RIEL_Y + 14 + g.L;
-  ctx.fillStyle = '#cbd5e1'; rectRedondo(ctx, g.x - 22, RIEL_Y - 9, 44, 18, 6); ctx.fill();
-  ctx.fillStyle = '#5ad2ff'; ctx.beginPath(); ctx.arc(g.x, RIEL_Y, 3.5, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(g.x, RIEL_Y + 9); ctx.lineTo(g.x, hubY); ctx.stroke();
-  const ang = .12 + g.ap * .62;
-  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  const dedo = (lado, color, ancho) => {
-    ctx.save(); ctx.translate(g.x, hubY + 6); ctx.rotate(lado * ang);
-    ctx.strokeStyle = color; ctx.lineWidth = ancho;
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(lado * 6, 24); ctx.quadraticCurveTo(lado * 9, 42, -lado * 5, 46); ctx.stroke();
-    ctx.restore();
-  };
-  dedo(-1, '#e2e8f0', 5);
-  dedo(1, '#e2e8f0', 5);
-  const hg = ctx.createLinearGradient(g.x - 16, 0, g.x + 16, 0);
-  hg.addColorStop(0, '#94a3b8'); hg.addColorStop(.5, '#f1f5f9'); hg.addColorStop(1, '#94a3b8');
-  ctx.fillStyle = hg; rectRedondo(ctx, g.x - 15, hubY - 4, 30, 14, 6); ctx.fill();
-  ctx.fillStyle = '#ff4d94'; ctx.beginPath(); ctx.arc(g.x, hubY + 3, 3, 0, Math.PI * 2); ctx.fill();
-  if (g.estado === 'libre' && G.activa) {
-    ctx.save(); ctx.setLineDash([4, 6]); ctx.strokeStyle = 'rgba(90,210,255,.35)'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(g.x, hubY + 56); ctx.lineTo(g.x, PISO - 10); ctx.stroke(); ctx.restore();
-  }
-}
-function dibujarGacha() {
-  const dpr = ajustarCanvas(gCv, GW, GH);
-  const ctx = gctx;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const fondo = ctx.createLinearGradient(0, 0, 0, GH);
-  fondo.addColorStop(0, '#0a2a6b'); fondo.addColorStop(1, '#04112e');
-  ctx.fillStyle = fondo; ctx.fillRect(0, 0, GW, GH);
-  ctx.strokeStyle = 'rgba(120,180,255,.08)'; ctx.lineWidth = 1;
-  for (let x = 0; x < GW; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, GH); ctx.stroke(); }
-  for (let y = 0; y < GH; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(GW, y); ctx.stroke(); }
-  ctx.save(); ctx.globalAlpha = .1; ctx.fillStyle = '#5ad2ff'; ctx.font = '700 64px Fredoka, sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText('GOLD GACHA', GW / 2 + 40, 190); ctx.restore();
-  // Riel
-  const riel = ctx.createLinearGradient(0, RIEL_Y - 6, 0, RIEL_Y + 6);
-  riel.addColorStop(0, '#e2e8f0'); riel.addColorStop(1, '#64748b');
-  ctx.fillStyle = riel; rectRedondo(ctx, 20, RIEL_Y - 5, GW - 40, 10, 5); ctx.fill();
-  // Salida
-  ctx.fillStyle = '#020617'; rectRedondo(ctx, 18, PISO - 74, MURO_X - 26, 120, 12); ctx.fill();
-  const sg = ctx.createLinearGradient(0, PISO - 70, 0, GH);
-  sg.addColorStop(0, 'rgba(90,210,255,.25)'); sg.addColorStop(1, 'rgba(90,210,255,0)');
-  ctx.fillStyle = sg; ctx.fillRect(22, PISO - 70, MURO_X - 34, GH);
-  ctx.fillStyle = '#5ad2ff'; ctx.font = '700 13px Fredoka, sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText('SALIDA', (MURO_X - 8) / 2 + 12, PISO - 82);
-  ctx.save(); ctx.translate((MURO_X - 8) / 2 + 12, PISO - 30 + Math.sin(G.t * 4) * 4);
-  ctx.fillStyle = 'rgba(90,210,255,.7)'; ctx.beginPath(); ctx.moveTo(-8, -6); ctx.lineTo(8, -6); ctx.lineTo(0, 6); ctx.fill(); ctx.restore();
-  // Muro de vidrio
-  ctx.fillStyle = 'rgba(200,230,255,.18)'; ctx.fillRect(MURO_X - 6, PISO - 80, 8, GH);
-  ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillRect(MURO_X - 6, PISO - 80, 2, GH);
-  // Piso y pila
-  ctx.fillStyle = '#0b1e4a'; ctx.fillRect(MURO_X + 2, PISO, GW, GH - PISO);
-  for (const b of PILA) {
-    ctx.fillStyle = b.c; ctx.globalAlpha = .55;
-    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, Math.PI, 0); ctx.fill();
-    ctx.fillStyle = 'rgba(230,242,255,.6)'; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI); ctx.fill();
-    ctx.globalAlpha = 1;
-  }
-  G.caps.forEach(k => dibujarCapsula(ctx, k));
-  dibujarGarra(ctx);
-  for (const p of G.parts) {
-    ctx.globalAlpha = Math.max(0, 1 - p.t / p.vida);
-    ctx.fillStyle = p.c;
-    if (p.moneda) { ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r * 1.3, p.r * 1.3 * Math.abs(Math.cos(p.t * 10)), 0, 0, Math.PI * 2); ctx.fill(); }
-    else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); }
-  }
-  ctx.globalAlpha = 1;
-  ctx.textAlign = 'center';
-  for (const t of G.textos) { ctx.globalAlpha = Math.max(0, 1 - t.t / 1.2); ctx.font = '700 24px Fredoka, sans-serif'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(2,10,31,.75)'; ctx.strokeText(t.txt, t.x, t.y); ctx.fillStyle = t.c; ctx.fillText(t.txt, t.x, t.y); }
-  ctx.globalAlpha = 1;
-  // Reflejos del vidrio
-  ctx.save(); ctx.globalAlpha = .07; ctx.fillStyle = '#fff';
-  ctx.beginPath(); ctx.moveTo(GW * .55, 0); ctx.lineTo(GW * .62, 0); ctx.lineTo(GW * .38, GH); ctx.lineTo(GW * .31, GH); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(GW * .66, 0); ctx.lineTo(GW * .68, 0); ctx.lineTo(GW * .44, GH); ctx.lineTo(GW * .42, GH); ctx.fill();
-  ctx.restore();
-  // Ampolletas del marco
-  for (let i = 0; i < 26; i++) {
-    const x = 12 + i * ((GW - 24) / 25);
-    const on = (Math.floor(G.t * 6) + i) % 3 === 0;
-    ctx.fillStyle = on ? '#fde68a' : 'rgba(253,230,138,.25)';
-    if (on) { ctx.shadowColor = '#fde68a'; ctx.shadowBlur = 10; }
-    ctx.beginPath(); ctx.arc(x, 10, 4, 0, Math.PI * 2); ctx.fill();
-    ctx.shadowBlur = 0;
-  }
-  if (G.activa && G.tiempo <= 10) {
-    ctx.fillStyle = `rgba(251,113,133,${.15 + Math.sin(G.t * 8) * .1})`;
-    ctx.fillRect(0, 0, GW, 4); ctx.fillRect(0, GH - 4, GW, 4);
-  }
-}
-function cicloGacha(ahora) {
-  let dt = Math.min(.25, (ahora - (gachaUltimo || ahora)) / 1000);
-  gachaUltimo = ahora;
-  while (dt > 0) { const paso = Math.min(.04, dt); actualizarGacha(paso); dt -= paso; }
-  dibujarGacha();
-  gachaRaf = requestAnimationFrame(cicloGacha);
-}
-function pulsar(btn, prop) {
-  const on = e => { e.preventDefault(); G[prop] = true; btn.setPointerCapture && btn.setPointerCapture(e.pointerId); };
-  const off = () => { G[prop] = false; };
-  btn.addEventListener('pointerdown', on);
-  btn.addEventListener('pointerup', off);
-  btn.addEventListener('pointercancel', off);
-  btn.addEventListener('lostpointercapture', off);
-  btn.addEventListener('contextmenu', e => e.preventDefault());
-}
-pulsar($('gacha-izq'), 'izq');
-pulsar($('gacha-der'), 'der');
-$('gacha-soltar').addEventListener('click', soltarGarra);
-$('gacha-ov-btn').addEventListener('click', iniciarGacha);
-gCv.addEventListener('pointerdown', e => {
-  if (!G.activa || G.garra.estado !== 'libre') return;
-  const r = gCv.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width * GW;
-  G.garra.objetivo = limitar(x, MURO_X + 20, X_MAX);
-  G.garra.auto = true;
-});
-juegos.goldminer = {
-  entrar() { cancelAnimationFrame(gachaRaf); gachaUltimo = 0; gachaRaf = requestAnimationFrame(cicloGacha); },
-  salir() { cancelAnimationFrame(gachaRaf); gachaRaf = null; G.izq = G.der = false; }
-};
-
-/* =========================================================
    TECLADO GLOBAL
    ========================================================= */
 document.addEventListener('keydown', e => {
@@ -3412,15 +3074,6 @@ document.addEventListener('keydown', e => {
     const mapa = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', a: 'left', d: 'right', w: 'up', s: 'down' };
     if (mapa[e.key] && !enCampo) { e.preventDefault(); mover2048(mapa[e.key]); }
   }
-  if (juegoActual === 'goldminer' && !enCampo) {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); G.izq = true; }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); G.der = true; }
-    else if (e.code === 'Space' || e.key === 'ArrowDown') {
-      e.preventDefault();
-      if (!G.activa && !$('gacha-overlay').hidden) { if (!e.repeat) iniciarGacha(); }
-      else if (!e.repeat) soltarGarra();
-    }
-  }
   if (e.key === 'Tab') {
     const foco = $$('button, input, [tabindex="0"]', arcade).filter(el => !el.disabled && el.offsetParent !== null);
     if (!foco.length) return;
@@ -3429,11 +3082,6 @@ document.addEventListener('keydown', e => {
     else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
   }
 });
-document.addEventListener('keyup', e => {
-  if (e.key === 'ArrowLeft') G.izq = false;
-  if (e.key === 'ArrowRight') G.der = false;
-});
-window.addEventListener('blur', () => { G.izq = G.der = false; });
 
 /* =========================================================
    INICIO
@@ -3445,171 +3093,8 @@ reiniciarMM();
 reiniciarPi();
 reiniciar2048();
 dibujarPatoEscena();
-G.pregunta = preguntaGacha();
-$('gacha-q').textContent = G.pregunta.texto;
-dibujarGacha();
 actualizarNav();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { actualizarNav(); dibujarPatoEscena(); dibujarGacha(); });
-</script>
-<script>
-/* Calculadora de promedios (3° medio) */
-
-const TOTAL_ALUMNOS = 40;
-let cursoDatos = Array.from({ length: TOTAL_ALUMNOS }, (_, i) => ({
-  nombre: `Alumno ${i + 1}`,
-  n1: "",
-  n2: "",
-  n3: ""
-}));
-
-function parsearNota(valor){
-  if(valor === undefined || valor === null) return null;
-  const limpio = String(valor).trim().replace(",", ".");
-  if(limpio === "") return null;
-  const num = Number(limpio);
-  return Number.isFinite(num) ? num : null;
-}
-
-function cambiarPestanaTrim(tabId){
-  document.querySelectorAll(".trim-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
-  document.querySelectorAll(".trim-panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tabId));
-}
-
-function leerLineas(id){
-  return document.getElementById(id).value
-    .split(/\r?\n/)
-    .map(s => s.trim())
-    .filter(s => s.length > 0);
-}
-
-function cargarTrimestre(numTrim){
-  if(numTrim === 1){
-    const nombres = leerLineas("txt-alumnos");
-    const notas1 = leerLineas("txt-n1");
-    for(let i = 0; i < TOTAL_ALUMNOS; i++){
-      if(nombres[i]) cursoDatos[i].nombre = nombres[i];
-      else if(!document.getElementById("txt-alumnos").value.trim()) cursoDatos[i].nombre = `Alumno ${i + 1}`;
-      cursoDatos[i].n1 = notas1[i] !== undefined ? notas1[i] : "";
-    }
-    document.getElementById("estado-t1").textContent =
-      `Guardados ${Math.min(nombres.length, TOTAL_ALUMNOS)} nombres y ${Math.min(notas1.length, TOTAL_ALUMNOS)} notas del 1° trimestre (cupo: ${TOTAL_ALUMNOS} alumnos).`;
-    renderizarTablaPromedios();
-    cambiarPestanaTrim("t2");
-  } else if(numTrim === 2){
-    const notas2 = leerLineas("txt-n2");
-    for(let i = 0; i < TOTAL_ALUMNOS; i++){
-      cursoDatos[i].n2 = notas2[i] !== undefined ? notas2[i] : "";
-    }
-    document.getElementById("estado-t2").textContent =
-      `Guardadas ${Math.min(notas2.length, TOTAL_ALUMNOS)} notas del 2° trimestre.`;
-    renderizarTablaPromedios();
-    cambiarPestanaTrim("t3");
-  } else if(numTrim === 3){
-    const notas3 = leerLineas("txt-n3");
-    for(let i = 0; i < TOTAL_ALUMNOS; i++){
-      cursoDatos[i].n3 = notas3[i] !== undefined ? notas3[i] : "";
-    }
-    document.getElementById("estado-t3").textContent =
-      `Guardadas ${Math.min(notas3.length, TOTAL_ALUMNOS)} notas del 3° trimestre. Promedios actualizados.`;
-    renderizarTablaPromedios();
-  }
-}
-
-function cargarEjemplo40(){
-  const nombresEjemplo = [
-    "Agustín Araneda","Amanda Bascuñán","Benjamín Carrasco","Camila Contreras","Catalina Díaz",
-    "Cristóbal Escobar","Daniela Espinoza","Diego Figueroa","Emilia Flores","Felipe Fuentes",
-    "Fernanda Gajardo","Francisca Garrido","Gabriel González","Ignacio Gutiérrez","Isidora Herrera",
-    "Javiera Ibáñez","Joaquín Jara","Josefa Lagos","Juan Lagos","Laura Leiva",
-    "Lucas Lobos","Martina Mardones","Matías Medina","Maximiliano Méndez","Millaray Mora",
-    "Nicolás Muñoz","Paloma Navarrete","Pascal Nova","Patricio Orellana","Paz Ortega",
-    "Rafael Palma","Renata Paredes","Rocío Quilodrán","Sebastián Ramírez","Sofía Riquelme",
-    "Tomás Rocha","Valentina Salazar","Vicente Sandoval","Victoria Sepúlveda","Ximena Urrutia"
-  ];
-  const n1Ex = [], n2Ex = [], n3Ex = [];
-  for(let i = 0; i < TOTAL_ALUMNOS; i++){
-    const a = (4.5 + ((i * 7) % 24) * 0.1).toFixed(1);
-    const b = (4.2 + ((i * 11) % 27) * 0.1).toFixed(1);
-    const c = (4.8 + ((i * 5) % 22) * 0.1).toFixed(1);
-    n1Ex.push(a); n2Ex.push(b); n3Ex.push(c);
-  }
-  document.getElementById("txt-alumnos").value = nombresEjemplo.join("\n");
-  document.getElementById("txt-n1").value = n1Ex.join("\n");
-  document.getElementById("txt-n2").value = n2Ex.join("\n");
-  document.getElementById("txt-n3").value = n3Ex.join("\n");
-
-  for(let i = 0; i < TOTAL_ALUMNOS; i++){
-    cursoDatos[i] = { nombre: nombresEjemplo[i], n1: n1Ex[i], n2: n2Ex[i], n3: n3Ex[i] };
-  }
-  document.getElementById("estado-t1").textContent = "Ejemplo de 40 alumnos cargado en todos los trimestres.";
-  renderizarTablaPromedios();
-}
-
-function limpiarTodo(){
-  ["txt-alumnos","txt-n1","txt-n2","txt-n3"].forEach(id => document.getElementById(id).value = "");
-  cursoDatos = Array.from({ length: TOTAL_ALUMNOS }, (_, i) => ({
-    nombre: `Alumno ${i + 1}`,
-    n1: "",
-    n2: "",
-    n3: ""
-  }));
-  renderizarTablaPromedios();
-}
-
-function calcularPromedioFila(fila){
-  const v1 = parsearNota(fila.n1);
-  const v2 = parsearNota(fila.n2);
-  const v3 = parsearNota(fila.n3);
-  if(v1 === null || v2 === null || v3 === null) return null;
-  return ((v1 + v2 + v3) / 3).toFixed(1);
-}
-
-function renderizarTablaPromedios(){
-  const tbody = document.getElementById("tbody-promedios");
-  const ulMensajes = document.getElementById("lista-mensajes");
-  tbody.innerHTML = "";
-  ulMensajes.innerHTML = "";
-
-  cursoDatos.forEach((fila, idx) => {
-    const prom = calcularPromedioFila(fila);
-    const tr = document.createElement("tr");
-
-    tr.innerHTML = `
-      <td>${idx + 1}</td>
-      <td><strong>${escapeHtml(fila.nombre)}</strong></td>
-      <td><input class="nota-in" type="text" value="${escapeHtml(fila.n1)}" onchange="actualizarCelda(${idx},'n1',this.value)"></td>
-      <td><input class="nota-in" type="text" value="${escapeHtml(fila.n2)}" onchange="actualizarCelda(${idx},'n2',this.value)"></td>
-      <td><input class="nota-in" type="text" value="${escapeHtml(fila.n3)}" onchange="actualizarCelda(${idx},'n3',this.value)"></td>
-      <td><strong>${prom !== null ? prom : "—"}</strong></td>
-    `;
-    tbody.appendChild(tr);
-
-    const li = document.createElement("li");
-    const notaTexto = prom !== null ? prom : "____";
-    li.textContent = `${fila.nombre}, tu promedio este 2026 es: ${notaTexto} nota.`;
-    ulMensajes.appendChild(li);
-  });
-}
-
-function actualizarCelda(idx, campo, valor){
-  cursoDatos[idx][campo] = valor;
-  renderizarTablaPromedios();
-}
-
-function escapeHtml(str){
-  return String(str)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
-
-function copiarMensajes(){
-  const lineas = [...document.querySelectorAll("#lista-mensajes li")].map(li => li.textContent);
-  navigator.clipboard?.writeText(lineas.join("\n"));
-}
-
-
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { actualizarNav(); dibujarPatoEscena(); });
 </script>
 <script>
 /* PAES: ejercicios, desafío y generador de ensayos */
@@ -5737,6 +5222,346 @@ var PB_GEN = (function(){
 </script>
 <script>
 /* =========================================================
+   HERRAMIENTAS DEL PROFESOR
+   Cursos guardados en el navegador, calculadora de promedios
+   con cantidad de notas a elección y registro de procesos 0 a 4.
+   ========================================================= */
+(function(){
+  'use strict';
+  const app = document.getElementById('profe-app'); if (!app) return;
+  const K = 'pb_profe_v1';
+  const MAX_AL = 45, MAX_NOTAS = 20, MAX_CLASES = 40;
+  const NIVELES = ['7° básico', '8° básico', '1° medio', '2° medio', '3° medio', '4° medio', 'Otro'];
+  const RUB = [['4', 'Logrado destacado'], ['3', 'Logrado'], ['2', 'Medianamente logrado'], ['1', 'Por lograr'], ['0', 'No realiza o no entrega'], ['A', 'Ausente justificado: no cuenta']];
+  const EJEMPLO = ['Agustín Araneda', 'Amanda Bascuñán', 'Benjamín Carrasco', 'Camila Contreras', 'Catalina Díaz', 'Cristóbal Escobar', 'Daniela Espinoza', 'Diego Figueroa', 'Emilia Flores', 'Felipe Fuentes',
+    'Fernanda Gajardo', 'Francisca Garrido', 'Gabriel González', 'Ignacio Gutiérrez', 'Isidora Herrera', 'Javiera Ibáñez', 'Joaquín Jara', 'Josefa Lagos', 'Juan Lagos', 'Laura Leiva',
+    'Lucas Lobos', 'Martina Mardones', 'Matías Medina', 'Maximiliano Méndez', 'Millaray Mora', 'Nicolás Muñoz', 'Paloma Navarrete', 'Pascal Nova', 'Patricio Orellana', 'Paz Ortega',
+    'Rafael Palma', 'Renata Paredes', 'Rocío Quilodrán', 'Sebastián Ramírez', 'Sofía Riquelme', 'Tomás Rocha', 'Valentina Salazar', 'Vicente Sandoval', 'Victoria Sepúlveda', 'Ximena Urrutia'];
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const f1 = x => x.toFixed(1).replace('.', ',');
+  const lim = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  /* ---------- datos ---------- */
+  let D, vista = 'promedios';
+  function nuevoCurso(nombre, nivel){
+    return {id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nombre, nivel,
+      alumnos: Array.from({length: 40}, (_, i) => 'Estudiante ' + (i + 1)),
+      notas: {n: 3, v: [], red: 'aprox', anio: new Date().getFullYear(), plantilla: '{nombre}, tu promedio este {año} es: {promedio}.'},
+      proc: {n: 8, exig: 60, v: [], auto: true}};
+  }
+  function cargar(){
+    try { D = JSON.parse(localStorage.getItem(K)); } catch (e) { D = null; }
+    if (!D || !Array.isArray(D.cursos) || !D.cursos.length) { D = {cursos: [nuevoCurso('Mi curso', '3° medio')]}; D.actual = D.cursos[0].id; }
+    if (!D.cursos.some(c => c.id === D.actual)) D.actual = D.cursos[0].id;
+  }
+  let tGuardar = 0, estadoGuardado = null;
+  function guardar(){
+    clearTimeout(tGuardar);
+    tGuardar = setTimeout(() => {
+      try { localStorage.setItem(K, JSON.stringify(D)); if (estadoGuardado) { estadoGuardado.textContent = '✓ Guardado en este navegador'; estadoGuardado.classList.add('ok'); } }
+      catch (e) { if (estadoGuardado) { estadoGuardado.textContent = 'No se pudo guardar'; estadoGuardado.classList.remove('ok'); } }
+    }, 250);
+  }
+  const cur = () => D.cursos.find(c => c.id === D.actual) || D.cursos[0];
+  const celda = (m, i, j) => (m[i] && m[i][j] != null) ? String(m[i][j]) : '';
+  function fijar(m, i, j, v){ while (m.length <= i) m.push([]); m[i][j] = v; }
+
+  /* ---------- notas y escalas ---------- */
+  function leerNota(t){
+    t = String(t).trim().replace(',', '.'); if (!t) return null;
+    if (/^\d{2}$/.test(t)) t = t[0] + '.' + t[1];
+    const x = Number(t); if (!isFinite(x) || x < 1 || x > 7) return NaN;
+    return Math.round(x * 10) / 10;
+  }
+  function redondear(x, modo){
+    if (modo === 'trunc') return Math.floor(x * 10 + 1e-9) / 10;
+    if (modo === 'dos') return Math.round(x * 100 + 1e-9) / 100;
+    return Math.round(x * 10 + 1e-9) / 10;
+  }
+  const fProm = (x, modo) => modo === 'dos' ? x.toFixed(2).replace('.', ',') : f1(x);
+  function filaNotas(c, i){
+    const n = c.notas.n, vals = [];
+    let malas = 0;
+    for (let j = 0; j < n; j++) { const v = leerNota(celda(c.notas.v, i, j)); if (v === null) continue; if (isNaN(v)) malas++; else vals.push(v); }
+    if (!vals.length) return {prom: null, k: 0, n, malas};
+    const s = vals.reduce((a, b) => a + b, 0) / vals.length;
+    return {prom: redondear(s, c.notas.red), k: vals.length, n, malas};
+  }
+  function leerPunto(t){ t = String(t).trim().toUpperCase(); if (!t) return null; if (t === 'A') return 'A'; if (/^[0-4]$/.test(t)) return +t; return NaN; }
+  function notaEscala(p, max, exig){
+    if (!max) return null;
+    const e = exig / 100, corte = e * max;
+    const x = p < corte ? 1 + 3 * p / corte : 4 + 3 * (p - corte) / (max - corte || 1);
+    return Math.round(lim(x, 1, 7) * 10 + 1e-9) / 10;
+  }
+  function filaProc(c, i){
+    let p = 0, k = 0, aus = 0, malas = 0;
+    for (let j = 0; j < c.proc.n; j++) { const v = leerPunto(celda(c.proc.v, i, j)); if (v === null) continue; if (v === 'A') { aus++; continue; } if (isNaN(v)) { malas++; continue; } p += v; k++; }
+    const max = 4 * k;
+    return {p, max, k, aus, malas, pct: max ? Math.round(p / max * 100) : null, nota: notaEscala(p, max, c.proc.exig)};
+  }
+  const claseNota = x => x == null ? '' : x < 4 ? 'roja' : x >= 6 ? 'alta' : 'azul';
+
+  /* ---------- exportar ---------- */
+  function copiar(txt, btn){
+    const ok = () => { const t = btn.textContent; btn.textContent = '✓ Copiado'; setTimeout(() => { btn.textContent = t; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, () => respaldo());
+    else respaldo();
+    function respaldo(){ const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} ta.remove(); }
+  }
+  function descargar(nombre, filas){
+    const csv = '\ufeff' + filas.map(f => f.map(x => { x = String(x); return /[;"\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }).join(';')).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'})); a.download = nombre; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  const archivo = (c, t) => (t + ' ' + c.nombre).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase() + '.csv';
+
+  /* ---------- estructura ---------- */
+  function pintar(){
+    const c = cur();
+    app.innerHTML =
+      '<nav class="profe-tabs" aria-label="Herramientas">' +
+        '<a href="#profe-promedios"' + (vista === 'promedios' ? ' class="on" aria-current="page"' : '') + '>🧮 Calculadora de promedios</a>' +
+        '<a href="#profe-procesos"' + (vista === 'procesos' ? ' class="on" aria-current="page"' : '') + '>📋 Registro de procesos</a></nav>' +
+      '<section class="pf-curso glass" aria-label="Curso">' +
+        '<div class="pf-curso-sel"><label for="pf-sel">Curso</label><select id="pf-sel">' + D.cursos.map(x => '<option value="' + x.id + '"' + (x.id === c.id ? ' selected' : '') + '>' + esc(x.nombre) + ' · ' + esc(x.nivel) + '</option>').join('') + '</select></div>' +
+        '<div class="pf-cont"><span>Estudiantes</span><button type="button" data-al="-1" aria-label="Quitar un estudiante">−</button><b>' + c.alumnos.length + '</b><button type="button" data-al="1" aria-label="Agregar un estudiante">+</button></div>' +
+        '<div class="pf-curso-acc"><button type="button" class="btn-vidrio pf-b" data-accion="nuevo">＋ Nuevo curso</button><button type="button" class="btn-vidrio pf-b" data-accion="editar">✎ Editar</button>' + (D.cursos.length > 1 ? '<button type="button" class="btn-vidrio pf-b pf-peligro" data-accion="borrar">Eliminar</button>' : '') + '</div>' +
+        '<form class="pf-form" hidden><input name="nombre" required maxlength="40" placeholder="Nombre, por ejemplo 3° medio A" aria-label="Nombre del curso"><select name="nivel" aria-label="Nivel">' + NIVELES.map(n => '<option>' + n + '</option>').join('') + '</select><button class="btn pf-b" type="submit">Guardar</button><button type="button" class="btn-vidrio pf-b" data-accion="cancelar">Cancelar</button></form>' +
+        '<p class="pf-guardado" aria-live="polite">Todo se guarda solo en este navegador.</p>' +
+      '</section>' +
+      '<div class="pf-cuerpo"></div>';
+    estadoGuardado = app.querySelector('.pf-guardado');
+    if (vista === 'procesos') pintarProcesos(); else pintarPromedios();
+  }
+
+  /* ---------- calculadora de promedios ---------- */
+  function pintarPromedios(){
+    const c = cur(), N = c.notas;
+    const cab = Array.from({length: N.n}, (_, j) => '<th scope="col">N' + (j + 1) + '</th>').join('');
+    const filas = c.alumnos.map((al, i) => '<tr data-i="' + i + '"><td class="pf-num">' + (i + 1) + '</td><td class="pf-nom"><input class="pf-in pf-in-nom" data-t="nom" data-r="' + i + '" data-c="-1" value="' + esc(al) + '" aria-label="Nombre del estudiante ' + (i + 1) + '"></td>' +
+      Array.from({length: N.n}, (_, j) => '<td><input class="pf-in pf-in-nota" data-t="nota" data-r="' + i + '" data-c="' + j + '" inputmode="decimal" autocomplete="off" value="' + esc(fmtNota(celda(N.v, i, j))) + '" aria-label="Nota ' + (j + 1) + ' de ' + esc(al) + '"></td>').join('') +
+      '<td class="pf-prom"></td><td class="pf-est"></td></tr>').join('');
+    app.querySelector('.pf-cuerpo').innerHTML =
+      '<section class="pf-panel glass"><header class="pf-cab"><div><span class="pf-et">Calculadora de promedios</span><h2>Notas de ' + esc(c.nombre) + '</h2><p>Elige cuántas notas tiene cada estudiante. Puedes escribir 6,5, 6.5 o 65, y pegar columnas o bloques completos desde Excel o Sheets.</p></div></header>' +
+      '<div class="pf-ctrl"><div class="pf-cont"><span>Cantidad de notas</span><button type="button" data-n="-1" aria-label="Quitar una nota">−</button><b>' + N.n + '</b><button type="button" data-n="1" aria-label="Agregar una nota">+</button></div>' +
+        '<label class="pf-opc">Promedio <select data-opc="red"><option value="aprox"' + (N.red === 'aprox' ? ' selected' : '') + '>aproximado a 1 decimal (6,45 → 6,5)</option><option value="trunc"' + (N.red === 'trunc' ? ' selected' : '') + '>truncado a 1 decimal (6,45 → 6,4)</option><option value="dos"' + (N.red === 'dos' ? ' selected' : '') + '>con 2 decimales</option></select></label></div>' +
+      '<div class="pf-resumen"></div>' +
+      '<div class="pf-tabla-wrap"><table class="pf-tabla"><thead><tr><th scope="col" class="pf-num">N°</th><th scope="col" class="pf-nom">Estudiante</th>' + cab + '<th scope="col">Promedio</th><th scope="col">Estado</th></tr></thead><tbody>' + filas + '</tbody><tfoot><tr><td></td><th scope="row" class="pf-nom">Promedio del curso</th>' + Array.from({length: N.n}, () => '<td class="pf-pc"></td>').join('') + '<td class="pf-pc pf-pc-t"></td><td></td></tr></tfoot></table></div>' +
+      '<p class="pf-ayuda"><kbd>Enter</kbd> o <kbd>↓</kbd> baja a la siguiente fila · <kbd>←</kbd> <kbd>→</kbd> cambian de columna · las celdas en rojo no son una nota válida entre 1,0 y 7,0.</p>' +
+      '<div class="pf-acc"><button type="button" class="btn-vidrio pf-b" data-x="copiar">Copiar para Excel</button><button type="button" class="btn-vidrio pf-b" data-x="csv">Descargar CSV</button><button type="button" class="btn-vidrio pf-b" data-x="imprimir">Imprimir</button><button type="button" class="btn-vidrio pf-b" data-x="ejemplo">Cargar ejemplo</button><button type="button" class="btn-vidrio pf-b pf-peligro" data-x="vaciar">Vaciar notas</button></div>' +
+      '<details class="pf-mensajes"><summary>✉️ Mensajes para los estudiantes</summary><div><label class="pf-opc pf-plantilla">Plantilla <input data-opc="plantilla" value="' + esc(N.plantilla) + '"></label><p class="pf-ayuda">Usa {nombre}, {promedio} y {año}. Año: <input class="pf-anio" data-opc="anio" type="number" value="' + N.anio + '"></p><ul class="pf-lista-msj"></ul><button type="button" class="btn-vidrio pf-b" data-x="mensajes">Copiar todos los mensajes</button></div></details>' +
+      '</section>';
+    calcPromedios();
+  }
+  function fmtNota(t){ const v = leerNota(t); return v == null || isNaN(v) ? t : f1(v); }
+  function calcPromedios(){
+    const c = cur(), N = c.notas, body = app.querySelector('.pf-tabla tbody'); if (!body) return;
+    let ok = 0, rep = 0, pend = 0, suma = 0, cnt = 0, alto = null, bajo = null;
+    body.querySelectorAll('tr').forEach(tr => {
+      const i = +tr.dataset.i, r = filaNotas(c, i), tp = tr.querySelector('.pf-prom'), te = tr.querySelector('.pf-est');
+      tr.querySelectorAll('.pf-in-nota').forEach(inp => { const v = leerNota(inp.value); inp.classList.toggle('mala', v !== null && isNaN(v)); inp.classList.toggle('roja', v !== null && !isNaN(v) && v < 4); });
+      if (r.prom == null) { tp.innerHTML = '—'; te.innerHTML = '<span class="pf-chip">Sin notas</span>'; pend++; return; }
+      tp.innerHTML = '<b class="pf-n ' + claseNota(r.prom) + '">' + fProm(r.prom, N.red) + '</b>' + (r.k < r.n ? '<small title="Notas ingresadas">' + r.k + ' de ' + r.n + '</small>' : '');
+      const aprob = r.prom >= 4;
+      te.innerHTML = r.k < r.n ? '<span class="pf-chip">Parcial</span>' : '<span class="pf-chip ' + (aprob ? 'ok' : 'mal') + '">' + (aprob ? 'Aprobado' : 'Reprobado') + '</span>';
+      if (r.k < r.n) pend++; else if (aprob) ok++; else rep++;
+      suma += r.prom; cnt++; alto = alto == null ? r.prom : Math.max(alto, r.prom); bajo = bajo == null ? r.prom : Math.min(bajo, r.prom);
+    });
+    const pcs = app.querySelectorAll('.pf-tabla tfoot .pf-pc');
+    for (let j = 0; j < N.n; j++) { let s = 0, k = 0; c.alumnos.forEach((_, i) => { const v = leerNota(celda(N.v, i, j)); if (v != null && !isNaN(v)) { s += v; k++; } }); pcs[j].textContent = k ? f1(s / k) : '—'; }
+    pcs[N.n].textContent = cnt ? fProm(redondear(suma / cnt, N.red), N.red) : '—';
+    app.querySelector('.pf-resumen').innerHTML =
+      tarjeta('Promedio del curso', cnt ? fProm(redondear(suma / cnt, N.red), N.red) : '—') + tarjeta('Aprobados', ok + ' de ' + c.alumnos.length, 'ok') + tarjeta('Reprobados', rep, rep ? 'mal' : '') + tarjeta('Pendientes o parciales', pend) + tarjeta('Nota más alta · más baja', alto == null ? '—' : f1(alto) + ' · ' + f1(bajo));
+    const ul = app.querySelector('.pf-lista-msj');
+    if (ul) ul.innerHTML = c.alumnos.map((al, i) => { const r = filaNotas(c, i); return '<li>' + esc(mensaje(N, al, r.prom == null ? '____' : fProm(r.prom, N.red))) + '</li>'; }).join('');
+  }
+  const mensaje = (N, nombre, prom) => N.plantilla.replace(/\{nombre\}/g, nombre).replace(/\{promedio\}/g, prom).replace(/\{a[ñn]o\}/g, N.anio);
+  const tarjeta = (t, v, cls) => '<div class="pf-kpi ' + (cls || '') + '"><span>' + t + '</span><b>' + v + '</b></div>';
+
+  /* ---------- registro de procesos ---------- */
+  function pintarProcesos(){
+    const c = cur(), P = c.proc;
+    const cab = Array.from({length: P.n}, (_, j) => '<th scope="col"><button type="button" class="pf-col" data-col="' + j + '" aria-haspopup="menu" title="Opciones de la clase ' + (j + 1) + '">C' + (j + 1) + '</button></th>').join('');
+    const filas = c.alumnos.map((al, i) => '<tr data-i="' + i + '"><td class="pf-num">' + (i + 1) + '</td><td class="pf-nom"><input class="pf-in pf-in-nom" data-t="nom" data-r="' + i + '" data-c="-1" value="' + esc(al) + '" aria-label="Nombre del estudiante ' + (i + 1) + '"></td>' +
+      Array.from({length: P.n}, (_, j) => { const v = celda(P.v, i, j); return '<td><input class="pf-in pf-in-pt" data-t="pt" data-r="' + i + '" data-c="' + j + '" maxlength="1" autocomplete="off" inputmode="numeric" value="' + esc(v) + '" data-v="' + esc(v.toUpperCase()) + '" aria-label="Clase ' + (j + 1) + ' de ' + esc(al) + '"></td>'; }).join('') +
+      '<td class="pf-pts"></td><td class="pf-pct"></td><td class="pf-prom"></td></tr>').join('');
+    app.querySelector('.pf-cuerpo').innerHTML =
+      '<section class="pf-panel glass"><header class="pf-cab"><div><span class="pf-et">Registro de procesos</span><h2>Clases de proceso de ' + esc(c.nombre) + '</h2><p>Registra de 0 a 4 puntos por clase. La nota de trabajo se calcula con las clases que tienen puntaje, en la escala de 1,0 a 7,0 con la exigencia que elijas.</p></div></header>' +
+      '<div class="pf-ctrl"><div class="pf-cont"><span>Clases de proceso</span><button type="button" data-c="-1" aria-label="Quitar una clase">−</button><b>' + P.n + '</b><button type="button" data-c="1" aria-label="Agregar una clase">+</button></div>' +
+        '<label class="pf-opc">Exigencia <select data-opc="exig">' + [50, 55, 60, 65, 70].map(x => '<option value="' + x + '"' + (P.exig === x ? ' selected' : '') + '>' + x + ' % para el 4,0</option>').join('') + '</select></label>' +
+        '<label class="pf-opc pf-check"><input type="checkbox" data-opc="auto"' + (P.auto ? ' checked' : '') + '> Bajar solo al escribir un puntaje</label></div>' +
+      '<ul class="pf-rubrica" aria-label="Puntajes">' + RUB.map(r => '<li data-v="' + r[0] + '"><b>' + r[0] + '</b>' + r[1] + '</li>').join('') + '</ul>' +
+      '<div class="pf-resumen"></div>' +
+      '<div class="pf-tabla-wrap"><table class="pf-tabla pf-tabla-proc"><thead><tr><th scope="col" class="pf-num">N°</th><th scope="col" class="pf-nom">Estudiante</th>' + cab + '<th scope="col">Puntos</th><th scope="col">Logro</th><th scope="col">Nota</th></tr></thead><tbody>' + filas + '</tbody><tfoot><tr><td></td><th scope="row" class="pf-nom">Promedio de la clase</th>' + Array.from({length: P.n}, () => '<td class="pf-pc"></td>').join('') + '<td></td><td></td><td class="pf-pc pf-pc-t"></td></tr></tfoot></table></div>' +
+      '<p class="pf-ayuda">Escribe 0, 1, 2, 3, 4 o A. Toca el encabezado <b>C1, C2…</b> para completar o vaciar una clase entera. Las celdas vacías no cuentan: así puedes ir sumando clases durante el semestre.</p>' +
+      '<div class="pf-acc"><button type="button" class="btn-vidrio pf-b" data-x="copiar">Copiar para Excel</button><button type="button" class="btn-vidrio pf-b" data-x="csv">Descargar CSV</button><button type="button" class="btn-vidrio pf-b" data-x="imprimir">Imprimir</button><button type="button" class="btn-vidrio pf-b" data-x="ejemplo">Cargar ejemplo</button><button type="button" class="btn-vidrio pf-b pf-peligro" data-x="vaciar">Vaciar puntajes</button></div>' +
+      '<details class="pf-escala"><summary>📏 Ver la escala de notas</summary><div class="pf-escala-c"></div></details>' +
+      '</section>';
+    calcProcesos();
+  }
+  function calcProcesos(){
+    const c = cur(), P = c.proc, body = app.querySelector('.pf-tabla tbody'); if (!body) return;
+    let suma = 0, cnt = 0, ok = 0, rep = 0, sin = 0, evaluadas = 0;
+    body.querySelectorAll('tr').forEach(tr => {
+      const i = +tr.dataset.i, r = filaProc(c, i);
+      tr.querySelectorAll('.pf-in-pt').forEach(inp => { const v = leerPunto(inp.value); inp.dataset.v = v === null ? '' : v === 'A' ? 'A' : isNaN(v) ? 'x' : String(v); });
+      tr.querySelector('.pf-pts').innerHTML = r.k ? r.p + '<small> / ' + r.max + '</small>' : '—';
+      tr.querySelector('.pf-pct').textContent = r.pct == null ? '—' : r.pct + ' %';
+      tr.querySelector('.pf-prom').innerHTML = r.nota == null ? '<span class="pf-chip">Sin registro</span>' : '<b class="pf-n ' + claseNota(r.nota) + '">' + f1(r.nota) + '</b>';
+      if (r.nota == null) { sin++; return; }
+      suma += r.nota; cnt++; if (r.nota >= 4) ok++; else rep++;
+    });
+    const pcs = app.querySelectorAll('.pf-tabla tfoot .pf-pc');
+    for (let j = 0; j < P.n; j++) { let s = 0, k = 0; c.alumnos.forEach((_, i) => { const v = leerPunto(celda(P.v, i, j)); if (typeof v === 'number' && !isNaN(v)) { s += v; k++; } }); if (k) evaluadas++; pcs[j].textContent = k ? (s / k).toFixed(1).replace('.', ',') : '—'; }
+    pcs[P.n].textContent = cnt ? f1(Math.round(suma / cnt * 10 + 1e-9) / 10) : '—';
+    app.querySelector('.pf-resumen').innerHTML = tarjeta('Promedio de notas de trabajo', cnt ? f1(Math.round(suma / cnt * 10 + 1e-9) / 10) : '—') + tarjeta('Clases con registro', evaluadas + ' de ' + P.n) + tarjeta('Con nota 4,0 o más', ok, 'ok') + tarjeta('Bajo 4,0', rep, rep ? 'mal' : '') + tarjeta('Sin registro', sin);
+    const esc2 = app.querySelector('.pf-escala-c');
+    if (esc2) {
+      const max = 4 * P.n;
+      esc2.innerHTML = '<p class="pf-ayuda">Con las ' + P.n + ' clases completas (puntaje máximo ' + max + ') y exigencia de ' + P.exig + ' %:</p><ol class="pf-escala-l">' + Array.from({length: max + 1}, (_, p) => { const n = notaEscala(p, max, P.exig); return '<li class="' + claseNota(n) + '"><span>' + p + ' pts</span><b>' + f1(n) + '</b></li>'; }).join('') + '</ol>';
+    }
+  }
+
+  /* ---------- edición de celdas ---------- */
+  function inputDe(r, c){ return app.querySelector('.pf-in[data-r="' + r + '"][data-c="' + c + '"]'); }
+  function mover(inp, dr, dc){
+    const nc = +inp.dataset.c + dc, nr = +inp.dataset.r + dr;
+    const n = inputDe(nr, nc); if (n) { n.focus(); n.select(); n.scrollIntoView({block: 'nearest', inline: 'nearest'}); return true; }
+    return false;
+  }
+  function escribir(inp){
+    const c = cur(), r = +inp.dataset.r, j = +inp.dataset.c, t = inp.dataset.t;
+    if (t === 'nom') { c.alumnos[r] = inp.value; guardar(); if (vista === 'promedios') calcPromedios(); return; }
+    if (t === 'nota') { fijar(c.notas.v, r, j, inp.value.trim()); guardar(); calcPromedios(); return; }
+    if (t === 'pt') { fijar(c.proc.v, r, j, inp.value.trim().toUpperCase()); guardar(); calcProcesos(); }
+  }
+  app.addEventListener('input', e => {
+    const inp = e.target.closest('.pf-in'); if (inp) {
+      if (inp.dataset.t === 'pt') {
+        inp.value = inp.value.toUpperCase();
+        escribir(inp);
+        const pv = leerPunto(inp.value); if (cur().proc.auto && pv !== null && (pv === 'A' || !isNaN(pv))) mover(inp, 1, 0);
+        return;
+      }
+      escribir(inp); return;
+    }
+    const o = e.target.closest('[data-opc]'); if (!o) return;
+    const c = cur(), k = o.dataset.opc;
+    if (k === 'red') { c.notas.red = o.value; guardar(); calcPromedios(); }
+    if (k === 'plantilla') { c.notas.plantilla = o.value; guardar(); calcPromedios(); }
+    if (k === 'anio') { c.notas.anio = o.value; guardar(); calcPromedios(); }
+    if (k === 'exig') { c.proc.exig = +o.value; guardar(); calcProcesos(); }
+    if (k === 'auto') { c.proc.auto = o.checked; guardar(); }
+  });
+  app.addEventListener('focusout', e => { const inp = e.target.closest('.pf-in-nota'); if (inp && inp.value.trim()) { const f = fmtNota(inp.value); if (f !== inp.value) { inp.value = f; escribir(inp); } } });
+  app.addEventListener('focusin', e => { const inp = e.target.closest('.pf-in-nota,.pf-in-pt'); if (inp) setTimeout(() => { if (document.activeElement === inp) inp.select(); }, 0); });
+  app.addEventListener('keydown', e => {
+    const inp = e.target.closest('.pf-in'); if (!inp) return;
+    const ini = inp.selectionStart, fin = inp.selectionEnd, largo = inp.value.length, todo = ini === 0 && fin === largo;
+    if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); mover(inp, e.shiftKey && e.key === 'Enter' ? -1 : 1, 0); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); mover(inp, -1, 0); }
+    else if (e.key === 'ArrowLeft' && (ini === 0 && fin === 0 || todo)) { if (mover(inp, 0, -1)) e.preventDefault(); }
+    else if (e.key === 'ArrowRight' && (ini === largo || todo)) { if (mover(inp, 0, 1)) e.preventDefault(); }
+  });
+  app.addEventListener('paste', e => {
+    const inp = e.target.closest('.pf-in'); if (!inp) return;
+    const txt = (e.clipboardData || window.clipboardData).getData('text'); if (!/[\t\n]/.test(txt.replace(/\s+$/, ''))) return;
+    e.preventDefault();
+    const c = cur(), filas = txt.replace(/\r/g, '').replace(/\n+$/, '').split('\n').map(f => f.split('\t'));
+    const r0 = +inp.dataset.r, c0 = +inp.dataset.c, t = inp.dataset.t;
+    const ncol = t === 'pt' ? c.proc.n : c.notas.n, m = t === 'pt' ? c.proc.v : c.notas.v;
+    let n = 0;
+    filas.forEach((f, di) => {
+      const r = r0 + di; if (r >= MAX_AL) return;
+      if (r >= c.alumnos.length) c.alumnos.push('Estudiante ' + (r + 1));
+      f.forEach((v, dj) => {
+        const col = c0 + dj; v = v.trim();
+        if (col === -1) { if (v) c.alumnos[r] = v; n++; }
+        else if (col >= 0 && col < ncol) { fijar(m, r, col, t === 'pt' ? v.toUpperCase().slice(0, 1) : v); n++; }
+      });
+    });
+    guardar(); pintar(); avisar('Se pegaron ' + n + ' datos.');
+    const vuelta = inputDe(r0, c0); if (vuelta) vuelta.focus();
+  });
+  function avisar(t){ if (!estadoGuardado) return; estadoGuardado.textContent = t; estadoGuardado.classList.add('ok'); }
+
+  /* ---------- menú de columna (procesos) ---------- */
+  const menu = document.createElement('div'); menu.className = 'pf-menu glass'; menu.setAttribute('role', 'menu'); menu.hidden = true; document.body.appendChild(menu);
+  function abrirMenu(btn){
+    const j = +btn.dataset.col, r = btn.getBoundingClientRect();
+    menu.innerHTML = '<p>Clase ' + (j + 1) + '</p>' + ['4', '3', '2', '1', '0', 'A'].map(v => '<button type="button" role="menuitem" data-llenar="' + v + '" data-col="' + j + '">Completar vacías con ' + v + '</button>').join('') + '<button type="button" role="menuitem" data-llenar="" data-col="' + j + '" class="pf-peligro">Vaciar la clase</button>';
+    menu.hidden = false;
+    const w = menu.offsetWidth; menu.style.left = lim(r.left + r.width / 2 - w / 2, 8, innerWidth - w - 8) + 'px'; menu.style.top = (r.bottom + 6) + 'px';
+    menu.querySelector('button').focus();
+  }
+  const cerrarMenu = () => { menu.hidden = true; };
+  menu.addEventListener('click', e => {
+    const b = e.target.closest('[data-llenar]'); if (!b) return;
+    const c = cur(), j = +b.dataset.col, v = b.dataset.llenar;
+    c.alumnos.forEach((_, i) => { if (v === '') fijar(c.proc.v, i, j, ''); else if (!celda(c.proc.v, i, j)) fijar(c.proc.v, i, j, v); });
+    guardar(); cerrarMenu(); pintar(); const f = app.querySelector('.pf-col[data-col="' + j + '"]'); if (f) f.focus();
+  });
+  document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target) && !e.target.closest('.pf-col')) cerrarMenu(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) cerrarMenu(); });
+  addEventListener('scroll', cerrarMenu, {passive: true});
+
+  /* ---------- botones ---------- */
+  app.addEventListener('change', e => { if (e.target.id === 'pf-sel') { D.actual = e.target.value; guardar(); pintar(); } });
+  app.addEventListener('click', e => {
+    const c = cur(), b = e.target.closest('button'); if (!b) return;
+    if (b.classList.contains('pf-col')) { abrirMenu(b); return; }
+    if (b.dataset.al) { const n = lim(c.alumnos.length + +b.dataset.al, 1, MAX_AL); if (n > c.alumnos.length) c.alumnos.push('Estudiante ' + n); else if (n < c.alumnos.length) { c.alumnos.length = n; c.notas.v.length = Math.min(c.notas.v.length, n); c.proc.v.length = Math.min(c.proc.v.length, n); } guardar(); pintar(); return; }
+    if (b.dataset.n) { c.notas.n = lim(c.notas.n + +b.dataset.n, 1, MAX_NOTAS); guardar(); pintar(); return; }
+    if (b.dataset.c && b.closest('.pf-cont')) { c.proc.n = lim(c.proc.n + +b.dataset.c, 1, MAX_CLASES); guardar(); pintar(); return; }
+    const acc = b.dataset.accion, form = app.querySelector('.pf-form');
+    if (acc === 'nuevo' || acc === 'editar') { form.hidden = false; form.dataset.modo = acc; form.nombre.value = acc === 'editar' ? c.nombre : ''; form.nivel.value = acc === 'editar' ? c.nivel : '3° medio'; form.nombre.focus(); return; }
+    if (acc === 'cancelar') { form.hidden = true; return; }
+    if (acc === 'borrar') { if (!confirm('¿Eliminar el curso «' + c.nombre + '» con todas sus notas y puntajes?')) return; D.cursos = D.cursos.filter(x => x.id !== c.id); D.actual = D.cursos[0].id; guardar(); pintar(); return; }
+    const x = b.dataset.x; if (!x) return;
+    if (x === 'imprimir') { window.print(); return; }
+    if (vista === 'promedios') accionesNotas(x, c, b); else accionesProc(x, c, b);
+  });
+  app.addEventListener('submit', e => {
+    e.preventDefault(); const f = e.target, nombre = f.nombre.value.trim(); if (!nombre) return;
+    if (f.dataset.modo === 'nuevo') { const n = nuevoCurso(nombre, f.nivel.value); D.cursos.push(n); D.actual = n.id; }
+    else { const c = cur(); c.nombre = nombre; c.nivel = f.nivel.value; }
+    guardar(); pintar();
+  });
+  function accionesNotas(x, c, b){
+    const N = c.notas, nombres = ['N°', 'Estudiante'].concat(Array.from({length: N.n}, (_, j) => 'Nota ' + (j + 1)), ['Promedio']);
+    const filas = () => c.alumnos.map((al, i) => { const r = filaNotas(c, i); return [i + 1, al].concat(Array.from({length: N.n}, (_, j) => { const v = leerNota(celda(N.v, i, j)); return v == null || isNaN(v) ? '' : f1(v); }), [r.prom == null ? '' : fProm(r.prom, N.red)]); });
+    if (x === 'copiar') copiar([nombres].concat(filas()).map(f => f.join('\t')).join('\n'), b);
+    if (x === 'csv') descargar(archivo(c, 'promedios'), [nombres].concat(filas()));
+    if (x === 'mensajes') copiar(c.alumnos.map((al, i) => { const r = filaNotas(c, i); return mensaje(N, al, r.prom == null ? '____' : fProm(r.prom, N.red)); }).join('\n'), b);
+    if (x === 'ejemplo') {
+      if (tieneDatos(N.v) && !confirm('Esto reemplaza las notas y nombres actuales de este curso por un ejemplo. ¿Continuar?')) return;
+      c.alumnos = EJEMPLO.slice(); N.v = c.alumnos.map((_, i) => Array.from({length: N.n}, (_, j) => f1(lim(3.2 + ((i * 7 + j * 13) % 38) / 10, 1, 7)))); guardar(); pintar();
+    }
+    if (x === 'vaciar') { if (!confirm('¿Borrar todas las notas de este curso? Los nombres se mantienen.')) return; N.v = []; guardar(); pintar(); }
+  }
+  function accionesProc(x, c, b){
+    const P = c.proc, nombres = ['N°', 'Estudiante'].concat(Array.from({length: P.n}, (_, j) => 'C' + (j + 1)), ['Puntos', 'Máximo', 'Logro %', 'Nota']);
+    const filas = () => c.alumnos.map((al, i) => { const r = filaProc(c, i); return [i + 1, al].concat(Array.from({length: P.n}, (_, j) => celda(P.v, i, j)), [r.k ? r.p : '', r.k ? r.max : '', r.pct == null ? '' : r.pct, r.nota == null ? '' : f1(r.nota)]); });
+    if (x === 'copiar') copiar([nombres].concat(filas()).map(f => f.join('\t')).join('\n'), b);
+    if (x === 'csv') descargar(archivo(c, 'procesos'), [nombres].concat(filas()));
+    if (x === 'ejemplo') {
+      if (tieneDatos(P.v) && !confirm('Esto reemplaza los puntajes y nombres actuales de este curso por un ejemplo. ¿Continuar?')) return;
+      c.alumnos = EJEMPLO.slice(); P.v = c.alumnos.map((_, i) => Array.from({length: P.n}, (_, j) => { const k = (i * 5 + j * 3) % 17; return k === 0 ? 'A' : String(lim(4 - (k % 5 === 0 ? 3 : k % 3), 0, 4)); })); guardar(); pintar();
+    }
+    if (x === 'vaciar') { if (!confirm('¿Borrar todos los puntajes de este curso? Los nombres se mantienen.')) return; P.v = []; guardar(); pintar(); }
+  }
+  const tieneDatos = m => m.some(f => f && f.some(v => v !== '' && v != null));
+
+  /* ---------- entrada desde el enrutador ---------- */
+  cargar();
+  window.PROFE = {
+    mostrar(h){ const v = h === 'profe-procesos' ? 'procesos' : 'promedios'; if (v !== vista || !app.firstChild) { vista = v; pintar(); } else { vista = v; } }
+  };
+})();
+</script>
+<script>
+/* =========================================================
    ENRUTADOR: portada, cursos (recorrido de dominio), PAES y herramientas del profesor
    ========================================================= */
 (function(){
@@ -5795,7 +5620,7 @@ var PB_GEN = (function(){
     if(v === 'profe'){
       transicion(function(){
         verVista('profe');
-        if(typeof renderizarTablaPromedios === 'function') renderizarTablaPromedios();
+        if(window.PROFE) PROFE.mostrar(h);
         if(grupo !== 'profe' || primera) arriba();
         actualizarNav();
       }, !primera && grupo !== 'profe');
@@ -5924,6 +5749,7 @@ var PB_GEN = (function(){
   });
   if (window.KHAN) indice = KHAN.indice().map(function(x){ x.n = norm(x.t + ' ' + x.u + ' ' + x.c); return x; }).concat(indice);
   indice.push({t: 'Calculadora de promedios', u: 'Herramientas del profesor', c: 'Docentes', h: '#profe-promedios', e: '', n: norm('Calculadora de promedios notas trimestre herramientas del profesor docentes')});
+  indice.push({t: 'Registro de procesos', u: 'Herramientas del profesor', c: 'Docentes', h: '#profe-procesos', e: '', n: norm('Registro de procesos puntaje clases nota de trabajo herramientas del profesor docentes')});
   var caja = document.createElement('div');
   caja.className = 'buscador'; caja.id = 'buscador'; caja.setAttribute('role', 'dialog');
   caja.setAttribute('aria-modal', 'true'); caja.setAttribute('aria-labelledby', 'buscador-t'); caja.setAttribute('aria-hidden', 'true');
