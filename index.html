@@ -1308,6 +1308,14 @@ dfn.k-glo:hover,dfn.k-glo:focus{background:rgba(var(--acento-rgb),.14);outline:n
 }
 
 @media(max-width:640px){#k-app .k-card{padding:18px 16px}}
+.k-paes-graf{display:flex;align-items:flex-end;gap:5px;height:64px;padding:6px 8px;margin-bottom:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.k-paes-graf i{flex:1;max-width:28px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--cian),var(--azul));animation:k-in .5s var(--curva) both}
+.k-paes-lista{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+.k-paes-lista li{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.k-paes-lista li>span{display:grid}
+.k-paes-lista small{font-size:12px;color:var(--texto-2)}
+.k-paes-r{text-align:right}
+.k-cuenta-cta{background:linear-gradient(130deg,rgba(var(--acento-rgb),.16),rgba(255,255,255,.04) 70%)!important}
 
 
 /* ---------- Herramientas del profesor: app ---------- */
@@ -1441,7 +1449,131 @@ dfn.k-glo:hover,dfn.k-glo:focus{background:rgba(var(--acento-rgb),.14);outline:n
 .profe-franja-l a{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--texto-2);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);transition:background .25s,color .25s}
 .profe-franja-l a:hover{background:rgba(255,255,255,.14);color:#fff}
 @media(max-width:600px){.profe-franja{border-radius:22px!important;justify-content:center;text-align:center}.profe-franja-l{justify-content:center}}
+
+/* ---------- Cuentas locales ---------- */
+.btn-cuenta{padding:7px 12px;gap:6px;font-size:14px;line-height:1}
+.btn-cuenta svg{flex:none}
+.cuenta-ini{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--azul-2),var(--azul));box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.cuenta-ini.doc{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.cuenta-ini.grande{width:54px;height:54px;font-size:20px;flex:none}
+.cuenta-ini.grande svg{width:26px;height:26px}
+.btn-cuenta:has(.cuenta-ini){padding:5px}
+dialog.cuenta-dlg{width:min(430px,94vw);padding:24px;color:var(--texto);background:linear-gradient(150deg,rgba(14,32,74,.95),rgba(4,14,40,.97));border:1px solid var(--borde);border-radius:26px}
+dialog.cuenta-dlg[open]{animation:k-pop .35s var(--curva)}
+dialog.cuenta-dlg::backdrop{background:rgba(1,6,20,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cuenta-cab{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding-right:40px}
+.cuenta-cab h2{font-size:22px}
+.cuenta-cab p{margin:4px 0 0;color:var(--texto-2);font-size:14px;word-break:break-word}
+.cuenta-form{display:grid;gap:12px}
+.cuenta-form label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--texto-2)}
+.cuenta-form input:not([type=checkbox]),.pf-cu-form input,.pf-cu-lote{width:100%;padding:11px 13px;border-radius:13px;border:1px solid rgba(255,255,255,.22);background:rgba(var(--noche-rgb),.55);color:var(--texto);font:500 16px var(--sans)}
+.cuenta-form input:focus,.pf-cu-form input:focus,.pf-cu-lote:focus{outline:none;border-color:var(--cian);box-shadow:0 0 0 3px rgba(var(--acento-rgb),.22)}
+.cuenta-form .cuenta-check{display:flex;align-items:flex-start;gap:8px;font-weight:500;font-size:13.5px}
+.cuenta-check input{margin-top:3px;accent-color:var(--cian)}
+.cuenta-quien{margin:0;font-size:14px;color:var(--texto-2)}
+.cuenta-error{margin:0;min-height:1.2em;color:#fda4af;font-size:14px;font-weight:600}
+.cuenta-error:empty{min-height:0}
+.cuenta-nota{margin:16px 0 0;font-size:12.5px;color:var(--texto-2)}
+.cuenta-links{display:grid;gap:6px}
+.cuenta-links a{padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);font-weight:600;transition:background .2s,transform .25s var(--curva)}
+.cuenta-links a:hover{background:rgba(255,255,255,.12);transform:translateX(4px)}
+.cuenta-salir{margin-top:14px;width:100%}
+.pf-cu-form{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,.8fr) auto;gap:8px}
+.pf-cu-lote{font:500 14px ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.pf-tabla-cu td,.pf-tabla-cu th{text-align:left;padding:9px 12px;white-space:normal}
+.pf-cu-n b{display:block}.pf-cu-n small{color:var(--texto-2);font-size:12.5px;word-break:break-all}
+.pf-tenue{color:var(--texto-2);font-size:13px}
+.pf-cu-acc{white-space:nowrap}
+.pf-mini{padding:5px 10px;margin:2px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);font-size:12.5px;font-weight:600}
+.pf-mini:hover{background:rgba(255,255,255,.14)}
+.pf-cu-info{padding:16px 18px;border-radius:18px;background:rgba(var(--acento-rgb),.07);border:1px solid rgba(var(--acento-rgb),.3);display:grid;gap:10px;justify-items:start}
+.pf-cu-info h3{font-size:17px}.pf-cu-info p{margin:0}
+.pf-bloqueo{justify-items:center;text-align:center}
+.pf-bloqueo p{color:var(--texto-2);max-width:52ch;margin:0}
+@media(max-width:760px){.pf-cu-form{grid-template-columns:minmax(0,1fr)}.btn-cuenta .cuenta-txt{display:none}.btn-cuenta{padding:9px 11px}}
+
 </style>
+<script>window.PB_CUENTAS_BASE=[{"id": "usuario1", "n": "Profe Boris (prueba)", "rol": "docente", "curso": "", "h": "6552c393303757f5aeb9770607437309331085b317026fbf7d6674118b053df8"}, {"id": "usuario2", "n": "Estudiante de prueba", "rol": "estudiante", "curso": "3° medio", "h": "20cfc3078ff2aa77d9906170cb3af00ec64e89ad50271cb5e896e0e955431c47"}];</script>
+<script src="./usuarios.js" onerror="this.remove()"></script>
+<script>
+/* =========================================================
+   CUENTAS LOCALES (de prueba): sesión y avance por usuario.
+   Todo vive en este navegador: no hay servidor ni redes sociales.
+   ========================================================= */
+(function(){
+  'use strict';
+  /* SHA-256 sobre UTF-8 (para no guardar contraseñas en texto plano) */
+  function sha256(txt){
+    var b = unescape(encodeURIComponent(txt)), K = [], H = [], i, j;
+    var primo = function(n){ for (var d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+    var fr = function(x){ return ((x - Math.floor(x)) * 4294967296) >>> 0; };
+    for (i = 2, j = 0; j < 64; i++) if (primo(i)) { if (j < 8) H[j] = fr(Math.pow(i, 1 / 2)); K[j++] = fr(Math.pow(i, 1 / 3)); }
+    var l = b.length, w = [];
+    for (i = 0; i < l; i++) w[i >> 2] |= b.charCodeAt(i) << (24 - (i % 4) * 8);
+    w[l >> 2] |= 0x80 << (24 - (l % 4) * 8);
+    var n = ((l + 8) >> 6) + 1; w[n * 16 - 1] = l * 8;
+    for (i = 0; i < n * 16; i++) w[i] = w[i] | 0;
+    var r = function(x, c){ return (x >>> c) | (x << (32 - c)); };
+    for (i = 0; i < n * 16; i += 16) {
+      var W = w.slice(i, i + 16), a = H.slice(0);
+      for (j = 0; j < 64; j++) {
+        if (j >= 16) { var s0 = r(W[j - 15], 7) ^ r(W[j - 15], 18) ^ (W[j - 15] >>> 3), s1 = r(W[j - 2], 17) ^ r(W[j - 2], 19) ^ (W[j - 2] >>> 10); W[j] = (W[j - 16] + s0 + W[j - 7] + s1) | 0; }
+        var t1 = (a[7] + (r(a[4], 6) ^ r(a[4], 11) ^ r(a[4], 25)) + ((a[4] & a[5]) ^ (~a[4] & a[6])) + K[j] + W[j]) | 0;
+        var t2 = ((r(a[0], 2) ^ r(a[0], 13) ^ r(a[0], 22)) + ((a[0] & a[1]) ^ (a[0] & a[2]) ^ (a[1] & a[2]))) | 0;
+        a = [(t1 + t2) | 0, a[0], a[1], a[2], (a[3] + t1) | 0, a[4], a[5], a[6]];
+      }
+      for (j = 0; j < 8; j++) H[j] = (H[j] + a[j]) | 0;
+    }
+    return H.map(function(x){ return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+  }
+
+  var S = Storage.prototype, g = S.getItem, s = S.setItem, rm = S.removeItem;
+  /* Datos que pertenecen a cada estudiante */
+  var PERSONALES = ['pb_dominio_v1', 'pb_paes_hist_v1', 'pb_progreso_v1', 'pb_ultima_v1', 'best2048_profe_boris', 'pi_record_profe_boris'];
+  function leer(k, def){ try { var v = g.call(localStorage, k); return v ? JSON.parse(v) : def; } catch(e){ return def; } }
+  function escribir(k, v){ try { s.call(localStorage, k, JSON.stringify(v)); } catch(e){} }
+  var norm = function(id){ return String(id || '').trim().toLowerCase(); };
+
+  var BASE = window.PB_CUENTAS_BASE || [];
+  function cuentas(){
+    var mapa = {}, agregar = function(lista, origen){ (lista || []).forEach(function(c){ var id = norm(c.id); if (!id) return; mapa[id] = {id: id, n: c.n || id, rol: c.rol === 'docente' ? 'docente' : 'estudiante', curso: c.curso || '', h: c.h || '', origen: origen}; }); };
+    agregar(BASE, 'prueba'); agregar(window.PB_CUENTAS_EXTRA, 'archivo'); agregar(leer('pb_cuentas_v1', []), 'navegador');
+    return mapa;
+  }
+  var ses = leer('pb_sesion_v1', null), usuario = null;
+  if (ses && ses.id) { var c = cuentas()[norm(ses.id)]; if (c) usuario = {id: c.id, n: c.n, rol: c.rol, curso: c.curso}; else rm.call(localStorage, 'pb_sesion_v1'); }
+  var clave = function(k){ return usuario && PERSONALES.indexOf(k) >= 0 ? k + '@' + usuario.id : k; };
+  S.getItem = function(k){ return g.call(this, this === localStorage ? clave(k) : k); };
+  S.setItem = function(k, v){ return s.call(this, this === localStorage ? clave(k) : k, v); };
+  S.removeItem = function(k){ return rm.call(this, this === localStorage ? clave(k) : k); };
+
+  var hash = function(id, pass){ return sha256('pb|' + norm(id) + '|' + pass); };
+  window.CUENTA = usuario;
+  window.CUENTAS = {
+    usuario: usuario, cuentas: cuentas, norm: norm, hash: hash,
+    hayInvitado: function(){ return PERSONALES.some(function(k){ return g.call(localStorage, k) != null; }); },
+    /* devuelve 'ok', 'nueva' (falta crear contraseña), 'no-existe' o 'mala' */
+    revisar: function(id, pass){
+      var c = cuentas()[norm(id)]; if (!c) return 'no-existe';
+      var h = c.h || (leer('pb_claves_v1', {})[c.id] || '');
+      if (!h) return 'nueva';
+      return h === hash(c.id, pass) ? 'ok' : 'mala';
+    },
+    crearClave: function(id, pass){ var m = leer('pb_claves_v1', {}); m[norm(id)] = hash(id, pass); escribir('pb_claves_v1', m); },
+    borrarClave: function(id){ var m = leer('pb_claves_v1', {}); delete m[norm(id)]; escribir('pb_claves_v1', m); },
+    tieneClave: function(id){ var c = cuentas()[norm(id)]; return !!(c && (c.h || leer('pb_claves_v1', {})[c.id])); },
+    entrar: function(id, traer){
+      var c = cuentas()[norm(id)]; if (!c) return false;
+      if (traer) PERSONALES.forEach(function(k){ var v = g.call(localStorage, k); if (v != null && g.call(localStorage, k + '@' + c.id) == null) { s.call(localStorage, k + '@' + c.id, v); rm.call(localStorage, k); } });
+      escribir('pb_sesion_v1', {id: c.id, t: Date.now()}); return true;
+    },
+    salir: function(){ rm.call(localStorage, 'pb_sesion_v1'); },
+    locales: function(){ return leer('pb_cuentas_v1', []); },
+    guardarLocales: function(l){ escribir('pb_cuentas_v1', l); },
+    datosDe: function(id, k){ try { var v = g.call(localStorage, k + '@' + norm(id)); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
+  };
+})();
+</script>
 <script>
 /* Tono de la página: paletas y mezcla (se aplica antes de pintar) */
 (function(){
@@ -3273,6 +3405,7 @@ function terminar(tiempo){
   var ok = 0, porEje = {};
   ens.qs.forEach(function(q, i){ var p = porEje[q.e] = porEje[q.e] || [0, 0]; p[1]++; if(ens.resp[i] === q.c){ ok++; p[0]++; } });
   var pct = Math.round(100 * ok / ens.qs.length), est = Math.round(100 + 900 * ok / ens.qs.length);
+  try { var HIS = JSON.parse(localStorage.getItem('pb_paes_hist_v1') || '[]'), NV = {}; ens.qs.forEach(function(q){ NV[q.n] = 1; }); HIS.push({f: new Date().toISOString(), niv: 'PAES ' + Object.keys(NV).sort().join(' + '), ok: ok, n: ens.qs.length, pct: pct, est: est, ejes: porEje, tiempo: !!tiempo}); localStorage.setItem('pb_paes_hist_v1', JSON.stringify(HIS.slice(-60))); } catch(e){}
   var barras = Object.keys(porEje).map(function(e){ var p = porEje[e], v = Math.round(100 * p[0] / p[1]);
     return '<div class="bar-eje"><span>' + e + '</span><span class="pp-meter"><i style="width:' + v + '%"></i></span><b>' + p[0] + '/' + p[1] + '</b></div>'; }).join('');
   var malT = {}; ens.qs.forEach(function(q, i){ if(ens.resp[i] !== q.c && q.t){ malT[q.t] = (malT[q.t] || 0) + 1; } });
@@ -4834,12 +4967,21 @@ var PB_GEN = (function(){
     ['curso', '🏆', 'Curso dominado', 'Llega a 100 % de dominio en un curso.', function(){ return ORDEN.some(function(c){ return dominio(skC(c)) === 100; }); }]
   ];
   function revisarInsignias(){ INS.forEach(function(x){ if (!S.ins[x[0]] && x[4]()) { S.ins[x[0]] = hoy(); setTimeout(function(){ toast(x[1] + ' Nueva insignia: ' + x[2]); }, 900); } }); }
+  function cardPaes(){
+    var H = []; try { H = JSON.parse(localStorage.getItem('pb_paes_hist_v1') || '[]') || []; } catch(e){}
+    var ult = H.slice(-6).reverse(), mejor = H.reduce(function(m, x){ return Math.max(m, x.pct || 0); }, 0);
+    return '<section class="k-card glass k-paes-card"><div class="k-card-cab"><h2>Mis ensayos PAES</h2>' + (H.length ? '<span class="k-sub">' + H.length + ' ensayo' + (H.length === 1 ? '' : 's') + ' · mejor ' + mejor + ' %</span>' : '') + '</div>' +
+      (H.length ? '<div class="k-paes-graf" aria-hidden="true">' + H.slice(-12).map(function(x){ return '<i style="height:' + Math.max(6, x.pct) + '%" title="' + x.pct + ' %"></i>'; }).join('') + '</div>' +
+        '<ul class="k-paes-lista">' + ult.map(function(x){ var d = new Date(x.f); return '<li><span><b>' + esc(x.niv) + '</b><small>' + d.toLocaleDateString('es-CL') + ' · ' + x.n + ' preguntas</small></span><span class="k-paes-r"><b>' + x.ok + '/' + x.n + '</b><small>' + x.pct + ' % · ≈' + x.est + ' pts</small></span></li>'; }).join('') + '</ul>'
+        : '<p class="k-sub" style="margin:0 0 12px">Aún no tienes ensayos. Cada ensayo que entregues quedará guardado aquí con su resultado.</p>') +
+      '<div class="k-herr-grid"><a class="btn k-btn-s" href="#paes-ensayo">' + (H.length ? 'Volver a ensayar' : 'Hacer un ensayo') + '</a><a class="btn-vidrio k-btn-s" href="#paes-desafio">Desafío PAES</a></div></section>';
+  }
   function vPanel(){
     var c = S.curso || (S.last && LI[S.last.lec] ? LI[S.last.lec].c : null), w = sem(), r = racha(), last = S.last && LI[S.last.lec] ? S.last : null, l = last && LI[last.lec];
     var dom = SK.filter(function(s){ return niv(s.id) === 3; }).length;
     var metas = [['Sube 4 habilidades de nivel', w.sube, 4], ['Gana 600 puntos de energía', w.pts, 600], ['Estudia 3 días distintos', w.dias.length, 3]];
     var h = '<div class="k-vista"><nav class="migas-v glass k-migas" aria-label="Ruta"><a href="#inicio">Inicio</a><span>/</span><b>Mi panel</b></nav>' +
-      '<header class="k-panel-cab"><div><span class="antetitulo">Tu recorrido</span><h1>Mi panel</h1><p class="k-sub">Tu avance en los 6 cursos, tus metas y lo que te conviene estudiar ahora.</p></div>' +
+      '<header class="k-panel-cab"><div><span class="antetitulo">' + (window.CUENTA ? 'Tu recorrido · ' + esc(window.CUENTA.n) : 'Tu recorrido') + '</span><h1>Mi panel</h1><p class="k-sub">Tu avance en los 6 cursos, tus metas, tus ensayos PAES y lo que te conviene estudiar ahora.</p></div>' +
       '<div class="k-kpis"><div class="glass"><b>⚡ ' + miles(S.pts) + '</b><span>puntos de energía</span></div><div class="glass"><b>🔥 ' + r + '</b><span>días de racha</span></div><div class="glass"><b>🎯 ' + dom + '</b><span>habilidades dominadas</span></div></div></header>' +
       '<div class="k-panel-grid"><div class="k-col">' +
       '<section class="k-card glass k-continua"><h2>Continúa donde quedaste</h2>' + (l ?
@@ -4850,6 +4992,8 @@ var PB_GEN = (function(){
         : '<p class="k-sub">Entra a un curso y aquí aparecerán tus próximas habilidades.</p>') + '</section>' +
       '<section class="k-card glass"><h2>Tus cursos</h2><div class="k-cursos-grid">' + ORDEN.map(function(x){ var sk = skC(x), d = dominio(sk); return '<a class="k-curso-card' + (x === c ? ' on' : '') + '" href="#' + x + '">' + anillo(d, 54) + '<span><b>' + C[x].t + '</b><small>' + LC[x].length + ' lecciones · ' + sk.length + ' habilidades</small>' + barra(sk) + '</span></a>'; }).join('') + '</div>' + leyenda() + '</section>' +
       '</div><div class="k-col">' +
+      (window.CUENTAS ? (window.CUENTA ? '' : '<section class="k-card glass k-cuenta-cta"><h2>Guarda tu avance en tu cuenta</h2><p class="k-sub" style="margin:0 0 14px">Ingresa con el correo que te registró tu profesor para que tu avance, tus pruebas y tus ensayos PAES queden a tu nombre.</p><button type="button" class="btn" data-abrir-cuenta>Ingresar</button></section>') : '') +
+      cardPaes() +
       '<section class="k-card glass"><h2>Metas de la semana</h2><ul class="k-metas">' + metas.map(function(m){ var v = Math.min(m[1], m[2]); return '<li class="' + (v >= m[2] ? 'lista' : '') + '"><div class="fila"><b>' + m[0] + '</b><small>' + v + ' / ' + m[2] + '</small></div><div class="k-barra"><i class="b2" style="width:' + (v / m[2] * 100) + '%"></i></div></li>'; }).join('') + '</ul></section>' +
       '<section class="k-card glass"><h2>Insignias <small class="k-sub">' + Object.keys(S.ins).length + ' de ' + INS.length + '</small></h2><ul class="k-ins">' + INS.map(function(x){ var g = S.ins[x[0]]; return '<li class="' + (g ? 'gan' : '') + '" title="' + esc(x[3]) + '"><span aria-hidden="true">' + x[1] + '</span><b>' + x[2] + '</b><small>' + (g ? 'Ganada el ' + g.split('-').reverse().join('/') : x[3]) + '</small></li>'; }).join('') + '</ul></section>' +
       '<section class="k-card glass"><h2>Herramientas</h2><div class="k-herr-grid"><button type="button" class="btn-vidrio" data-herr="calc">🧮 Calculadora</button><button type="button" class="btn-vidrio" data-herr="graf">📈 Graficador</button></div></section>' +
@@ -5322,7 +5466,9 @@ var PB_GEN = (function(){
     app.innerHTML =
       '<nav class="profe-tabs" aria-label="Herramientas">' +
         '<a href="#profe-promedios"' + (vista === 'promedios' ? ' class="on" aria-current="page"' : '') + '>🧮 Calculadora de promedios</a>' +
-        '<a href="#profe-procesos"' + (vista === 'procesos' ? ' class="on" aria-current="page"' : '') + '>📋 Registro de procesos</a></nav>' +
+        '<a href="#profe-procesos"' + (vista === 'procesos' ? ' class="on" aria-current="page"' : '') + '>📋 Registro de procesos</a>' +
+        '<a href="#profe-cuentas"' + (vista === 'cuentas' ? ' class="on" aria-current="page"' : '') + '>👥 Cuentas de estudiantes</a></nav>' +
+      (vista === 'cuentas' ? '<div class="pf-cuerpo"></div>' : 
       '<section class="pf-curso glass" aria-label="Curso">' +
         '<div class="pf-curso-sel"><label for="pf-sel">Curso</label><select id="pf-sel">' + D.cursos.map(x => '<option value="' + x.id + '"' + (x.id === c.id ? ' selected' : '') + '>' + esc(x.nombre) + ' · ' + esc(x.nivel) + '</option>').join('') + '</select></div>' +
         '<div class="pf-cont"><span>Estudiantes</span><button type="button" data-al="-1" aria-label="Quitar un estudiante">−</button><b>' + c.alumnos.length + '</b><button type="button" data-al="1" aria-label="Agregar un estudiante">+</button></div>' +
@@ -5330,9 +5476,9 @@ var PB_GEN = (function(){
         '<form class="pf-form" hidden><input name="nombre" required maxlength="40" placeholder="Nombre, por ejemplo 3° medio A" aria-label="Nombre del curso"><select name="nivel" aria-label="Nivel">' + NIVELES.map(n => '<option>' + n + '</option>').join('') + '</select><button class="btn pf-b" type="submit">Guardar</button><button type="button" class="btn-vidrio pf-b" data-accion="cancelar">Cancelar</button></form>' +
         '<p class="pf-guardado" aria-live="polite">Todo se guarda solo en este navegador.</p>' +
       '</section>' +
-      '<div class="pf-cuerpo"></div>';
+      '<div class="pf-cuerpo"></div>');
     estadoGuardado = app.querySelector('.pf-guardado');
-    if (vista === 'procesos') pintarProcesos(); else pintarPromedios();
+    if (vista === 'cuentas') pintarCuentas(); else if (vista === 'procesos') pintarProcesos(); else pintarPromedios();
   }
 
   /* ---------- calculadora de promedios ---------- */
@@ -5520,7 +5666,7 @@ var PB_GEN = (function(){
     if (acc === 'borrar') { if (!confirm('¿Eliminar el curso «' + c.nombre + '» con todas sus notas y puntajes?')) return; D.cursos = D.cursos.filter(x => x.id !== c.id); D.actual = D.cursos[0].id; guardar(); pintar(); return; }
     const x = b.dataset.x; if (!x) return;
     if (x === 'imprimir') { window.print(); return; }
-    if (vista === 'promedios') accionesNotas(x, c, b); else accionesProc(x, c, b);
+    if (vista === 'promedios') accionesNotas(x, c, b); else if (vista === 'procesos') accionesProc(x, c, b);
   });
   app.addEventListener('submit', e => {
     e.preventDefault(); const f = e.target, nombre = f.nombre.value.trim(); if (!nombre) return;
@@ -5553,10 +5699,75 @@ var PB_GEN = (function(){
   }
   const tieneDatos = m => m.some(f => f && f.some(v => v !== '' && v != null));
 
+  /* ---------- cuentas de estudiantes (solo docentes) ---------- */
+  function pintarCuentas(){
+    const CU = window.CUENTAS, u = window.CUENTA, cuerpo = app.querySelector('.pf-cuerpo');
+    if (!CU || !u || u.rol !== 'docente') {
+      cuerpo.innerHTML = '<section class="pf-panel glass pf-bloqueo"><span class="profe-ic" aria-hidden="true">🔒</span><h2>Cuentas de estudiantes</h2><p>Esta sección es solo para docentes. Ingresa con tu cuenta de docente para registrar a tus estudiantes.</p><button type="button" class="btn" data-abrir-cuenta>Ingresar</button></section>';
+      return;
+    }
+    const mapa = CU.cuentas(), lista = Object.keys(mapa).map(k => mapa[k]).sort((a, b) => (a.rol === b.rol ? 0 : a.rol === 'docente' ? -1 : 1) || a.curso.localeCompare(b.curso) || a.n.localeCompare(b.n));
+    const cursos = Array.from(new Set(D.cursos.map(c => c.nombre).concat(lista.map(c => c.curso)).filter(Boolean)));
+    const ORIG = {prueba: 'Prueba', archivo: 'usuarios.js', navegador: 'Este navegador'};
+    const filas = lista.map(c => {
+      const dom = CU.datosDe(c.id, 'pb_dominio_v1'), paes = CU.datosDe(c.id, 'pb_paes_hist_v1') || [];
+      const nDom = dom && dom.h ? Object.keys(dom.h).filter(k => dom.h[k] === 3).length : 0, pts = dom && dom.pts || 0, ult = paes[paes.length - 1];
+      return '<tr><td class="pf-cu-n"><b>' + esc(c.n) + '</b><small>' + esc(c.id) + '</small></td><td>' + (c.rol === 'docente' ? '<span class="pf-chip ok">Docente</span>' : 'Estudiante') + '</td><td>' + esc(c.curso || '—') + '</td>' +
+        '<td><span class="pf-chip">' + ORIG[c.origen] + '</span></td><td>' + (CU.tieneClave(c.id) ? '✓ Creada' : '<span class="pf-tenue">Pendiente</span>') + '</td>' +
+        '<td class="pf-tenue">' + (dom || paes.length ? '⚡' + pts + ' · 🎯' + nDom + (ult ? ' · PAES ' + ult.ok + '/' + ult.n : '') : '—') + '</td>' +
+        '<td class="pf-cu-acc">' + (c.origen === 'navegador' ? '<button type="button" class="pf-mini pf-peligro" data-quitar="' + esc(c.id) + '">Quitar</button>' : '') + (c.origen !== 'prueba' && CU.tieneClave(c.id) ? '<button type="button" class="pf-mini" data-reiniciar="' + esc(c.id) + '">Reiniciar contraseña</button>' : '') + '</td></tr>';
+    }).join('');
+    cuerpo.innerHTML =
+      '<section class="pf-panel glass"><header class="pf-cab"><div><span class="pf-et">Cuentas de estudiantes · prueba local</span><h2>Registra a tus estudiantes</h2><p>Agrega el correo y el nombre de cada estudiante. La primera vez que ingrese con ese correo, creará su propia contraseña, y desde ahí su avance, sus pruebas y sus ensayos PAES quedan guardados en su cuenta.</p></div></header>' +
+      '<form class="pf-cu-form" data-form="una"><input name="correo" type="email" required placeholder="correo@colegio.cl" aria-label="Correo"><input name="nombre" required placeholder="Nombre y apellido" aria-label="Nombre"><input name="curso" list="pf-cursos-l" placeholder="Curso (opcional)" aria-label="Curso"><datalist id="pf-cursos-l">' + cursos.map(c => '<option value="' + esc(c) + '">').join('') + '</datalist><button class="btn pf-b" type="submit">Agregar estudiante</button></form>' +
+      '<details class="pf-mensajes"><summary>📋 Agregar varios a la vez</summary><div><p class="pf-ayuda">Pega una fila por estudiante: <b>correo</b>, <b>nombre</b> y, si quieres, <b>curso</b>, separados por tabulación (copiado desde Excel), punto y coma o coma.</p><textarea class="pf-cu-lote" rows="6" placeholder="ana.perez@colegio.cl;Ana Pérez;3° medio A"></textarea><button type="button" class="btn-vidrio pf-b" data-x="lote">Agregar la lista</button></div></details>' +
+      '<p class="pf-cu-msg pf-guardado" aria-live="polite"></p>' +
+      '<div class="pf-tabla-wrap"><table class="pf-tabla pf-tabla-cu"><thead><tr><th scope="col">Nombre</th><th scope="col">Rol</th><th scope="col">Curso</th><th scope="col">Registrada en</th><th scope="col">Contraseña</th><th scope="col">Avance aquí</th><th scope="col"><span class="sr">Acciones</span></th></tr></thead><tbody>' + filas + '</tbody></table></div>' +
+      '<div class="pf-cu-info"><h3>Para que funcione en todos los computadores</h3><p>Las cuentas que agregas aquí quedan en <b>este navegador</b>. Para que tus estudiantes puedan ingresar desde sus equipos, descarga el archivo <b>usuarios.js</b> y súbelo a tu repositorio, en la misma carpeta que <b>index.html</b>. Cada vez que agregues estudiantes, vuelve a descargarlo y reemplázalo.</p><button type="button" class="btn pf-b" data-x="usuarios">⬇ Descargar usuarios.js</button>' +
+      '<p class="pf-ayuda">Es un sistema de prueba: las contraseñas y el avance de cada estudiante se guardan solo en el navegador donde ingresa, y quien conozca el sitio podría ver los correos del archivo. Para un uso real con datos personales conviene un servicio con servidor.</p></div>' +
+      '</section>';
+  }
+  function msgCu(t, ok){ const m = app.querySelector('.pf-cu-msg'); if (m) { m.textContent = t; m.classList.toggle('ok', !!ok); } }
+  function agregarCuentas(filas){
+    const CU = window.CUENTAS, mapa = CU.cuentas(), loc = CU.locales(); let n = 0, malos = [];
+    filas.forEach(f => {
+      const correo = CU.norm(f.correo), nombre = String(f.nombre || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo) || !nombre) { if (correo || nombre) malos.push(f.correo || nombre); return; }
+      const i = loc.findIndex(c => CU.norm(c.id) === correo), dato = {id: correo, n: nombre, rol: 'estudiante', curso: String(f.curso || '').trim()};
+      if (i >= 0) loc[i] = dato; else if (mapa[correo] && mapa[correo].origen !== 'navegador') { loc.push(Object.assign({}, mapa[correo], dato)); } else loc.push(dato);
+      n++;
+    });
+    CU.guardarLocales(loc); pintarCuentas();
+    msgCu(n ? 'Se agregaron ' + n + ' estudiante' + (n === 1 ? '' : 's') + '. Recuerda descargar usuarios.js para que puedan ingresar desde otros equipos.' : '', true);
+    if (malos.length) msgCu((n ? 'Se agregaron ' + n + '. ' : '') + 'Revisa estas filas: ' + malos.slice(0, 4).join(', ') + (malos.length > 4 ? '…' : ''), false);
+  }
+  app.addEventListener('submit', e => {
+    const f = e.target.closest('[data-form="una"]'); if (!f) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    agregarCuentas([{correo: f.correo.value, nombre: f.nombre.value, curso: f.curso.value}]);
+    const n = app.querySelector('.pf-cu-form [name=correo]'); if (n) n.focus();
+  }, true);
+  app.addEventListener('click', e => {
+    if (vista !== 'cuentas') return;
+    const CU = window.CUENTAS, b = e.target.closest('button'); if (!b || !CU) return;
+    if (b.dataset.quitar) { if (!confirm('¿Quitar la cuenta ' + b.dataset.quitar + '? Su avance guardado en este navegador no se borra.')) return; CU.guardarLocales(CU.locales().filter(c => CU.norm(c.id) !== b.dataset.quitar)); pintarCuentas(); msgCu('Cuenta quitada.', true); }
+    if (b.dataset.reiniciar) { CU.borrarClave(b.dataset.reiniciar); pintarCuentas(); msgCu('La próxima vez que ingrese en este navegador, creará una contraseña nueva.', true); }
+    if (b.dataset.x === 'lote') {
+      const t = app.querySelector('.pf-cu-lote').value;
+      agregarCuentas(t.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => { const p = l.split(/\t|;|,/).map(x => x.trim()); const i = p.findIndex(x => x.includes('@')); const correo = i >= 0 ? p.splice(i, 1)[0] : ''; return {correo, nombre: p[0] || '', curso: p[1] || ''}; }));
+    }
+    if (b.dataset.x === 'usuarios') {
+      const mapa = CU.cuentas(), l = Object.keys(mapa).map(k => mapa[k]).filter(c => c.origen !== 'prueba').map(c => ({id: c.id, n: c.n, rol: c.rol, curso: c.curso}));
+      const txt = '/* Cuentas de estudiantes de bcastillo94.github.io/maths (generado desde Herramientas del profesor). */\nwindow.PB_CUENTAS_EXTRA = ' + JSON.stringify(l, null, 1) + ';\n';
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type: 'text/javascript;charset=utf-8'})); a.download = 'usuarios.js'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      msgCu('Se descargó usuarios.js con ' + l.length + ' cuenta' + (l.length === 1 ? '' : 's') + '. Súbelo junto a index.html.', true);
+    }
+  });
+
   /* ---------- entrada desde el enrutador ---------- */
   cargar();
   window.PROFE = {
-    mostrar(h){ const v = h === 'profe-procesos' ? 'procesos' : 'promedios'; if (v !== vista || !app.firstChild) { vista = v; pintar(); } else { vista = v; } }
+    mostrar(h){ const v = h === 'profe-procesos' ? 'procesos' : h === 'profe-cuentas' ? 'cuentas' : 'promedios'; if (v !== vista || !app.firstChild) { vista = v; pintar(); } else { vista = v; } }
   };
 })();
 </script>
@@ -5749,6 +5960,7 @@ var PB_GEN = (function(){
   });
   if (window.KHAN) indice = KHAN.indice().map(function(x){ x.n = norm(x.t + ' ' + x.u + ' ' + x.c); return x; }).concat(indice);
   indice.push({t: 'Calculadora de promedios', u: 'Herramientas del profesor', c: 'Docentes', h: '#profe-promedios', e: '', n: norm('Calculadora de promedios notas trimestre herramientas del profesor docentes')});
+  indice.push({t: 'Cuentas de estudiantes', u: 'Herramientas del profesor', c: 'Docentes', h: '#profe-cuentas', e: '', n: norm('Cuentas de estudiantes usuarios correo registro herramientas del profesor docentes')});
   indice.push({t: 'Registro de procesos', u: 'Herramientas del profesor', c: 'Docentes', h: '#profe-procesos', e: '', n: norm('Registro de procesos puntaje clases nota de trabajo herramientas del profesor docentes')});
   var caja = document.createElement('div');
   caja.className = 'buscador'; caja.id = 'buscador'; caja.setAttribute('role', 'dialog');
@@ -5865,6 +6077,72 @@ var PB_GEN = (function(){
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !panel.hidden) { abrir(false); btn.focus(); } });
   document.addEventListener('click', function(e){ if (!panel.hidden && !caja.contains(e.target)) abrir(false); });
   pintar(T.valor, false);
+})();
+</script>
+<script>
+/* Cuentas locales: botón «Ingresar» en la barra y ventana de inicio de sesión */
+(function(){
+  'use strict';
+  var C = window.CUENTAS; if (!C) return;
+  var u = C.usuario;
+  var esc = function(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); };
+  var iniciales = function(n){ return String(n).trim().split(/\s+/).slice(0, 2).map(function(p){ return p.charAt(0).toUpperCase(); }).join('') || '?'; };
+  var ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
+
+  /* botón en la barra */
+  var btn = document.createElement('button'); btn.type = 'button'; btn.id = 'btn-cuenta'; btn.className = 'btn-vidrio btn-cuenta'; btn.setAttribute('aria-haspopup', 'dialog');
+  if (u) { btn.innerHTML = '<span class="cuenta-ini' + (u.rol === 'docente' ? ' doc' : '') + '" aria-hidden="true">' + esc(iniciales(u.n)) + '</span>'; btn.setAttribute('aria-label', 'Mi cuenta: ' + u.n); btn.title = u.n; }
+  else { btn.innerHTML = ICON + '<span class="cuenta-txt">Ingresar</span>'; btn.setAttribute('aria-label', 'Ingresar con mi cuenta'); }
+  var buscar = document.getElementById('btn-buscar'); if (buscar) buscar.insertAdjacentElement('afterend', btn);
+
+  /* ventana */
+  var dlg = document.createElement('dialog'); dlg.className = 'cuenta-dlg glass'; dlg.setAttribute('aria-labelledby', 'cuenta-t'); document.body.appendChild(dlg);
+  function pintarSesion(){
+    dlg.innerHTML = '<button type="button" class="k-cerrar" aria-label="Cerrar">×</button>' +
+      '<div class="cuenta-cab"><span class="cuenta-ini grande' + (u.rol === 'docente' ? ' doc' : '') + '" aria-hidden="true">' + esc(iniciales(u.n)) + '</span><div><h2 id="cuenta-t">' + esc(u.n) + '</h2><p>' + (u.rol === 'docente' ? 'Docente' : 'Estudiante') + (u.curso ? ' · ' + esc(u.curso) : '') + ' · ' + esc(u.id) + '</p></div></div>' +
+      '<nav class="cuenta-links"><a href="#panel">📚 Mi panel y mis resultados</a><a href="#paes-ensayo">📝 Hacer un ensayo PAES</a>' + (u.rol === 'docente' ? '<a href="#profe-cuentas">👥 Cuentas de estudiantes</a><a href="#profe-promedios">🧮 Herramientas del profesor</a>' : '') + '</nav>' +
+      '<p class="cuenta-nota">Tu avance se guarda con tu cuenta en este navegador.</p>' +
+      '<button type="button" class="btn-vidrio cuenta-salir" data-salir>Cerrar sesión</button>';
+  }
+  function pintarIngreso(paso, id){
+    var invitado = C.hayInvitado();
+    dlg.innerHTML = '<button type="button" class="k-cerrar" aria-label="Cerrar">×</button>' +
+      '<div class="cuenta-cab"><span class="cuenta-ini grande" aria-hidden="true">' + ICON + '</span><div><h2 id="cuenta-t">' + (paso === 'nueva' ? 'Crea tu contraseña' : 'Ingresar') + '</h2><p>' + (paso === 'nueva' ? 'Es tu primera vez en este navegador.' : 'Usa el correo que te registró tu profesor.') + '</p></div></div>' +
+      '<form class="cuenta-form" novalidate>' +
+      (paso === 'nueva'
+        ? '<input type="hidden" name="cu" value="' + esc(id) + '"><p class="cuenta-quien">Cuenta: <b>' + esc(id) + '</b></p><label>Nueva contraseña<input name="p1" type="password" autocomplete="new-password" minlength="4" required></label><label>Repite la contraseña<input name="p2" type="password" autocomplete="new-password" required></label>'
+        : '<label>Correo o usuario<input name="cu" autocomplete="username" required value="' + esc(id || '') + '"></label><label>Contraseña<input name="pass" type="password" autocomplete="current-password"></label>') +
+      (invitado ? '<label class="cuenta-check"><input type="checkbox" name="traer"> Pasar a mi cuenta el avance guardado sin cuenta en este navegador</label>' : '') +
+      '<p class="cuenta-error" role="alert"></p><button class="btn" type="submit">' + (paso === 'nueva' ? 'Crear contraseña y entrar' : 'Ingresar') + '</button>' +
+      (paso === 'nueva' ? '<button type="button" class="k-link" data-volver>Volver</button>' : '') + '</form>' +
+      '<p class="cuenta-nota">Sitio de prueba: las cuentas funcionan solo en este navegador y no reemplazan un sistema seguro. Si tu profesor aún no te registra, puedes usar la página igual, sin cuenta.</p>';
+    var f = dlg.querySelector('input:not([type=hidden])'); if (f) setTimeout(function(){ f.focus(); }, 30);
+  }
+  function abrir(){ if (u) pintarSesion(); else pintarIngreso('ingreso'); if (!dlg.open) dlg.showModal(); }
+  btn.addEventListener('click', abrir);
+  document.addEventListener('click', function(e){ var a = e.target.closest('[data-abrir-cuenta]'); if (a) { e.preventDefault(); abrir(); } });
+  dlg.addEventListener('click', function(e){
+    if (e.target === dlg || e.target.closest('.k-cerrar')) { dlg.close(); return; }
+    if (e.target.closest('a')) { dlg.close(); return; }
+    if (e.target.closest('[data-volver]')) { pintarIngreso('ingreso', dlg.querySelector('[name=cu]').value); return; }
+    if (e.target.closest('[data-salir]')) { C.salir(); location.hash = '#inicio'; location.reload(); }
+  });
+  dlg.addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target, err = f.querySelector('.cuenta-error'), id = f.cu.value.trim(), traer = f.traer && f.traer.checked;
+    var listo = function(){ C.entrar(id, traer); location.hash = '#panel'; location.reload(); };
+    if (f.p1) {
+      if (f.p1.value.length < 4) { err.textContent = 'La contraseña debe tener al menos 4 caracteres.'; return; }
+      if (f.p1.value !== f.p2.value) { err.textContent = 'Las contraseñas no coinciden.'; return; }
+      C.crearClave(id, f.p1.value); listo(); return;
+    }
+    if (!id) { err.textContent = 'Escribe tu correo o usuario.'; return; }
+    var r = C.revisar(id, f.pass.value);
+    if (r === 'ok') listo();
+    else if (r === 'nueva') pintarIngreso('nueva', id);
+    else if (r === 'no-existe') err.textContent = 'Ese correo no está registrado. Pídele a tu profesor que te agregue.';
+    else { err.textContent = 'La contraseña no es correcta.'; f.pass.select(); }
+  });
 })();
 </script>
 </body>
