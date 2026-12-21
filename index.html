@@ -1497,27 +1497,47 @@ dialog.cuenta-dlg::backdrop{background:rgba(1,6,20,.6);-webkit-backdrop-filter:b
 .pf-js{font-size:12.5px!important}
 
 
-/* ===== Portada: niveles (3 tarjetas con un ícono y cursos desplegables) ===== */
-.niveles.niveles-pro{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
-@media(max-width:1180px) and (min-width:981px){.niveles.niveles-pro{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
-@media(max-width:980px){.niveles.niveles-pro{grid-template-columns:minmax(0,1fr);max-width:520px;margin:0 auto}}
-.nivel-pro{border-radius:30px;transition:transform .45s var(--curva),box-shadow .45s var(--curva),border-color .3s}
-.nivel-pro:hover,.nivel-pro[open]{border-color:color-mix(in srgb,var(--nc) 55%,rgba(255,255,255,.3));box-shadow:0 30px 70px rgba(var(--noche-rgb),.5),0 0 0 1px color-mix(in srgb,var(--nc) 25%,transparent)}
-.niveles .nivel.nivel-pro summary{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:34px 24px 22px}
-.nivel-ico{width:96px;height:96px;border-radius:30px;display:grid;place-items:center;color:var(--nc);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.22),transparent 60%),color-mix(in srgb,var(--nc) 16%,rgba(255,255,255,.04));border:1px solid color-mix(in srgb,var(--nc) 45%,rgba(255,255,255,.2));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 40px rgba(var(--noche-rgb),.4);transition:transform .45s var(--curva)}
-.nivel-pro:hover .nivel-ico{transform:translateY(-4px) scale(1.04)}
-.nivel-ico svg{width:58px;height:58px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* ===== Portada: niveles (3 tarjetas rectangulares con un ícono y cursos desplegables) ===== */
+.niveles.niveles-pro{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+@media(max-width:1180px) and (min-width:981px){.niveles.niveles-pro{gap:16px}}
+@media(max-width:980px){.niveles.niveles-pro{grid-template-columns:minmax(0,1fr);max-width:560px;margin:0 auto}}
+.nivel-pro{border-radius:24px;transition:transform .45s var(--curva),box-shadow .45s var(--curva),border-color .3s}
+.nivel-pro:hover,.nivel-pro[open]{border-color:color-mix(in srgb,var(--nc) 55%,rgba(255,255,255,.3));box-shadow:0 26px 60px rgba(var(--noche-rgb),.5),0 0 0 1px color-mix(in srgb,var(--nc) 25%,transparent)}
+.niveles .nivel.nivel-pro summary{display:flex;flex-direction:row;align-items:center;gap:16px;padding:20px 20px 20px 22px;min-height:104px}
+.nivel-ico{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;color:var(--nc);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.2),transparent 60%),color-mix(in srgb,var(--nc) 16%,rgba(255,255,255,.04));border:1px solid color-mix(in srgb,var(--nc) 45%,rgba(255,255,255,.2));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 24px rgba(var(--noche-rgb),.35);transition:transform .45s var(--curva)}
+.nivel-pro:hover .nivel-ico{transform:scale(1.06)}
+.nivel-ico svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .nivel-ico .rell{fill:currentColor;stroke:none;opacity:.85}
-.nivel-tit{display:grid;gap:2px}
-.niveles .nivel.nivel-pro summary .nivel-tit b{font-size:34px;letter-spacing:-.03em;color:#fff}
+.nivel-tit{display:grid;gap:2px;min-width:0;flex:1}
+.niveles .nivel.nivel-pro summary .nivel-tit b{font-size:26px;letter-spacing:-.02em;color:#fff;line-height:1.1}
 .niveles .nivel.nivel-pro summary .nivel-tit small{font-size:14px;color:var(--texto-2)}
-.nivel-abrir{display:inline-flex;align-items:center;gap:10px;padding:8px 10px 8px 16px;border-radius:999px;font-size:14px;font-weight:700;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);transition:background .3s,border-color .3s}
-.nivel-pro summary:hover .nivel-abrir,.nivel-pro[open] .nivel-abrir{background:color-mix(in srgb,var(--nc) 20%,transparent);border-color:color-mix(in srgb,var(--nc) 55%,transparent)}
-.nivel-abrir .chevron{width:26px;height:26px}
-.nivel-pro .contenido{padding:0 22px 22px}
+.nivel-pro .chevron{flex:none;margin-left:auto}
+.nivel-pro[open] .chevron{background:color-mix(in srgb,var(--nc) 30%,transparent)}
+.nivel-pro .contenido{padding:0 18px 18px}
 .nivel-pro[open] .contenido{animation:nivel-abre .4s var(--curva) both}
 @keyframes nivel-abre{from{opacity:0;transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.nivel-pro[open] .contenido{animation:none}}
+
+/* ===== Portada: juegos compactos con íconos minimalistas ===== */
+#juegos .grilla-juegos{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+#juegos .tarjeta-juego:nth-child(n){grid-column:auto}
+@media(max-width:1080px){#juegos .grilla-juegos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#juegos .grilla-juegos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#juegos .tarjeta-juego{padding:16px;min-height:0;gap:8px}#juegos .tarjeta-juego p,#juegos .tarjeta-pie .chip{display:none}#juegos .tarjeta-juego h3{font-size:16.5px}#juegos .tarjeta-pie{padding-top:2px}}
+#juegos .tarjeta-juego{align-items:flex-start;gap:10px;padding:22px;border-radius:24px;text-align:left}
+.juego-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:var(--jc);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.18),transparent 60%),color-mix(in srgb,var(--jc) 15%,rgba(255,255,255,.04));border:1px solid color-mix(in srgb,var(--jc) 45%,rgba(255,255,255,.2));box-shadow:inset 0 1px 0 rgba(255,255,255,.3);margin-bottom:6px;transition:transform .45s var(--curva)}
+.tarjeta-juego:hover .juego-ico{transform:scale(1.06) rotate(-3deg)}
+.juego-ico svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.juego-ico .rell{fill:currentColor;stroke:none}
+#juegos .tarjeta-juego h3{font-size:20px}
+#juegos .tarjeta-juego p{font-size:14px}
+#juegos .tarjeta-pie{width:100%;padding-top:8px}
+
+/* ===== Portada: sobre mí equilibrado ===== */
+#sobre-mi .sobre{grid-template-columns:280px minmax(0,1fr);gap:36px;align-items:center}
+#sobre-mi .sobre>.linea-tiempo{grid-column:1/-1;margin:4px 0 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+#sobre-mi .sobre>.linea-tiempo li{grid-template-columns:minmax(0,1fr);gap:6px;align-content:start}
+@media(max-width:860px){#sobre-mi .sobre{grid-template-columns:minmax(0,1fr)}#sobre-mi .sobre>.linea-tiempo{grid-template-columns:minmax(0,1fr)}}
+#sobre-mi .sobre p:last-child{margin-bottom:0}
 
 /* ===== PAES: pestañas superiores ===== */
 #v-paes .paes-layout{display:block}
@@ -2023,7 +2043,7 @@ window.MathJax = {
           <summary>
             <span class="nivel-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><path d="M24 9v15h15"/><path class="rell" d="M24 24V9a15 15 0 0 1 15 15z"/></svg></span>
             <span class="nivel-tit"><b>Middle</b><small>7° y 8° básico</small></span>
-            <span class="nivel-abrir"><span>Ver cursos</span><span class="chevron" aria-hidden="true">⌄</span></span>
+            <span class="chevron" aria-hidden="true">⌄</span>
           </summary>
           <div class="contenido">
             <a href="#b7">7° básico</a>
@@ -2034,7 +2054,7 @@ window.MathJax = {
           <summary>
             <span class="nivel-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 41h34M7 41V7" opacity=".55"/><path d="M13 9Q25 55 37 9"/><circle class="rell" cx="25" cy="32" r="3"/></svg></span>
             <span class="nivel-tit"><b>High</b><small>1° a 4° medio</small></span>
-            <span class="nivel-abrir"><span>Ver cursos</span><span class="chevron" aria-hidden="true">⌄</span></span>
+            <span class="chevron" aria-hidden="true">⌄</span>
           </summary>
           <div class="contenido">
             <a href="#m1">1° medio</a>
@@ -2047,7 +2067,7 @@ window.MathJax = {
           <summary>
             <span class="nivel-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="8"/><circle class="rell" cx="24" cy="24" r="2.5"/></svg></span>
             <span class="nivel-tit"><b>PAES</b><small>M1 y M2</small></span>
-            <span class="nivel-abrir"><span>Ver secciones</span><span class="chevron" aria-hidden="true">⌄</span></span>
+            <span class="chevron" aria-hidden="true">⌄</span>
           </summary>
           <div class="contenido">
             <a href="#paes-ensayo">Ensayos M1 y M2</a>
@@ -2070,33 +2090,25 @@ window.MathJax = {
       </div>
       <div class="grilla-juegos">
         <button type="button" class="tarjeta-juego glass" data-abrir-juego="mathman" data-revelar data-tilt>
-          <div class="ilustracion" aria-hidden="true">
-            <svg viewBox="0 0 240 110"><g fill="#ffe9a8"><circle cx="110" cy="55" r="5"/><circle cx="135" cy="55" r="5"/><circle cx="160" cy="55" r="5"/></g><path class="flota" d="M70 55 L96 38 A32 32 0 1 0 96 72 Z" fill="#ffd23f"/><path class="flota-2" d="M186 80v-30a16 16 0 0 1 32 0v30l-6-5-5 5-5-5-5 5-5-5z" fill="#ff5d8f"/><circle cx="196" cy="50" r="4" fill="#fff"/><circle cx="208" cy="50" r="4" fill="#fff"/></svg>
-          </div>
+          <span class="juego-ico" style="--jc:#ffd23f" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M30 9.5A13 13 0 1 0 30 30.5L19 20Z"/><circle class="rell" cx="17" cy="13" r="1.8"/></svg></span>
           <h3>Math-Man</h3>
           <p>Resuelve operaciones, fracciones y ecuaciones para avanzar hasta atrapar al fantasma.</p>
           <div class="tarjeta-pie"><span class="chip">Operatoria</span><span class="jugar">Jugar <i>→</i></span></div>
         </button>
         <button type="button" class="tarjeta-juego glass" data-abrir-juego="pi" data-revelar data-tilt style="--retraso:.08s">
-          <div class="ilustracion" aria-hidden="true">
-            <svg viewBox="0 0 240 110"><text x="120" y="78" text-anchor="middle" font-family="Fredoka,Inter,sans-serif" font-weight="700" font-size="72" fill="#5ad2ff" class="flota">π</text><text x="40" y="40" font-family="Fredoka,sans-serif" font-size="18" fill="#cde6ff" opacity=".7">3,14159</text><text x="150" y="98" font-family="Fredoka,sans-serif" font-size="16" fill="#cde6ff" opacity=".6">26535…</text></svg>
-          </div>
+          <span class="juego-ico" style="--jc:var(--cian)" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M8 13h24M15 13v17M25 13v13c0 3 1.6 4 4 3.4"/></svg></span>
           <h3>Número π</h3>
           <p>¿Cuántos decimales de π recuerdas? Llega hasta 100 reintentando cada cifra.</p>
           <div class="tarjeta-pie"><span class="chip">Memoria</span><span class="jugar">Jugar <i>→</i></span></div>
         </button>
         <button type="button" class="tarjeta-juego glass" data-abrir-juego="pato" data-revelar data-tilt style="--retraso:.16s">
-          <div class="ilustracion" aria-hidden="true">
-            <svg viewBox="0 0 240 110"><rect x="0" y="86" width="240" height="24" fill="#14532d" opacity=".7"/><g class="flota"><ellipse cx="70" cy="70" rx="20" ry="15" fill="#fff"/><circle cx="82" cy="48" r="14" fill="#fff"/><path d="M70 40h26l-3-7H73z" fill="#2563eb"/><path d="M94 52q14-1 15 4-1 4-15 3z" fill="#facc15"/><circle cx="87" cy="47" r="2.5" fill="#0f172a"/><path d="M96 66l18-10" stroke="#a16207" stroke-width="4" stroke-linecap="round"/></g><g class="flota-2"><rect x="176" y="52" width="22" height="34" rx="6" fill="#4d7c0f"/><circle cx="187" cy="44" r="12" fill="#84cc16"/><circle cx="183" cy="42" r="2.5" fill="#dc2626"/><path d="M176 60h-14" stroke="#84cc16" stroke-width="6" stroke-linecap="round"/></g></svg>
-          </div>
+          <span class="juego-ico" style="--jc:#34d399" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 6l12 4v9c0 8-5.4 13-12 15-6.6-2-12-7-12-15v-9z"/><path d="M15.5 15.5l9 9M24.5 15.5l-9 9"/></svg></span>
           <h3>Pato Multiplicador</h3>
           <p>Lleva al pato a su base con las tablas y ármalo para defenderla de los zombies.</p>
           <div class="tarjeta-pie"><span class="chip">Tablas</span><span class="jugar">Jugar <i>→</i></span></div>
         </button>
         <button type="button" class="tarjeta-juego glass" data-abrir-juego="juego2048" data-revelar data-tilt>
-          <div class="ilustracion" aria-hidden="true">
-            <svg viewBox="0 0 240 110"><g font-family="Fredoka,sans-serif" font-weight="700" text-anchor="middle"><rect x="38" y="25" width="48" height="48" rx="10" fill="#c9e1ff"/><text x="62" y="58" font-size="22" fill="#0b2a5b">4</text><rect x="96" y="25" width="48" height="48" rx="10" fill="#3b82f6" class="flota"/><text x="120" y="58" font-size="22" fill="#fff">32</text><rect x="154" y="25" width="48" height="48" rx="10" fill="#fbbf24"/><text x="178" y="56" font-size="15" fill="#4a2a00">2048</text></g></svg>
-          </div>
+          <span class="juego-ico" style="--jc:#fbbf24" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="7" y="7" width="11" height="11" rx="3"/><rect x="22" y="7" width="11" height="11" rx="3"/><rect x="7" y="22" width="11" height="11" rx="3"/><rect class="rell" x="22" y="22" width="11" height="11" rx="3"/></svg></span>
           <h3>2048</h3>
           <p>Desliza y combina potencias de 2 hasta formar 2<sup>11</sup> = 2048.</p>
           <div class="tarjeta-pie"><span class="chip">Potencias</span><span class="jugar">Jugar <i>→</i></span></div>
@@ -2122,12 +2134,13 @@ window.MathJax = {
           <p>Soy <strong>profesor de Matemática y Computación</strong>, titulado el año 2020 en la <strong>Universidad de Concepción</strong>.</p>
           <p>En 2025 obtuve el grado de <strong>Magíster en Didáctica de la Matemática</strong> en la Facultad de Educación de la misma universidad. Actualmente soy <strong>profesor de asignatura en 3° y 4° medio en el Colegio Almondale Lomas</strong>.</p>
           <p>Creo que la matemática se aprende mejor cuando se entiende paso a paso y se practica con desafíos entretenidos. Por eso reúno aquí explicaciones, material y juegos para que aprendas con confianza.</p>
+
+        </div>
           <ol class="linea-tiempo">
             <li><time>2020</time><div><b>Profesor de Matemática y Computación</b><span>Universidad de Concepción</span></div></li>
             <li><time>2025</time><div><b>Magíster en Didáctica de la Matemática</b><span>Facultad de Educación, Universidad de Concepción</span></div></li>
             <li><time>Hoy</time><div><b>Profesor de asignatura, 3° y 4° medio</b><span>Colegio Almondale Lomas</span></div></li>
           </ol>
-        </div>
       </article>
     </div>
   </section>
