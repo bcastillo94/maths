@@ -1497,59 +1497,27 @@ dialog.cuenta-dlg::backdrop{background:rgba(1,6,20,.6);-webkit-backdrop-filter:b
 .pf-js{font-size:12.5px!important}
 
 
-/* ===== Portada: niveles con ilustración ===== */
-.niveles.niveles-pro{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+/* ===== Portada: niveles (3 tarjetas con un ícono y cursos desplegables) ===== */
+.niveles.niveles-pro{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
 @media(max-width:1180px) and (min-width:981px){.niveles.niveles-pro{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
-@media(max-width:980px){.niveles.niveles-pro{grid-template-columns:minmax(0,1fr);max-width:560px;margin:0 auto}}
-.nivel-pro{position:relative;display:flex;flex-direction:column;padding:0;border-radius:30px;overflow:hidden;transition:transform .45s var(--curva),box-shadow .45s var(--curva),border-color .3s}
-.nivel-pro:hover{border-color:color-mix(in srgb,var(--nc) 55%,rgba(255,255,255,.3));box-shadow:0 30px 70px rgba(var(--noche-rgb),.55),0 0 0 1px color-mix(in srgb,var(--nc) 30%,transparent)}
-.nivel-ilus{position:relative;height:170px;display:grid;place-items:center;background:radial-gradient(120% 90% at 30% 0%,color-mix(in srgb,var(--nc) 30%,transparent),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0));border-bottom:1px solid rgba(255,255,255,.1)}
-.nivel-ilus::after{content:"";position:absolute;inset:auto 0 0;height:40px;background:linear-gradient(0deg,rgba(var(--noche-rgb),.18),transparent)}
-.nivel-ilus svg{width:100%;max-width:330px;height:150px;overflow:visible}
-.nivel-ilus svg *{vector-effect:non-scaling-stroke}
-.ni-base{fill:rgba(255,255,255,.08);stroke:rgba(255,255,255,.35);stroke-width:1.5}
-.ni-txt{fill:#fff;font:700 15px var(--fuente,inherit);opacity:.92}
-.ni-txt.s{font-size:11px;opacity:.75}
-.ni-cara{fill:rgba(255,255,255,.12);stroke:rgba(255,255,255,.4);stroke-width:1.5}
-.ni-cara2{fill:color-mix(in srgb,var(--azul-2) 45%,transparent);stroke:rgba(255,255,255,.4);stroke-width:1.5}
-.ni-cara3{fill:color-mix(in srgb,var(--cian) 30%,transparent);stroke:rgba(255,255,255,.4);stroke-width:1.5}
-.ni-linea path{stroke:rgba(255,255,255,.6);stroke-width:2;fill:none;stroke-linecap:round}
-.ni-pto{fill:var(--cian);stroke:#fff;stroke-width:2}
-.ni-ejes path{stroke:rgba(255,255,255,.55);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.ni-grid path{stroke:rgba(255,255,255,.1);stroke-width:1;fill:none}
-.ni-curva{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:ni-trazo 2.2s .3s var(--curva) forwards}
-.ni-curva2{fill:none;stroke:#f9a8d4;stroke-width:2.5;stroke-linecap:round;opacity:.8;stroke-dasharray:300;stroke-dashoffset:300;animation:ni-trazo 2.4s .6s var(--curva) forwards}
-.ni-tri{fill:rgba(255,255,255,.08);stroke:var(--cian);stroke-width:2;stroke-linejoin:round}
-.ni-recto,.ni-ang{fill:none;stroke:#fff;stroke-width:1.6;opacity:.8}
-.ni-hoja{fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.4);stroke-width:1.5}
-.ni-lin{stroke:rgba(255,255,255,.5);stroke-width:3;stroke-linecap:round}
-.ni-burb circle{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1.6}
-.ni-burb circle.on{fill:var(--cian);stroke:var(--cian)}
-.ni-reloj{fill:rgba(255,255,255,.08);stroke:rgba(255,255,255,.4);stroke-width:1.5}
-.ni-aguja{stroke:#fff;stroke-width:3;stroke-linecap:round;fill:none}
-.ni-arco{fill:none;stroke-width:5;stroke-linecap:round}
-.ni-check circle{fill:#34d399;stroke:rgba(255,255,255,.7);stroke-width:2}
-.ni-check path{fill:none;stroke:#022c22;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
-@keyframes ni-trazo{to{stroke-dashoffset:0}}
-@keyframes ni-flota{50%{transform:translateY(-6px)}}
-.ni-flota{animation:ni-flota 6s ease-in-out infinite}
-.ni-flota.d2{animation-delay:-3s}
-@media(prefers-reduced-motion:reduce){.ni-flota{animation:none}.ni-curva,.ni-curva2{animation:none;stroke-dashoffset:0}}
-.nivel-cuerpo{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px}
-.nivel-ante{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--nc)}
-.nivel-pro h3{margin:4px 0 6px;font-size:34px;letter-spacing:-.03em;color:#fff}
-.nivel-pro p{margin:0 0 18px;color:var(--texto-2);font-size:15px;line-height:1.55}
-.nivel-cursos{margin-top:auto;display:grid;gap:10px}
-.nivel-cursos.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.nivel-cursos.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.nivel-cursos a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:10px 6px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff;text-align:center;transition:transform .3s var(--curva),background .3s,border-color .3s,box-shadow .3s}
-.nivel-cursos a b{font-size:22px;line-height:1;letter-spacing:-.02em}
-.nivel-cursos a span{font-size:12px;color:var(--texto-2)}
-.nivel-cursos.txt a{align-items:flex-start;gap:3px;min-height:58px;padding:10px 14px;text-align:left}
-.nivel-cursos.txt a b{font-size:15.5px}
-.nivel-cursos.txt a span{font-size:12.5px}
-.nivel-cursos a:hover,.nivel-cursos a:focus-visible{transform:translateY(-3px);background:color-mix(in srgb,var(--nc) 22%,rgba(255,255,255,.06));border-color:color-mix(in srgb,var(--nc) 60%,transparent);box-shadow:0 10px 26px rgba(var(--noche-rgb),.4)}
-@media(max-width:420px){.nivel-cursos.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.nivel-pro h3{font-size:30px}}
+@media(max-width:980px){.niveles.niveles-pro{grid-template-columns:minmax(0,1fr);max-width:520px;margin:0 auto}}
+.nivel-pro{border-radius:30px;transition:transform .45s var(--curva),box-shadow .45s var(--curva),border-color .3s}
+.nivel-pro:hover,.nivel-pro[open]{border-color:color-mix(in srgb,var(--nc) 55%,rgba(255,255,255,.3));box-shadow:0 30px 70px rgba(var(--noche-rgb),.5),0 0 0 1px color-mix(in srgb,var(--nc) 25%,transparent)}
+.niveles .nivel.nivel-pro summary{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:34px 24px 22px}
+.nivel-ico{width:96px;height:96px;border-radius:30px;display:grid;place-items:center;color:var(--nc);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.22),transparent 60%),color-mix(in srgb,var(--nc) 16%,rgba(255,255,255,.04));border:1px solid color-mix(in srgb,var(--nc) 45%,rgba(255,255,255,.2));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 40px rgba(var(--noche-rgb),.4);transition:transform .45s var(--curva)}
+.nivel-pro:hover .nivel-ico{transform:translateY(-4px) scale(1.04)}
+.nivel-ico svg{width:58px;height:58px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nivel-ico .rell{fill:currentColor;stroke:none;opacity:.85}
+.nivel-tit{display:grid;gap:2px}
+.niveles .nivel.nivel-pro summary .nivel-tit b{font-size:34px;letter-spacing:-.03em;color:#fff}
+.niveles .nivel.nivel-pro summary .nivel-tit small{font-size:14px;color:var(--texto-2)}
+.nivel-abrir{display:inline-flex;align-items:center;gap:10px;padding:8px 10px 8px 16px;border-radius:999px;font-size:14px;font-weight:700;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);transition:background .3s,border-color .3s}
+.nivel-pro summary:hover .nivel-abrir,.nivel-pro[open] .nivel-abrir{background:color-mix(in srgb,var(--nc) 20%,transparent);border-color:color-mix(in srgb,var(--nc) 55%,transparent)}
+.nivel-abrir .chevron{width:26px;height:26px}
+.nivel-pro .contenido{padding:0 22px 22px}
+.nivel-pro[open] .contenido{animation:nivel-abre .4s var(--curva) both}
+@keyframes nivel-abre{from{opacity:0;transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.nivel-pro[open] .contenido{animation:none}}
 
 /* ===== PAES: pestañas superiores ===== */
 #v-paes .paes-layout{display:block}
@@ -2051,104 +2019,43 @@ window.MathJax = {
         <p>Cada curso es un recorrido por habilidades: aprendes con contexto, practicas hasta dominar y ves tu avance.</p>
       </div>
       <div class="niveles niveles-pro">
-        <article class="nivel-pro glass" data-revelar data-tilt style="--nc:var(--cian)">
-          <div class="nivel-ilus" aria-hidden="true">
-            <svg viewBox="0 0 320 150">
-              <defs><linearGradient id="ni-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--cian)"/><stop offset="1" style="stop-color:var(--azul-2)"/></linearGradient></defs>
-              <g class="ni-flota">
-                <circle cx="70" cy="68" r="40" class="ni-base"/>
-                <path d="M70 68V28A40 40 0 1 1 30 68Z" fill="url(#ni-g1)" opacity=".9"/>
-                <text x="70" y="128" class="ni-txt" text-anchor="middle">3/4</text>
-              </g>
-              <g class="ni-flota d2">
-                <path d="M150 104l34-18 34 18-34 18z" class="ni-cara"/>
-                <path d="M150 104V64l34-18v40z" class="ni-cara2"/>
-                <path d="M218 104V64l-34-18v40z" class="ni-cara3"/>
-                <path d="M150 64l34-18 34 18-34 18z" fill="url(#ni-g1)" opacity=".75"/>
-              </g>
-              <g class="ni-linea">
-                <path d="M236 120h72" />
-                <path d="M244 114v12M262 114v12M280 114v12M298 114v12"/>
-                <circle cx="262" cy="120" r="5" class="ni-pto"/><circle cx="298" cy="120" r="5" class="ni-pto"/>
-                <text x="244" y="104" class="ni-txt s" text-anchor="middle">−2</text><text x="262" y="104" class="ni-txt s" text-anchor="middle">−1</text><text x="280" y="104" class="ni-txt s" text-anchor="middle">0</text><text x="298" y="104" class="ni-txt s" text-anchor="middle">1</text>
-              </g>
-              <text x="262" y="52" class="ni-txt" text-anchor="middle">x + 3 = 7</text>
-            </svg>
+        <details class="nivel nivel-pro glass" name="nivel" data-revelar data-tilt style="--nc:var(--cian)">
+          <summary>
+            <span class="nivel-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><path d="M24 9v15h15"/><path class="rell" d="M24 24V9a15 15 0 0 1 15 15z"/></svg></span>
+            <span class="nivel-tit"><b>Middle</b><small>7° y 8° básico</small></span>
+            <span class="nivel-abrir"><span>Ver cursos</span><span class="chevron" aria-hidden="true">⌄</span></span>
+          </summary>
+          <div class="contenido">
+            <a href="#b7">7° básico</a>
+            <a href="#b8">8° básico</a>
           </div>
-          <div class="nivel-cuerpo">
-            <span class="nivel-ante">7° y 8° básico</span>
-            <h3>Middle</h3>
-            <p>Enteros, fracciones, porcentajes, ecuaciones, geometría y datos: la base de todo lo que viene.</p>
-            <nav class="nivel-cursos c2" aria-label="Cursos Middle">
-              <a href="#b7"><b>7°</b><span>básico</span></a>
-              <a href="#b8"><b>8°</b><span>básico</span></a>
-            </nav>
+        </details>
+        <details class="nivel nivel-pro glass" name="nivel" data-revelar data-tilt style="--retraso:.1s;--nc:var(--azul-2)">
+          <summary>
+            <span class="nivel-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 41h34M7 41V7" opacity=".55"/><path d="M13 9Q25 55 37 9"/><circle class="rell" cx="25" cy="32" r="3"/></svg></span>
+            <span class="nivel-tit"><b>High</b><small>1° a 4° medio</small></span>
+            <span class="nivel-abrir"><span>Ver cursos</span><span class="chevron" aria-hidden="true">⌄</span></span>
+          </summary>
+          <div class="contenido">
+            <a href="#m1">1° medio</a>
+            <a href="#m2">2° medio</a>
+            <a href="#m3">3° medio</a>
+            <a href="#m4">4° medio</a>
           </div>
-        </article>
-        <article class="nivel-pro glass" data-revelar data-tilt style="--retraso:.1s;--nc:var(--azul-2)">
-          <div class="nivel-ilus" aria-hidden="true">
-            <svg viewBox="0 0 320 150">
-              <defs><linearGradient id="ni-g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--cian)"/><stop offset="1" style="stop-color:var(--b3)"/></linearGradient></defs>
-              <g class="ni-ejes"><path d="M24 130h180M40 140V14"/><path d="M200 126l6 4-6 4M36 18l4-6 4 6"/></g>
-              <g class="ni-grid"><path d="M80 14v116M120 14v116M160 14v116M40 52h164M40 92h164"/></g>
-              <path class="ni-curva" d="M52 24Q120 236 188 24" stroke="url(#ni-g2)"/>
-              <path class="ni-curva2" d="M40 92C60 62 80 62 100 92S140 122 160 92 190 62 204 80"/>
-              <circle cx="120" cy="130" r="6" class="ni-pto"/>
-              <g class="ni-flota d2">
-                <path d="M232 122h70L232 60z" class="ni-tri"/>
-                <path d="M232 110h12v12" class="ni-recto"/>
-                <path d="M282 122a20 20 0 0 0-4-12" class="ni-ang"/>
-                <text x="268" y="116" class="ni-txt s">θ</text>
-                <text x="232" y="44" class="ni-txt">sen θ</text>
-              </g>
-            </svg>
+        </details>
+        <details class="nivel nivel-pro glass" name="nivel" data-revelar data-tilt style="--retraso:.2s;--nc:#f9a8d4">
+          <summary>
+            <span class="nivel-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="8"/><circle class="rell" cx="24" cy="24" r="2.5"/></svg></span>
+            <span class="nivel-tit"><b>PAES</b><small>M1 y M2</small></span>
+            <span class="nivel-abrir"><span>Ver secciones</span><span class="chevron" aria-hidden="true">⌄</span></span>
+          </summary>
+          <div class="contenido">
+            <a href="#paes-ensayo">Ensayos M1 y M2</a>
+            <a href="#paes-ejes">Estudiar por eje</a>
+            <a href="#paes-temario">Temario oficial</a>
+            <a href="#paes-desafio">Desafío PAES</a>
           </div>
-          <div class="nivel-cuerpo">
-            <span class="nivel-ante">1° a 4° medio</span>
-            <h3>High</h3>
-            <p>Álgebra, funciones, trigonometría, geometría analítica, finanzas y probabilidad.</p>
-            <nav class="nivel-cursos c4" aria-label="Cursos High">
-              <a href="#m1"><b>1°</b><span>medio</span></a>
-              <a href="#m2"><b>2°</b><span>medio</span></a>
-              <a href="#m3"><b>3°</b><span>medio</span></a>
-              <a href="#m4"><b>4°</b><span>medio</span></a>
-            </nav>
-          </div>
-        </article>
-        <article class="nivel-pro glass" data-revelar data-tilt style="--retraso:.2s;--nc:#f9a8d4">
-          <div class="nivel-ilus" aria-hidden="true">
-            <svg viewBox="0 0 320 150">
-              <defs><linearGradient id="ni-g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--azul-2)"/><stop offset="1" style="stop-color:var(--cian)"/></linearGradient></defs>
-              <g class="ni-flota">
-                <rect x="34" y="16" width="132" height="124" rx="14" class="ni-hoja"/>
-                <path d="M54 38h70M54 50h46" class="ni-lin"/>
-                <g class="ni-burb">
-                  <circle cx="62" cy="74" r="7"/><circle cx="86" cy="74" r="7" class="on"/><circle cx="110" cy="74" r="7"/><circle cx="134" cy="74" r="7"/>
-                  <circle cx="62" cy="96" r="7"/><circle cx="86" cy="96" r="7"/><circle cx="110" cy="96" r="7"/><circle cx="134" cy="96" r="7" class="on"/>
-                  <circle cx="62" cy="118" r="7" class="on"/><circle cx="86" cy="118" r="7"/><circle cx="110" cy="118" r="7"/><circle cx="134" cy="118" r="7"/>
-                </g>
-              </g>
-              <g class="ni-flota d2">
-                <circle cx="238" cy="80" r="42" class="ni-reloj"/>
-                <path d="M238 80V54M238 80l18 12" class="ni-aguja"/>
-                <path d="M230 30h16M238 30v8" class="ni-aguja"/>
-                <path d="M238 38a42 42 0 0 1 40 30" class="ni-arco" stroke="url(#ni-g3)"/>
-              </g>
-              <g class="ni-check"><circle cx="288" cy="124" r="18"/><path d="M279 124l6 6 12-13"/></g>
-            </svg>
-          </div>
-          <div class="nivel-cuerpo">
-            <span class="nivel-ante">M1 y M2</span>
-            <h3>PAES</h3>
-            <p>Temario oficial, estudio por eje, ensayos cronometrados y preguntas oficiales DEMRE.</p>
-            <nav class="nivel-cursos c2 txt" aria-label="Preparación PAES">
-              <a href="#paes-ensayo"><b>Ensayos</b><span>M1 y M2</span></a>
-              <a href="#paes-ejes"><b>Estudiar</b><span>por eje</span></a>
-              <a href="#paes-temario"><b>Temario</b><span>oficial</span></a>
-              <a href="#paes-desafio"><b>Desafío</b><span>PAES</span></a>
-            </nav>
-          </div>
-        </article>
+        </details>
       </div>
     </div>
   </section>
