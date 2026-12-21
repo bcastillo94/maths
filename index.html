@@ -1491,6 +1491,369 @@ dialog.cuenta-dlg::backdrop{background:rgba(1,6,20,.6);-webkit-backdrop-filter:b
 .pf-bloqueo{justify-items:center;text-align:center}
 .pf-bloqueo p{color:var(--texto-2);max-width:52ch;margin:0}
 @media(max-width:760px){.pf-cu-form{grid-template-columns:minmax(0,1fr)}.btn-cuenta .cuenta-txt{display:none}.btn-cuenta{padding:9px 11px}}
+.pf-pasos-gh{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px;color:var(--texto-2)}
+.pf-pasos-gh b{color:var(--texto)}
+.pf-ver-js{width:100%}
+.pf-js{font-size:12.5px!important}
+
+
+/* ===== Portada: niveles con ilustración ===== */
+.niveles.niveles-pro{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+@media(max-width:1180px) and (min-width:981px){.niveles.niveles-pro{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media(max-width:980px){.niveles.niveles-pro{grid-template-columns:minmax(0,1fr);max-width:560px;margin:0 auto}}
+.nivel-pro{position:relative;display:flex;flex-direction:column;padding:0;border-radius:30px;overflow:hidden;transition:transform .45s var(--curva),box-shadow .45s var(--curva),border-color .3s}
+.nivel-pro:hover{border-color:color-mix(in srgb,var(--nc) 55%,rgba(255,255,255,.3));box-shadow:0 30px 70px rgba(var(--noche-rgb),.55),0 0 0 1px color-mix(in srgb,var(--nc) 30%,transparent)}
+.nivel-ilus{position:relative;height:170px;display:grid;place-items:center;background:radial-gradient(120% 90% at 30% 0%,color-mix(in srgb,var(--nc) 30%,transparent),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0));border-bottom:1px solid rgba(255,255,255,.1)}
+.nivel-ilus::after{content:"";position:absolute;inset:auto 0 0;height:40px;background:linear-gradient(0deg,rgba(var(--noche-rgb),.18),transparent)}
+.nivel-ilus svg{width:100%;max-width:330px;height:150px;overflow:visible}
+.nivel-ilus svg *{vector-effect:non-scaling-stroke}
+.ni-base{fill:rgba(255,255,255,.08);stroke:rgba(255,255,255,.35);stroke-width:1.5}
+.ni-txt{fill:#fff;font:700 15px var(--fuente,inherit);opacity:.92}
+.ni-txt.s{font-size:11px;opacity:.75}
+.ni-cara{fill:rgba(255,255,255,.12);stroke:rgba(255,255,255,.4);stroke-width:1.5}
+.ni-cara2{fill:color-mix(in srgb,var(--azul-2) 45%,transparent);stroke:rgba(255,255,255,.4);stroke-width:1.5}
+.ni-cara3{fill:color-mix(in srgb,var(--cian) 30%,transparent);stroke:rgba(255,255,255,.4);stroke-width:1.5}
+.ni-linea path{stroke:rgba(255,255,255,.6);stroke-width:2;fill:none;stroke-linecap:round}
+.ni-pto{fill:var(--cian);stroke:#fff;stroke-width:2}
+.ni-ejes path{stroke:rgba(255,255,255,.55);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ni-grid path{stroke:rgba(255,255,255,.1);stroke-width:1;fill:none}
+.ni-curva{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:ni-trazo 2.2s .3s var(--curva) forwards}
+.ni-curva2{fill:none;stroke:#f9a8d4;stroke-width:2.5;stroke-linecap:round;opacity:.8;stroke-dasharray:300;stroke-dashoffset:300;animation:ni-trazo 2.4s .6s var(--curva) forwards}
+.ni-tri{fill:rgba(255,255,255,.08);stroke:var(--cian);stroke-width:2;stroke-linejoin:round}
+.ni-recto,.ni-ang{fill:none;stroke:#fff;stroke-width:1.6;opacity:.8}
+.ni-hoja{fill:rgba(255,255,255,.1);stroke:rgba(255,255,255,.4);stroke-width:1.5}
+.ni-lin{stroke:rgba(255,255,255,.5);stroke-width:3;stroke-linecap:round}
+.ni-burb circle{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1.6}
+.ni-burb circle.on{fill:var(--cian);stroke:var(--cian)}
+.ni-reloj{fill:rgba(255,255,255,.08);stroke:rgba(255,255,255,.4);stroke-width:1.5}
+.ni-aguja{stroke:#fff;stroke-width:3;stroke-linecap:round;fill:none}
+.ni-arco{fill:none;stroke-width:5;stroke-linecap:round}
+.ni-check circle{fill:#34d399;stroke:rgba(255,255,255,.7);stroke-width:2}
+.ni-check path{fill:none;stroke:#022c22;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+@keyframes ni-trazo{to{stroke-dashoffset:0}}
+@keyframes ni-flota{50%{transform:translateY(-6px)}}
+.ni-flota{animation:ni-flota 6s ease-in-out infinite}
+.ni-flota.d2{animation-delay:-3s}
+@media(prefers-reduced-motion:reduce){.ni-flota{animation:none}.ni-curva,.ni-curva2{animation:none;stroke-dashoffset:0}}
+.nivel-cuerpo{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px}
+.nivel-ante{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--nc)}
+.nivel-pro h3{margin:4px 0 6px;font-size:34px;letter-spacing:-.03em;color:#fff}
+.nivel-pro p{margin:0 0 18px;color:var(--texto-2);font-size:15px;line-height:1.55}
+.nivel-cursos{margin-top:auto;display:grid;gap:10px}
+.nivel-cursos.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nivel-cursos.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nivel-cursos a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:10px 6px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff;text-align:center;transition:transform .3s var(--curva),background .3s,border-color .3s,box-shadow .3s}
+.nivel-cursos a b{font-size:22px;line-height:1;letter-spacing:-.02em}
+.nivel-cursos a span{font-size:12px;color:var(--texto-2)}
+.nivel-cursos.txt a{align-items:flex-start;gap:3px;min-height:58px;padding:10px 14px;text-align:left}
+.nivel-cursos.txt a b{font-size:15.5px}
+.nivel-cursos.txt a span{font-size:12.5px}
+.nivel-cursos a:hover,.nivel-cursos a:focus-visible{transform:translateY(-3px);background:color-mix(in srgb,var(--nc) 22%,rgba(255,255,255,.06));border-color:color-mix(in srgb,var(--nc) 60%,transparent);box-shadow:0 10px 26px rgba(var(--noche-rgb),.4)}
+@media(max-width:420px){.nivel-cursos.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.nivel-pro h3{font-size:30px}}
+
+/* ===== PAES: pestañas superiores ===== */
+#v-paes .paes-layout{display:block}
+#v-paes .paes-tabs{display:flex;gap:6px;padding:6px;margin:0 0 22px;border-radius:22px;overflow-x:auto;scrollbar-width:none;position:sticky;top:84px;z-index:6;background:rgba(var(--noche-rgb),.55);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 40px rgba(var(--noche-rgb),.35)}
+#v-paes .paes-tabs::-webkit-scrollbar{display:none}
+#v-paes .paes-tabs a{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:16px;color:var(--texto-2);font-size:14.5px;font-weight:700;white-space:nowrap;transition:background .3s var(--curva),color .3s,box-shadow .3s}
+#v-paes .paes-tabs a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#v-paes .paes-tabs a:hover{color:#fff;background:rgba(255,255,255,.08)}
+#v-paes .paes-tabs a.on{color:#fff;background:linear-gradient(135deg,rgba(var(--primario2-rgb),.75),rgba(var(--primario-rgb),.55));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 22px rgba(var(--primario-rgb),.35)}
+#v-paes.examinando .paes-tabs{position:static}
+@media(max-width:920px){#v-paes .paes-tabs{position:static;border-radius:18px;margin-bottom:16px}#v-paes .paes-tabs a{flex:0 0 auto;padding:10px 13px;font-size:13.5px}}
+#v-paes .lesson{animation:aparecer .45s var(--curva) backwards}
+
+/* ===== Ruta PAES ===== */
+.ruta-pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 4px}
+@media(max-width:980px){.ruta-pasos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ruta-pasos{grid-template-columns:minmax(0,1fr)}}
+.ruta-pasos a{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--texto);transition:transform .3s var(--curva),border-color .3s,background .3s}
+.ruta-pasos a:hover{transform:translateY(-3px);border-color:rgba(var(--acento-rgb),.6);background:rgba(var(--acento-rgb),.08)}
+.ruta-pasos i{font-style:normal;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#02213a;background:linear-gradient(135deg,var(--cian),var(--azul-2))}
+.ruta-pasos b{font-size:16px;color:#fff}
+.ruta-pasos span{font-size:13.5px;color:var(--texto-2);line-height:1.5}
+.ruta-pasos em{margin-top:auto;font-style:normal;font-size:13px;font-weight:700;color:var(--cian)}
+.ruta-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+/* ===== Temario ===== */
+#paes-temario .tem-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+#paes-temario .tabs-v{margin:0}
+#paes-temario .tem-pdf{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:14px;font-weight:700;font-size:14px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+#paes-temario .tem-pdf:hover{background:rgba(255,255,255,.14)}
+#paes-temario .tem-datos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+@media(max-width:720px){#paes-temario .tem-datos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#paes-temario .tem-datos div{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+#paes-temario .tem-datos b{display:block;font-size:22px;color:#fff;line-height:1.1}
+#paes-temario .tem-datos span{font-size:12.5px;color:var(--texto-2)}
+#paes-temario .tem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:820px){#paes-temario .tem-grid{grid-template-columns:minmax(0,1fr)}}
+#paes-temario .tem{position:relative;padding:18px 18px 16px;border-radius:20px;background:linear-gradient(160deg,color-mix(in srgb,var(--ec) 13%,transparent),rgba(255,255,255,.03) 60%);border:1px solid color-mix(in srgb,var(--ec) 35%,rgba(255,255,255,.1));display:flex;flex-direction:column}
+#paes-temario .tem h3{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:19px;color:#fff}
+#paes-temario .tem>p{margin:0 0 12px;font-size:14px;color:var(--texto-2)}
+#paes-temario .tem-links{display:grid;gap:6px}
+#paes-temario .tem-links a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:14px;color:var(--texto);transition:background .25s,border-color .25s,transform .25s var(--curva)}
+#paes-temario .tem-links a::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--ec)}
+#paes-temario .tem-links a:hover{background:color-mix(in srgb,var(--ec) 14%,transparent);border-color:color-mix(in srgb,var(--ec) 50%,transparent);transform:translateX(3px)}
+#paes-temario .tem-dom{margin-left:auto;flex:none;width:44px;height:6px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+#paes-temario .tem-dom::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--d) * 1%);border-radius:inherit;background:var(--ec)}
+#paes-temario .tem-ir{margin-top:12px;align-self:flex-start;padding:8px 14px;border-radius:12px;font-size:13.5px;font-weight:700;color:var(--ec);background:color-mix(in srgb,var(--ec) 12%,transparent);border:1px solid color-mix(in srgb,var(--ec) 45%,transparent);cursor:pointer}
+#paes-temario .tem-ir:hover{background:color-mix(in srgb,var(--ec) 22%,transparent)}
+
+/* ===== íconos de eje ===== */
+.eje-ic{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:var(--ec);background:color-mix(in srgb,var(--ec) 16%,transparent);border:1px solid color-mix(in srgb,var(--ec) 45%,transparent)}
+.eje-ic svg,.res-eje-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eje-ic.grande{width:58px;height:58px;border-radius:18px}
+.eje-ic.grande svg{width:30px;height:30px}
+
+/* ===== Estudiar por eje ===== */
+.eje-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 18px}
+@media(max-width:980px){.eje-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.eje-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px;border-radius:20px;text-align:left;color:var(--texto);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);cursor:pointer;transition:transform .3s var(--curva),border-color .3s,background .3s,box-shadow .3s;min-width:0}
+.eje-tile:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ec) 55%,transparent)}
+.eje-tile.on{background:linear-gradient(160deg,color-mix(in srgb,var(--ec) 24%,transparent),rgba(255,255,255,.04));border-color:var(--ec);box-shadow:0 12px 30px rgba(var(--noche-rgb),.35),inset 0 1px 0 rgba(255,255,255,.2)}
+.eje-tile b{font-size:16px;color:#fff;line-height:1.25}
+.eje-tile small{font-size:12.5px;color:var(--texto-2)}
+.eje-tile em{font-style:normal;font-size:12px;color:var(--texto-2)}
+.eje-dom{display:block;width:100%;height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:4px}
+.eje-dom i{display:block;height:100%;border-radius:inherit;background:var(--ec);transition:width .6s var(--curva)}
+#eje-det{padding:20px;border-radius:24px;background:linear-gradient(160deg,color-mix(in srgb,var(--ec) 10%,transparent),rgba(255,255,255,.03) 50%);border:1px solid color-mix(in srgb,var(--ec) 30%,rgba(255,255,255,.1));animation:aparecer .4s var(--curva) backwards}
+.eje-cab{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.eje-cab>div:nth-child(2){flex:1 1 280px;min-width:0}
+.eje-ante{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ec)}
+.eje-cab h3{margin:2px 0 4px;font-size:26px;color:#fff}
+.eje-cab p{margin:0;color:var(--texto-2);font-size:14.5px}
+.eje-acc{display:flex;flex-wrap:wrap;gap:8px}
+.eje-kpi{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.eje-kpi li{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.eje-kpi b{display:block;font-size:24px;color:#fff;line-height:1.1}
+.eje-kpi span{font-size:12.5px;color:var(--texto-2)}
+.eje-cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+@media(max-width:900px){.eje-cols{grid-template-columns:minmax(0,1fr)}}
+.eje-cols h4{margin:0;font-size:17px;color:#fff}
+.eje-nota{margin:2px 0 10px;font-size:13px;color:var(--texto-2)}
+.eje-grupo{display:grid;gap:6px;margin-bottom:14px}
+.eje-grupo>span{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-2);margin:4px 0 2px}
+.eje-lec{display:grid;grid-template-columns:auto minmax(0,1fr) 52px auto;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--texto);transition:background .25s,border-color .25s,transform .25s var(--curva)}
+.eje-lec:hover{background:color-mix(in srgb,var(--ec) 12%,transparent);border-color:color-mix(in srgb,var(--ec) 45%,transparent);transform:translateX(3px)}
+.eje-cur{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:8px;color:var(--ec);background:color-mix(in srgb,var(--ec) 14%,transparent);white-space:nowrap}
+.eje-lt{font-size:14px;line-height:1.35;min-width:0}
+.eje-ld{height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.eje-ld i{display:block;height:100%;background:var(--ec);border-radius:inherit}
+.eje-ir{color:var(--ec);font-weight:800}
+.eje-temas{display:flex;flex-wrap:wrap;gap:8px}
+.eje-temas button,.res2-temas button{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:14px;font-size:13.5px;text-align:left;color:var(--texto);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);cursor:pointer;transition:background .25s,border-color .25s,transform .25s var(--curva)}
+.eje-temas button:hover,.res2-temas button:hover{transform:translateY(-2px);border-color:var(--ec,var(--cian));background:color-mix(in srgb,var(--ec,var(--cian)) 14%,transparent)}
+.eje-temas em,.res2-temas em{font-style:normal;font-size:11.5px;font-weight:800;padding:2px 7px;border-radius:8px;background:rgba(255,255,255,.1);color:var(--texto-2)}
+
+/* ===== Ensayos: formatos oficiales ===== */
+.ens-formatos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 6px}
+@media(max-width:860px){.ens-formatos{grid-template-columns:minmax(0,1fr)}}
+.ens-f{padding:20px;border-radius:24px;background:radial-gradient(120% 120% at 0% 0%,color-mix(in srgb,var(--fc) 22%,transparent),transparent 60%),rgba(255,255,255,.04);border:1px solid color-mix(in srgb,var(--fc) 40%,rgba(255,255,255,.1));display:flex;flex-direction:column;gap:14px;transition:transform .35s var(--curva),box-shadow .35s}
+.ens-f:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(var(--noche-rgb),.45)}
+.ens-f-cab{display:flex;align-items:center;gap:14px}
+.ens-f-sigla{flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font:800 22px var(--juego,inherit);color:#02213a;background:linear-gradient(135deg,#fff,var(--fc));box-shadow:0 10px 24px rgba(var(--noche-rgb),.35)}
+.ens-f h3{margin:0;font-size:20px;color:#fff}
+.ens-f-cab p{margin:2px 0 0;font-size:13.5px;color:var(--texto-2)}
+.ens-f-datos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ens-f-datos li{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.ens-f-datos b{display:block;font-size:20px;color:#fff;line-height:1.1}
+.ens-f-datos span{font-size:12px;color:var(--texto-2)}
+.ens-f-acc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.ens-f-acc{grid-template-columns:minmax(0,1fr)}}
+.ens-f-acc button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;padding:8px 10px;border-radius:14px;font-size:14px;line-height:1.2;text-align:center}
+.ens-f-acc small{font-size:11.5px;font-weight:600;opacity:.75}
+.ens-sub{margin:30px 0 12px}
+.ens-sub h3{margin:0;font-size:22px;color:#fff}
+.ens-sub p{margin:3px 0 0;font-size:14px;color:var(--texto-2)}
+
+/* ===== Ensayos: arma tu ensayo ===== */
+.ens-armar{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media(max-width:980px){.ens-armar{grid-template-columns:minmax(0,1fr)}}
+.ens-pasos{display:grid;gap:12px}
+.ens-paso{margin:0;padding:16px;border-radius:20px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.04);min-width:0}
+.ens-paso legend{display:flex;align-items:center;gap:9px;padding:0 6px;font-size:14px;font-weight:800;color:#fff}
+.ens-paso legend i{font-style:normal;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;color:#02213a;background:linear-gradient(135deg,var(--cian),var(--azul-2))}
+.ens-paso legend small{font-weight:600;color:var(--texto-2)}
+.ens-paso input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.ens-paso label{cursor:pointer;min-width:0}
+.ens-paso label>span{transition:background .25s,border-color .25s,box-shadow .25s,transform .25s var(--curva)}
+.ens-paso label:hover>span{border-color:rgba(255,255,255,.35)}
+.ens-paso label:has(input:focus-visible)>span{outline:2px solid var(--cian);outline-offset:2px}
+.ens-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+.ens-seg label>span{display:flex;flex-direction:column;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+.ens-seg b{font-size:16px;color:#fff}
+.ens-seg small{font-size:12.5px;color:var(--texto-2)}
+.ens-ext{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:4px}
+@media(max-width:700px){.ens-ext{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.ens-ext{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ens-ext label>span{display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 6px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);height:100%}
+.ens-ext b{font-size:24px;color:#fff;line-height:1}
+.ens-ext small{font-size:11.5px;color:var(--texto-2)}
+.ens-ext em{margin-top:6px;font-style:normal;font-size:11.5px;font-weight:700;color:var(--cian-claro,var(--cian))}
+.ens-ejes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+@media(max-width:520px){.ens-ejes{grid-template-columns:minmax(0,1fr)}}
+.ens-ejes label>span{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);position:relative}
+.ens-ejes .eje-ic{grid-row:span 2}
+.ens-ejes b{font-size:14.5px;color:#fff;line-height:1.25}
+.ens-ejes small{grid-column:2;font-size:12px;color:var(--texto-2)}
+.ens-ejes label>span::after{content:"";grid-column:3;grid-row:1/span 2;width:20px;height:20px;border-radius:7px;border:1.5px solid rgba(255,255,255,.35);background:transparent center/14px no-repeat}
+.ens-ejes label:has(input:checked)>span{background:color-mix(in srgb,var(--ec) 15%,transparent);border-color:color-mix(in srgb,var(--ec) 65%,transparent)}
+.ens-ejes label:has(input:checked)>span::after{background-color:var(--ec);border-color:var(--ec);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23021a2e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ens-seg label:has(input:checked)>span,.ens-ext label:has(input:checked)>span{background:linear-gradient(135deg,rgba(var(--primario2-rgb),.55),rgba(var(--primario-rgb),.35));border-color:rgba(var(--acento-rgb),.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 20px rgba(var(--primario-rgb),.25)}
+.ens-fu{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ens-fu label>span{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font-size:13.5px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+.ens-fu label>span::before{content:"";width:16px;height:16px;border-radius:5px;border:1.5px solid rgba(255,255,255,.4);flex:none}
+.ens-fu label:has(input:checked)>span{background:rgba(var(--primario2-rgb),.3);border-color:rgba(var(--acento-rgb),.6);color:#fff}
+.ens-fu label:has(input:checked)>span::before{background:var(--cian) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23021a2e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--cian)}
+.ens-tema{display:grid!important;gap:6px;margin-top:12px}
+.ens-tema>span{font-size:12.5px;font-weight:700;color:var(--texto-2)}
+.ens-tema select{width:100%;padding:11px 12px;border-radius:12px;background:rgba(var(--noche-rgb),.5);color:var(--texto);border:1px solid rgba(255,255,255,.18);font-size:14px}
+.ens-resumen{position:sticky;top:160px;padding:20px;border-radius:24px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(160deg,rgba(var(--primario2-rgb),.35),rgba(var(--primario-rgb),.18) 60%,rgba(var(--acento-rgb),.12));border:1px solid rgba(255,255,255,.22);box-shadow:0 20px 50px rgba(var(--noche-rgb),.4),inset 0 1px 0 rgba(255,255,255,.2)}
+@media(max-width:980px){.ens-resumen{position:static}}
+.ens-r-ante{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cian)}
+.ens-r-niv{font-size:18px;color:#fff;line-height:1.3}
+.ens-r-n{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ens-r-n>div{padding:10px 12px;border-radius:14px;background:rgba(var(--noche-rgb),.3);border:1px solid rgba(255,255,255,.12)}
+.ens-r-n b{display:block;font-size:26px;color:#fff;line-height:1.05}
+.ens-r-n span{font-size:12px;color:var(--texto-2)}
+.ens-dist{display:grid;gap:7px;margin:4px 0}
+.ens-dist-f{display:grid;grid-template-columns:minmax(0,1fr) 70px 22px;align-items:center;gap:8px;font-size:12.5px}
+.ens-dist-f span{color:var(--texto);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ens-dist-f i{height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.ens-dist-f i b{display:block;height:100%;background:var(--ec);border-radius:inherit;transition:width .45s var(--curva)}
+.ens-dist-f em{font-style:normal;font-weight:800;color:#fff;text-align:right}
+.ens-r-disp{margin:0;font-size:12.5px;color:var(--texto-2)}
+.ens-r-disp b{color:#fff}
+.ens-resumen .btn-main{width:100%;justify-content:center;padding:14px 18px;font-size:16px}
+.ens-resumen .btn-main[disabled]{opacity:.45;cursor:not-allowed}
+.ens-r-tip{margin:0;font-size:12px;color:var(--texto-2);line-height:1.5}
+.ens-hist ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ens-hist li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.ens-h-pct{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;background:radial-gradient(closest-side,rgba(var(--noche-rgb),.92) 78%,transparent 80% 100%),conic-gradient(var(--cian) calc(var(--p) * 1%),rgba(255,255,255,.12) 0)}
+.ens-h-t{display:grid;min-width:0}
+.ens-h-t b{color:#fff;font-size:14.5px}
+.ens-h-t small{color:var(--texto-2);font-size:12.5px}
+.ens-hist-mas{display:inline-block;margin-top:10px;font-weight:700;color:var(--cian);font-size:14px}
+.ens-hist-vacio{margin:0;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.2);color:var(--texto-2);font-size:14px}
+
+/* ===== Ensayo en curso ===== */
+.ex2-barra{position:sticky;top:84px;z-index:7;display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,240px) auto auto;align-items:center;gap:14px;padding:12px 14px 12px 18px;margin-bottom:16px;border-radius:20px;background:rgba(var(--noche-rgb),.92);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:0 16px 40px rgba(var(--noche-rgb),.45)}
+.ex2-tit{display:grid;min-width:0}
+.ex2-tit b{color:#fff;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex2-tit span{font-size:12.5px;color:var(--texto-2)}
+.ex2-prog{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.ex2-prog i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--cian),var(--azul-2));transition:width .4s var(--curva)}
+.ex2-reloj{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.ex2-reloj svg{width:18px;height:18px;fill:none;stroke:var(--cian);stroke-width:2;stroke-linecap:round}
+.ex2-reloj .reloj{font:700 18px var(--juego,inherit);color:#fff;font-variant-numeric:tabular-nums;min-width:52px}
+.ex2-reloj.poco{border-color:var(--err);background:rgba(251,113,133,.14)}
+.ex2-reloj.poco .reloj,.ex2-reloj.poco svg{color:var(--err);stroke:var(--err)}
+.ex2-entregar{padding:10px 18px}
+.ex2.revision .ex2-prog,.ex2.revision .ex2-reloj,.ex2.revision .ex2-entregar,.ex2.revision .ex2-atajos{display:none}
+.ex2.revision .ex2-barra{grid-template-columns:minmax(0,1fr)}
+@media(max-width:700px){.ex2-barra{grid-template-columns:minmax(0,1fr) auto auto;top:76px;gap:8px;padding:10px 10px 10px 14px}.ex2-prog{grid-column:1/-1;grid-row:2}.ex2-entregar{padding:9px 12px;font-size:13.5px}}
+.ex2-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start;scroll-margin-top:170px}
+@media(max-width:980px){.ex2-cuerpo{grid-template-columns:minmax(0,1fr)}}
+.ex2-main{min-width:0}
+#ex-q .ex-pq{padding:22px;border-radius:22px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.15);margin:0}
+#ex-q.entra .ex-pq{animation:ex-entra .35s var(--curva) both}
+@keyframes ex-entra{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){#ex-q.entra .ex-pq{animation:none}}
+.ex-num{font-size:13px;color:var(--texto-2);margin-bottom:8px}
+.ex-num b{color:#fff;font-size:15px}
+#ex-q .pq-meta span.ej{color:var(--ec);background:color-mix(in srgb,var(--ec) 14%,transparent)}
+#ex-q .pq-meta span.ofi{color:#fde68a;background:rgba(251,191,36,.12)}
+#ex-q .pq-q{font-size:16.5px;line-height:1.65;margin:6px 0 16px}
+#ex-q .pq-ops{grid-template-columns:minmax(0,1fr);gap:10px}
+#ex-q .pq-ops button{padding:13px 16px;border-radius:14px;font-size:15.5px;gap:14px}
+#ex-q .pq-ops button span{width:30px;height:30px;font-size:13.5px;font-weight:800}
+#ex-q .pq-ops button.sel{border-color:var(--cian);background:rgba(var(--acento-rgb),.16);box-shadow:0 0 0 1px var(--cian) inset}
+#ex-q .pq-ops button.sel span{background:var(--cian);border-color:var(--cian);color:#02213a}
+#ex-q .pq-sol{margin-top:14px}
+.ex-vacio{padding:30px;text-align:center;color:var(--texto-2);border-radius:20px;border:1px dashed rgba(255,255,255,.2)}
+.ex2-nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin-top:14px}
+.ex2-nav .btn-vidrio,.ex2-nav .btn-main{padding:12px 18px;justify-content:center}
+.ex2-nav button[disabled]{opacity:.4;cursor:not-allowed}
+.ex2-marca{justify-self:center;padding:10px 14px;border-radius:12px;font-size:14px;font-weight:700;color:var(--texto-2);background:transparent;border:1px dashed rgba(255,255,255,.25);cursor:pointer;transition:all .25s}
+.ex2-marca:hover{color:#fff;border-color:rgba(255,255,255,.5)}
+.ex2-marca.on{color:#fde68a;border-style:solid;border-color:#fbbf24;background:rgba(251,191,36,.12)}
+@media(max-width:520px){.ex2-nav{grid-template-columns:1fr 1fr}.ex2-marca{grid-column:1/-1;grid-row:1;justify-self:stretch}}
+.ex2-atajos{margin:10px 0 0;font-size:12.5px;color:var(--texto-2);text-align:center}
+.ex2-atajos kbd{display:inline-block;min-width:20px;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font:700 11.5px inherit;color:#fff;text-align:center}
+@media(hover:none){.ex2-atajos{display:none}}
+.ex-conf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:16px 18px;border-radius:18px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.45);animation:ex-entra .3s var(--curva) both}
+.ex-conf b{color:#fff}
+.ex-conf p{margin:4px 0 0;font-size:14px;color:var(--texto-2)}
+.ex-conf-acc{display:flex;flex-wrap:wrap;gap:8px}
+.ex2-mapa{position:sticky;top:170px;padding:16px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+@media(max-width:980px){.ex2-mapa{position:static}}
+.ex2-mapa-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ex2-mapa-cab b{color:#fff;font-size:14.5px}
+.ex2-filtros{display:flex;gap:4px;padding:4px;margin-bottom:10px;border-radius:12px;background:rgba(var(--noche-rgb),.35)}
+.ex2-filtros button{flex:1;padding:7px 4px;border-radius:9px;border:0;background:transparent;color:var(--texto-2);font-size:12.5px;font-weight:700;cursor:pointer}
+.ex2-filtros button.on{background:rgba(255,255,255,.14);color:#fff}
+.ex2-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;max-height:340px;overflow-y:auto;scrollbar-width:thin;padding:2px}
+@media(max-width:980px){.ex2-grid{grid-template-columns:repeat(auto-fill,minmax(40px,1fr));max-height:none}}
+.ex2-grid button{position:relative;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--texto-2);font-weight:700;font-size:13px;cursor:pointer;transition:transform .2s var(--curva),background .2s,border-color .2s}
+.ex2-grid button:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.4)}
+.ex2-grid button.resp{background:rgba(var(--acento-rgb),.22);border-color:rgba(var(--acento-rgb),.55);color:#fff}
+.ex2-grid button.ok{background:rgba(52,211,153,.22);border-color:var(--ok);color:#fff}
+.ex2-grid button.mal{background:rgba(251,113,133,.2);border-color:var(--err);color:#fff}
+.ex2-grid button.vacia{border-style:dashed}
+.ex2-grid button.mk::after{content:"";position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:#fbbf24;border:2px solid rgba(var(--noche-rgb),1)}
+.ex2-grid button.act{box-shadow:0 0 0 2px #fff;color:#fff}
+.ex2-ley{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;color:var(--texto-2)}
+.ex2-ley li{display:flex;align-items:center;gap:6px}
+.ex2-ley i{width:12px;height:12px;border-radius:4px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.05)}
+.ex2-ley i.resp{background:rgba(var(--acento-rgb),.5);border-color:var(--cian)}
+.ex2-ley i.mk{background:#fbbf24;border-color:#fbbf24;border-radius:50%}
+.ex2-ley i.ok{background:var(--ok);border-color:var(--ok)}
+.ex2-ley i.mal{background:var(--err);border-color:var(--err)}
+.ex2-ley .rev{display:none}
+.ex2.revision .ex2-ley li{display:none}
+.ex2.revision .ex2-ley li.rev,.ex2.revision .ex2-ley li:nth-child(2){display:flex}
+.ex2-salir{width:100%;margin-top:14px;padding:10px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,.16);color:var(--texto-2);font-size:13px;font-weight:700;cursor:pointer}
+.ex2-salir:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+
+/* ===== Resultados ===== */
+#ex-res{margin-bottom:18px;animation:ex-entra .45s var(--curva) both}
+.res2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:22px;border-radius:24px;background:linear-gradient(135deg,rgba(var(--primario2-rgb),.5),rgba(var(--primario-rgb),.3) 60%,rgba(var(--acento-rgb),.25));border:1px solid rgba(255,255,255,.28);box-shadow:0 22px 60px rgba(var(--noche-rgb),.45)}
+.res2-anillo{position:relative;width:120px;height:120px}
+.res2-anillo svg{width:100%;height:100%;transform:rotate(-90deg)}
+.res2-anillo circle{fill:none;stroke-width:10}
+.res2-anillo .f{stroke:rgba(255,255,255,.15)}
+.res2-anillo .v{stroke:var(--cian);stroke-linecap:round;transition:stroke-dashoffset 1s var(--curva)}
+.res2-anillo b{position:absolute;inset:0;display:grid;place-items:center;font:800 28px var(--juego,inherit);color:#fff}
+.res2-ante{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cian-claro,var(--cian))}
+.res2-txt h3{margin:2px 0 10px;font-size:28px;color:#fff}
+.res2-datos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.res2-datos li{padding:8px 10px;border-radius:12px;background:rgba(var(--noche-rgb),.3);border:1px solid rgba(255,255,255,.12)}
+.res2-datos b{display:block;color:#fff;font-size:19px;line-height:1.1}
+.res2-datos span{font-size:11.5px;color:var(--texto-2)}
+.res2-acc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:640px){.res2{grid-template-columns:minmax(0,1fr);justify-items:start}.res2-datos{grid-template-columns:repeat(2,minmax(0,1fr))}.res2-acc>*{flex:1 1 140px;justify-content:center}}
+.res2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(max-width:820px){.res2-grid{grid-template-columns:minmax(0,1fr)}}
+.res2-card{padding:18px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);min-width:0}
+.res2-card h4{margin:0 0 12px;font-size:16px;color:#fff}
+.res-eje{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin-bottom:12px}
+.res-eje-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:var(--ec);background:color-mix(in srgb,var(--ec) 16%,transparent)}
+.res-eje-t{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;margin-bottom:5px}
+.res-eje-t b{color:#fff;font-weight:700}
+.res-eje-t em{font-style:normal;color:var(--texto-2);white-space:nowrap}
+.res-eje i{display:block;height:7px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.res-eje i b{display:block;height:100%;border-radius:inherit;background:var(--ec)}
+.res-ok{color:var(--ok);font-weight:800;padding:0 8px}
+.res2-nota{margin:0 0 10px;font-size:13.5px;color:var(--texto-2)}
+.res2-temas{display:flex;flex-wrap:wrap;gap:8px}
+.res2-eje{display:inline-block;margin-top:14px;font-weight:700;color:var(--cian)}
+.res2-pie{margin:10px 2px 0;font-size:12px;color:var(--texto-2)}
+@media print{#v-paes .paes-tabs,.ex2-barra,.ex2-mapa,.ex2-nav{display:none!important}}
+
+#ex-q .pq-meta{align-items:center}
+.ex2.revision .ex2-barra{position:static}
+.res2-temas .pto{width:8px;height:8px;border-radius:50%;background:var(--ec);flex:none}
+#paes-temario .tem-links a .tem-t{flex:1;min-width:0}
 
 </style>
 <script>window.PB_CUENTAS_BASE=[{"id": "usuario1", "n": "Profe Boris (prueba)", "rol": "docente", "curso": "", "h": "6552c393303757f5aeb9770607437309331085b317026fbf7d6674118b053df8"}, {"id": "usuario2", "n": "Estudiante de prueba", "rol": "estudiante", "curso": "3° medio", "h": "20cfc3078ff2aa77d9906170cb3af00ec64e89ad50271cb5e896e0e955431c47"}];</script>
@@ -1686,42 +2049,106 @@ window.MathJax = {
         <span class="antetitulo">Contenidos</span>
         <h2>Elige tu nivel</h2>
         <p>Cada curso es un recorrido por habilidades: aprendes con contexto, practicas hasta dominar y ves tu avance.</p>
-        <a class="btn-vidrio btn-panel" href="#panel">📚 Ver mi panel de progreso</a>
       </div>
-      <div class="niveles">
-        <details class="nivel glass" name="nivel" data-revelar data-tilt>
-          <summary><span class="icono-nivel">7·8</span><span><b>Middle</b><small>7° y 8° básico</small></span><span class="chevron" aria-hidden="true">⌄</span></summary>
-          <div class="contenido">
-            <a href="#b7">7° básico</a>
-            <a href="#b8">8° básico</a>
+      <div class="niveles niveles-pro">
+        <article class="nivel-pro glass" data-revelar data-tilt style="--nc:var(--cian)">
+          <div class="nivel-ilus" aria-hidden="true">
+            <svg viewBox="0 0 320 150">
+              <defs><linearGradient id="ni-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--cian)"/><stop offset="1" style="stop-color:var(--azul-2)"/></linearGradient></defs>
+              <g class="ni-flota">
+                <circle cx="70" cy="68" r="40" class="ni-base"/>
+                <path d="M70 68V28A40 40 0 1 1 30 68Z" fill="url(#ni-g1)" opacity=".9"/>
+                <text x="70" y="128" class="ni-txt" text-anchor="middle">3/4</text>
+              </g>
+              <g class="ni-flota d2">
+                <path d="M150 104l34-18 34 18-34 18z" class="ni-cara"/>
+                <path d="M150 104V64l34-18v40z" class="ni-cara2"/>
+                <path d="M218 104V64l-34-18v40z" class="ni-cara3"/>
+                <path d="M150 64l34-18 34 18-34 18z" fill="url(#ni-g1)" opacity=".75"/>
+              </g>
+              <g class="ni-linea">
+                <path d="M236 120h72" />
+                <path d="M244 114v12M262 114v12M280 114v12M298 114v12"/>
+                <circle cx="262" cy="120" r="5" class="ni-pto"/><circle cx="298" cy="120" r="5" class="ni-pto"/>
+                <text x="244" y="104" class="ni-txt s" text-anchor="middle">−2</text><text x="262" y="104" class="ni-txt s" text-anchor="middle">−1</text><text x="280" y="104" class="ni-txt s" text-anchor="middle">0</text><text x="298" y="104" class="ni-txt s" text-anchor="middle">1</text>
+              </g>
+              <text x="262" y="52" class="ni-txt" text-anchor="middle">x + 3 = 7</text>
+            </svg>
           </div>
-        </details>
-        <details class="nivel glass" name="nivel" data-revelar data-tilt style="--retraso:.1s">
-          <summary><span class="icono-nivel">I–IV</span><span><b>High</b><small>1° a 4° medio</small></span><span class="chevron" aria-hidden="true">⌄</span></summary>
-          <div class="contenido">
-            <a href="#m1">1° medio</a>
-            <a href="#m2">2° medio</a>
-            <a href="#m3">3° medio</a>
-            <a href="#m4">4° medio</a>
+          <div class="nivel-cuerpo">
+            <span class="nivel-ante">7° y 8° básico</span>
+            <h3>Middle</h3>
+            <p>Enteros, fracciones, porcentajes, ecuaciones, geometría y datos: la base de todo lo que viene.</p>
+            <nav class="nivel-cursos c2" aria-label="Cursos Middle">
+              <a href="#b7"><b>7°</b><span>básico</span></a>
+              <a href="#b8"><b>8°</b><span>básico</span></a>
+            </nav>
           </div>
-        </details>
-        <details class="nivel glass" name="nivel" data-revelar data-tilt style="--retraso:.2s">
-          <summary><span class="icono-nivel">✓</span><span><b>PAES</b><small>Temario, estudio y práctica</small></span><span class="chevron" aria-hidden="true">⌄</span></summary>
-          <div class="contenido">
-            <a href="./tm2026.pdf" target="_blank" rel="noopener">Ver temario</a>
-            <a href="#paes-temario">Estudiar por eje</a>
-            <a href="#paes-desafio">Desafío PAES</a>
-            <a href="#paes-ensayo">Practicar ensayo</a>
+        </article>
+        <article class="nivel-pro glass" data-revelar data-tilt style="--retraso:.1s;--nc:var(--azul-2)">
+          <div class="nivel-ilus" aria-hidden="true">
+            <svg viewBox="0 0 320 150">
+              <defs><linearGradient id="ni-g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--cian)"/><stop offset="1" style="stop-color:var(--b3)"/></linearGradient></defs>
+              <g class="ni-ejes"><path d="M24 130h180M40 140V14"/><path d="M200 126l6 4-6 4M36 18l4-6 4 6"/></g>
+              <g class="ni-grid"><path d="M80 14v116M120 14v116M160 14v116M40 52h164M40 92h164"/></g>
+              <path class="ni-curva" d="M52 24Q120 236 188 24" stroke="url(#ni-g2)"/>
+              <path class="ni-curva2" d="M40 92C60 62 80 62 100 92S140 122 160 92 190 62 204 80"/>
+              <circle cx="120" cy="130" r="6" class="ni-pto"/>
+              <g class="ni-flota d2">
+                <path d="M232 122h70L232 60z" class="ni-tri"/>
+                <path d="M232 110h12v12" class="ni-recto"/>
+                <path d="M282 122a20 20 0 0 0-4-12" class="ni-ang"/>
+                <text x="268" y="116" class="ni-txt s">θ</text>
+                <text x="232" y="44" class="ni-txt">sen θ</text>
+              </g>
+            </svg>
           </div>
-        </details>
-        <details class="nivel glass" name="nivel" data-revelar data-tilt style="--retraso:.3s">
-          <summary><span class="icono-nivel">✎</span><span><b>Docentes</b><small>Herramientas del profesor</small></span><span class="chevron" aria-hidden="true">⌄</span></summary>
-          <div class="contenido">
-            <a href="#profe-promedios">Calculadora de promedios</a>
-            <a href="#profe-procesos">Registro de procesos</a>
-            <a href="#profesor">Ver todas las herramientas</a>
+          <div class="nivel-cuerpo">
+            <span class="nivel-ante">1° a 4° medio</span>
+            <h3>High</h3>
+            <p>Álgebra, funciones, trigonometría, geometría analítica, finanzas y probabilidad.</p>
+            <nav class="nivel-cursos c4" aria-label="Cursos High">
+              <a href="#m1"><b>1°</b><span>medio</span></a>
+              <a href="#m2"><b>2°</b><span>medio</span></a>
+              <a href="#m3"><b>3°</b><span>medio</span></a>
+              <a href="#m4"><b>4°</b><span>medio</span></a>
+            </nav>
           </div>
-        </details>
+        </article>
+        <article class="nivel-pro glass" data-revelar data-tilt style="--retraso:.2s;--nc:#f9a8d4">
+          <div class="nivel-ilus" aria-hidden="true">
+            <svg viewBox="0 0 320 150">
+              <defs><linearGradient id="ni-g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--azul-2)"/><stop offset="1" style="stop-color:var(--cian)"/></linearGradient></defs>
+              <g class="ni-flota">
+                <rect x="34" y="16" width="132" height="124" rx="14" class="ni-hoja"/>
+                <path d="M54 38h70M54 50h46" class="ni-lin"/>
+                <g class="ni-burb">
+                  <circle cx="62" cy="74" r="7"/><circle cx="86" cy="74" r="7" class="on"/><circle cx="110" cy="74" r="7"/><circle cx="134" cy="74" r="7"/>
+                  <circle cx="62" cy="96" r="7"/><circle cx="86" cy="96" r="7"/><circle cx="110" cy="96" r="7"/><circle cx="134" cy="96" r="7" class="on"/>
+                  <circle cx="62" cy="118" r="7" class="on"/><circle cx="86" cy="118" r="7"/><circle cx="110" cy="118" r="7"/><circle cx="134" cy="118" r="7"/>
+                </g>
+              </g>
+              <g class="ni-flota d2">
+                <circle cx="238" cy="80" r="42" class="ni-reloj"/>
+                <path d="M238 80V54M238 80l18 12" class="ni-aguja"/>
+                <path d="M230 30h16M238 30v8" class="ni-aguja"/>
+                <path d="M238 38a42 42 0 0 1 40 30" class="ni-arco" stroke="url(#ni-g3)"/>
+              </g>
+              <g class="ni-check"><circle cx="288" cy="124" r="18"/><path d="M279 124l6 6 12-13"/></g>
+            </svg>
+          </div>
+          <div class="nivel-cuerpo">
+            <span class="nivel-ante">M1 y M2</span>
+            <h3>PAES</h3>
+            <p>Temario oficial, estudio por eje, ensayos cronometrados y preguntas oficiales DEMRE.</p>
+            <nav class="nivel-cursos c2 txt" aria-label="Preparación PAES">
+              <a href="#paes-ensayo"><b>Ensayos</b><span>M1 y M2</span></a>
+              <a href="#paes-ejes"><b>Estudiar</b><span>por eje</span></a>
+              <a href="#paes-temario"><b>Temario</b><span>oficial</span></a>
+              <a href="#paes-desafio"><b>Desafío</b><span>PAES</span></a>
+            </nav>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -1815,7 +2242,7 @@ window.MathJax = {
 <div class="wrap vista-cab"><div class="migas-v glass"><a href="#inicio">Inicio</a><span>/</span><a href="#profesor">Para docentes</a><span>/</span><b>Herramientas del profesor</b></div><span class="antetitulo">Para docentes</span><h1>Herramientas del profesor</h1><p>Utilidades para el trabajo en el aula. Los datos que ingresas quedan solo en tu navegador: no se envían a ningún lugar.</p></div>
 <div class="wrap" id="profe-app"></div>
 </div>
-<div class="vista" id="v-paes" data-vista="paes" hidden><div class="wrap vista-cab"><div class="migas-v glass"><a href="#inicio">Inicio</a><span>/</span><a href="#niveles">Niveles</a><span>/</span><b>PAES</b></div><span class="antetitulo">Temario, estudio y práctica</span><h1>Preparación PAES M1 y M2</h1><p>Estudia el temario con las clases de cada curso, enfrenta preguntas oficiales exigentes y entrena con ensayos cronometrados que te dicen qué eje reforzar.</p><nav class="cursos-rapidos" aria-label="Cambiar de curso"><a href="#b7">7° básico</a><a href="#b8">8° básico</a><a href="#m1">1° medio</a><a href="#m2">2° medio</a><a href="#m3">3° medio</a><a href="#m4">4° medio</a><a href="#paes-ruta" class="on" aria-current="page">PAES</a></nav></div><div class="wrap layout-v"><aside class="side glass" aria-label="Secciones PAES"><details class="u-grupo" open><summary class="u-summary"><span class="u-izq"><span class="u-num">★</span><span>Preparación PAES</span></span><span class="u-flecha">▼</span></summary><div class="u-lista"><a class="sl" href="#paes-ruta"><i></i><span>Tu ruta PAES</span></a><a class="sl" href="#paes-temario"><i></i><span>Temario por eje</span></a><a class="sl" href="#paes-desafio"><i></i><span>Desafío PAES</span></a><a class="sl" href="#paes-ensayo"><i></i><span>Generador de ensayos</span></a><a class="sl" href="#paes-formulario"><i></i><span>Formulario esencial</span></a><a class="sl" href="#paes-consejos"><i></i><span>Estrategias para el día de la prueba</span></a></div></details></aside><div class="contenido-v" id="paes-contenido">
+<div class="vista" id="v-paes" data-vista="paes" hidden><div class="wrap vista-cab"><div class="migas-v glass"><a href="#inicio">Inicio</a><span>/</span><a href="#niveles">Niveles</a><span>/</span><b>PAES</b></div><span class="antetitulo">Temario, estudio y práctica</span><h1>Preparación PAES M1 y M2</h1><p>Estudia el temario con las clases de cada curso, enfrenta preguntas oficiales exigentes y entrena con ensayos cronometrados que te dicen qué eje reforzar.</p><nav class="cursos-rapidos" aria-label="Cambiar de curso"><a href="#b7">7° básico</a><a href="#b8">8° básico</a><a href="#m1">1° medio</a><a href="#m2">2° medio</a><a href="#m3">3° medio</a><a href="#m4">4° medio</a><a href="#paes-ruta" class="on" aria-current="page">PAES</a></nav></div><div class="wrap paes-layout"><nav class="paes-tabs" aria-label="Secciones PAES"><a href="#paes-ruta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Inicio</span></a><a href="#paes-temario"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Temario</span></a><a href="#paes-ejes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>Estudiar por eje</span></a><a href="#paes-ensayo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Ensayos</span></a><a href="#paes-desafio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>Desafío</span></a><a href="#paes-formulario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4H6l6 8-6 8h12"/></svg><span>Formulario</span></a><a href="#paes-consejos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>Estrategias</span></a></nav><div class="contenido-v" id="paes-contenido">
 <article class="lesson glass" id="paes-ruta" hidden><div class="meta-bar"><span>PAES M1 · M2</span><span>Inicio</span></div><h2 class="lesson-h">Tu ruta PAES</h2>
 <div class="kpis">
   <div class="kpi"><b>65</b><span>preguntas en M1 (60 cuentan) · 2 h 20 min</span></div>
@@ -1824,18 +2251,18 @@ window.MathJax = {
   <div class="kpi"><b id="n-banco">2.186</b><span>preguntas para practicar (<b id="n-ofi">181</b> oficiales DEMRE)</span></div>
 </div>
 <p>La <b>M1</b> es obligatoria y evalúa los contenidos de 7° básico a 2° medio. La <b>M2</b> es electiva (carreras científicas, ingeniería, economía, salud) y suma contenidos de 3° y 4° medio. Ambas evalúan cuatro habilidades: resolver problemas, modelar, representar y argumentar.</p>
-<h3 style="font-size:19px;margin:22px 0 10px">Cómo usar esta página</h3>
-<ol class="pasos-ruta">
-  <li><b>Estudia por eje.</b> En «Temario» cada contenido tiene un enlace a su clase con definiciones, ejemplos resueltos y ejercicios.</li>
-  <li><b>Mide tu nivel.</b> Haz un miniensayo de 10 preguntas para descubrir tu eje más débil.</li>
-  <li><b>Practica lo que falla.</b> Genera ensayos solo con ese eje y revisa cada resolución.</li>
-  <li><b>Sube la exigencia.</b> Resuelve el «Desafío PAES» y ensayos solo con preguntas oficiales.</li>
-  <li><b>Simula la prueba.</b> Antes de diciembre, haz un ensayo largo con el tiempo real.</li>
-</ol>
-<div class="cta-paes" style="margin-top:22px"><span><b>Empieza ahora:</b> miniensayo M1 de 10 preguntas en 20 minutos.</span><a href="#paes-ensayo" onclick="PAES.rapido('M1','10-20')">Hacer miniensayo →</a></div>
+<h3 style="font-size:19px;margin:22px 0 4px">Cómo prepararte</h3>
+<div class="ruta-pasos">
+  <a href="#paes-temario"><i>1</i><b>Conoce el temario</b><span>Qué contenidos entran en la M1 y la M2, ordenados por eje y con enlace a cada clase.</span><em>Ver temario →</em></a>
+  <a href="#paes-ejes"><i>2</i><b>Estudia por eje</b><span>Sigue la ruta de clases de cada eje y practica tema por tema con preguntas tipo PAES.</span><em>Elegir un eje →</em></a>
+  <a href="#paes-ensayo"><i>3</i><b>Mide tu nivel</b><span>Un miniensayo de 10 preguntas te muestra tu logro por eje y qué reforzar.</span><em>Hacer un ensayo →</em></a>
+  <a href="#paes-desafio"><i>4</i><b>Sube la exigencia</b><span>Resuelve el Desafío PAES y, antes de diciembre, un simulacro con el tiempo real.</span><em>Ir al desafío →</em></a>
+</div>
+<div class="ruta-cta"><button type="button" class="btn-main" data-empezar="M1|10-20">Miniensayo M1 · 10 preguntas</button><button type="button" class="btn-vidrio" data-empezar="M2|10-20">Miniensayo M2 · 10 preguntas</button></div>
 <p class="aviso" style="margin-top:14px">Datos según los temarios oficiales DEMRE de la PAES Regular (Admisión 2026). Que un contenido esté en el temario no significa que siempre se pregunte.</p>
 </article>
-<article class="lesson glass" id="paes-temario" hidden><div class="meta-bar"><span>PAES M1 · M2</span><span>Contenidos M1 y M2 con enlace a cada clase</span></div><h2 class="lesson-h">Temario por eje</h2><div class="tabs-v" data-g="tem"><button type="button" class="on" data-v="M1">Competencia Matemática 1 (M1)</button><button type="button" data-v="M2">Competencia Matemática 2 (M2)</button></div><div data-panel="tem" data-v="M1"><div class="tem-grid"><div class="tem"><h3>Números</h3><p>Enteros y racionales, porcentaje, potencias y raíces enésimas.</p><div class="tem-links"><a href="#b7-L1">Números enteros ($\mathbb{Z}$)</a><a href="#b8-L2">Números racionales ($\mathbb{Q}$)</a><a href="#m1-L2">Multiplicación, división y operaciones combinadas</a><a href="#b7-L3">Porcentajes y aplicaciones</a><a href="#m1-L3">Potencias de base y exponente entero</a><a href="#m1-L4">Multiplicación y división de potencias</a><a href="#m2-L2">Raíces: descomposición y propiedades</a><a href="#m2-L5">Potencias y raíces: exponente racional</a></div></div><div class="tem"><h3>Álgebra y funciones</h3><p>Expresiones algebraicas, proporcionalidad, ecuaciones e inecuaciones, sistemas 2×2, función lineal, afín y cuadrática.</p><div class="tem-links"><a href="#m1-L6">Cuadrado y cubo de un binomio</a><a href="#m1-L7">Suma por diferencia y producto de binomios con un término común</a><a href="#b7-L5">Proporcionalidad directa e inversa</a><a href="#b8-L4">Productos algebraicos y ecuaciones</a><a href="#m1-L9">Sistemas de ecuaciones: igualación y sustitución</a><a href="#m1-L10">Sistemas de ecuaciones: método de reducción</a><a href="#b8-L5">Función lineal y función afín</a><a href="#m2-L7">Ecuación cuadrática</a><a href="#m2-L8">Función cuadrática y su gráfica</a><a href="#m2-L9">Desplazamientos de la gráfica</a></div></div><div class="tem"><h3>Geometría</h3><p>Pitágoras, perímetros y áreas, prismas y cubos, puntos, vectores y transformaciones isométricas.</p><div class="tem-links"><a href="#b8-L6">Teorema de Pitágoras</a><a href="#b7-L7">Círculo y circunferencia</a><a href="#b8-L7">Área y volumen de prismas y cilindros</a><a href="#b7-L6">Plano cartesiano y vectores</a><a href="#b8-L8">Transformaciones isométricas</a><a href="#m2-L15">Descomposición vectorial</a></div></div><div class="tem"><h3>Probabilidad y estadística</h3><p>Tablas y gráficos, media, cuartiles y percentiles, diagramas de cajón, reglas aditiva y multiplicativa.</p><div class="tem-links"><a href="#b7-L9">Tablas de frecuencia y gráficos</a><a href="#m1-L15">Registro de distribuciones: tablas de doble entrada y nube de puntos</a><a href="#m1-L16">Comparación de dos poblaciones</a><a href="#b8-L9">Medidas de posición y diagramas</a><a href="#b7-L10">Probabilidad y frecuencia relativa</a><a href="#m1-L17">Unión e intersección de eventos y regla aditiva</a><a href="#m1-L18">Regla multiplicativa de la probabilidad</a></div></div></div></div><div data-panel="tem" data-v="M2" hidden><div class="tem-grid"><div class="tem"><h3>Números</h3><p>Todo M1 más: números reales, matemática financiera y logaritmos.</p><div class="tem-links"><a href="#m2-L1">Números reales en el entorno</a><a href="#m2-L4">Operaciones con números reales</a><a href="#m4-L1">Ahorro, interés simple e interés compuesto</a><a href="#m4-L2">Créditos, cuotas y CAE</a><a href="#m2-L6">Logaritmos</a></div></div><div class="tem"><h3>Álgebra y funciones</h3><p>Todo M1 más: sistemas sin solución o con infinitas, funciones potencia, exponencial, logarítmica, seno y coseno.</p><div class="tem-links"><a href="#m1-L8">Ecuación lineal con dos incógnitas y sistemas: método gráfico</a><a href="#m3-L4">Sistemas de ecuaciones lineales y no lineales</a><a href="#m4-L4">Función potencia y sus traslaciones</a><a href="#m3-L5">Función exponencial y logarítmica</a><a href="#m4-L6">Funciones seno y coseno</a></div></div><div class="tem"><h3>Geometría</h3><p>Todo M1 más: homotecia, razones trigonométricas y relaciones métricas en la circunferencia.</p><div class="tem-links"><a href="#m1-L11">Homotecia: concepto, propiedades y teorema de Tales</a><a href="#m1-L12">Homotecia vectorial</a><a href="#m2-L12">Razones trigonométricas: seno, coseno y tangente</a><a href="#m2-L14">Ángulos de elevación y depresión</a><a href="#m3-L6">Ángulos y arcos en la circunferencia</a><a href="#m3-L7">Proporcionalidad de trazos en la circunferencia</a></div></div><div class="tem"><h3>Probabilidad y estadística</h3><p>Todo M1 más: dispersión, probabilidad condicional, permutaciones y combinatoria, modelos binomial y normal.</p><div class="tem-links"><a href="#m3-L9">Medidas de dispersión y toma de decisiones</a><a href="#m3-L8">Probabilidad condicional y regla del producto</a><a href="#m2-L16">Permutaciones y variaciones</a><a href="#m2-L17">Combinaciones</a><a href="#m4-L9">Distribución binomial</a><a href="#m4-L10">Distribución normal y puntaje Z</a></div></div></div></div></article>
+<article class="lesson glass" id="paes-temario" hidden><div class="meta-bar"><span>PAES M1 · M2</span><span>Contenidos M1 y M2 con enlace a cada clase</span></div><h2 class="lesson-h">Temario oficial</h2><p class="intro" style="font-size:16px">Los contenidos que evalúa cada prueba según el DEMRE, ordenados por eje. Cada contenido te lleva a su clase y la barra muestra tu dominio.</p><div class="tem-top"><div class="tabs-v" data-g="tem"><button type="button" class="on" data-v="M1">Competencia Matemática 1 (M1)</button><button type="button" data-v="M2">Competencia Matemática 2 (M2)</button></div><a class="tem-pdf" href="./tm2026.pdf" target="_blank" rel="noopener">⬇ Temario oficial en PDF</a></div><div data-panel="tem" data-v="M1"><div class="tem-datos"><div><b>65</b><span>preguntas (60 cuentan)</span></div><div><b>2 h 20</b><span>de tiempo</span></div><div><b>Obligatoria</b><span>para todas las carreras</span></div><div><b>7° a 2° M</b><span>contenidos evaluados</span></div></div><div class="tem-grid"><div class="tem" style="--ec:var(--e-num)"><h3><span class="eje-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></svg></span>Números</h3><p>Enteros y racionales, porcentaje, potencias y raíces enésimas.</p><div class="tem-links"><a href="#b7-L1"><span class="tem-t">Números enteros ($\mathbb{Z}$)</span></a><a href="#b8-L2"><span class="tem-t">Números racionales ($\mathbb{Q}$)</span></a><a href="#m1-L2"><span class="tem-t">Multiplicación, división y operaciones combinadas</span></a><a href="#b7-L3"><span class="tem-t">Porcentajes y aplicaciones</span></a><a href="#m1-L3"><span class="tem-t">Potencias de base y exponente entero</span></a><a href="#m1-L4"><span class="tem-t">Multiplicación y división de potencias</span></a><a href="#m2-L2"><span class="tem-t">Raíces: descomposición y propiedades</span></a><a href="#m2-L5"><span class="tem-t">Potencias y raíces: exponente racional</span></a></div><button type="button" class="tem-ir" data-ir-eje="num" onclick="location.hash='#paes-ejes'">Estudiar este eje →</button></div><div class="tem" style="--ec:var(--e-alg)"><h3><span class="eje-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M6 17c3-9 6-11 13-12"/></svg></span>Álgebra y funciones</h3><p>Expresiones algebraicas, proporcionalidad, ecuaciones e inecuaciones, sistemas 2×2, función lineal, afín y cuadrática.</p><div class="tem-links"><a href="#m1-L6"><span class="tem-t">Cuadrado y cubo de un binomio</span></a><a href="#m1-L7"><span class="tem-t">Suma por diferencia y producto de binomios con un término común</span></a><a href="#b7-L5"><span class="tem-t">Proporcionalidad directa e inversa</span></a><a href="#b8-L4"><span class="tem-t">Productos algebraicos y ecuaciones</span></a><a href="#m1-L9"><span class="tem-t">Sistemas de ecuaciones: igualación y sustitución</span></a><a href="#m1-L10"><span class="tem-t">Sistemas de ecuaciones: método de reducción</span></a><a href="#b8-L5"><span class="tem-t">Función lineal y función afín</span></a><a href="#m2-L7"><span class="tem-t">Ecuación cuadrática</span></a><a href="#m2-L8"><span class="tem-t">Función cuadrática y su gráfica</span></a><a href="#m2-L9"><span class="tem-t">Desplazamientos de la gráfica</span></a></div><button type="button" class="tem-ir" data-ir-eje="alg" onclick="location.hash='#paes-ejes'">Estudiar este eje →</button></div><div class="tem" style="--ec:var(--e-geo)"><h3><span class="eje-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 19H3z"/><path d="M8 19a4 4 0 0 0-2.3-3.6"/></svg></span>Geometría</h3><p>Pitágoras, perímetros y áreas, prismas y cubos, puntos, vectores y transformaciones isométricas.</p><div class="tem-links"><a href="#b8-L6"><span class="tem-t">Teorema de Pitágoras</span></a><a href="#b7-L7"><span class="tem-t">Círculo y circunferencia</span></a><a href="#b8-L7"><span class="tem-t">Área y volumen de prismas y cilindros</span></a><a href="#b7-L6"><span class="tem-t">Plano cartesiano y vectores</span></a><a href="#b8-L8"><span class="tem-t">Transformaciones isométricas</span></a><a href="#m2-L15"><span class="tem-t">Descomposición vectorial</span></a></div><button type="button" class="tem-ir" data-ir-eje="geo" onclick="location.hash='#paes-ejes'">Estudiar este eje →</button></div><div class="tem" style="--ec:var(--e-prob)"><h3><span class="eje-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/><path d="M3 20h18"/></svg></span>Probabilidad y estadística</h3><p>Tablas y gráficos, media, cuartiles y percentiles, diagramas de cajón, reglas aditiva y multiplicativa.</p><div class="tem-links"><a href="#b7-L9"><span class="tem-t">Tablas de frecuencia y gráficos</span></a><a href="#m1-L15"><span class="tem-t">Registro de distribuciones: tablas de doble entrada y nube de puntos</span></a><a href="#m1-L16"><span class="tem-t">Comparación de dos poblaciones</span></a><a href="#b8-L9"><span class="tem-t">Medidas de posición y diagramas</span></a><a href="#b7-L10"><span class="tem-t">Probabilidad y frecuencia relativa</span></a><a href="#m1-L17"><span class="tem-t">Unión e intersección de eventos y regla aditiva</span></a><a href="#m1-L18"><span class="tem-t">Regla multiplicativa de la probabilidad</span></a></div><button type="button" class="tem-ir" data-ir-eje="prob" onclick="location.hash='#paes-ejes'">Estudiar este eje →</button></div></div></div><div data-panel="tem" data-v="M2" hidden><div class="tem-datos"><div><b>55</b><span>preguntas (50 cuentan)</span></div><div><b>2 h 20</b><span>de tiempo</span></div><div><b>Electiva</b><span>ciencias, ingeniería, economía, salud</span></div><div><b>M1 + 3° y 4° M</b><span>contenidos evaluados</span></div></div><div class="tem-grid"><div class="tem" style="--ec:var(--e-num)"><h3><span class="eje-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></svg></span>Números</h3><p>Todo M1 más: números reales, matemática financiera y logaritmos.</p><div class="tem-links"><a href="#m2-L1"><span class="tem-t">Números reales en el entorno</span></a><a href="#m2-L4"><span class="tem-t">Operaciones con números reales</span></a><a href="#m4-L1"><span class="tem-t">Ahorro, interés simple e interés compuesto</span></a><a href="#m4-L2"><span class="tem-t">Créditos, cuotas y CAE</span></a><a href="#m2-L6"><span class="tem-t">Logaritmos</span></a></div><button type="button" class="tem-ir" data-ir-eje="num" onclick="location.hash='#paes-ejes'">Estudiar este eje →</button></div><div class="tem" style="--ec:var(--e-alg)"><h3><span class="eje-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M6 17c3-9 6-11 13-12"/></svg></span>Álgebra y funciones</h3><p>Todo M1 más: sistemas sin solución o con infinitas, funciones potencia, exponencial, logarítmica, seno y coseno.</p><div class="tem-links"><a href="#m1-L8"><span class="tem-t">Ecuación lineal con dos incógnitas y sistemas: método gráfico</span></a><a href="#m3-L4"><span class="tem-t">Sistemas de ecuaciones lineales y no lineales</span></a><a href="#m4-L4"><span class="tem-t">Función potencia y sus traslaciones</span></a><a href="#m3-L5"><span class="tem-t">Función exponencial y logarítmica</span></a><a href="#m4-L6"><span class="tem-t">Funciones seno y coseno</span></a></div><button type="button" class="tem-ir" data-ir-eje="alg" onclick="location.hash='#paes-ejes'">Estudiar este eje →</button></div><div class="tem" style="--ec:var(--e-geo)"><h3><span class="eje-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 19H3z"/><path d="M8 19a4 4 0 0 0-2.3-3.6"/></svg></span>Geometría</h3><p>Todo M1 más: homotecia, razones trigonométricas y relaciones métricas en la circunferencia.</p><div class="tem-links"><a href="#m1-L11"><span class="tem-t">Homotecia: concepto, propiedades y teorema de Tales</span></a><a href="#m1-L12"><span class="tem-t">Homotecia vectorial</span></a><a href="#m2-L12"><span class="tem-t">Razones trigonométricas: seno, coseno y tangente</span></a><a href="#m2-L14"><span class="tem-t">Ángulos de elevación y depresión</span></a><a href="#m3-L6"><span class="tem-t">Ángulos y arcos en la circunferencia</span></a><a href="#m3-L7"><span class="tem-t">Proporcionalidad de trazos en la circunferencia</span></a></div><button type="button" class="tem-ir" data-ir-eje="geo" onclick="location.hash='#paes-ejes'">Estudiar este eje →</button></div><div class="tem" style="--ec:var(--e-prob)"><h3><span class="eje-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/><path d="M3 20h18"/></svg></span>Probabilidad y estadística</h3><p>Todo M1 más: dispersión, probabilidad condicional, permutaciones y combinatoria, modelos binomial y normal.</p><div class="tem-links"><a href="#m3-L9"><span class="tem-t">Medidas de dispersión y toma de decisiones</span></a><a href="#m3-L8"><span class="tem-t">Probabilidad condicional y regla del producto</span></a><a href="#m2-L16"><span class="tem-t">Permutaciones y variaciones</span></a><a href="#m2-L17"><span class="tem-t">Combinaciones</span></a><a href="#m4-L9"><span class="tem-t">Distribución binomial</span></a><a href="#m4-L10"><span class="tem-t">Distribución normal y puntaje Z</span></a></div><button type="button" class="tem-ir" data-ir-eje="prob" onclick="location.hash='#paes-ejes'">Estudiar este eje →</button></div></div></div></article>
+<article class="lesson glass" id="paes-ejes" hidden><div class="meta-bar"><span>PAES M1 · M2</span><span>Clases, avance y práctica de cada eje</span></div><h2 class="lesson-h">Estudiar por eje</h2><p class="intro" style="font-size:16px">Elige un eje: verás sus clases en orden con tu avance, y podrás practicar cada tema con 10 preguntas tipo PAES.</p><div class="eje-tiles" id="eje-tiles"></div><div id="eje-det"></div></article>
 <article class="lesson pp glass" id="paes-desafio" hidden><div class="meta-bar"><span>PAES M1 · M2</span><span>20 preguntas oficiales exigentes</span></div><h2 class="lesson-h">Desafío PAES</h2><p class="intro" style="font-size:16px">Preguntas <b>oficiales</b> de las PAES M1 publicadas por el DEMRE, elegidas porque exigen varios pasos, modelar una situación o encontrar un error en un procedimiento. Respóndelas sin calculadora y revisa la resolución de cada una.</p><div class="filtro-chips" id="des-filtro"><button type="button" class="on" data-e="">Todos</button><button type="button" data-e="Números">Números</button><button type="button" data-e="Álgebra y funciones">Álgebra y funciones</button><button type="button" data-e="Geometría">Geometría</button><button type="button" data-e="Probabilidad y estadística">Probabilidad y estadística</button></div>
 <div class="pp-barra"><span class="pp-score">Aciertos: <b>0</b> de 20</span><span class="pp-meter"><i></i></span><button type="button" class="btn-mini" data-reset>Reiniciar</button></div>
 <div class="pq" data-k="0" data-e="Números"><div class="pq-meta"><span>Números</span><span>Modelar</span><span class="src">PAES M1 Regular 2027 (aplicada dic. 2026), preg. 24</span></div><div class="pq-q"><b>1</b><div>La densidad de la Tierra se calcula dividiendo su masa, $5{,}9\cdot10^{24}$ kg, por su volumen, $1{,}1\cdot10^{12}$ km$^3$. Una persona introduce $59:11$ en la calculadora y obtiene $5{,}3636\ldots$ ¿Cuál es la densidad aproximada que debería registrar según su cálculo?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$5{,}36\cdot10^{12}\ \frac{\text{kg}}{\text{km}^3}$</div></button><button type="button"><span>B</span><div>$5{,}36\cdot10^{13}\ \frac{\text{kg}}{\text{km}^3}$</div></button><button type="button"><span>C</span><div>$5{,}36\cdot10^{2}\ \frac{\text{kg}}{\text{km}^3}$</div></button><button type="button"><span>D</span><div>$5{,}36\cdot10^{3}\ \frac{\text{kg}}{\text{km}^3}$</div></button></div><div class="pq-sol" hidden>$\frac{5{,}9\cdot10^{24}}{1{,}1\cdot10^{12}}=\frac{5{,}9}{1{,}1}\cdot10^{12}\approx5{,}36\cdot10^{12}$. Clave: los $10$ de $59$ y $11$ se compensan, porque $\frac{59}{11}=\frac{5{,}9}{1{,}1}$.</div></div>
@@ -1858,47 +2285,107 @@ window.MathJax = {
 <div class="pq" data-k="0" data-e="Geometría"><div class="pq-meta"><span>Geometría</span><span>Representar</span><span class="src">PAES M1 Regular 2026, preg. 48</span></div><div class="pq-q"><b>18</b><div>Unas cajas cúbicas se venden a $\$800\cdot k$, cobrando $\$800$ por cada cm$^2$ de área exterior. Si una cara mide $25$ cm$^2$, ¿qué expresión representa $k$?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$6\cdot5^2$</div></button><button type="button"><span>B</span><div>$6\cdot5^4$</div></button><button type="button"><span>C</span><div>$6\cdot5^6$</div></button><button type="button"><span>D</span><div>$6\cdot5^{12}$</div></button></div><div class="pq-sol" hidden>El cubo tiene $6$ caras de $25=5^2$ cm$^2$: $k=6\cdot5^2=150$.</div></div>
 <div class="pq" data-k="3" data-e="Probabilidad y estadística"><div class="pq-meta"><span>Probabilidad y estadística</span><span>Argumentar</span><span class="src">PAES M1 Regular 2026, preg. 54</span></div><div class="pq-q"><b>19</b><div>Las edades de los trabajadores de una empresa se resumen así:<table class="tabla"><tr><th>Edad (años)</th><th>Cantidad</th></tr><tr><td>18 – 24</td><td>5</td></tr><tr><td>25 – 34</td><td>7</td></tr><tr><td>35 – 44</td><td>14</td></tr><tr><td>45 – 54</td><td>11</td></tr><tr><td>55 o más</td><td>13</td></tr></table>Un beneficio es para quienes no superan los $34$ años. ¿Cuál es la mayor cantidad de trabajadores que podría acceder?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$6$</div></button><button type="button"><span>B</span><div>$7$</div></button><button type="button"><span>C</span><div>$9$</div></button><button type="button"><span>D</span><div>$12$</div></button></div><div class="pq-sol" hidden>«No superar 34» incluye los intervalos 18–24 y 25–34: $5+7=12$.</div></div>
 <div class="pq" data-k="1" data-e="Probabilidad y estadística"><div class="pq-meta"><span>Probabilidad y estadística</span><span>Resolver problemas</span><span class="src">PAES M1 Regular 2026, preg. 64</span></div><div class="pq-q"><b>20</b><div>En un memorice cada figura aparece en exactamente dos tarjetas. Se ponen $20$ tarjetas boca abajo y se voltea una: es un rayo. Sin conocer las demás, ¿cuál es la probabilidad de encontrar el otro rayo al voltear una segunda tarjeta al azar?</div></div><div class="pq-ops"><button type="button"><span>A</span><div>$\frac{1}{20}$</div></button><button type="button"><span>B</span><div>$\frac{1}{19}$</div></button><button type="button"><span>C</span><div>$\frac{2}{20}$</div></button><button type="button"><span>D</span><div>$\frac{2}{19}$</div></button></div><div class="pq-sol" hidden>Quedan $19$ tarjetas y solo $1$ es rayo: $\frac{1}{19}$.</div></div></article>
-<article class="lesson glass" id="paes-ensayo" hidden><div class="meta-bar"><span>PAES M1 · M2</span><span>Ensayos cronometrados con resultados por eje</span></div><h2 class="lesson-h">Generador de ensayos</h2>
-<p class="intro" style="font-size:16px">Arma tu ensayo: elige la prueba (M1, o M2, que también incluye preguntas de contenidos M1), los ejes (o un tema puntual) y la cantidad de preguntas. Las preguntas oficiales salen primero y luego se completa con preguntas de práctica. Al terminar verás tu logro por eje, los temas que debes reforzar y la resolución de cada pregunta.</p>
+<article class="lesson glass" id="paes-ensayo" hidden><div class="meta-bar"><span>PAES M1 · M2</span><span>Ensayos cronometrados con resultados por eje</span></div><h2 class="lesson-h">Ensayos PAES</h2>
+<p class="intro" style="font-size:16px">Elige un formato oficial o arma tu propio ensayo. Respondes una pregunta a la vez, puedes marcar las que quieras revisar y al entregar ves tu logro por eje y la resolución de cada pregunta.</p>
 <p class="aviso" id="aviso-banco" hidden>No se encontró el archivo <b>bancopreguntas.js</b> junto a esta página: por ahora solo están disponibles las preguntas oficiales de respaldo.</p>
 <div id="cfg">
- <div class="cfg">
-  <fieldset><legend>Prueba</legend><div class="opc">
-   <label><input type="radio" name="niv" value="M1" checked>PAES M1</label>
-   <label><input type="radio" name="niv" value="M2">PAES M2 (incluye contenidos M1)</label>
-   
-  </div></fieldset>
-  <fieldset><legend>Cantidad y tiempo</legend><div class="opc">
-   <label><input type="radio" name="cant" value="10-20" checked>10 · 20 min</label>
-   <label><input type="radio" name="cant" value="20-45">20 · 45 min</label>
-   <label><input type="radio" name="cant" value="32-70">32 · 70 min</label>
-   <label><input type="radio" name="cant" value="55-140">55 · 140 min</label>
-   <label><input type="radio" name="cant" value="65-140">65 · 140 min</label>
-  </div></fieldset>
-  <fieldset><legend>Ejes</legend><div class="opc"><label><input type="checkbox" name="eje" value="Números" checked>Números</label><label><input type="checkbox" name="eje" value="Álgebra y funciones" checked>Álgebra y funciones</label><label><input type="checkbox" name="eje" value="Geometría" checked>Geometría</label><label><input type="checkbox" name="eje" value="Probabilidad y estadística" checked>Probabilidad y estadística</label></div></fieldset>
-  <fieldset><legend>Fuente</legend><div class="opc">
-   <label><input type="checkbox" name="fu" value="Oficial" checked>Oficiales DEMRE (M1)</label>
-   <label><input type="checkbox" name="fu" value="Práctica" checked>Práctica tipo PAES</label>
-  </div></fieldset>
-  <fieldset><legend>Tema (opcional)</legend><div class="opc"><select id="sel-tema" class="sel-tema" aria-label="Tema"></select></div></fieldset>
+ <div class="ens-formatos">
+  <div class="ens-f" style="--fc:var(--cian)">
+   <div class="ens-f-cab"><span class="ens-f-sigla">M1</span><div><h3>Competencia Matemática 1</h3><p>Obligatoria · contenidos de 7° básico a 2° medio</p></div></div>
+   <ul class="ens-f-datos"><li><b>65</b><span>preguntas</span></li><li><b>2 h 20</b><span>de tiempo</span></li><li><b>4</b><span>ejes</span></li></ul>
+   <div class="ens-f-acc">
+    <button type="button" class="btn-main" data-empezar="M1|65-140">Simulacro completo</button>
+    <button type="button" class="btn-vidrio" data-empezar="M1|32-70">Medio ensayo <small>32 · 70 min</small></button>
+    <button type="button" class="btn-vidrio" data-empezar="M1|10-20">Miniensayo <small>10 · 20 min</small></button>
+   </div>
+  </div>
+  <div class="ens-f" style="--fc:#f9a8d4">
+   <div class="ens-f-cab"><span class="ens-f-sigla">M2</span><div><h3>Competencia Matemática 2</h3><p>Electiva · suma contenidos de 3° y 4° medio</p></div></div>
+   <ul class="ens-f-datos"><li><b>55</b><span>preguntas</span></li><li><b>2 h 20</b><span>de tiempo</span></li><li><b>4</b><span>ejes</span></li></ul>
+   <div class="ens-f-acc">
+    <button type="button" class="btn-main" data-empezar="M2|55-140">Simulacro completo</button>
+    <button type="button" class="btn-vidrio" data-empezar="M2|32-70">Medio ensayo <small>32 · 70 min</small></button>
+    <button type="button" class="btn-vidrio" data-empezar="M2|10-20">Miniensayo <small>10 · 20 min</small></button>
+   </div>
+  </div>
  </div>
- <div class="cfg-pie"><span id="cfg-res"></span><button type="button" class="btn-main" id="btn-ens" onclick="PAES.iniciar()">▶ Comenzar ensayo</button></div>
- <div class="filtro-chips" style="margin-top:14px">
-  <button type="button" onclick="PAES.rapido('M1','10-20',['Números'])">Rápido: Números</button>
-  <button type="button" onclick="PAES.rapido('M1','10-20',['Álgebra y funciones'])">Rápido: Álgebra</button>
-  <button type="button" onclick="PAES.rapido('M1','10-20',['Geometría'])">Rápido: Geometría</button>
-  <button type="button" onclick="PAES.rapido('M1','10-20',['Probabilidad y estadística'])">Rápido: Datos y azar</button>
-  <button type="button" onclick="PAES.rapido('M2','10-20')">Rápido: M2</button>
-  <button type="button" onclick="PAES.rapido('M1','65-140')">Simulacro M1 completo</button>
-  <button type="button" onclick="PAES.rapido('M2','55-140')">Simulacro M2 completo</button>
+
+ <div class="ens-sub"><h3>Arma tu ensayo</h3><p>Elige la prueba, la extensión y los ejes. El resumen de tu ensayo se actualiza al instante.</p></div>
+ <div class="ens-armar">
+  <div class="ens-pasos">
+   <fieldset class="ens-paso"><legend><i>1</i>Prueba</legend>
+    <div class="ens-seg">
+     <label><input type="radio" name="niv" value="M1" checked><span><b>PAES M1</b><small>7° básico a 2° medio</small></span></label>
+     <label><input type="radio" name="niv" value="M2"><span><b>PAES M2</b><small>Incluye contenidos M1</small></span></label>
+    </div>
+   </fieldset>
+   <fieldset class="ens-paso"><legend><i>2</i>Extensión</legend>
+    <div class="ens-ext">
+     <label><input type="radio" name="cant" value="10-20" checked><span><b>10</b><small>preguntas</small><em>20 min · Mini</em></span></label>
+     <label><input type="radio" name="cant" value="20-45"><span><b>20</b><small>preguntas</small><em>45 min · Corto</em></span></label>
+     <label><input type="radio" name="cant" value="32-70"><span><b>32</b><small>preguntas</small><em>70 min · Medio</em></span></label>
+     <label><input type="radio" name="cant" value="55-140"><span><b>55</b><small>preguntas</small><em>2 h 20 · Formato M2</em></span></label>
+     <label><input type="radio" name="cant" value="65-140"><span><b>65</b><small>preguntas</small><em>2 h 20 · Formato M1</em></span></label>
+    </div>
+   </fieldset>
+   <fieldset class="ens-paso"><legend><i>3</i>Ejes</legend>
+    <div class="ens-ejes">
+     <label style="--ec:var(--e-num)"><input type="checkbox" name="eje" value="Números" checked><span><span class="eje-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></svg></span><b>Números</b><small data-cnt="Números"></small></span></label>
+     <label style="--ec:var(--e-alg)"><input type="checkbox" name="eje" value="Álgebra y funciones" checked><span><span class="eje-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M6 17c3-9 6-11 13-12"/></svg></span><b>Álgebra y funciones</b><small data-cnt="Álgebra y funciones"></small></span></label>
+     <label style="--ec:var(--e-geo)"><input type="checkbox" name="eje" value="Geometría" checked><span><span class="eje-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 19H3z"/><path d="M8 19a4 4 0 0 0-2.3-3.6"/></svg></span><b>Geometría</b><small data-cnt="Geometría"></small></span></label>
+     <label style="--ec:var(--e-prob)"><input type="checkbox" name="eje" value="Probabilidad y estadística" checked><span><span class="eje-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/><path d="M3 20h18"/></svg></span><b>Probabilidad y estadística</b><small data-cnt="Probabilidad y estadística"></small></span></label>
+    </div>
+   </fieldset>
+   <fieldset class="ens-paso"><legend><i>4</i>Fuente y tema <small>opcional</small></legend>
+    <div class="ens-fu">
+     <label><input type="checkbox" name="fu" value="Oficial" checked><span>★ Oficiales DEMRE (M1)</span></label>
+     <label><input type="checkbox" name="fu" value="Práctica" checked><span>Práctica tipo PAES</span></label>
+    </div>
+    <label class="ens-tema"><span>Tema puntual</span><select id="sel-tema" class="sel-tema" aria-label="Tema"></select></label>
+   </fieldset>
+  </div>
+  <aside class="ens-resumen">
+   <span class="ens-r-ante">Tu ensayo</span>
+   <b class="ens-r-niv" id="cfg-niv">PAES M1</b>
+   <div class="ens-r-n"><div><b id="cfg-n">10</b><span>preguntas</span></div><div><b id="cfg-min">20 min</b><span>de tiempo</span></div></div>
+   <div id="cfg-dist" class="ens-dist"></div>
+   <p id="cfg-res" class="ens-r-disp"></p>
+   <button type="button" class="btn-main" id="btn-ens" onclick="PAES.iniciar()">Comenzar ensayo <span aria-hidden="true">→</span></button>
+   <p class="ens-r-tip">Primero salen las preguntas oficiales y luego se completa con preguntas de práctica.</p>
+  </aside>
  </div>
+
+ <div class="ens-sub"><h3>Tus últimos ensayos</h3></div>
+ <div id="ens-hist" class="ens-hist"></div>
 </div>
-<div id="run" class="ex" hidden>
- <div class="run-top"><span id="ex-prog"></span><span class="reloj" id="reloj"></span><button type="button" class="btn-mini" onclick="PAES.nuevo()">← Configurar otro</button></div>
+
+<div id="run" class="ex2" hidden>
+ <div class="ex2-barra">
+  <div class="ex2-tit"><b id="ex-tit">PAES M1</b><span id="ex-prog"></span></div>
+  <div class="ex2-prog" aria-hidden="true"><i id="ex-progbar"></i></div>
+  <span class="ex2-reloj" title="Tiempo restante"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span class="reloj" id="reloj"></span></span>
+  <button type="button" class="btn-main ex2-entregar" data-a="entregar">Entregar</button>
+ </div>
  <div id="ex-res" hidden></div>
- <div id="ex-qs"></div>
- <div id="ex-acc" class="cfg-pie"><span class="aviso" id="ex-aviso" hidden></span><button type="button" class="btn-main" onclick="PAES.entregar()">Entregar y ver resultados</button></div>
- <div class="cfg-pie"><button type="button" class="btn-mini" onclick="PAES.repetir()">Repetir este ensayo</button><button type="button" class="btn-mini" onclick="PAES.nuevo()">Nueva configuración</button></div>
+ <div class="ex2-cuerpo" id="ex-cuerpo">
+  <div class="ex2-main">
+   <div id="ex-q" aria-live="polite"></div>
+   <div id="ex-conf" class="ex-conf" hidden></div>
+   <div class="ex2-nav">
+    <button type="button" class="btn-vidrio" id="ex-ant" data-a="ant"><span aria-hidden="true">←</span> Anterior</button>
+    <button type="button" class="ex2-marca" id="ex-marca" data-a="marca" aria-pressed="false">⚐ Marcar para revisar</button>
+    <button type="button" class="btn-main" id="ex-sig" data-a="sig">Siguiente <span aria-hidden="true">→</span></button>
+   </div>
+   <p class="ex2-atajos">Atajos: <kbd>A</kbd>–<kbd>D</kbd> para responder · <kbd>←</kbd> <kbd>→</kbd> para moverte</p>
+  </div>
+  <aside class="ex2-mapa">
+   <div class="ex2-mapa-cab"><b>Preguntas</b></div>
+   <div class="ex2-filtros" id="ex-filtros" hidden><button type="button" data-f="todas" class="on">Todas</button><button type="button" data-f="mal">Errores</button><button type="button" data-f="marca">Marcadas</button></div>
+   <div id="ex-mapa" class="ex2-grid"></div>
+   <ul class="ex2-ley"><li><i class="resp"></i>Respondida</li><li><i class="mk"></i>Marcada</li><li><i></i>Pendiente</li><li class="rev"><i class="ok"></i>Correcta</li><li class="rev"><i class="mal"></i>Incorrecta</li></ul>
+   <button type="button" class="ex2-salir" data-a="salir">Salir del ensayo</button>
+  </aside>
+ </div>
 </div>
 </article>
 <article class="lesson glass" id="paes-formulario" hidden><div class="meta-bar"><span>PAES M1 · M2</span><span>Lo que debes saber de memoria</span></div>
@@ -3247,7 +3734,7 @@ function usarBanco(){
   });
   document.getElementById('n-banco').textContent = BANCO.length.toLocaleString('es-CL');
   document.getElementById('n-ofi').textContent = BANCO.filter(function(q){ return q.f === 'Oficial'; }).length;
-  llenarTemas(); resumen();
+  llenarTemas(); resumen(); alCargar();
   return true;
 }
 function cargarBanco(){
@@ -3295,42 +3782,77 @@ document.addEventListener('click', function(e){
     document.querySelectorAll('[data-panel="' + g.dataset.g + '"]').forEach(function(p){ p.hidden = p.dataset.v !== t.dataset.v; }); }
 });
 
-// ----- generador de ensayos -----
-var ens = null, reloj = null;
-function valores(name){ return [].map.call(document.querySelectorAll('input[name="' + name + '"]:checked'), function(i){ return i.value; }); }
-function filtrar(){
-  var niv = (document.querySelector('input[name="niv"]:checked') || {}).value || 'M1';
-  var ejes = valores('eje'), fu = valores('fu'), tema = document.getElementById('sel-tema').value;
+// ----- ensayos PAES (vista de una pregunta a la vez, mapa de preguntas y revisión) -----
+var EJES = [
+  {k: 'num', e: 'Números', w1: 25, w2: 20, d: 'Enteros y racionales, porcentajes, potencias, raíces y logaritmos.'},
+  {k: 'alg', e: 'Álgebra y funciones', w1: 35, w2: 30, d: 'Expresiones, ecuaciones, sistemas, función lineal, cuadrática, exponencial y más.'},
+  {k: 'geo', e: 'Geometría', w1: 20, w2: 20, d: 'Pitágoras, áreas y volúmenes, vectores, homotecia, trigonometría y circunferencia.'},
+  {k: 'prob', e: 'Probabilidad y estadística', w1: 20, w2: 30, d: 'Tablas y gráficos, medidas de posición y dispersión, probabilidad y modelos.'}
+];
+var EJE_DE = {}; EJES.forEach(function(x){ EJE_DE[x.e] = x; EJE_DE[x.k] = x; });
+var ICO = {
+  num: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/></svg>',
+  alg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M6 17c3-9 6-11 13-12"/></svg>',
+  geo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 19H3z"/><path d="M8 19a4 4 0 0 0-2.3-3.6"/></svg>',
+  prob: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/><path d="M3 20h18"/></svg>'
+};
+var ens = null, reloj = null, filtroRev = 'todas';
+function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
+function $id(i){ return document.getElementById(i); }
+function valores(name){ return [].map.call(document.querySelectorAll('#cfg input[name="' + name + '"]:checked'), function(i){ return i.value; }); }
+function nivel(){ return (document.querySelector('#cfg input[name="niv"]:checked') || {}).value || 'M1'; }
+function filtrar(o){
+  o = o || {};
+  var niv = o.niv || nivel(), ejes = o.ejes || valores('eje'), fu = o.fu || valores('fu'), tema = o.tema !== undefined ? o.tema : $id('sel-tema').value;
   return BANCO.filter(function(q){
     var okN = niv === 'M2' || q.n === 'M1';
     var okT = tema ? (q.e + '|' + q.t) === tema : ejes.indexOf(q.e) >= 0;
     return okN && okT && fu.indexOf(q.f) >= 0;
   });
 }
-function cantidad(){ var p = (document.querySelector('input[name="cant"]:checked') || {}).value || '10-20'; return p.split('-').map(Number); }
+function cantidad(v){ var p = v || (document.querySelector('#cfg input[name="cant"]:checked') || {}).value || '10-20'; return p.split('-').map(Number); }
+function minutos(m){ return m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '') : m + ' min'; }
 function resumen(){
-  var pool = filtrar(), c = cantidad(), n = Math.min(c[0], pool.length);
-  document.getElementById('cfg-res').innerHTML = 'Disponibles: <b>' + pool.length + '</b> preguntas · Tu ensayo: <b>' + n + '</b> preguntas en <b>' + Math.round(c[1] * n / c[0]) + ' min</b>';
-  document.getElementById('btn-ens').disabled = n === 0;
+  if(!$id('cfg-res')) return;
+  var pool = filtrar(), c = cantidad(), n = Math.min(c[0], pool.length), niv = nivel(), tema = $id('sel-tema').value;
+  $id('cfg-n').textContent = n;
+  $id('cfg-min').textContent = minutos(Math.max(1, Math.round(c[1] * n / c[0])));
+  $id('cfg-niv').textContent = 'PAES ' + niv + (tema ? ' · ' + tema.split('|')[1] : '');
+  $id('cfg-res').innerHTML = pool.length ? '<b>' + pool.length.toLocaleString('es-CL') + '</b> preguntas disponibles con estos filtros' : 'No hay preguntas con estos filtros: marca otro eje o fuente.';
+  $id('btn-ens').disabled = n === 0;
+  // reparto estimado por eje
+  var ejes = tema ? [tema.split('|')[0]] : valores('eje'), dist = {};
+  ejes.forEach(function(e){ dist[e] = pool.filter(function(q){ return q.e === e; }).length; });
+  var tot = ejes.reduce(function(a, e){ return a + (dist[e] ? (EJE_DE[e] ? EJE_DE[e][niv === 'M2' ? 'w2' : 'w1'] : 25) : 0); }, 0) || 1;
+  $id('cfg-dist').innerHTML = ejes.filter(function(e){ return dist[e]; }).map(function(e){
+    var x = EJE_DE[e] || {k: 'num'}, p = tema ? 100 : Math.round(100 * (x[niv === 'M2' ? 'w2' : 'w1'] || 25) / tot);
+    return '<div class="ens-dist-f" style="--ec:var(--e-' + x.k + ')"><span>' + e + '</span><i><b style="width:' + p + '%"></b></i><em>' + Math.round(n * p / 100) + '</em></div>';
+  }).join('');
+  // cantidad disponible en cada eje
+  document.querySelectorAll('#cfg [data-cnt]').forEach(function(el){
+    var e = el.dataset.cnt; el.textContent = filtrar({ejes: [e], tema: ''}).length + ' preguntas';
+  });
 }
 function llenarTemas(){
-  var niv = (document.querySelector('input[name="niv"]:checked') || {}).value || 'M1', sel = document.getElementById('sel-tema'), prev = sel.value, cuenta = {};
-  BANCO.forEach(function(q){ if(niv === 'M2' || q.n === 'M1'){ var k = q.e + '|' + q.t; cuenta[k] = (cuenta[k] || 0) + 1; } });
+  var niv = nivel(), sel = $id('sel-tema'), prev = sel.value, cuenta = {};
+  BANCO.forEach(function(q){ if((niv === 'M2' || q.n === 'M1') && q.t){ var k = q.e + '|' + q.t; cuenta[k] = (cuenta[k] || 0) + 1; } });
   var html = '<option value="">Todos los temas de los ejes marcados</option>';
-  ['Números', 'Álgebra y funciones', 'Geometría', 'Probabilidad y estadística'].forEach(function(e){
-    var ks = Object.keys(cuenta).filter(function(k){ return k.split('|')[0] === e; }).sort();
+  EJES.forEach(function(x){
+    var ks = Object.keys(cuenta).filter(function(k){ return k.split('|')[0] === x.e; }).sort();
     if(!ks.length) return;
-    html += '<optgroup label="' + e + '">' + ks.map(function(k){ return '<option value="' + k + '">' + k.split('|')[1] + ' (' + cuenta[k] + ')</option>'; }).join('') + '</optgroup>';
+    html += '<optgroup label="' + x.e + '">' + ks.map(function(k){ return '<option value="' + esc(k) + '">' + esc(k.split('|')[1]) + ' (' + cuenta[k] + ')</option>'; }).join('') + '</optgroup>';
   });
   sel.innerHTML = html; if(cuenta[prev]) sel.value = prev;
 }
-document.addEventListener('change', function(e){ if(e.target.name === 'niv') llenarTemas(); if(e.target.closest('#cfg')) resumen(); });
+document.addEventListener('change', function(e){
+  if(!e.target.closest('#cfg')) return;
+  if(e.target.name === 'niv') llenarTemas();
+  if(e.target.name === 'eje' && $id('sel-tema').value){ $id('sel-tema').value = ''; }
+  resumen();
+});
 function barajar(a){ for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-function iniciar(){
-  var pool = filtrar(), c = cantidad(), n = Math.min(c[0], pool.length);
-  // Reparte las preguntas por eje según el peso aproximado de la PAES y prioriza las oficiales
-  var nivSel = (document.querySelector('input[name="niv"]:checked') || {}).value || 'M1';
-  var W = nivSel === 'M2' ? {'Números': .2, 'Álgebra y funciones': .3, 'Geometría': .2, 'Probabilidad y estadística': .3} : {'Números': .25, 'Álgebra y funciones': .35, 'Geometría': .2, 'Probabilidad y estadística': .2};
+function seleccionar(pool, n, nivSel){
+  var W = {}; EJES.forEach(function(x){ W[x.e] = (nivSel === 'M2' ? x.w2 : x.w1) / 100; });
   function elegir(lista, m){
     // Reparte m preguntas por eje según el peso aproximado de la PAES y prioriza las oficiales
     var grupos = {}; lista.forEach(function(q){ (grupos[q.e] = grupos[q.e] || []).push(q); });
@@ -3350,86 +3872,255 @@ function iniciar(){
     n2 = Math.min(p2.length, n - n1);
     sel = elegir(p2, n2).concat(elegir(p1, n1));
   } else sel = elegir(pool, n);
-  sel = barajar(sel.slice(0, n));
-  ens = {qs: sel, resp: {}, fin: false, seg: Math.round(c[1] * 60 * n / c[0])};
-  document.getElementById('cfg').hidden = true; document.getElementById('run').hidden = false;
-  pintar(); correr();
-  document.getElementById('run').scrollIntoView({behavior:'smooth'});
+  return barajar(sel.slice(0, n));
+}
+function iniciar(){
+  var pool = filtrar(), c = cantidad(), n = Math.min(c[0], pool.length), niv = nivel(), tema = $id('sel-tema').value;
+  if(!n) return;
+  var titulo = 'PAES ' + niv + (tema ? ' · ' + tema.split('|')[1] : valores('eje').length === 1 ? ' · ' + valores('eje')[0] : '');
+  arrancar(seleccionar(pool, n, niv), Math.round(c[1] * 60 * n / c[0]), titulo, niv);
+}
+function arrancar(qs, seg, titulo, niv){
+  ens = {qs: qs, resp: {}, marca: {}, fin: false, seg: seg, total: seg, i: 0, tit: titulo, niv: niv, t0: Date.now()};
+  filtroRev = 'todas';
+  $id('cfg').hidden = true; $id('run').hidden = false; $id('ex-res').hidden = true; $id('ex-conf').hidden = true;
+  $id('v-paes').classList.add('examinando');
+  pintarRun(); correr();
+  setTimeout(function(){ $id('run').scrollIntoView({behavior: 'smooth', block: 'start'}); }, 60);
 }
 function correr(){
   clearInterval(reloj);
-  var el = document.getElementById('reloj');
+  var el = $id('reloj');
   function tic(){
-    var m = Math.floor(ens.seg / 60), s = ens.seg % 60;
-    el.textContent = '⏱ ' + m + ':' + (s < 10 ? '0' : '') + s; el.classList.toggle('poco', ens.seg <= 60);
-    if(ens.seg <= 0){ clearInterval(reloj); terminar(true); } ens.seg--;
+    var s = Math.max(0, ens.seg), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+    el.textContent = (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (x < 10 ? '0' : '') + x;
+    el.parentNode.classList.toggle('poco', ens.seg <= 60);
+    if(ens.seg <= 0){ clearInterval(reloj); terminar(true); return; } ens.seg--;
   }
   tic(); reloj = setInterval(tic, 1000);
 }
-function pintar(){
-  var box = document.getElementById('ex-qs'); box.innerHTML = '';
-  ens.qs.forEach(function(q, i){
-    var d = document.createElement('div'); d.className = 'pq'; d.id = 'exq' + i;
-    var meta = '<div class="pq-meta"><span>' + q.n + '</span><span>' + q.e + '</span>' + (q.t ? '<span class="src">' + q.t + '</span>' : '') + (q.f === 'Oficial' ? '<span class="src">' + q.src + '</span>' : '') + '</div>';
-    var ops = q.o.map(function(o, j){
-      var cl = '';
-      if(ens.fin){ if(j === q.c) cl = 'ok'; else if(ens.resp[i] === j) cl = 'mal'; }
-      else if(ens.resp[i] === j) cl = 'sel';
-      return '<button type="button" class="' + cl + '" data-i="' + i + '" data-j="' + j + '"' + (ens.fin ? ' disabled' : '') + '><span>' + LETRAS[j] + '</span><div>' + o + '</div></button>';
-    }).join('');
-    d.innerHTML = meta + '<div class="pq-q"><b>' + (i + 1) + '</b><div>' + conFiguras(q.q) + '</div></div><div class="pq-ops">' + ops + '</div>' +
-      (ens.fin ? '<div class="pq-sol">' + (ens.resp[i] === q.c ? '<b class="v">¡Correcto!</b> ' : '<b class="x">Respuesta correcta: ' + LETRAS[q.c] + '.</b> ') + q.s + '</div>' : '');
-    box.appendChild(d);
+function visibles(){
+  if(!ens.fin || filtroRev === 'todas') return ens.qs.map(function(_, i){ return i; });
+  return ens.qs.map(function(_, i){ return i; }).filter(function(i){
+    return filtroRev === 'mal' ? ens.resp[i] !== ens.qs[i].c : !!ens.marca[i];
   });
-  progreso(); tipear(box);
 }
-function progreso(){
-  var r = Object.keys(ens.resp).length;
-  document.getElementById('ex-prog').textContent = 'Respondidas: ' + r + ' de ' + ens.qs.length;
+function pintarRun(){
+  $id('ex-tit').textContent = ens.tit;
+  $id('run').classList.toggle('revision', ens.fin);
+  $id('ex-filtros').hidden = !ens.fin;
+  document.querySelectorAll('#ex-filtros button').forEach(function(b){ b.classList.toggle('on', b.dataset.f === filtroRev); });
+  pintarMapa(); mostrarQ(ens.i);
+}
+function pintarMapa(){
+  var vis = visibles();
+  $id('ex-mapa').innerHTML = ens.qs.map(function(q, i){
+    var st = ens.fin ? (ens.resp[i] === q.c ? 'ok' : ens.resp[i] === undefined ? 'vacia' : 'mal') : (ens.resp[i] !== undefined ? 'resp' : '');
+    return '<button type="button" data-ir="' + i + '" class="' + st + (ens.marca[i] ? ' mk' : '') + (i === ens.i ? ' act' : '') + '"' + (vis.indexOf(i) < 0 ? ' hidden' : '') + ' aria-label="Pregunta ' + (i + 1) + '">' + (i + 1) + '</button>';
+  }).join('');
+  var r = Object.keys(ens.resp).length, n = ens.qs.length;
+  $id('ex-prog').textContent = ens.fin ? 'Revisión de respuestas' : r + ' de ' + n + ' respondidas';
+  $id('ex-progbar').style.width = (100 * (ens.fin ? 1 : r / n)) + '%';
+}
+function mostrarQ(i){
+  var vis = visibles();
+  if(!vis.length){ $id('ex-q').innerHTML = '<p class="ex-vacio">No hay preguntas en este filtro.</p>'; return; }
+  if(vis.indexOf(i) < 0) i = vis[0];
+  ens.i = i;
+  var q = ens.qs[i], box = $id('ex-q');
+  var meta = '<div class="pq-meta"><span>' + q.n + '</span><span style="--ec:var(--e-' + (EJE_DE[q.e] || {k: 'num'}).k + ')" class="ej">' + q.e + '</span>' + (q.t ? '<span class="src">' + esc(q.t) + '</span>' : '') + (q.f === 'Oficial' ? '<span class="src ofi">★ ' + esc(q.src) + '</span>' : '') + '</div>';
+  var ops = q.o.map(function(o, j){
+    var cl = '';
+    if(ens.fin){ if(j === q.c) cl = 'ok'; else if(ens.resp[i] === j) cl = 'mal'; }
+    else if(ens.resp[i] === j) cl = 'sel';
+    return '<button type="button" class="' + cl + '" data-j="' + j + '"' + (ens.fin ? ' disabled' : '') + ' aria-pressed="' + (ens.resp[i] === j) + '"><span>' + LETRAS[j] + '</span><div>' + o + '</div></button>';
+  }).join('');
+  var sol = ens.fin ? '<div class="pq-sol">' + (ens.resp[i] === q.c ? '<b class="v">¡Correcto!</b> ' : ens.resp[i] === undefined ? '<b class="x">Sin responder. Respuesta correcta: ' + LETRAS[q.c] + '.</b> ' : '<b class="x">Respuesta correcta: ' + LETRAS[q.c] + '.</b> ') + q.s + '</div>' : '';
+  var pos = vis.indexOf(i);
+  box.innerHTML = '<div class="pq ex-pq"><div class="ex-num">Pregunta <b>' + (i + 1) + '</b> de ' + ens.qs.length + '</div>' + meta + '<div class="pq-q"><div>' + conFiguras(q.q) + '</div></div><div class="pq-ops">' + ops + '</div>' + sol + '</div>';
+  $id('ex-ant').disabled = pos <= 0;
+  var ult = pos >= vis.length - 1;
+  $id('ex-sig').innerHTML = ult && !ens.fin ? 'Entregar ensayo' : 'Siguiente <span aria-hidden="true">→</span>';
+  $id('ex-sig').disabled = ult && ens.fin;
+  $id('ex-marca').classList.toggle('on', !!ens.marca[i]);
+  $id('ex-marca').setAttribute('aria-pressed', !!ens.marca[i]);
+  $id('ex-marca').innerHTML = ens.marca[i] ? '⚑ Marcada para revisar' : '⚐ Marcar para revisar';
+  $id('ex-marca').hidden = ens.fin;
+  document.querySelectorAll('#ex-mapa button').forEach(function(b){ b.classList.toggle('act', +b.dataset.ir === i); });
+  box.classList.remove('entra'); void box.offsetWidth; box.classList.add('entra');
+  tipear(box);
+}
+function mover(d){
+  var vis = visibles(), p = vis.indexOf(ens.i) + d;
+  if(p < 0) return;
+  if(p >= vis.length){ if(!ens.fin) entregar(); return; }
+  mostrarQ(vis[p]);
+  var top = $id('run').getBoundingClientRect().top;
+  if(top < 0) $id('run').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function responder(j){
+  if(!ens || ens.fin) return;
+  ens.resp[ens.i] = j; $id('ex-conf').hidden = true;
+  document.querySelectorAll('#ex-q .pq-ops button').forEach(function(b){ var on = +b.dataset.j === j; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); });
+  pintarMapa();
 }
 document.addEventListener('click', function(e){
-  var b = e.target.closest('#ex-qs .pq-ops button');
-  if(b && ens && !ens.fin){
-    var i = +b.dataset.i, j = +b.dataset.j; ens.resp[i] = j;
-    b.parentNode.querySelectorAll('button').forEach(function(x){ x.classList.toggle('sel', x === b); });
-    progreso(); document.getElementById('ex-aviso').hidden = true;
-  }
+  if(!ens) return;
+  var b = e.target.closest('#ex-q .pq-ops button'); if(b){ responder(+b.dataset.j); return; }
+  var m = e.target.closest('#ex-mapa button'); if(m){ mostrarQ(+m.dataset.ir); return; }
+  var f = e.target.closest('#ex-filtros button'); if(f){ filtroRev = f.dataset.f; pintarRun(); return; }
+  var a = e.target.closest('#run [data-a]'); if(!a) return;
+  var acc = a.dataset.a;
+  if(acc === 'ant') mover(-1);
+  else if(acc === 'sig') mover(1);
+  else if(acc === 'marca'){ ens.marca[ens.i] = !ens.marca[ens.i]; pintarMapa(); mostrarQ(ens.i); }
+  else if(acc === 'entregar') entregar();
+  else if(acc === 'confirmar') terminar(false);
+  else if(acc === 'volver'){ $id('ex-conf').hidden = true; var v = ens.qs.map(function(_, i){ return i; }).filter(function(i){ return ens.resp[i] === undefined; }); if(v.length) mostrarQ(v[0]); }
+  else if(acc === 'salir') nuevo();
+  else if(acc === 'repetir') repetir();
+  else if(acc === 'revisar'){ filtroRev = a.dataset.f || 'todas'; pintarRun(); $id('ex-cuerpo').scrollIntoView({behavior: 'smooth', block: 'start'}); }
+});
+document.addEventListener('keydown', function(e){
+  if(!ens || $id('run').hidden || window.VISTA !== 'paes' || e.altKey || e.ctrlKey || e.metaKey) return;
+  if(/^(input|textarea|select)$/i.test(e.target.tagName) || e.target.isContentEditable || document.querySelector('dialog[open]')) return;
+  var k = e.key.toLowerCase(), j = 'abcde'.indexOf(k);
+  if(j >= 0 && k.length === 1 && !ens.fin && j < ens.qs[ens.i].o.length){ e.preventDefault(); responder(j); }
+  else if(e.key === 'ArrowRight'){ e.preventDefault(); mover(1); }
+  else if(e.key === 'ArrowLeft'){ e.preventDefault(); mover(-1); }
 });
 function entregar(){
-  var faltan = ens.qs.length - Object.keys(ens.resp).length, av = document.getElementById('ex-aviso');
-  if(faltan > 0 && av.hidden){ av.hidden = false; av.innerHTML = 'Te faltan <b>' + faltan + '</b> pregunta(s). En la PAES no se descuenta por error: conviene responder todo. Presiona «Entregar» otra vez para terminar igual.'; return; }
+  var faltan = ens.qs.length - Object.keys(ens.resp).length, marcadas = Object.keys(ens.marca).filter(function(k){ return ens.marca[k]; }).length;
+  if(faltan > 0 || marcadas > 0){
+    var c = $id('ex-conf');
+    c.innerHTML = '<div><b>¿Entregar el ensayo?</b><p>' + (faltan ? 'Te faltan <b>' + faltan + '</b> pregunta' + (faltan === 1 ? '' : 's') + ' por responder. En la PAES no se descuenta por error, así que conviene responder todo. ' : '') + (marcadas ? 'Tienes <b>' + marcadas + '</b> marcada' + (marcadas === 1 ? '' : 's') + ' para revisar.' : '') + '</p></div>' +
+      '<div class="ex-conf-acc"><button type="button" class="btn-vidrio" data-a="volver">Seguir respondiendo</button><button type="button" class="btn-main" data-a="confirmar">Entregar igual</button></div>';
+    c.hidden = false; c.scrollIntoView({behavior: 'smooth', block: 'nearest'}); return;
+  }
   terminar(false);
 }
 function terminar(tiempo){
-  clearInterval(reloj); ens.fin = true;
-  var ok = 0, porEje = {};
+  clearInterval(reloj); ens.fin = true; ens.i = 0; filtroRev = 'todas';
+  $id('v-paes').classList.remove('examinando'); $id('ex-conf').hidden = true;
+  var ok = 0, porEje = {}, usado = Math.round((Date.now() - ens.t0) / 1000);
   ens.qs.forEach(function(q, i){ var p = porEje[q.e] = porEje[q.e] || [0, 0]; p[1]++; if(ens.resp[i] === q.c){ ok++; p[0]++; } });
-  var pct = Math.round(100 * ok / ens.qs.length), est = Math.round(100 + 900 * ok / ens.qs.length);
-  try { var HIS = JSON.parse(localStorage.getItem('pb_paes_hist_v1') || '[]'), NV = {}; ens.qs.forEach(function(q){ NV[q.n] = 1; }); HIS.push({f: new Date().toISOString(), niv: 'PAES ' + Object.keys(NV).sort().join(' + '), ok: ok, n: ens.qs.length, pct: pct, est: est, ejes: porEje, tiempo: !!tiempo}); localStorage.setItem('pb_paes_hist_v1', JSON.stringify(HIS.slice(-60))); } catch(e){}
-  var barras = Object.keys(porEje).map(function(e){ var p = porEje[e], v = Math.round(100 * p[0] / p[1]);
-    return '<div class="bar-eje"><span>' + e + '</span><span class="pp-meter"><i style="width:' + v + '%"></i></span><b>' + p[0] + '/' + p[1] + '</b></div>'; }).join('');
-  var malT = {}; ens.qs.forEach(function(q, i){ if(ens.resp[i] !== q.c && q.t){ malT[q.t] = (malT[q.t] || 0) + 1; } });
-  var temasMal = Object.keys(malT).sort(function(a, b){ return malT[b] - malT[a]; }).slice(0, 4);
-  var peor = Object.keys(porEje).sort(function(a, b){ return porEje[a][0] / porEje[a][1] - porEje[b][0] / porEje[b][1]; })[0];
-  document.getElementById('ex-res').innerHTML = '<div class="res"><h3>' + (tiempo ? '¡Se acabó el tiempo!' : '¡Ensayo terminado!') + '</h3><div class="nota-grande">' + ok + ' / ' + ens.qs.length + '</div><small>' + pct + '% de logro · Puntaje referencial ≈ ' + est + ' (escala lineal 100–1000, no es la tabla oficial DEMRE)</small></div>' +
-    '<div class="barras">' + barras + '</div>' + (peor && porEje[peor][0] < porEje[peor][1] ? '<p class="aviso">Eje a reforzar: <b>' + peor + '</b>. Revisa su temario en «Temario» y vuelve a practicar solo ese eje.</p>' : '<p class="aviso">¡Excelente! Prueba ahora con más preguntas o con M2.</p>') +
-    (temasMal.length ? '<p style="margin:14px 0 0"><b>Temas en que te equivocaste:</b></p><ul class="temas-mal">' + temasMal.map(function(t){ return '<li>' + t + ' (' + malT[t] + ')</li>'; }).join('') + '</ul><p class="aviso" style="margin-top:8px">Puedes practicar un tema puntual eligiéndolo en «Tema» al configurar el ensayo.</p>' : '');
-  document.getElementById('ex-acc').hidden = true; document.getElementById('ex-res').hidden = false;
-  pintar(); document.getElementById('ex-res').scrollIntoView({behavior:'smooth'});
+  var n = ens.qs.length, pct = Math.round(100 * ok / n), est = Math.round(100 + 900 * ok / n), vacias = n - Object.keys(ens.resp).length;
+  try { var HIS = JSON.parse(localStorage.getItem('pb_paes_hist_v1') || '[]'), NV = {}; ens.qs.forEach(function(q){ NV[q.n] = 1; }); HIS.push({f: new Date().toISOString(), niv: 'PAES ' + Object.keys(NV).sort().join(' + '), ok: ok, n: n, pct: pct, est: est, ejes: porEje, tiempo: !!tiempo}); localStorage.setItem('pb_paes_hist_v1', JSON.stringify(HIS.slice(-60))); } catch(e){}
+  var ejes = Object.keys(porEje).sort(function(a, b){ return porEje[a][0] / porEje[a][1] - porEje[b][0] / porEje[b][1]; });
+  var barras = EJES.filter(function(x){ return porEje[x.e]; }).map(function(x){ var p = porEje[x.e], v = Math.round(100 * p[0] / p[1]);
+    return '<div class="res-eje" style="--ec:var(--e-' + x.k + ')"><span class="res-eje-ic">' + ICO[x.k] + '</span><div><div class="res-eje-t"><b>' + x.e + '</b><em>' + p[0] + ' de ' + p[1] + ' · ' + v + '%</em></div><i><b style="width:' + v + '%"></b></i></div>' +
+      (v < 100 ? '<button type="button" class="btn-mini" data-practicar="' + esc(x.e) + '">Practicar</button>' : '<span class="res-ok">✓</span>') + '</div>'; }).join('');
+  var malT = {}; ens.qs.forEach(function(q, i){ if(ens.resp[i] !== q.c && q.t){ var k = q.e + '|' + q.t; malT[k] = (malT[k] || 0) + 1; } });
+  var temasMal = Object.keys(malT).sort(function(a, b){ return malT[b] - malT[a]; }).slice(0, 6);
+  var r = 46, C = 2 * Math.PI * r;
+  var mm = Math.floor(usado / 60), ss = usado % 60;
+  $id('ex-res').innerHTML =
+    '<div class="res2"><div class="res2-anillo"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="' + r + '" class="f"/><circle cx="55" cy="55" r="' + r + '" class="v" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - pct / 100)).toFixed(1) + '"/></svg><b>' + pct + '%</b></div>' +
+    '<div class="res2-txt"><span class="res2-ante">' + (tiempo ? 'Se acabó el tiempo' : 'Ensayo terminado') + ' · ' + esc(ens.tit) + '</span><h3>' + ok + ' de ' + n + ' correctas</h3>' +
+    '<ul class="res2-datos"><li><b>' + est + '</b><span>puntaje referencial*</span></li><li><b>' + (mm + ':' + (ss < 10 ? '0' : '') + ss) + '</b><span>tiempo usado</span></li><li><b>' + (n - ok - vacias) + '</b><span>incorrectas</span></li><li><b>' + vacias + '</b><span>sin responder</span></li></ul></div>' +
+    '<div class="res2-acc"><button type="button" class="btn-main" data-a="revisar">Revisar respuestas</button>' + (ok < n ? '<button type="button" class="btn-vidrio" data-a="revisar" data-f="mal">Ver solo mis errores</button>' : '') + '<button type="button" class="btn-vidrio" data-a="repetir">Repetir ensayo</button><button type="button" class="btn-vidrio" data-a="salir">Nuevo ensayo</button></div></div>' +
+    '<div class="res2-grid"><div class="res2-card"><h4>Logro por eje</h4>' + barras + '</div>' +
+    '<div class="res2-card"><h4>Qué reforzar</h4>' + (temasMal.length ? '<p class="res2-nota">Temas en que te equivocaste. Practica cada uno con 10 preguntas.</p><div class="res2-temas">' + temasMal.map(function(k){ return '<button type="button" data-tema="' + esc(k) + '" style="--ec:var(--e-' + (EJE_DE[k.split('|')[0]] || {k: 'num'}).k + ')" title="' + esc(k.split('|')[0]) + '"><i class="pto"></i><span>' + esc(k.split('|')[1]) + '</span><em>' + malT[k] + '</em></button>'; }).join('') + '</div>' : '<p class="res2-nota">¡Sin errores! Sube la exigencia con un ensayo más largo o con la M2.</p>') +
+    (ejes.length && porEje[ejes[0]][0] < porEje[ejes[0]][1] ? '<a class="res2-eje" href="#paes-ejes" data-ir-eje="' + EJE_DE[ejes[0]].k + '">Estudiar ' + ejes[0] + ' →</a>' : '') + '</div></div>' +
+    '<p class="res2-pie">* Escala lineal de 100 a 1000 según el porcentaje de logro. No es la tabla oficial del DEMRE.</p>';
+  $id('ex-res').hidden = false;
+  pintarRun(); ultimos();
+  $id('run').scrollIntoView({behavior: 'smooth', block: 'start'});
 }
-function nuevo(){ clearInterval(reloj); ens = null; document.getElementById('run').hidden = true; document.getElementById('ex-res').hidden = true; document.getElementById('ex-acc').hidden = false; document.getElementById('ex-aviso').hidden = true; document.getElementById('cfg').hidden = false; resumen(); }
-function repetir(){ var qs = ens.qs; nuevo(); ens = {qs: qs, resp: {}, fin: false, seg: Math.round(cantidad()[1] * 60 * qs.length / cantidad()[0])}; document.getElementById('cfg').hidden = true; document.getElementById('run').hidden = false; pintar(); correr(); }
-function rapido(niv, cant, ejes){
-  document.querySelector('input[name="niv"][value="' + niv + '"]').checked = true;
-  document.querySelector('input[name="cant"][value="' + cant + '"]').checked = true;
-  document.querySelectorAll('input[name="eje"]').forEach(function(i){ i.checked = !ejes || ejes.indexOf(i.value) >= 0; });
-  document.querySelectorAll('input[name="fu"]').forEach(function(i){ i.checked = true; });
-  llenarTemas(); document.getElementById('sel-tema').value = '';
-  location.hash = '#paes-ensayo'; resumen();
+function nuevo(){
+  clearInterval(reloj); ens = null; $id('v-paes').classList.remove('examinando');
+  $id('run').hidden = true; $id('ex-res').hidden = true; $id('ex-conf').hidden = true; $id('cfg').hidden = false; resumen(); ultimos();
+  var a = $id('paes-ensayo'); if(a && a.getBoundingClientRect().top < 0) a.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
-llenarTemas(); resumen();
+function repetir(){ var e = ens; arrancar(barajar(e.qs.slice()), e.total, e.tit, e.niv); }
+function fijar(niv, cant, ejes, tema){
+  var r = document.querySelector('#cfg input[name="niv"][value="' + niv + '"]'); if(r) r.checked = true;
+  var c = document.querySelector('#cfg input[name="cant"][value="' + cant + '"]'); if(c) c.checked = true;
+  document.querySelectorAll('#cfg input[name="eje"]').forEach(function(i){ i.checked = !ejes || ejes.indexOf(i.value) >= 0; });
+  document.querySelectorAll('#cfg input[name="fu"]').forEach(function(i){ i.checked = true; });
+  llenarTemas(); $id('sel-tema').value = tema || ''; resumen();
+}
+function rapido(niv, cant, ejes){ fijar(niv, cant, ejes); if(ens && !ens.fin) return; nuevo(); location.hash = '#paes-ensayo'; }
+function empezar(niv, cant, ejes, tema){
+  fijar(niv, cant, ejes, tema);
+  if(location.hash !== '#paes-ensayo') location.hash = '#paes-ensayo';
+  iniciar();
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-empezar]');
+  if(b){ var p = b.dataset.empezar.split('|'); e.preventDefault(); empezar(p[0], p[1], p[2] ? p[2].split(',') : null, p[3] || ''); return; }
+  var t = e.target.closest('[data-tema]');
+  if(t){ var k = t.dataset.tema, niv = BANCO.some(function(q){ return q.n === 'M1' && q.e + '|' + q.t === k; }) ? 'M1' : 'M2'; empezar(niv, '10-20', null, k); return; }
+  var pr = e.target.closest('[data-practicar]');
+  if(pr){ empezar(ens && ens.niv || 'M1', '10-20', [pr.dataset.practicar]); return; }
+  var ie = e.target.closest('[data-ir-eje]');
+  if(ie){ ejeSel = ie.dataset.irEje; try { sessionStorage.setItem('pb_paes_eje', ejeSel); } catch(_){} pintarEjes(); }
+});
 
-return {iniciar: iniciar, nuevo: nuevo, repetir: repetir, entregar: entregar, rapido: rapido, entrar: cargarBanco};
+// ----- historial de ensayos -----
+function ultimos(){
+  var box = $id('ens-hist'); if(!box) return;
+  var H = []; try { H = JSON.parse(localStorage.getItem('pb_paes_hist_v1') || '[]'); } catch(e){}
+  if(!H.length){ box.innerHTML = '<p class="ens-hist-vacio">Aún no tienes ensayos. Parte con un miniensayo de 10 preguntas para descubrir tu eje más débil.</p>'; return; }
+  box.innerHTML = '<ul>' + H.slice(-5).reverse().map(function(x){ var d = new Date(x.f);
+    return '<li><span class="ens-h-pct" style="--p:' + x.pct + '">' + x.pct + '%</span><span class="ens-h-t"><b>' + esc(x.niv) + ' · ' + x.n + ' preguntas</b><small>' + d.toLocaleDateString('es-CL', {day: 'numeric', month: 'short'}) + ' · ' + x.ok + ' correctas · ≈ ' + x.est + ' pts</small></span></li>'; }).join('') + '</ul><a class="ens-hist-mas" href="#panel">Ver todo mi avance →</a>';
+}
+
+// ----- estudiar por eje -----
+var ejeSel = null;
+try { ejeSel = sessionStorage.getItem('pb_paes_eje'); } catch(e){}
+function domEje(k){ if(!window.KHAN || !KHAN.porEje) return null; var L = KHAN.porEje(k); if(!L.length) return null; return Math.round(L.reduce(function(a, l){ return a + l.dom; }, 0) / L.length); }
+function pintarEjes(){
+  var tiles = $id('eje-tiles'), det = $id('eje-det'); if(!tiles) return;
+  if(!EJE_DE[ejeSel]) ejeSel = 'num';
+  tiles.innerHTML = EJES.map(function(x){
+    var n = BANCO.filter(function(q){ return q.e === x.e; }).length, d = domEje(x.k);
+    return '<button type="button" class="eje-tile' + (x.k === ejeSel ? ' on' : '') + '" data-ir-eje="' + x.k + '" style="--ec:var(--e-' + x.k + ')" aria-pressed="' + (x.k === ejeSel) + '">' +
+      '<span class="eje-ic">' + ICO[x.k] + '</span><b>' + x.e + '</b><small>≈ ' + x.w1 + '% de la M1 · ' + n.toLocaleString('es-CL') + ' preguntas</small>' +
+      (d !== null ? '<span class="eje-dom"><i style="width:' + d + '%"></i></span><em>Tu dominio: ' + d + '%</em>' : '') + '</button>';
+  }).join('');
+  var x = EJE_DE[ejeSel], L = window.KHAN && KHAN.porEje ? KHAN.porEje(x.k) : [];
+  var temas = {}; BANCO.forEach(function(q){ if(q.e === x.e && q.t){ var k = q.e + '|' + q.t; temas[k] = temas[k] || {n: 0, m2: q.n === 'M2'}; temas[k].n++; if(q.n === 'M1') temas[k].m2 = false; } });
+  var tk = Object.keys(temas).filter(function(k){ return temas[k].n >= 3; }).sort(function(a, b){ return (temas[a].m2 - temas[b].m2) || a.localeCompare(b, 'es'); });
+  function filas(lista){ return lista.map(function(l){
+    return '<a class="eje-lec" href="' + l.h + '"><span class="eje-cur">' + l.ct + '</span><span class="eje-lt">' + l.t + '</span><span class="eje-ld" title="Dominio ' + l.dom + '%"><i style="width:' + l.dom + '%"></i></span><span class="eje-ir" aria-hidden="true">→</span></a>'; }).join(''); }
+  var base = L.filter(function(l){ return l.pac === 'M1'; }), m2 = L.filter(function(l){ return l.pac !== 'M1'; }), d = domEje(x.k);
+  det.style.setProperty('--ec', 'var(--e-' + x.k + ')');
+  det.innerHTML = '<div class="eje-cab"><span class="eje-ic grande">' + ICO[x.k] + '</span><div><span class="eje-ante">Eje temático</span><h3>' + x.e + '</h3><p>' + x.d + '</p></div>' +
+    '<div class="eje-acc"><button type="button" class="btn-main" data-empezar="M1|10-20|' + x.e + '">Miniensayo del eje</button><button type="button" class="btn-vidrio" data-form-eje="' + x.k + '">Fórmulas del eje</button></div></div>' +
+    '<ul class="eje-kpi"><li><b>' + L.length + '</b><span>clases</span></li><li><b>' + tk.length + '</b><span>temas para practicar</span></li><li><b>' + (d === null ? '—' : d + '%') + '</b><span>tu dominio</span></li></ul>' +
+    '<div class="eje-cols"><div><h4>Ruta de estudio</h4><p class="eje-nota">Las clases en orden, con tu avance en cada una.</p>' +
+      (base.length ? '<div class="eje-grupo"><span>Base M1 · 7° básico a 2° medio</span>' + filas(base) + '</div>' : '') +
+      (m2.length ? '<div class="eje-grupo"><span>Solo M2 · 3° y 4° medio</span>' + filas(m2) + '</div>' : '') + '</div>' +
+    '<div><h4>Practica por tema</h4><p class="eje-nota">10 preguntas tipo PAES del tema, con resolución al final.</p><div class="eje-temas">' +
+      tk.map(function(k){ return '<button type="button" data-tema="' + esc(k) + '"><span>' + esc(k.split('|')[1]) + '</span><em>' + (temas[k].m2 ? 'M2 · ' : '') + temas[k].n + '</em></button>'; }).join('') + '</div></div></div>';
+  tipear(det);
+}
+document.addEventListener('click', function(e){
+  var f = e.target.closest('[data-form-eje]'); if(!f) return;
+  var k = f.dataset.formEje; location.hash = '#paes-formulario';
+  setTimeout(function(){ var el = $id('form-' + k); if(el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 350);
+});
+
+// ----- temario: avance en cada clase -----
+function pintarTemario(){
+  if(!window.KHAN || !KHAN.domLec) return;
+  document.querySelectorAll('#paes-temario .tem-links a[href^="#"]').forEach(function(a){
+    var d = KHAN.domLec(a.getAttribute('href').slice(1)); if(d === null) return;
+    var i = a.querySelector('.tem-dom'); if(!i){ i = document.createElement('i'); i.className = 'tem-dom'; a.appendChild(i); }
+    i.style.setProperty('--d', d); i.title = 'Tu dominio: ' + d + '%'; i.dataset.n = d >= 80 ? 3 : d >= 50 ? 2 : d > 0 ? 1 : 0;
+  });
+}
+function alCargar(){ resumen(); if(!$id('paes-ejes').hidden) pintarEjes(); }
+function mostrar(id){
+  if(id === 'paes-ejes') pintarEjes();
+  else if(id === 'paes-temario') pintarTemario();
+  else if(id === 'paes-ensayo'){ ultimos(); if(!ens) resumen(); }
+}
+llenarTemas(); resumen(); ultimos();
+
+return {iniciar: iniciar, nuevo: nuevo, repetir: repetir, entregar: entregar, rapido: rapido, empezar: empezar, entrar: cargarBanco, mostrar: mostrar};
+
 })();
 
 </script>
@@ -5349,6 +6040,8 @@ var PB_GEN = (function(){
   continuar();
 
   window.KHAN = {
+    porEje: function(k){ return L.filter(function(l){ return C[l.c].E[l.u] === k; }).map(function(l){ return {id: l.id, h: '#' + l.id, ct: C[l.c].t, t: plano(l.t), dom: dominio(skL(l.id)), pac: C[l.c].pac}; }); },
+    domLec: function(id){ return LI[id] ? dominio(skL(id)) : null; },
     parse: parse,
     mostrar: mostrar,
     salir: function(){ actual = null; ocultarTip(); },
@@ -5723,9 +6416,16 @@ var PB_GEN = (function(){
       '<details class="pf-mensajes"><summary>📋 Agregar varios a la vez</summary><div><p class="pf-ayuda">Pega una fila por estudiante: <b>correo</b>, <b>nombre</b> y, si quieres, <b>curso</b>, separados por tabulación (copiado desde Excel), punto y coma o coma.</p><textarea class="pf-cu-lote" rows="6" placeholder="ana.perez@colegio.cl;Ana Pérez;3° medio A"></textarea><button type="button" class="btn-vidrio pf-b" data-x="lote">Agregar la lista</button></div></details>' +
       '<p class="pf-cu-msg pf-guardado" aria-live="polite"></p>' +
       '<div class="pf-tabla-wrap"><table class="pf-tabla pf-tabla-cu"><thead><tr><th scope="col">Nombre</th><th scope="col">Rol</th><th scope="col">Curso</th><th scope="col">Registrada en</th><th scope="col">Contraseña</th><th scope="col">Avance aquí</th><th scope="col"><span class="sr">Acciones</span></th></tr></thead><tbody>' + filas + '</tbody></table></div>' +
-      '<div class="pf-cu-info"><h3>Para que funcione en todos los computadores</h3><p>Las cuentas que agregas aquí quedan en <b>este navegador</b>. Para que tus estudiantes puedan ingresar desde sus equipos, descarga el archivo <b>usuarios.js</b> y súbelo a tu repositorio, en la misma carpeta que <b>index.html</b>. Cada vez que agregues estudiantes, vuelve a descargarlo y reemplázalo.</p><button type="button" class="btn pf-b" data-x="usuarios">⬇ Descargar usuarios.js</button>' +
+      '<div class="pf-cu-info"><h3>Para que funcione en todos los computadores</h3><p>Las cuentas que agregas aquí quedan en <b>este navegador</b>. Para que tus estudiantes puedan ingresar desde sus equipos, copia el contenido de <b>usuarios.js</b> y pégalo en ese archivo de tu repositorio, en la misma carpeta que <b>index.html</b>. Cada vez que agregues estudiantes, vuelve a copiarlo y reemplaza el contenido.</p><div class="pf-acc"><button type="button" class="btn pf-b" data-x="copiar-usuarios">📋 Copiar el contenido de usuarios.js</button><button type="button" class="btn-vidrio pf-b" data-x="usuarios">⬇ Descargar usuarios.js</button></div>' +
+      '<ol class="pf-pasos-gh"><li>En GitHub, abre tu repositorio <b>maths</b>.</li><li>Si aún no existe usuarios.js: <b>Add file → Create new file</b> y nómbralo <b>usuarios.js</b>. Si ya existe: ábrelo y toca el lápiz ✏️ para editarlo, y borra todo su contenido.</li><li>Pega lo que copiaste y presiona <b>Commit changes</b>. En uno o dos minutos tus estudiantes ya podrán ingresar.</li></ol>' +
+      '<details class="pf-mensajes pf-ver-js"><summary>Ver el contenido de usuarios.js</summary><div><textarea class="pf-cu-lote pf-js" rows="8" readonly></textarea></div></details>' +
       '<p class="pf-ayuda">Es un sistema de prueba: las contraseñas y el avance de cada estudiante se guardan solo en el navegador donde ingresa, y quien conozca el sitio podría ver los correos del archivo. Para un uso real con datos personales conviene un servicio con servidor.</p></div>' +
       '</section>';
+    const ta = cuerpo.querySelector('.pf-js'); if (ta) ta.value = contenidoUsuarios().txt;
+  }
+  function contenidoUsuarios(){
+    const CU = window.CUENTAS, mapa = CU.cuentas(), l = Object.keys(mapa).map(k => mapa[k]).filter(c => c.origen !== 'prueba').map(c => ({id: c.id, n: c.n, rol: c.rol, curso: c.curso}));
+    return {n: l.length, txt: '/* Cuentas de estudiantes de bcastillo94.github.io/maths (generado desde Herramientas del profesor). */\nwindow.PB_CUENTAS_EXTRA = ' + JSON.stringify(l, null, 1) + ';\n'};
   }
   function msgCu(t, ok){ const m = app.querySelector('.pf-cu-msg'); if (m) { m.textContent = t; m.classList.toggle('ok', !!ok); } }
   function agregarCuentas(filas){
@@ -5756,9 +6456,9 @@ var PB_GEN = (function(){
       const t = app.querySelector('.pf-cu-lote').value;
       agregarCuentas(t.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => { const p = l.split(/\t|;|,/).map(x => x.trim()); const i = p.findIndex(x => x.includes('@')); const correo = i >= 0 ? p.splice(i, 1)[0] : ''; return {correo, nombre: p[0] || '', curso: p[1] || ''}; }));
     }
+    if (b.dataset.x === 'copiar-usuarios') { const r = contenidoUsuarios(); copiar(r.txt, b); msgCu('Copiado: ' + r.n + ' cuenta' + (r.n === 1 ? '' : 's') + '. Pégalo en usuarios.js en GitHub.', true); }
     if (b.dataset.x === 'usuarios') {
-      const mapa = CU.cuentas(), l = Object.keys(mapa).map(k => mapa[k]).filter(c => c.origen !== 'prueba').map(c => ({id: c.id, n: c.n, rol: c.rol, curso: c.curso}));
-      const txt = '/* Cuentas de estudiantes de bcastillo94.github.io/maths (generado desde Herramientas del profesor). */\nwindow.PB_CUENTAS_EXTRA = ' + JSON.stringify(l, null, 1) + ';\n';
+      const r = contenidoUsuarios(), txt = r.txt, l = {length: r.n};
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type: 'text/javascript;charset=utf-8'})); a.download = 'usuarios.js'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
       msgCu('Se descargó usuarios.js con ' + l.length + ' cuenta' + (l.length === 1 ? '' : 's') + '. Súbelo junto a index.html.', true);
     }
@@ -5798,8 +6498,8 @@ var PB_GEN = (function(){
     caja.dataset.actual = id;
     caja.querySelectorAll('.lesson').forEach(function(a){ a.hidden = a !== act; });
     caja.querySelectorAll('.u-grupo[data-u]').forEach(function(g){ g.open = g.dataset.u === act.dataset.u; });
-    caja.querySelectorAll('.side a.sl').forEach(function(l){ l.classList.toggle('on', l.getAttribute('href') === '#' + id); });
-    if(window.PAES) PAES.entrar();
+    caja.querySelectorAll('.paes-tabs a').forEach(function(l){ var on = l.getAttribute('href') === '#' + id; l.classList.toggle('on', on); if(on){ l.setAttribute('aria-current', 'page'); var p = l.parentNode; if(p.scrollWidth > p.clientWidth) p.scrollLeft = l.offsetLeft - (p.clientWidth - l.offsetWidth) / 2; } else l.removeAttribute('aria-current'); });
+    if(window.PAES){ PAES.entrar(); PAES.mostrar(id); }
     if(!caja.dataset.tex){ caja.dataset.tex = 1; tipear(caja.querySelector('.side')); }
     tipear(act);
     var sub = h !== id && document.getElementById(h);
@@ -5961,6 +6661,9 @@ var PB_GEN = (function(){
   if (window.KHAN) indice = KHAN.indice().map(function(x){ x.n = norm(x.t + ' ' + x.u + ' ' + x.c); return x; }).concat(indice);
   indice.push({t: 'Calculadora de promedios', u: 'Herramientas del profesor', c: 'Docentes', h: '#profe-promedios', e: '', n: norm('Calculadora de promedios notas trimestre herramientas del profesor docentes')});
   indice.push({t: 'Cuentas de estudiantes', u: 'Herramientas del profesor', c: 'Docentes', h: '#profe-cuentas', e: '', n: norm('Cuentas de estudiantes usuarios correo registro herramientas del profesor docentes')});
+  [['Tu ruta PAES', '#paes-ruta', 'inicio preparación'], ['Temario oficial PAES', '#paes-temario', 'temario contenidos M1 M2 DEMRE'], ['Estudiar por eje', '#paes-ejes', 'ejes números álgebra geometría probabilidad estudiar'],
+   ['Ensayos PAES', '#paes-ensayo', 'ensayo simulacro miniensayo M1 M2 generador practicar'], ['Desafío PAES', '#paes-desafio', 'desafío oficiales difíciles'], ['Formulario esencial', '#paes-formulario', 'formulario fórmulas'], ['Estrategias para el día de la prueba', '#paes-consejos', 'consejos estrategias']]
+    .forEach(function(x){ indice.push({t: x[0], u: 'Preparación PAES', c: 'PAES', h: x[1], e: '', n: norm(x[0] + ' ' + x[2] + ' paes')}); });
   indice.push({t: 'Registro de procesos', u: 'Herramientas del profesor', c: 'Docentes', h: '#profe-procesos', e: '', n: norm('Registro de procesos puntaje clases nota de trabajo herramientas del profesor docentes')});
   var caja = document.createElement('div');
   caja.className = 'buscador'; caja.id = 'buscador'; caja.setAttribute('role', 'dialog');
